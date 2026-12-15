@@ -142,8 +142,7 @@ function renderMenu() {
         toast('存档已导入，点击继续游戏')
         renderMenu()
       } catch (e) { toast('导入失败：' + (e as Error).message) }
-    }}
-  />)
+    }}  />)
 }
 
 function renderSettings() {
@@ -168,6 +167,11 @@ async function mountGame(g: Game) {
   paused = false
   menuOpen = false
   g.onEvent = e => feedback.push(e)
+  g.autosave = () => {
+    // 关键事务后立即持久化（节流 400ms，避免同一帧多次写 localStorage）。
+    const now = performance.now()
+    if (now - lastSave > 400) { persist(); lastSave = now }
+  }
   if (!render) render = await scene(ui.world)
   if (disposed) return
   if (!prompt) prompt = createPrompt(ui.prompt, ui.base)
@@ -245,7 +249,7 @@ function loop() {
     ? [g.current]
     : g.buildings.filter(b => b.started && g.stageUnlocked[b.def.stage])
   const frames = visible.map(b => ({
-    id: b.id, game: b,
+    id: b.id, game: b, stage: b.def.stage,
     view: camera.frame(b, w, h, b.def.x),
   }))
   view = frames.find(f => f.game === g.current)?.view ?? camera.frame(g.current, w, h, g.current.def.x)

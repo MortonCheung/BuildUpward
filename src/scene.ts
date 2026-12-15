@@ -22,6 +22,7 @@ export type Frame={
     autoFlight?:boolean
   }
   view:View
+  stage?:number
 }
 export type Cue={kind:string,index:number,floor:number,amount:number,source?:string,impact?:number}
 function objects(o:Container):number{
@@ -44,10 +45,26 @@ export async function scene(host:HTMLElement){
   const textures=[...Object.values(mat).flat(),terrain,atmosphere,sun]
   const towers=new Map<number,Tower>()
   const counts={renders:0,rangeUpdates:0,staticBuilds:0}
-  let viewport='',disposed=false,drift=0
+  let viewport='',disposed=false,drift=0,stageKey=-1
   function draw(frames:readonly Frame[],dt:number,mode:'A'|'B'='B',events:readonly Cue[]=[]){
     if(!frames.length||disposed)return
     const {w,h,ground:b}=frames[0].view
+    const stage=frames[0].stage??0
+    if(stage!==stageKey){
+      stageKey=stage
+      // 阶段环境占位色：只换天空/地面色调，不做正式美术；月面与深空明显变暗。
+      const palettes=[
+        {sky:0xf6f3ea,haze:0xffffff,ground:0xffffff},
+        {sky:0xeaf1f2,haze:0xdfe9ea,ground:0xc9d2cf},
+        {sky:0xeef4f7,haze:0xe6eef1,ground:0xdde4e2},
+        {sky:0x202637,haze:0x8b9bb8,ground:0x6a7080},
+        {sky:0x12162a,haze:0x6f7ba6,ground:0x4c4666},
+      ]
+      const p=palettes[stage]??palettes[0]
+      app.renderer.background.color=p.sky
+      sky.tint=p.haze
+      ground.tint=p.ground
+    }
     const d=resolution(w,h)
     const signature=[w,h,b,d].join('/')
     let dirty=signature!==viewport

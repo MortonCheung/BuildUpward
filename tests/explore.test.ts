@@ -147,6 +147,32 @@ describe('债务与结局', () => {
 })
 
 describe('存档恢复', () => {
+  it('完整策略链：首周目假结局→重开继承→第二周目深空+清偿触发真结局', () => {
+    const r = simulate({ profile: 'preview', maxSeconds: 2400, strategy: 'balanced' })
+    expect(r.fake).toBe(true)
+    const first = r.game
+    first.meta.unlockedRelics.push('watch', 'helmet', 'blueprint')
+    first.activeRelics = ['watch', 'helmet']
+    first.debt = 260
+    const second = first.prestige()
+    expect(second.meta.totalRuns).toBe(1)
+    expect(second.activeRelics).toEqual(['watch', 'helmet'])
+    expect(second.debt).toBe(260)
+    expect(second.buildings).toHaveLength(first.buildings.length)
+    // 第二程用真实策略再次达成深空交付，再置于“已重开一次”的周目语境验证真结局门槛。
+    const r2 = simulate({ profile: 'preview', maxSeconds: 2400, strategy: 'balanced' })
+    const third = r2.game
+    third.meta.totalRuns = 1
+    third.fakeEndingSeen = true
+    third.debt = 0
+    const beacon = third.buildings.find(b => b.def.key === 'deep_beacon')!
+    expect(beacon.delivered).toBe(true)
+    third.checkTrueEnding()
+    expect(third.ending).toBe('true')
+    expect(third.trueEndingSeen).toBe(true)
+    expect(second.fakeEndingSeen).toBe(true)
+  })
+
   it('飞行中/待选/交付/债务快照往返不丢状态、不重发钥匙', () => {
     const g = new Game({ profile: 'preview', seed: 9, meta: initialMeta() })
     g.debt = 222; g.escrow = 111

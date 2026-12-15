@@ -135,6 +135,7 @@ function BankPanel({ g, refresh }: { g: Game; refresh: () => void }) {
 }
 
 function RelicPanel({ g, meta, onEquip, refresh }: { g: Game; meta: string[]; onEquip: (ids: string[]) => void; refresh: () => void }) {
+  const locked = g.fakeEndingSeen && !g.lab
   const [selected, setSelected] = useState<string[]>(g.activeRelics)
   useEffect(() => setSelected(g.activeRelics), [g.runId])
   const owned = RELICS.filter(r => meta.includes(r.id))
@@ -146,7 +147,7 @@ function RelicPanel({ g, meta, onEquip, refresh }: { g: Game; meta: string[]; on
         const has = meta.includes(r.id)
         const active = selected.includes(r.id)
         return <button key={r.id} className={'relic ' + (active ? 'active' : '') + (!has ? 'locked' : '')}
-          disabled={!has}
+          disabled={!has || locked}
           onClick={() => {
             const next = active ? selected.filter(x => x !== r.id) : selected.length >= RELIC_SLOTS ? [selected[1], r.id] : [...selected, r.id]
             setSelected(next); onEquip(next); refresh()
@@ -154,6 +155,7 @@ function RelicPanel({ g, meta, onEquip, refresh }: { g: Game; meta: string[]; on
           <b>{r.name}{active ? ' ✓' : ''}</b>
           <span>{has ? r.description : '未收藏'}</span>
           <small>{has ? `来源：${r.unlock}` : r.unlock}</small>
+          {locked && active && <small>本周目已锁定，下一周目前可更换</small>}
         </button>
       })}
     </div>
@@ -374,6 +376,7 @@ export function Hud({ g, actions, moving }: { g: Game; actions: HudActions; movi
       </div>
     </aside> : <nav className="site-nav" aria-label="建筑群">
       <div className="site-nav-head"><b>{g.stage.name} · 建筑群</b><span>选择建筑聚焦；所有建筑无论是否在视野内都持续结算</span></div>
+      <button className="back-to-building" onClick={() => actions.navigate(g.selected)}>← 返回当前施工楼</button>
       <div className="site-cards">
         {g.buildings.filter(t => t.def.stage === g.currentStage).map(t => <button key={t.id} data-testid={'site-' + t.id}
           disabled={moving || !t.started}

@@ -69,6 +69,7 @@ export class Game {
   view: 'L1' | 'L2' | 'L3' = 'L1'
   crew: number | null = null // 旧字段：仅表示 0 号楼是否被自动接管
   onEvent: (e: GameEvent) => void = () => {}
+  autosave: () => void = () => {}
   onDelivery?: (spec: LegacyBuildingView) => void
 
   // ---- 探索状态 ----
@@ -197,6 +198,7 @@ export class Game {
     this.keys.add(`start_${b.def.key}`)
     b.started = true
     this.emit({ kind: 'stage', index: id, floor: 0, amount: cost, text: `${b.def.name} 已开工` })
+    this.autosave()
     return true
   }
 
@@ -263,6 +265,7 @@ export class Game {
     this.skillPurchases++
     if (this.talents.rebate) this.rebatePool += Math.floor(price * 0.2)
     this.emit({ kind: 'upgrade', index: this.selected, floor: 0, amount: i, text: `${s.name} Lv.${this.levels[i]}` })
+    this.autosave()
     return true
   }
 
@@ -308,6 +311,7 @@ export class Game {
     this.crewRoster.push({ id, name: `施工队 ${'一二三四五六'[id] ?? id + 1}`, building: null, pending: null, boostUntil: 0 })
     if (this.activeRelics.includes('whistle')) this.unlock('whistle')
     this.emit({ kind: 'crew', index: this.selected, floor: 0, amount: cost, text: '新施工队已招募，可分配到任意已开工建筑' })
+    this.autosave()
     return true
   }
   assignCrew(crewId: number, buildingId: number | null) {
@@ -325,6 +329,7 @@ export class Game {
     for (const other of this.buildings) other.autoEnabled = this.crewRoster.some(x => x.building === other.id)
     this.crew = this.crewRoster.some(x => x.building === 0) ? 0 : null
     this.emit({ kind: 'crew', index: buildingId ?? this.selected, floor: 0, amount: 0, text: c.pending !== null ? '当前趟结束后转移' : '施工队已调度' })
+    this.autosave()
     return true
   }
   crewFor(buildingId: number) { return this.crewRoster.find(c => c.building === buildingId) ?? null }
@@ -428,6 +433,7 @@ export class Game {
     this.pendingTalents = this.offers.length
     this.emit({ kind: 'talent', index: this.selected, floor: 0, amount: 0, text: `获得天赋：${def.name}` })
     this.afterTalentChosen(talentId)
+    this.autosave()
     return true
   }
   // 同时竣工可能生成重复候选；已选满的牌从后续 offer 移除，整份失效则自动跳过，绝不留死弹窗。
@@ -519,6 +525,7 @@ export class Game {
     this.ledger.bySource.debt = (this.ledger.bySource.debt ?? 0) + pay
     this.emit({ kind: 'debt', index: this.selected, floor: 0, amount: pay, text: `手动还款 ${pay}` })
     this.checkTrueEnding()
+    this.autosave()
     return true
   }
   clearDebtForEnding() { return this.debt <= 0 }
@@ -1122,7 +1129,8 @@ export class Building {
     if (!g.legacy) g.queueTalent(this)
     this.awaitingTalent = !g.legacy && this.g.offers.some(o => o.id === `delivery-${this.id}-${g.deliverySerial}`)
     this.emit('delivery')
-    g.onDelivery?.(this.spec)
+    this.game.onDelivery?.(this.spec)
+    this.game.autosave()
     // 终局：深空信标交付触发结局，但不阻止继续建设。
     if (this.def.key === 'deep_beacon') {
       if (g.meta.totalRuns > 0 && g.fakeEndingSeen && g.clearDebtForEnding()) g.reachTrueEnding()
