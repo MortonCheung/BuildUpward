@@ -1,4 +1,4 @@
-import { rules } from './config'
+import { rules, type RuleSet } from './config'
 
 // V0.0.3 游戏化运动模型。力度决定顶点高度，速度技能决定真实速度能力，
 // 上升恒减速、下落重力加速加限速。所有曲线闭式采样，与帧率无关。
@@ -25,15 +25,15 @@ export interface FlightProfile {
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
-export function flight(target: number, speedLevel: number): FlightProfile {
+export function flight(target: number, speedLevel: number, cfg: RuleSet = rules as unknown as RuleSet, timeScale = 1): FlightProfile {
   const H = Math.max(1, target)
-  const speedF = 1 + rules.speedPerLevel * (speedLevel - 1)
+  const speedF = 1 + cfg.speedPerLevel * (speedLevel - 1)
   // 时间预算随高度缓增后饱和：极高楼不会慢落，短跳保持轻快。
-  const upSeconds = clamp(rules.upBase + rules.upPerFloor * H, rules.upMin, rules.upMax) / speedF
-  const downSeconds = clamp(rules.dnBase + rules.dnPerFloor * H, rules.dnMin, rules.dnMax) / speedF
+  const upSeconds = clamp(cfg.upBase + cfg.upPerFloor * H, cfg.upMin, cfg.upMax) / speedF * timeScale
+  const downSeconds = clamp(cfg.dnBase + cfg.dnPerFloor * H, cfg.dnMin, cfg.dnMax) / speedF * timeScale
   const v0 = (2 * H) / upSeconds
   const upDecel = (v0 * v0) / (2 * H)
-  const phi = rules.fallAccelShare
+  const phi = cfg.fallAccelShare
   const fallTerminal = (H * (1 + phi)) / downSeconds
   const fallGravity = (fallTerminal * fallTerminal) / (2 * phi * H)
   const terminalDistance = phi * H
@@ -41,9 +41,9 @@ export function flight(target: number, speedLevel: number): FlightProfile {
   return {
     target: H,
     upSeconds,
-    apexPause: rules.apexPause,
+    apexPause: cfg.apexPause,
     downSeconds,
-    total: upSeconds + rules.apexPause + downSeconds,
+    total: upSeconds + cfg.apexPause + downSeconds,
     v0,
     upDecel,
     fallGravity,

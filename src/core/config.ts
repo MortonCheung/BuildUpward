@@ -67,4 +67,8 @@ export const rules = {
   reboundBoost: 0.08,
   bonusCoins: 5,
   comboStep: 0.15,
-} as const
+}
+
+export type RuleSet = {
+  [K in Exclude<keyof typeof rules, 'baseCosts'>]: number
+} & { baseCosts: readonly number[] }
