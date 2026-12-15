@@ -118,6 +118,12 @@ export class FeedbackLayer extends Container{
     const cfg=feel[mode]
     const {floor,amount,kind,source}=event
     if(kind==='launch')this.sweep=0
+    // 电梯到达楼层：局部工人兴奋（仅 1-2 人，不全局同步）。
+    if(kind==='coin'&&source==='floor'){
+      const pick=Math.abs(Math.imul(floor|0,2654435761))%this.crew.length
+      this.crew[pick].watch=1.2
+      if(pick%2===0)this.crew[(pick+1)%this.crew.length].watch=.9
+    }
     if(kind==='land'){
       // 冲击波与尘量由真实触底速度驱动（impact 为层/秒）。
       const strength=Math.min(1.2,.25+(event.impact??this.lastLaunch*20)*0.022)
@@ -299,8 +305,17 @@ export class FeedbackLayer extends Container{
           height=35*u
       }
       wk.node.position.set(w*.5+wk.x,b-4*u-liftPx*30*u)
-      wk.node.rotation=rot
-      wk.node.setSize(26*u,height)
+      // 电梯到达兴奋：举臂 + 放大，可与其他动作叠加，1.2s 内衰减。
+      if(wk.watch>0){
+        const excite=Math.min(1,wk.watch/1.2)
+        wk.node.rotation=rot-.22*excite
+        wk.node.setSize(26*u,height*(1+.12*excite))
+        wk.node.alpha=1
+      }else{
+        wk.node.rotation=rot
+        wk.node.setSize(26*u,height)
+        wk.node.alpha=1
+      }
     }
     // 地面物资：货物堆放随云影轻微变化（自主活动）。
     this.cloudDrift=(this.cloudDrift+dt*4)%(w+200)

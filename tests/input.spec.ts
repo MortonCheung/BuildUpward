@@ -82,6 +82,8 @@ test('空格长按蓄力、松手发射、连续 QTE 五连击、自动重复不
 test('QTE 成功后的按键释放不触发新蓄力，鼠标键盘不冲突',async({page})=>{
  await page.goto('/?seed=7')
  const game=page.getByTestId('game')
+ // 等待游戏初始化完成（Pixi 异步就绪）再按键，否则事件早于 bindInput 注册。
+ await expect(game).toHaveAttribute('data-phase','idle')
  await page.keyboard.down('Space')
  await page.waitForTimeout(1100)
  await page.keyboard.up('Space')
