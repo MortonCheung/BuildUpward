@@ -5,3 +5,4 @@ test-results/
 playwright-report/
 
 .checkpoints/
+.trae-html-share-packages/

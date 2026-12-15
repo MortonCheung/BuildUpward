@@ -1,0 +1,502 @@
+{
+  "mode": "current",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "dpr": 1,
+  "chip": "Apple M5",
+  "os": "27.2.1",
+  "cases": [
+    {
+      "label": "prod36",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 72,
+        "drawAvg": 2,
+        "drawMax": 2,
+        "bufferSubmissions": 72
+      },
+      "idle": {
+        "rss": 701.23,
+        "processes": {
+          "browser": 186.86,
+          "GPU": 108.86,
+          "network.mojom.NetworkService": 52.95,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 314.34
+        },
+        "heap": 5.66,
+        "heapCapacity": 10.33,
+        "texture": 25,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 161,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 46,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      },
+      "ascending": {
+        "rss": 768.64,
+        "processes": {
+          "browser": 188.88,
+          "GPU": 108.97,
+          "network.mojom.NetworkService": 52.95,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 323.45,
+          "audio.mojom.AudioService": 56.17
+        },
+        "heap": 7.23,
+        "heapCapacity": 10.91,
+        "texture": 25,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 173,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 46,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      },
+      "playFrames": {
+        "frames": 475,
+        "avg": 16.81,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 83.3,
+        "over33": 1,
+        "over50": 1,
+        "longTasks": [
+          94
+        ],
+        "rendered": 475,
+        "drawAvg": 2,
+        "drawMax": 2,
+        "bufferSubmissions": 584
+      },
+      "end": {
+        "rss": 776.63,
+        "processes": {
+          "browser": 180.73,
+          "GPU": 111.59,
+          "network.mojom.NetworkService": 50.66,
+          "storage.mojom.StorageService": 35.22,
+          "renderer": 342.06,
+          "audio.mojom.AudioService": 56.36
+        },
+        "heap": 7.77,
+        "heapCapacity": 16.66,
+        "texture": 33,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 639,
+          "rangeUpdates": 61,
+          "staticBuilds": 1,
+          "objects": 69,
+          "ranges": 2,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 63,
+          "visible": 1
+        }
+      },
+      "afterGC": {
+        "rss": 760.78,
+        "processes": {
+          "browser": 180.75,
+          "GPU": 111.59,
+          "network.mojom.NetworkService": 50.66,
+          "storage.mojom.StorageService": 35.22,
+          "renderer": 326.2,
+          "audio.mojom.AudioService": 56.36
+        },
+        "heap": 6.2,
+        "heapCapacity": 7.41,
+        "texture": 33,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 640,
+          "rangeUpdates": 61,
+          "staticBuilds": 1,
+          "objects": 69,
+          "ranges": 2,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 63,
+          "visible": 1
+        }
+      }
+    },
+    {
+      "label": "prod",
+      "errors": [],
+      "idleFrames": {
+        "frames": 73,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 73,
+        "drawAvg": 2,
+        "drawMax": 2,
+        "bufferSubmissions": 73
+      },
+      "idle": {
+        "rss": 704.44,
+        "processes": {
+          "browser": 188.94,
+          "GPU": 108.58,
+          "network.mojom.NetworkService": 53.02,
+          "storage.mojom.StorageService": 38.28,
+          "renderer": 315.63
+        },
+        "heap": 5.66,
+        "heapCapacity": 10.08,
+        "texture": 24,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 99,
+        "stats": {
+          "renders": 161,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 45,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      },
+      "ascending": {
+        "rss": 771.91,
+        "processes": {
+          "browser": 191.09,
+          "GPU": 108.23,
+          "network.mojom.NetworkService": 53.02,
+          "storage.mojom.StorageService": 38.28,
+          "renderer": 324.97,
+          "audio.mojom.AudioService": 56.31
+        },
+        "heap": 7.26,
+        "heapCapacity": 10.91,
+        "texture": 24,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 99,
+        "stats": {
+          "renders": 173,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 45,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      },
+      "playFrames": {
+        "frames": 315,
+        "avg": 16.88,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 83.3,
+        "over33": 1,
+        "over50": 1,
+        "longTasks": [
+          99
+        ],
+        "rendered": 315,
+        "drawAvg": 2.03,
+        "drawMax": 3,
+        "bufferSubmissions": 378
+      },
+      "end": {
+        "rss": 805.22,
+        "processes": {
+          "browser": 191.08,
+          "GPU": 116.27,
+          "network.mojom.NetworkService": 53.08,
+          "storage.mojom.StorageService": 38.27,
+          "renderer": 350.11,
+          "audio.mojom.AudioService": 56.42
+        },
+        "heap": 9.84,
+        "heapCapacity": 14.66,
+        "texture": 34,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 99,
+        "stats": {
+          "renders": 477,
+          "rangeUpdates": 274,
+          "staticBuilds": 1,
+          "objects": 70,
+          "ranges": 4,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 18,
+          "visible": 1
+        }
+      },
+      "afterGC": {
+        "rss": 794.58,
+        "processes": {
+          "browser": 191.09,
+          "GPU": 116.27,
+          "network.mojom.NetworkService": 53.08,
+          "storage.mojom.StorageService": 38.27,
+          "renderer": 339.45,
+          "audio.mojom.AudioService": 56.42
+        },
+        "heap": 6.07,
+        "heapCapacity": 6.91,
+        "texture": 34,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 99,
+        "stats": {
+          "renders": 479,
+          "rangeUpdates": 276,
+          "staticBuilds": 1,
+          "objects": 70,
+          "ranges": 4,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 18,
+          "visible": 1
+        }
+      }
+    },
+    {
+      "label": "thousand",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 72,
+        "drawAvg": 2,
+        "drawMax": 2,
+        "bufferSubmissions": 72
+      },
+      "idle": {
+        "rss": 689.31,
+        "processes": {
+          "browser": 183.75,
+          "GPU": 107.75,
+          "network.mojom.NetworkService": 51.95,
+          "storage.mojom.StorageService": 36.47,
+          "renderer": 309.39
+        },
+        "heap": 5.69,
+        "heapCapacity": 10.83,
+        "texture": 28,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 160,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 49,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      },
+      "afterGC": {
+        "rss": 688.14,
+        "processes": {
+          "browser": 183.77,
+          "GPU": 107.75,
+          "network.mojom.NetworkService": 51.95,
+          "storage.mojom.StorageService": 36.47,
+          "renderer": 308.2
+        },
+        "heap": 4.65,
+        "heapCapacity": 5.58,
+        "texture": 28,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 161,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 49,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      }
+    },
+    {
+      "label": "million",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 72,
+        "drawAvg": 2,
+        "drawMax": 2,
+        "bufferSubmissions": 72
+      },
+      "idle": {
+        "rss": 704.22,
+        "processes": {
+          "browser": 188.63,
+          "GPU": 110.06,
+          "network.mojom.NetworkService": 53.06,
+          "storage.mojom.StorageService": 38.17,
+          "renderer": 314.3
+        },
+        "heap": 5.77,
+        "heapCapacity": 10.33,
+        "texture": 28,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 161,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 49,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      },
+      "afterGC": {
+        "rss": 703.25,
+        "processes": {
+          "browser": 188.64,
+          "GPU": 110.06,
+          "network.mojom.NetworkService": 53.06,
+          "storage.mojom.StorageService": 38.17,
+          "renderer": 313.31
+        },
+        "heap": 4.71,
+        "heapCapacity": 5.58,
+        "texture": 28,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 96,
+        "stats": {
+          "renders": 163,
+          "rangeUpdates": 1,
+          "staticBuilds": 1,
+          "objects": 49,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 19,
+          "towers": 1,
+          "hud": 1,
+          "visible": 1
+        }
+      }
+    }
+  ],
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 27.2.1 (Build 26B131))",
+  "browser": "159.0.8154.6"
+}
