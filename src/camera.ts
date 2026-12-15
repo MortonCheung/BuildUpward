@@ -1,52 +1,46 @@
-import type { Game } from './core/game'
-
 export const layout = {
-  center: 0.657,
-  ground: 0.726,
-  width: 0.338,
-  aspectLimit: 0.56,
-  floor: 0.094,
-  minZoom: 0.59,
-  drag: 0.157,
-  pit: 0.222,
-  cab: 0.25,
-  follow: 0.39,
-  ease: 0.075,
-  release: 0.085,
-  landing: 0.165,
-  rebound: 0.085,
-  comboSeconds: 1.05,
-  zoomStart: 7,
-  zoomRate: 3,
-  maxDrag: 155,
-  deadZone: 4,
+  center:.5275, ground:.758, width:.30, aspectLimit:.49, building:.63,
+  drag:.146, pit:.205, cab:.24, release:.085, landing:.165, rebound:.085,
+  comboSeconds:1.05, maxDrag:155, deadZone:4, transition:.38,
+  hudWidth:1280, hudHeight:760, hudMax:1.27,
 }
-const L = layout
-export class Camera {
-  zoom = 1
-  frame(game: Game, dt: number, w: number, h: number) {
-    const target = Math.max(L.minZoom, Math.min(1, Math.sqrt(L.zoomStart / Math.max(1, game.height))))
-    this.zoom += (target - this.zoom) * (1 - Math.exp(-dt * L.zoomRate))
-    if (Math.abs(this.zoom - target) < 0.0001) this.zoom = target
-    const floor = h * L.floor * this.zoom
-    const width = (Math.min(w * L.width, h * L.aspectLimit) * (1 + this.zoom)) / 2
-    const x = Math.round(w * L.center)
-    const drag = Math.min(L.maxDrag, h * L.drag)
-    // 平滑越过跟随阈值，同一高度上下行共用轨迹，触底前回正。
-    const excess = Math.max(0, game.y * floor - h * L.follow)
-    const ground = Math.round(h * L.ground) + excess ** 2 / (excess + h * L.ease)
-    const cab = Math.max(48, width * L.cab),
-      ch = Math.min(cab * 0.86, floor * 0.88)
-    const compression =
-      game.phase === 'drag'
-        ? game.charge
-        : game.phase === 'up'
-          ? game.releaseCharge * Math.max(0, 1 - game.flightAge / L.release) ** 2
-          : game.landingAge < L.landing
-            ? L.rebound * Math.sin((Math.PI * game.landingAge) / L.landing)
-            : 0
-    const bottom = ground - game.y * floor + drag * compression
-    return { w, h, x, ground, width, floor, drag, cab, ch, bottom, pit: h * L.pit }
+const L=layout
+export function viewport(){
+  const vv=window.visualViewport
+  const w=Math.round(vv?.width||innerWidth),h=Math.round(vv?.height||innerHeight)
+  return {w,h,left:vv?.offsetLeft||0,top:vv?.offsetTop||0,scale:Math.min(L.hudMax,w/L.hudWidth,h/L.hudHeight)}
+}
+type Pose={height:number,y:number,phase:string,charge:number,releaseCharge:number,flightAge:number,landingAge:number}
+export class Camera{
+  frame(b:Pose,w:number,h:number,center=L.center,zoom=1){
+    const x=Math.round(w*center),ground=Math.round(h*L.ground)
+    const width=Math.min(w*L.width,h*L.aspectLimit)*zoom
+    // Smooth the first zoom threshold. The roof never leaves the safe region.
+    const frontier=Math.max(b.height,b.y)
+    const span=frontier<5?6:frontier<7?6+(frontier-5)**2/4:frontier
+    const floor=h*L.building/span*zoom
+    const drag=Math.min(L.maxDrag,h*L.drag)*zoom
+    const cab=width*L.cab,ch=Math.min(cab*.78,h*.074*zoom)
+    const compression=b.phase==='drag'||b.phase==='rebound'?b.charge:
+      b.phase==='up'?b.releaseCharge*Math.max(0,1-b.flightAge/L.release)**2:
+      b.landingAge<L.landing?L.rebound*Math.sin(Math.PI*b.landingAge/L.landing):0
+    const bottom=ground-b.y*floor+drag*compression
+    return {w,h,x,ground,width,floor,drag,cab,ch,bottom,pit:h*L.pit*zoom}
   }
 }
-export type View = ReturnType<Camera['frame']>
+export type View=ReturnType<Camera['frame']>
+
+export const district={centers:[.365,.69],zoom:.70}
+export class DistrictCamera{
+ private camera=new Camera()
+ private amount=0
+ get moving(){return this.amount>0&&this.amount<1}
+ tick(dt:number,overview:boolean){
+   this.amount=Math.max(0,Math.min(1,this.amount+(overview?1:-1)*dt/layout.transition))
+ }
+ frame(b:Pose,w:number,h:number,index:number,selected:number){
+   const t=this.amount*this.amount*(3-2*this.amount)
+   const from=index===selected?layout.center:index<selected?-.24:1.24
+   return this.camera.frame(b,w,h,from+(district.centers[index]-from)*t,1-(1-district.zoom)*t)
+ }
+}

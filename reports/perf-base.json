@@ -1,0 +1,516 @@
+{
+  "mode": "base",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "dpr": 1,
+  "chip": "Apple M5",
+  "os": "27.2.1",
+  "cases": [
+    {
+      "label": "prod36",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 72,
+        "drawAvg": 1,
+        "drawMax": 1,
+        "bufferSubmissions": 144
+      },
+      "idle": {
+        "rss": 727.36,
+        "processes": {
+          "browser": 188.23,
+          "GPU": 104.45,
+          "network.mojom.NetworkService": 52.78,
+          "storage.mojom.StorageService": 38.06,
+          "renderer": 343.83
+        },
+        "heap": 13.28,
+        "heapCapacity": 36.33,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 83,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 161,
+          "hud": 161
+        }
+      },
+      "ascending": {
+        "rss": 732.61,
+        "processes": {
+          "browser": 189.13,
+          "GPU": 104.63,
+          "network.mojom.NetworkService": 52.78,
+          "storage.mojom.StorageService": 38.06,
+          "renderer": 348.02
+        },
+        "heap": 15.58,
+        "heapCapacity": 36.66,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 78,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 170,
+          "hud": 170
+        }
+      },
+      "playFrames": {
+        "frames": 492,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 468,
+        "drawAvg": 1,
+        "drawMax": 1,
+        "bufferSubmissions": 936
+      },
+      "end": {
+        "rss": 773.94,
+        "processes": {
+          "browser": 186.64,
+          "GPU": 104.75,
+          "network.mojom.NetworkService": 51.22,
+          "storage.mojom.StorageService": 38.17,
+          "renderer": 393.16
+        },
+        "heap": 14.41,
+        "heapCapacity": 63.66,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 83,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 628,
+          "hud": 628
+        }
+      },
+      "afterGC": {
+        "rss": 715.91,
+        "processes": {
+          "browser": 186.64,
+          "GPU": 104.75,
+          "network.mojom.NetworkService": 51.22,
+          "storage.mojom.StorageService": 38.17,
+          "renderer": 335.13
+        },
+        "heap": 6.31,
+        "heapCapacity": 7.16,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 83,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 628,
+          "hud": 628
+        }
+      }
+    },
+    {
+      "label": "prod",
+      "errors": [],
+      "idleFrames": {
+        "frames": 73,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 0,
+        "drawAvg": 0,
+        "drawMax": 0,
+        "bufferSubmissions": 0
+      },
+      "idle": {
+        "rss": 675.11,
+        "processes": {
+          "browser": 184.11,
+          "GPU": 96.63,
+          "network.mojom.NetworkService": 52.91,
+          "storage.mojom.StorageService": 38.27,
+          "renderer": 303.2
+        },
+        "heap": 5.1,
+        "heapCapacity": 10.58,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 76,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 1,
+          "hud": 1
+        }
+      },
+      "ascending": {
+        "rss": 690.19,
+        "processes": {
+          "browser": 185.02,
+          "GPU": 101.63,
+          "network.mojom.NetworkService": 52.91,
+          "storage.mojom.StorageService": 38.27,
+          "renderer": 312.38
+        },
+        "heap": 7.35,
+        "heapCapacity": 14.41,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 71,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 6,
+          "hud": 6
+        }
+      },
+      "playFrames": {
+        "frames": 301,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 294,
+        "drawAvg": 1,
+        "drawMax": 1,
+        "bufferSubmissions": 588
+      },
+      "end": {
+        "rss": 731.41,
+        "processes": {
+          "browser": 185.16,
+          "GPU": 103.8,
+          "network.mojom.NetworkService": 52.92,
+          "storage.mojom.StorageService": 38.25,
+          "renderer": 351.28
+        },
+        "heap": 9.41,
+        "heapCapacity": 35.41,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 78,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 298,
+          "hud": 298
+        }
+      },
+      "afterGC": {
+        "rss": 703.31,
+        "processes": {
+          "browser": 185.16,
+          "GPU": 103.81,
+          "network.mojom.NetworkService": 52.92,
+          "storage.mojom.StorageService": 38.25,
+          "renderer": 323.17
+        },
+        "heap": 6.27,
+        "heapCapacity": 8.16,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 78,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 299,
+          "hud": 299
+        }
+      }
+    },
+    {
+      "label": "dev36",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 72,
+        "drawAvg": 1,
+        "drawMax": 1,
+        "bufferSubmissions": 144
+      },
+      "idle": {
+        "rss": 767.36,
+        "processes": {
+          "browser": 189.05,
+          "GPU": 103.28,
+          "network.mojom.NetworkService": 64.13,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 372.69
+        },
+        "heap": 9.47,
+        "heapCapacity": 37.22,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 77,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 160,
+          "hud": 160
+        }
+      },
+      "ascending": {
+        "rss": 772.7,
+        "processes": {
+          "browser": 189.92,
+          "GPU": 103.59,
+          "network.mojom.NetworkService": 64.13,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 376.84
+        },
+        "heap": 11.67,
+        "heapCapacity": 37.8,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 72,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 170,
+          "hud": 170
+        }
+      },
+      "playFrames": {
+        "frames": 493,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 468,
+        "drawAvg": 1,
+        "drawMax": 1,
+        "bufferSubmissions": 936
+      },
+      "end": {
+        "rss": 812.5,
+        "processes": {
+          "browser": 186.02,
+          "GPU": 104.23,
+          "network.mojom.NetworkService": 64.17,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 419.86
+        },
+        "heap": 21.29,
+        "heapCapacity": 65.8,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 77,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 627,
+          "hud": 627
+        }
+      },
+      "afterGC": {
+        "rss": 754.31,
+        "processes": {
+          "browser": 186.02,
+          "GPU": 104.23,
+          "network.mojom.NetworkService": 64.17,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 361.67
+        },
+        "heap": 7.83,
+        "heapCapacity": 8.55,
+        "texture": 2,
+        "buffer": 2,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 77,
+        "stats": {
+          "objects": 1,
+          "staticBuilds": 627,
+          "hud": 627
+        }
+      }
+    },
+    {
+      "label": "blank",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 0,
+        "drawAvg": 0,
+        "drawMax": 0,
+        "bufferSubmissions": 0
+      },
+      "idle": {
+        "rss": 634.45,
+        "processes": {
+          "browser": 185.48,
+          "GPU": 92.17,
+          "network.mojom.NetworkService": 52.58,
+          "storage.mojom.StorageService": 38.31,
+          "renderer": 265.91
+        },
+        "heap": 1.59,
+        "heapCapacity": 3,
+        "texture": 0,
+        "buffer": 0,
+        "canvas": null,
+        "nodes": 10,
+        "stats": null
+      },
+      "afterGC": {
+        "rss": 636.83,
+        "processes": {
+          "browser": 185.5,
+          "GPU": 92.17,
+          "network.mojom.NetworkService": 52.58,
+          "storage.mojom.StorageService": 38.31,
+          "renderer": 268.27
+        },
+        "heap": 1.12,
+        "heapCapacity": 2.25,
+        "texture": 0,
+        "buffer": 0,
+        "canvas": null,
+        "nodes": 10,
+        "stats": null
+      }
+    },
+    {
+      "label": "pixi",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "avg": 16.67,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "max": 16.8,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": [],
+        "rendered": 0,
+        "drawAvg": 0,
+        "drawMax": 0,
+        "bufferSubmissions": 0
+      },
+      "idle": {
+        "rss": 660.98,
+        "processes": {
+          "browser": 188.86,
+          "GPU": 95.44,
+          "network.mojom.NetworkService": 53.23,
+          "storage.mojom.StorageService": 38.3,
+          "renderer": 285.16
+        },
+        "heap": 5.02,
+        "heapCapacity": 7.41,
+        "texture": 1,
+        "buffer": 0,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 26,
+        "stats": null
+      },
+      "afterGC": {
+        "rss": 662.16,
+        "processes": {
+          "browser": 188.88,
+          "GPU": 95.44,
+          "network.mojom.NetworkService": 53.23,
+          "storage.mojom.StorageService": 38.3,
+          "renderer": 286.31
+        },
+        "heap": 3.49,
+        "heapCapacity": 4.41,
+        "texture": 1,
+        "buffer": 0,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 26,
+        "stats": null
+      }
+    }
+  ],
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 27.2.1 (Build 26B131))",
+  "browser": "159.0.8154.6"
+}

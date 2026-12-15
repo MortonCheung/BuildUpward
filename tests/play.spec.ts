@@ -1,157 +1,100 @@
-import { test, expect, type Page } from '@playwright/test'
-
-const game = (page: Page) => page.getByTestId('game')
-const lift = (page: Page) => page.getByTestId('lift')
-const read = async (page: Page, key: string) => {
-  const value = await game(page).getAttribute('data-' + key)
-  expect(value, key).not.toBeNull()
-  return Number(value)
+import {test,expect,type Page} from '@playwright/test'
+export async function wait(page:Page,key:string,value:string,timeout=7000){
+ await page.waitForFunction(([k,v])=>document.querySelector('main')?.dataset[k]===v,[key,value],{timeout})
 }
-
-// Use rAF polling for short phases such as the landing window.
-async function waitFor(page: Page, key: string, value: string) {
-  await page.waitForFunction(
-    ([key, value]) => document.querySelector<HTMLElement>('[data-testid="game"]')?.dataset[key] === value,
-    [key, value],
-    { timeout: 8000 },
-  )
+async function pull(page:Page,ratio=1){
+ const box=(await page.getByTestId('lift').boundingBox())!
+ const x=box.x+box.width/2,y=box.y+box.height/2
+ await page.mouse.move(x,y)
+ await page.mouse.down()
+ await page.mouse.move(x,y+page.viewportSize()!.height*.18*ratio,{steps:5})
+ await wait(page,'phase','drag')
+ await page.mouse.up()
+ await wait(page,'phase','up')
 }
-
-async function pull(page: Page, distance?: number) {
-  const box = (await lift(page).boundingBox())!
-  const x = box.x + box.width / 2
-  const y = box.y + box.height / 2
-  await page.mouse.move(x, y)
-  await page.mouse.down()
-  await page.mouse.move(x, distance ? y + distance : page.viewportSize()!.height - 4, { steps: 6 })
-  await waitFor(page, 'phase', 'drag')
-  if (!distance) await expect.poll(() => read(page, 'charge')).toBe(1)
-}
-
-const browserErrors = new WeakMap<Page, string[]>()
-
-test.beforeEach(async ({ page }) => {
-  const errors: string[] = []
-  browserErrors.set(page, errors)
-  page.on('pageerror', (error) => errors.push(error.message))
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') errors.push(msg.text())
-  })
-  page.on('requestfailed', (req) => errors.push(req.url() + ' ' + req.failure()?.errorText))
-  page.on('response', (response) => {
-    if (response.status() >= 400) errors.push(response.status() + ' ' + response.url())
-  })
-  test.info().annotations.push({ type: 'browser', description: page.context().browser()?.version() })
-  await page.goto('/')
-  await expect(lift(page)).toBeVisible()
-  await waitFor(page, 'phase', 'idle')
+const errors=new WeakMap<Page,string[]>()
+test.beforeEach(async({page})=>{
+ const log:string[]=[]
+ errors.set(page,log)
+ page.on('pageerror',e=>log.push(e.message))
+ page.on('console',e=>{if(e.type()==='error')log.push(e.text())})
+ page.on('response',r=>{if(r.status()>=400)log.push(r.url())})
+ await page.goto('/?seed=7')
+ await wait(page,'phase','idle')
 })
-
-test.afterEach(async ({ page }) => {
-  expect(browserErrors.get(page)).toEqual([])
+test.afterEach(({page})=>{expect(errors.get(page)).toEqual([])})
+test('轻拉与满拉，未命中保留普通收益',async({page})=>{
+ const main=page.getByTestId('game')
+ await pull(page,.25)
+ await wait(page,'phase','down')
+ expect(Number(await main.getAttribute('data-y'))).toBeLessThan(4)
+ await wait(page,'phase','idle')
+ const low=Number(await main.getAttribute('data-coins'))
+ expect(low).toBeGreaterThan(0)
+ await pull(page)
+ await wait(page,'phase','down')
+ expect(Number(await main.getAttribute('data-height'))).toBeGreaterThan(6)
+ await wait(page,'phase','idle')
+ expect(Number(await main.getAttribute('data-coins'))).toBeGreaterThan(low)
+ await wait(page,'combo','0')
 })
-
-test('轻拉与满拉产生不同高度，返航保留收益并恢复操作', async ({ page }, info) => {
-  await page.screenshot({ path: info.outputPath('idle.png') })
-  const start = await read(page, 'height')
-  const coins = await read(page, 'coins')
-  const xp = await read(page, 'xp')
-  await lift(page).click()
-  await expect(game(page)).toHaveAttribute('data-phase', 'idle')
-  await pull(page, 34)
-  const charge = await read(page, 'charge')
-  expect(charge).toBeGreaterThan(0)
-  expect(charge).toBeLessThan(1)
-  await page.mouse.up()
-  await waitFor(page, 'phase', 'up')
-  await waitFor(page, 'phase', 'down')
-  const low = await read(page, 'y')
-  expect(low).toBeGreaterThan(0)
-  await waitFor(page, 'phase', 'idle')
-  await waitFor(page, 'qte', 'false')
-
-  await pull(page)
-  await page.screenshot({ path: info.outputPath('full.png') })
-  await page.mouse.up()
-  await waitFor(page, 'phase', 'up')
-  // A second press near the base during ascent must not start another drag.
-  const base = (await page.getByTestId('base').boundingBox())!
-  await page.mouse.click(base.x + base.width / 2, base.y + base.height / 2)
-  await waitFor(page, 'phase', 'down')
-  expect(await read(page, 'y')).toBeGreaterThan(low)
-  expect(await read(page, 'height')).toBeGreaterThan(start)
-  expect(await read(page, 'coins')).toBeGreaterThan(coins)
-  await page.screenshot({ path: info.outputPath('apex.png') })
-  await waitFor(page, 'phase', 'idle')
-  await waitFor(page, 'qte', 'false')
-  expect(await read(page, 'xp')).toBeGreaterThan(xp)
-  expect(await read(page, 'combo')).toBe(0)
-  await expect(lift(page)).toBeInViewport()
+test('五次命中自动再弹，持续按住不赠送第六次判定',async({page})=>{
+ await pull(page)
+ for(let i=1;i<=5;i++){
+   await wait(page,'qte','true')
+   const box=(await page.getByTestId('base').boundingBox())!
+   await page.mouse.move(box.x+box.width/2,box.y+box.height/2)
+   await page.mouse.down()
+   if(i<5)await page.mouse.up()
+   await wait(page,'combo',String(i))
+   await wait(page,'phase','up')
+ }
+ await wait(page,'phase','idle')
+ await page.mouse.up()
+ await wait(page,'combo','0')
+ await pull(page)
 })
-
-test('连续命中两次，漏点清空连击，升级能购买', async ({ page }, info) => {
-  for (const combo of [1, 2, 0]) {
-    const coins = await read(page, 'coins')
-    await pull(page)
-    await page.mouse.up()
-    await waitFor(page, 'phase', 'down')
-    await waitFor(page, 'qte', 'true')
-    if (combo) {
-      const box = (await page.getByTestId('base').boundingBox())!
-      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
-    }
-    await waitFor(page, 'phase', 'idle')
-    await waitFor(page, 'qte', 'false')
-    expect(await read(page, 'combo')).toBe(combo)
-    expect(await read(page, 'coins')).toBeGreaterThan(coins)
-    if (combo === 2) await page.screenshot({ path: info.outputPath('combo.png') })
-  }
-  const upgrade = page.getByTestId('upgrade-0')
-  if (!(await upgrade.isVisible())) await page.getByRole('button', { name: /基础升级/ }).click()
-  const coins = await read(page, 'coins')
-  await upgrade.click()
-  await expect.poll(() => read(page, 'coins')).toBeLessThan(coins)
+test('HUD 折叠、购买、音量、静音和表现切换不改变施工状态',async({page})=>{
+ const panel=page.getByRole('button',{name:'全局技能'})
+ const buy=page.getByTestId('upgrade-0')
+ await panel.click()
+ await expect(panel).toHaveAttribute('aria-expanded','false')
+ await panel.click()
+ await expect(panel).toHaveAttribute('aria-expanded','true')
+ await page.getByRole('button',{name:'静音'}).click()
+ await page.getByRole('button',{name:'打开声音'}).click()
+ const slider=page.getByRole('slider')
+ await slider.press('ArrowRight')
+ await expect(slider).toHaveValue('0.39')
+ await slider.blur()
+ await pull(page)
+ await wait(page,'phase','idle')
+ await expect(buy).toBeEnabled()
+ await buy.click()
+ await expect(page.locator('.skill').first()).toContainText('Lv.2')
+ const before=await page.locator('main').getAttribute('data-coins')
+ await page.keyboard.press('Shift+f')
+ await wait(page,'mode','A')
+ await expect(page.locator('main')).toHaveAttribute('data-coins',before!)
 })
-
-test('切换面板和窗口大小后电梯可拉满', async ({ page }, info) => {
-  const panel = page.getByRole('button', { name: /基础升级/ })
-  const last = page.getByTestId('upgrade-2')
-  if ((await panel.getAttribute('aria-expanded')) === 'true') await panel.click()
-  await expect(panel).toHaveAttribute('aria-expanded', 'false')
-  await panel.click()
-  await expect(panel).toHaveAttribute('aria-expanded', 'true')
-  for (const [width, height] of [
-    [1024, 600],
-    [1920, 1080],
-    [1280, 720],
-  ]) {
-    await page.setViewportSize({ width, height })
-    await expect(last).toBeInViewport({ ratio: 0.99 })
-    await expect(lift(page)).toBeInViewport({ ratio: 0.99 })
-    await lift(page).hover()
-    const elevator = (await lift(page).boundingBox())!
-    const button = (await last.boundingBox())!
-    expect(button.x + button.width).toBeLessThan(elevator.x)
-    expect(elevator.x).toBeGreaterThan(width / 2)
-    await page.screenshot({ path: info.outputPath('size-' + width + '.png') })
-    await pull(page)
-    await page.mouse.up()
-    await waitFor(page, 'phase', 'up')
-    await waitFor(page, 'phase', 'idle')
-    await waitFor(page, 'qte', 'false')
-  }
-})
-
-test('拖拽中调整窗口取消蓄力，松开不误弹，之后可重新拖动', async ({ page }) => {
-  await pull(page)
-  await page.setViewportSize({ width: 1200, height: 800 })
-  await waitFor(page, 'phase', 'idle')
-  await page.mouse.up()
-  expect(await read(page, 'charge')).toBe(0)
-  expect(await read(page, 'coins')).toBe(0)
-  await pull(page)
-  await page.mouse.up()
-  await waitFor(page, 'phase', 'up')
-  await waitFor(page, 'phase', 'idle')
-  expect(await read(page, 'coins')).toBeGreaterThan(0)
+test('离楼后完成在途结算，二楼独立，技能与余额全局共用',async({page})=>{
+ await pull(page)
+ await page.getByTestId('overview').click()
+ await page.getByTestId('site-1').click()
+ await wait(page,'selected','1')
+ await wait(page,'moving','false')
+ await wait(page,'height','0')
+ const price=page.getByTestId('upgrade-0')
+ await expect(price).toBeEnabled()
+ await price.click()
+ await expect(page.locator('.skill').first()).toContainText('Lv.2')
+ await page.getByTestId('overview').click()
+ await page.getByTestId('site-0').click()
+ await wait(page,'selected','0')
+ await wait(page,'moving','false')
+ await wait(page,'phase','idle')
+ await wait(page,'height','8')
+ await wait(page,'combo','0')
+ await expect(page.locator('.skill').first()).toContainText('Lv.2')
+ expect(await page.evaluate(()=>(window as any).__bu.stats().visible)).toBe(1)
 })
