@@ -4,8 +4,10 @@ import {createPrompt} from './prompt'
 import {createRoot} from 'react-dom/client'
 import {Feedback} from './feedback'
 import {Game} from './core/game'
+import {rules} from './core/config'
+import {world} from './core/world'
 import {surface} from './surface'
-import {DistrictCamera} from './camera'
+import {Camera} from './camera'
 import {bindInput} from './input'
 import {scene} from './scene'
 import './style.css'
@@ -14,9 +16,9 @@ const params=new URLSearchParams(location.search)
 const stress=Number(params.get('stress'))
 const seeds=[1,2].map(i=>i+Number(params.get('seed')))
 const random=params.has('seed')?(i:number)=>((seeds[i]=Math.imul(seeds[i],1664525)+1013904223>>>0)/4294967296):undefined
-const game=new Game(random,[36,1000,1000000].includes(stress)?stress:undefined)
+const game=new Game(random,Number.isSafeInteger(stress)&&stress>0?stress:undefined)
 if(params.get('share')==='0')game.landingShare=0
-const camera=new DistrictCamera(),ui=surface(),root=createRoot(ui.hud)
+const camera=new Camera(),ui=surface(),root=createRoot(ui.hud)
 const feedback=new Feedback(),events=feedback.events
 game.onEvent=e=>feedback.push(e)
 let disposed=false,cleanup=()=>{}
@@ -31,7 +33,9 @@ async function run(){
    if(!document.hidden)game.tick(dt)
    return dt
  }
- let v=camera.frame(game.current,innerWidth,innerHeight,0,0)
+ // 世界 x 位置由统一世界坐标给出；同一世界连续镜头，L1/L2 共享尺度。
+ const sites=()=>game.buildings.map(t=>({x:world.districtX[t.spec.id]??t.spec.id*world.districtGap,height:Math.max(t.height,t.y)}))
+ let v=camera.frame(game.current,innerWidth,innerHeight,0)
  const sound=new Sound()
  const prompt=createPrompt(ui.prompt,ui.base)
  ui.host.addEventListener('pointerdown',sound.unlock,true)
@@ -43,16 +47,29 @@ async function run(){
    }
  }
  window.addEventListener('keydown',toggle)
- const input=bindInput(ui.host,game,()=>v,sync)
+ const input=bindInput(ui.host,game,()=>v,{
+   camera,sites,selected:()=>game.selected,
+   select:i=>game.select(i),sync,
+   chargeSeconds:()=>rules.keyChargeSeconds,
+ })
  function frame(){
  const dt=sync(),{w,h}=ui.fit()
  const b=game.current
+ const all=sites()
+ camera.tick(dt,w,h,all,game.selected)
+ // 镜头层级驱动视图（L1/L2 滞回在 Camera 内）。蓄力中不切换场景，避免误取消。
+ const level=camera.view
+ if(b.phase!=='drag'){
+  if(level==='L2'&&game.view==='L1')game.overview()
+  else if(level==='L1'&&game.view==='L2')game.select(game.selected)
+ }
  const overview=game.view==='L2'
- camera.tick(dt,overview)
+ // QTE 与蓄力命中不受镜头变化干扰（DOM 命中区保留最低范围）。
  const interactive=!overview&&!camera.moving
  const visible=interactive?[b]:game.buildings.filter(t=>t.unlocked)
- const frames=visible.map(t=>({id:t.spec.id,game:t,view:camera.frame(t,w,h,t.spec.id,game.selected)}))
+ const frames=visible.map(t=>({id:t.spec.id,game:t,view:camera.frame(t,w,h,world.districtX[t.spec.id]??t.spec.id*world.districtGap)}))
  v=frames.find(f=>f.game===b)!.view
+ input.update(dt)
  sound.mode=mode
  sound.charge(b.phase==='drag'?b.charge:0)
  for(const e of events)if(overview||e.index===game.selected||e.kind==='upgrade'||e.kind==='delivery')sound.cue(e)
@@ -60,7 +77,8 @@ async function run(){
  feedback.clear()
  const {phase,charge,qteOpen,height,combo,y}=b
  const {coins}=game
- ui.position(v,interactive&&!b.auto&&!b.autoFlight&&(phase==='idle'||phase==='drag'),interactive&&qteOpen)
+ // QTE 与蓄力命中不受镜头变化干扰（DOM 命中区保留最低范围）。
+ ui.position(v,!b.auto&&!b.autoFlight&&(phase==='idle'||phase==='drag'),qteOpen)
  prompt(b,v,interactive,mode)
  const data={phase,charge,qte:qteOpen,height,coins,combo,y,view:game.view,selected:game.selected,moving:camera.moving,auto:b.auto,delivered:b.delivered,mode}
  for(const [k,value] of Object.entries(data)){
@@ -72,8 +90,8 @@ async function run(){
    root.render(<Hud g={game} sound={sound} moving={camera.moving} navigate={i=>{
      if(camera.moving)return
      sync();input.cancel()
-     if(i===null)game.overview()
-     else game.select(i)
+     if(i===null){game.overview();camera.overview()}
+     else {game.select(i);camera.focus(i,sites())}
    }}/>)
  }
  raf=requestAnimationFrame(frame)
@@ -81,7 +99,7 @@ async function run(){
  function resume(){last=performance.now()}
  document.addEventListener('visibilitychange',resume)
  frame()
- Object.assign(window,{__bu:{stats:()=>({...render.stats(),hud,visible:render.stats().towers})}})
+ Object.assign(window,{__bu:{stats:()=>({...render.stats(),hud,visible:render.stats().towers}),motion:()=>game.current.motion}})
  cleanup=()=>{
    document.removeEventListener('visibilitychange',resume)
    ui.host.removeEventListener('pointerdown',sound.unlock,true)

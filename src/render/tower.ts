@@ -2,6 +2,7 @@ import { Container, Sprite, Text, Texture, TilingSprite } from 'pixi.js'
 import { FeedbackLayer } from './feedback'
 import type { Frame,Cue } from '../scene'
 import type { Materials } from './materials'
+import { world } from '../core/world'
 
 // One non-empty (lo, hi] interval per retained threshold. Positions are floor units.
 export function bands(topK:readonly number[]){
@@ -63,10 +64,11 @@ export class Tower extends Container {
     const {x,width:w,ground:b,floor:f,cab:c,ch:h,bottom:y,pit:p}=v
     const head=Math.max(g.height,g.y)*f
     const top=b-head
-    const shaft=c*1.34
+    const shaft=world.shaft*f
     const beam=(w-shaft)/2
-    const facing=w/450
-    const scale=Math.min(w/420,v.h/850)
+    // 所有装饰尺寸以世界单位×s 派生，随镜头等比缩放。
+    const scale=f/100
+    const facing=f/450
     const signature=[w,b,f,c,h,g.topK.join(),overview,g.delivered].join('/')
     const key=[signature,x,y,p,head,g.qteOpen,g.charge,g.phase,g.delivering,g.auto,g.autoFlight,mode].join('/')
     const active=this.feedbackLayer.step(frame,dt,mode,events,key!==this.key)
@@ -144,9 +146,10 @@ export class Tower extends Container {
       }
       label.visible=true
       label.alpha=used?0.76:1
-      label.scale.set(Math.min(1,w/310))
+      // 层号是世界标注，随镜头缩放但保持最低可读。
+      label.scale.set(Math.min(1,Math.max(0.4,f/30)))
       label.text='– '+(i>=1000000?(i/1e6).toFixed(1)+'M':i>=10000?Math.round(i/1000)+'k':i)+'F'
-      label.position.set(w/2+12,y)
+      label.position.set(w/2+12*f/100,y)
       used++
     }
     for(let i=used;i<this.labels.length;i++)this.labels[i].visible=false

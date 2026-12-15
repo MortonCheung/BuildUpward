@@ -32,10 +32,19 @@ export const residences: readonly BuildingSpec[] = [
 
 export const rules = {
   minCharge: 0.035,
-  baseSeconds: 1.25,
-  secondsPerFloor: 0.09,
-  minSeconds: 1.05,
-  maxSeconds: 3.6,
+  // 运动时间预算（秒）。随高度缓增后饱和：短跳轻快，极高楼不会慢落。
+  // 速度技能以 speedPerLevel 缩放真实速度（v0、触底速度），不只是压缩时长。
+  upBase: 0.72,
+  upPerFloor: 0.035,
+  upMin: 0.62,
+  upMax: 1.85,
+  dnBase: 0.55,
+  dnPerFloor: 0.035,
+  dnMin: 0.48,
+  dnMax: 1.35,
+  apexPause: 0.05, // 顶点停顿，方向转换自然
+  fallAccelShare: 0.6, // 下落加速段距离占比，其余为限速段
+  keyChargeSeconds: 0.9, // 键盘按住蓄满所需秒数
   baseCosts: [20, 20, 30],
   costFactor: 1.65,
   initialCap: 5,

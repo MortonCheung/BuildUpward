@@ -10,6 +10,13 @@ function launch(game: Game, charge = 1) {
   return game.current.timeToLand
 }
 
+// 按高度取样（与运动曲线解耦）：推进到指定世界高度。
+function toHeight(game: Game, height: number) {
+  const b = game.current
+  for (let i = 0; i < 20000 && b.y < height; i++) game.tick(1 / 240)
+  return b
+}
+
 describe('施工', () => {
   it('遵循策划示例，不去重，饱和区域不再变化', () => {
     const start = [2, 2, 4, 9]
@@ -39,17 +46,16 @@ describe('施工', () => {
     const b = g.current
     const events: GameEvent[] = []
     g.onEvent = (e) => events.push(e)
-    const t = launch(g)
-    g.tick(t / 4)
-    expect(b.y).toBe(6)
+    launch(g)
+    toHeight(g, 6)
     expect(b.topK).toEqual([2, 4, 6, 6])
     expect(rolls).toBe(6)
     expect(g.coins).toBe(13)
-    g.tick(t / 4)
+    toHeight(g, 8)
     expect(b.topK).toEqual([2, 4, 6, 8])
     expect(b.progress).toBeCloseTo(20 / 144)
     expect(g.coins).toBe(21)
-    g.tick(t / 2)
+    g.tick(b.timeToLand + 0.01)
     expect(rolls).toBe(8)
     expect(g.coins).toBe(24)
     expect(events.filter((e) => e.source === 'floor').map((e) => e.floor)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
@@ -104,15 +110,15 @@ describe('输入与结算', () => {
     expect(g.current.charge).toBe(1)
     g.cancel()
     expect(g.release()).toBe(false)
-    const t = launch(g, 0.5)
+    launch(g, 0.5)
     expect(g.begin()).toBe(false)
     g.cancel()
     g.drag(1)
     expect(g.release()).toBe(false)
-    g.tick(t / 2)
+    toHeight(g, 4) // 抵达顶点（目标 4 层）
     expect(g.current.y).toBe(4)
-    g.tick(t / 2)
-    expect(g.current.y).toBe(0)
+    g.tick(g.current.timeToLand) // 精确触底
+    expect(g.current.y).toBeCloseTo(0, 10)
     expect(g.begin()).toBe(false)
     g.tick(rules.lateWindow + 0.01)
     expect(g.begin()).toBe(true)
@@ -151,6 +157,32 @@ describe('输入与结算', () => {
     g.tick(5)
     expect(g.current.count(8)).toBe(2)
     expect(g.current.maxHeight).toBe(14)
+  })
+})
+
+describe('速度数据接口', () => {
+  it('motion 暴露真实运动状态，表现层不需反推速度', () => {
+    const g = new Game()
+    const b = g.current
+    // 待机：静止。
+    expect(b.motion.speed).toBe(0)
+    expect(b.motion.direction).toBe(0)
+    launch(g, 1)
+    // 上升：正速度、减速、顶点倒计时可读。
+    const up = b.motion
+    expect(up.speed).toBeGreaterThan(0)
+    expect(up.accel).toBeLessThan(0)
+    expect(up.direction).toBe(1)
+    expect(up.timeToApex).toBeGreaterThan(0)
+    expect(up.impactSpeed).toBeGreaterThan(0)
+    // 推进到下落段：负速度。
+    toHeight(g, 8)
+    g.tick(g.current.timeToLand * 0.5)
+    const down = b.motion
+    expect(down.speed).toBeLessThan(0)
+    expect(down.direction).toBe(-1)
+    expect(down.timeToLand).toBeGreaterThan(0)
+    expect(down.timeToApex).toBe(0)
   })
 })
 

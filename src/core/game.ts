@@ -1,6 +1,6 @@
 import { type BuildingSpec, residences, rules } from './config'
 import { countAt, insertTopK, progress } from './construction'
-import { duration, position } from './motion'
+import { flight, sample, apexAt, descendAt, type FlightProfile, type MotionState } from './motion'
 
 // 仅消除跨帧累加在时间边界上的浮点误差。
 const epsilon = 1e-9
@@ -13,6 +13,7 @@ export type GameEvent = {
   floor: number
   amount: number
   source?: Income
+  impact?: number // land 事件：触底速度（层/秒），驱动冲击表现
 }
 
 export class Game {
@@ -75,7 +76,7 @@ export class Game {
     return true
   }
   begin() {
-    return this.view === 'L1' && this.current.begin()
+    return this.current.begin()
   }
   drag(ratio: number) {
     this.current.drag(ratio)
@@ -84,10 +85,10 @@ export class Game {
     this.current.cancel()
   }
   release() {
-    return this.view === 'L1' && this.current.release()
+    return this.current.release()
   }
   tap() {
-    return this.view === 'L1' && this.current.tap()
+    return this.current.tap()
   }
   tick(dt: number) {
     if (!(dt > 0) || !Number.isFinite(dt)) return
@@ -112,7 +113,7 @@ export class Building {
 
   private operationAge = 0
   private growth = 0
-  private flightSeconds = 0
+  private profile: FlightProfile = flight(1, 1)
   private gain = 0
   private multiplier = 1
   private baseline: number[]
@@ -144,7 +145,7 @@ export class Building {
     return progress(this.topK, this.spec.floors)
   }
   get timeToLand() {
-    return Math.max(0, this.flightSeconds - this.flightAge)
+    return Math.max(0, this.profile.total - this.flightAge)
   }
   private get power() {
     return this.spec.initialPower + this.growth + (this.game.levels[0] - 1) * rules.powerPerLevel
@@ -156,8 +157,8 @@ export class Building {
     return countAt(this.topK, floor)
   }
 
-  private emit(kind: GameEvent['kind'], floor = 0, amount = 0, source?: Income) {
-    this.game.onEvent({ kind, index: this.spec.id, floor, amount, source })
+  private emit(kind: GameEvent['kind'], floor = 0, amount = 0, source?: Income, impact?: number) {
+    this.game.onEvent({ kind, index: this.spec.id, floor, amount, source, impact })
   }
   private credit(source: Income, amount: number, floor = 0) {
     if (amount <= 0) return
@@ -194,7 +195,7 @@ export class Building {
     this.releaseCharge = ratio
     this.charge = 0
     this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
-    this.flightSeconds = duration(this.flightTarget, this.game.levels[1])
+    this.profile = flight(this.flightTarget, this.game.levels[1])
     this.gain = rules.growthPerFlight + rules.growthPerLevel * (this.game.levels[2] - 1)
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.power * ratio) / this.spec.floors))
     this.multiplier = overflow * (1 + this.combo * rules.comboStep)
@@ -255,12 +256,33 @@ export class Building {
     this.reached = covered
   }
 
+  // 速度数据接口：镜头、特效、音效、QTE 统一从这里读真实运动状态。
+  get motion(): MotionState {
+    if (this.phase !== 'up' && this.phase !== 'down') {
+      return {
+        height: this.y, speed: 0, accel: 0, direction: 0,
+        timeToApex: 0, timeToLand: 0, impactSpeed: 0,
+        charge: this.phase === 'drag' ? this.charge : this.releaseCharge,
+      }
+    }
+    const s = sample(this.profile, this.flightAge)
+    return {
+      height: s.y, speed: s.v, accel: s.a,
+      direction: s.v > 0 ? 1 : s.v < 0 ? -1 : 0,
+      timeToApex: Math.max(0, apexAt(this.profile) - this.flightAge),
+      timeToLand: this.timeToLand,
+      impactSpeed: this.profile.fallTerminal,
+      charge: this.releaseCharge,
+    }
+  }
+
   private advanceFlight(dt: number) {
     this.flightAge += dt
-    if (this.timeToLand <= epsilon) this.flightAge = this.flightSeconds
-    this.y = position(this.flightTarget, this.flightAge, this.flightSeconds)
+    if (this.timeToLand <= epsilon) this.flightAge = this.profile.total
+    this.y = sample(this.profile, this.flightAge).y
     if (this.phase === 'up') {
-      const falling = this.flightAge + epsilon >= this.flightSeconds / 2
+      // 顶点停顿后才算下落：方向转换自然，不突变。
+      const falling = this.flightAge + epsilon >= descendAt(this.profile)
       this.cover(falling ? this.flightTarget : Math.floor(this.y + epsilon))
       if (!falling) return
       this.phase = 'down'
@@ -271,7 +293,7 @@ export class Building {
     if (this.timeToLand > 0) return
     this.phase = 'land'
     this.landingAge = 0
-    this.emit('land')
+    this.emit('land', 0, 0, undefined, this.profile.fallTerminal)
     this.credit('landing', this.gross - this.earnedCoins)
     if (this.delivering) {
       this.delivering = false

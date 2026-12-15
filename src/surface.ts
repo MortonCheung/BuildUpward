@@ -25,8 +25,9 @@ export function surface(){
   const signature=[x,cab,ch,bottom,ground,h,enabled,open].join()
   if(signature===geometry)return
   geometry=signature
-  lift.style.cssText=`left:${x}px;top:${bottom-ch/2}px;width:${cab+8}px;height:${Math.max(ch+6,40)}px;pointer-events:${enabled?'auto':'none'}`
-  base.style.cssText=`left:${x}px;top:${ground-ch}px;width:${cab*1.58}px;height:${h-ground+ch}px;pointer-events:${open?'auto':'none'}`
+  // 世界缩小后保留最低命中范围（不放大实际电梯模型，仅 DOM 命中区）。
+  lift.style.cssText=`left:${x}px;top:${bottom-ch/2}px;width:${Math.max(cab+8,44)}px;height:${Math.max(ch+6,40)}px;pointer-events:${enabled?'auto':'none'}`
+  base.style.cssText=`left:${x}px;top:${ground-ch}px;width:${Math.max(cab*1.58,64)}px;height:${Math.max(h-ground+ch,40)}px;pointer-events:${open?'auto':'none'}`
  }
  return {host,world,hud,main,lift,base,prompt,fit,position}
 }
