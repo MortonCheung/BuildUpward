@@ -1,0 +1,28 @@
+{
+  "_note": "V0.0.2 基线快照（Commit 6ebc1ca，2026-12-15 采集）。原始文件 reports/perf-current.json 已被 V0.0.3 复测覆盖，此文件保留关键读数供对照。完整口径说明见 reports/performance.md。",
+  "mode": "current",
+  "viewport": { "width": 1440, "height": 900 },
+  "dpr": 1,
+  "cases": {
+    "prod36": {
+      "rss": 682.3, "heap": 6.03,
+      "frames": 518, "avg": 16.83, "p50": 16.7, "p95": 16.7, "p99": 16.8, "max": 100,
+      "over33": 1, "over50": 1, "longTasks": [111],
+      "rendered": 511, "drawAvg": 2.06, "drawMax": 3, "bufferSubmissions": 617
+    },
+    "prod": {
+      "rss": 695.16, "heap": 5.89,
+      "frames": 327, "avg": 16.92, "p50": 16.7, "p95": 16.8, "p99": 16.8, "max": 100,
+      "over33": 1, "over50": 1, "longTasks": [115],
+      "rendered": 319, "drawAvg": 2.12, "drawMax": 3, "bufferSubmissions": 368
+    },
+    "thousand": {
+      "rss": 698.38, "heap": 4.39,
+      "frames": 72, "avg": 16.67, "max": 16.8, "longTasks": [], "bufferSubmissions": 0
+    },
+    "million": {
+      "rss": 698.81, "heap": 4.35,
+      "frames": 72, "avg": 16.67, "max": 16.8, "longTasks": [], "bufferSubmissions": 0
+    }
+  }
+}
