@@ -37,7 +37,7 @@ function Mixer({sound}:{sound:Sound}){
 }
 function Skills({g}:{g:Game}){
  const [open,set]=useState(true)
- const tips=[`满蓄力高度 +${rules.powerPerLevel} 层`,`往返速度 +${Math.round(rules.speedPerLevel*100)}%`,`每趟高度成长 +${rules.growthPerLevel} 层`]
+ const tips=[`满蓄力 +${rules.powerPerLevel} 层`,`往返速度 +${Math.round(rules.speedPerLevel*100)}%`,`每趟多长 +${rules.growthPerLevel} 层`]
  return <aside className="global">
  <div className="balance" aria-label="金币"><Coin/><strong key={g.coins}>{g.coins.toLocaleString('en-US')}</strong></div>
  {g.view==='L1'&&<><button className="toggle" aria-expanded={open} onClick={()=>set(!open)}>全局技能<Icon name="arrow"/></button>
@@ -48,13 +48,13 @@ function Skills({g}:{g:Game}){
  <Icon name={icon}/><span>{name}<small>Lv.{g.levels[i]}</small></span>
  <button data-testid={'upgrade-'+i} aria-label={'升级'+name} disabled={!open||capped||g.coins<cost} onClick={()=>g.buy(i)}>
  {capped?'已满':<><Coin/>{cost}</>}</button>
- <div className="detail">{capped?'已达当前等级上限':tips[i]}</div>
+ <div className="detail">{capped?'已到上限':tips[i]}</div>
  </div>})}
  </div></div></>}
  </aside>
 }
 function status(b:Building){
- return b.delivered?'运营中':b.delivering?'交付通电中':b.auto?'自动施工':b.autoFlight?'本趟结束后交接':b.height?'手动施工':'待开工'
+ return b.delivered?'运营':b.delivering?'通电':b.auto?'自动':b.autoFlight?'交接':b.height?'施工中':'待命'
 }
 type Props={g:Game,sound:Sound,moving:boolean,navigate:(i:number|null)=>void}
 export function Hud({g,sound,moving,navigate}:Props){
@@ -63,11 +63,10 @@ export function Hud({g,sound,moving,navigate}:Props){
  return <>
  <Skills g={g}/>
  {g.view==='L1'?<aside className="local">
- <h1><Icon name="building"/>{b.spec.name}</h1>
- <div className="metrics"><span><b>{b.height}</b> / {b.spec.floors} 层</span><strong>{pct.toFixed(1)}%</strong></div>
+ <p className="bname"><Icon name="building"/>{b.spec.name}</p>
+ <div className="metrics"><b key={b.height}>{b.height}</b><span>/ {b.spec.floors} 层</span><strong>{pct.toFixed(1)}%</strong></div>
  <div className="track" aria-label="施工进度"><i style={{width:pct+'%'}}/></div>
- <div className="status"><i/>{status(b)}</div>
- {b.delivered&&<div className="unlocked">已开放{b.spec.branches.map(i=>['弹射力度','运行速度','施工效率'][i]).join('、')}进阶</div>}
+ <div className={'status '+((b.height&&!b.delivered)?'live':b.delivered?'on':'')}><i/>{status(b)}</div>
  {g.buildings.length>1&&<button data-testid="overview" className="overview" disabled={moving} onClick={()=>navigate(null)}><Icon name="area"/>查看建筑群</button>}
  </aside>:<nav aria-label="建筑群">
  {g.buildings.map((t,i)=><button key={i} data-testid={'site-'+i} disabled={moving||!t.unlocked}

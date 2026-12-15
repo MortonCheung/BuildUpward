@@ -33,8 +33,8 @@ async function run(){
    if(!document.hidden)game.tick(dt)
    return dt
  }
- // 世界 x 位置由统一世界坐标给出；同一世界连续镜头，L1/L2 共享尺度。
- const sites=()=>game.buildings.map(t=>({x:world.districtX[t.spec.id]??t.spec.id*world.districtGap,height:Math.max(t.height,t.y)}))
+ // 镜头只跟建筑成长（施工高度），不跟电梯回落（任务 6）。
+ const sites=()=>game.buildings.map(t=>({x:world.districtX[t.spec.id]??t.spec.id*world.districtGap,height:t.height}))
  let v=camera.frame(game.current,innerWidth,innerHeight,0)
  const sound=new Sound()
  const prompt=createPrompt(ui.prompt,ui.base)

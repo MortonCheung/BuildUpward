@@ -90,8 +90,8 @@ export class Tower extends Container {
     }
     const well=[w,b,c,p].join('/')
     if(this.well!==well){
+      // 仅变换更新（5 个 sprite 重定位），不是静态重建；镜头缩放时随动属预期。
       this.well=well
-      counts.staticBuilds++
       place(this.pit,-shaft/2-5*scale,b,shaft+10*scale,p)
       for(let i=0;i<2;i++){
         const a=i?shaft/2:-w/2

@@ -69,8 +69,8 @@ test('空格长按蓄力、松手发射、连续 QTE 五连击、自动重复不
  // 自动重复（按住空格不重复发射）：长按一次只发射一趟。
  await page.keyboard.down('Space')
  await page.waitForTimeout(200)
- // 模拟重复 keydown 事件不应产生第二次蓄力/发射。
- await page.keyboard.press('Space',{delay:50}).catch(()=>{})
+ // 自动重复 keydown（repeat=true）不应产生第二次蓄力/发射，状态保持 drag。
+ await page.keyboard.down('Space').catch(()=>{})
  await expect(game).toHaveAttribute('data-phase','drag')
  await page.keyboard.up('Space')
  await expect(game).toHaveAttribute('data-phase','up')

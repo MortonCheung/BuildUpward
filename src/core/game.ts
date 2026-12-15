@@ -279,7 +279,8 @@ export class Building {
   private advanceFlight(dt: number) {
     this.flightAge += dt
     if (this.timeToLand <= epsilon) this.flightAge = this.profile.total
-    this.y = sample(this.profile, this.flightAge).y
+    // 触底钳制到 0，避免浮点残余穿透底座。
+    this.y = Math.max(0, sample(this.profile, this.flightAge).y)
     if (this.phase === 'up') {
       // 顶点停顿后才算下落：方向转换自然，不突变。
       const falling = this.flightAge + epsilon >= descendAt(this.profile)
