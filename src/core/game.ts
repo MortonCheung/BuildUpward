@@ -73,7 +73,7 @@ export class Game {
   onDelivery?: (spec: LegacyBuildingView) => void
 
   // ---- 探索状态 ----
-  readonly profile: ProfileDef
+  profile: ProfileDef
   readonly cfg: RuleSet
   meta: MetaState
   runId: string
@@ -114,6 +114,8 @@ export class Game {
   supportProgress = 0
   relayReady = false
   lastDeliverySerial = -100
+  lastDeliveryAt = -100
+  lastDeliveryBuilding = -1
   deliverySerial = 0
   insuranceAvailable: Record<number, number> = {}
   relicInsuranceAvailable: Record<number, number> = {}
@@ -205,6 +207,12 @@ export class Game {
   select(index: number) {
     const b = this.buildings[index]
     if (!b || !this.isUnlocked(b.def) || !b.started) return false
+    // 默契接班：手动完成一次 ≥3 有效层的飞行后切走，原楼施工队短时加速。
+    const old = this.current
+    if (old && old.id !== index && this.talents.succession && old.flightManual && old.lastFlightEffective >= 3) {
+      const crew = this.crewFor(old.id)
+      if (crew) old.boostUntil = this.logicalTime + 15
+    }
     this.cancel()
     this.selected = index
     this.view = 'L1'
@@ -367,6 +375,7 @@ export class Game {
       if (this.stageUnlocked[stage.index]) continue
       if (stage.requires.every(k => this.keys.has(k))) {
         this.stageUnlocked[stage.index] = true
+        for (const b of this.buildings) if (b.def.stage === stage.index && b.def.startCost === 0) b.started = true
         this.newStageNotice = stage.index
         this.meta.farthestStage = Math.max(this.meta.farthestStage, stage.index)
         if (stage.index >= 2) this.unlock(stage.index >= 3 ? 'ticket' : 'spring')
@@ -725,6 +734,7 @@ export class Building {
   autoCooldown = 0
   boostUntil = 0
   extraThisFlight = 0
+  private pendingExtra = 0
   lastFlightEffective = 0
 
   private growth = 0
@@ -741,7 +751,7 @@ export class Building {
   private autoPending = false
   private autoQte = false
   private qteSuccesses = 0
-  private flightManual = true
+  flightManual = true
   private flightEffective = 0
   private milestonePaid = new Set<number>()
   private lastLaunchAt = 0
@@ -753,7 +763,7 @@ export class Building {
   ) {
     this.topK = [...def.initial]
     this.baseline = this.topK
-    this.started = def.startCost === 0 || game.keys.has(`start_${def.key}`)
+    this.started = (def.startCost === 0 && game.stageUnlocked[def.stage]) || game.keys.has(`start_${def.key}`)
     for (const m of game.milestones[def.id] ?? []) this.milestonePaid.add(m)
     this.insuranceAvailable = 1
     this.relicInsuranceAvailable = game.activeRelics.includes('gloves') ? 1 : 0
@@ -781,11 +791,11 @@ export class Building {
   get operationRate() {
     const g = this.game
     const skill = 1 + g.profile.operationPerSkillLevel * (g.level('operation') - 1)
-    const cbd = g.talents.early && this.progress >= 0.6 && !this.delivered ? 0.25 : 1
-    const early = this.delivered || (g.talents.early && this.progress >= 0.6) ? cbd : 0
+    // 提前投产：进度≥60% 时按 25% 运营；交付后全额。
+    const maturity = this.delivered ? 1 : (g.talents.early && this.progress >= 0.6 ? 0.25 : 0)
     const stageBonus = 1 + (g.currentStage > this.def.stage ? 0.08 * (g.currentStage - this.def.stage) : 0)
-    const escrowCut = g.debtMode === 'B' ? 0.7 : 1 // 30% 直接进入托管，70% 现金（B 方案）
-    return this.def.operationReward * skill * stageBonus * early * escrowCut
+    const hub = g.buildings.some(b => b.def.key === 'cbd_hub' && b.delivered) ? 1.15 : 1
+    return this.def.operationReward * skill * stageBonus * maturity * hub
   }
   private get power() {
     const g = this.game
@@ -801,7 +811,7 @@ export class Building {
         p *= mult
       }
       if (g.activeRelics.includes('spring') && (g.relicFlags[`spring_${this.id}`] ?? 0) === 0) p *= 1.12 // 发射时再实际加高度
-      if (g.talents.return && this.def.stage < g.currentStage && (g.returnFlights[this.id] ?? 0) < 5) p *= 1.1
+      // 返乡工程的增益在 launch 中按剩余次数结算，避免只读 getter 消耗状态。
     }
     return p
   }
@@ -857,7 +867,7 @@ export class Building {
     this.charge = 0
     let target = Math.max(1, Math.round(this.maxHeight * ratio))
     if (!manual) target = Math.min(target, Math.round(this.autoTarget))
-    if (this.game.relayReady && !this.delivered && this.id !== g.selected) {
+    if (this.game.relayReady && !this.delivered) {
       this.extraThisFlight += 1
       g.relayReady = false
     }
@@ -867,7 +877,12 @@ export class Building {
     }
     if (g.talents.return && this.def.stage < g.currentStage && (g.returnFlights[this.id] ?? 0) < 5) {
       g.returnFlights[this.id] = (g.returnFlights[this.id] ?? 0) + 1
+      target = Math.min(this.def.floors, Math.round(target * 1.1))
     }
+    // 收尾专家：高度已到顶但未饱和时，每趟额外 prefix 覆盖一次。
+    if (g.talents.finisher && this.height >= this.def.floors && !this.saturated) this.extraThisFlight += 1
+    // 施工效率：每趟固定额外覆盖；extra 不产普通收益、不递归。
+    if (!g.legacy && g.level('efficiency') > 1) this.extraThisFlight += g.level('efficiency') - 1
     const timeScale = this.def.stage === 3 ? 1.3 : this.def.stage === 4 ? 0.92 : 1
     this.flightTarget = target
     this.profile = flight(target, g.level('speed'), g.cfg, timeScale)
@@ -879,11 +894,13 @@ export class Building {
     }
     if (g.talents.return && this.def.stage < g.currentStage && (g.returnFlights[this.id] ?? 0) <= 5) this.gain *= 1.5
     if (this.def.stage === 2) this.gain *= 1.1
+    if (g.buildings.some(b => b.def.key === 'everest_lab' && b.delivered)) this.gain *= 1.1
     const overflow = Math.min(g.cfg.overflowCap, Math.max(1, (this.power * ratio) / this.def.floors))
     let coinMult = overflow * (1 + Math.min(g.profile.comboCap, this.combo) * g.cfg.comboStep)
     coinMult *= 1 + g.profile.coinPerSkillLevel * (g.level('coin') - 1)
     if (g.talents.reserve && this.power >= this.def.floors) coinMult *= 1.25
     if (g.talents.return && this.def.stage < g.currentStage && (g.returnFlights[this.id] ?? 0) <= 5) coinMult *= 1.5
+    if (g.buildings.some(b => b.def.key === 'res_c' && b.delivered)) coinMult *= 1.08
     this.multiplier = coinMult * (manual ? 1 : g.profile.auto.incomeFactor)
     this.share = normalize(g.landingShare)
     this.baseline = [...this.topK]
@@ -896,6 +913,13 @@ export class Building {
     this.extraThisFlight = this.extraThisFlight || 0
     this.phase = 'up'
     this.autoFlight = !manual
+    this.lastFlightEffective = 0
+    if (this.extraThisFlight > 0) {
+      const extras = this.extraThisFlight
+      this.extraThisFlight = 0
+      // 额外覆盖在顶点结算后统一追加，避免改变上升过程中的普通收益快照。
+      this.pendingExtra = extras
+    }
     this.lastLaunchAt = g.logicalTime
     g.stats.flights++
     if (manual) g.stats.manualFlights++; else g.stats.autoFlights++
@@ -1067,6 +1091,12 @@ export class Building {
       this.growth += this.gain
       if (!this.flightManual) this.growth += this.gain * this.game.profile.auto.growthFactor
       this.delivering = !this.delivered && this.saturated
+      if (this.pendingExtra > 0) {
+        const n = Math.min(2, this.pendingExtra)
+        this.pendingExtra = 0
+        this.applyExtra(n, 'extra')
+        this.delivering = !this.delivered && this.saturated
+      }
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)
     }
     if (this.timeToLand > 0) return
@@ -1110,10 +1140,11 @@ export class Building {
     if (g.activeRelics.includes('log') && g.meta.farthestStage > this.def.stage && this.def.stage < g.currentStage) {
       reward += Math.round(this.def.deliveryReward * 0.5)
     }
-    if (g.talents.doublejoy && g.logicalTime - g.lastDeliverySerial <= 12 && g.lastDeliverySerial >= 0) {
+    if (g.talents.doublejoy && g.logicalTime - g.lastDeliveryAt <= 12 && g.lastDeliveryBuilding !== this.id) {
       reward += Math.round(this.def.deliveryReward * 0.35)
     }
-    g.lastDeliverySerial = g.logicalTime
+    g.lastDeliveryAt = g.logicalTime
+    g.lastDeliveryBuilding = this.id
     this.credit('delivery', reward)
     for (const key of this.def.keys) g.addKey(key, this)
     if (this.def.key === 'res_a') g.unlock('helmet')
@@ -1157,8 +1188,6 @@ export class Building {
     if (ticks <= 0) return
     this.operationAge -= ticks * interval
     let amount = ticks * this.operationRate
-    if (this.def.key === 'cbd_hub' && this.delivered) amount *= 1.15
-    if (this.def.key === 'res_c' && this.delivered) amount *= 1.08 // 简化：运营也略受益
     if (amount <= 0) return
     if (this.game.debtMode === 'B' && this.delivered) {
       const escrowPart = Math.floor(amount * 0.3)
@@ -1270,7 +1299,8 @@ export class Building {
     this.landingAge = num('landingAge', Infinity); this.flightAge = num('flightAge')
     this.releaseCharge = num('releaseCharge'); this.flightTarget = num('flightTarget')
     this.delivering = !!s.delivering; this.delivered = !!s.delivered; this.autoFlight = !!s.autoFlight
-    this.autoEnabled = !!s.autoEnabled; this.manualHold = !!s.manualHold; this.started = !!s.started || this.def.startCost === 0
+    this.autoEnabled = !!s.autoEnabled; this.manualHold = !!s.manualHold
+    this.started = (!!s.started || (this.def.startCost === 0 && this.game.stageUnlocked[this.def.stage])) && this.game.stageUnlocked[this.def.stage]
     this.awaitingTalent = !!s.awaitingTalent; this.operationAge = num('operationAge')
     this.autoCooldown = num('autoCooldown'); this.growth = num('growth'); this.gross = num('gross')
     this.share = num('share', baseRules.landingShare); this.baseline = Array.isArray(s.baseline) ? s.baseline.map(Number) : [...this.topK]

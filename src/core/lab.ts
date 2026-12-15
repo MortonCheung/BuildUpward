@@ -34,6 +34,9 @@ function giveKeysToStage(g: Game, stage: number) {
   }
   g.checkStages()
   g.currentStage = stage
+  g.newStageNotice = -1
+  const firstHere = g.buildings.find(b => b.def.stage === stage && b.started)
+  if (firstHere) g.selected = firstHere.id
 }
 
 export const LAB_PRESETS: LabPreset[] = [
@@ -80,6 +83,24 @@ export const LAB_PRESETS: LabPreset[] = [
     create: p => {
       const g = base(p); giveKeysToStage(g, 1); g.coins = 300; g.escrow = 500; g.debt = 800
       g.lastProgressAt = g.logicalTime
+      return g
+    },
+  },
+  {
+    id: 'debt-a', name: '⑤b 债务 A · 旧方案对照', description: '同样的现金/债务与周期，对比自动最低还款和宽限逻辑。',
+    create: p => {
+      const g = base(p)
+      g.profile = { ...g.profile, debt: { ...g.profile.debt, mode: 'A' } }
+      g.coins = 600; g.debt = 800; g.debtStartDelay = 0
+      return g
+    },
+  },
+  {
+    id: 'debt-none', name: '⑤c 无债务基线', description: '关闭债务与托管，作为纯建设/运营效率对照。',
+    create: p => {
+      const g = base(p)
+      g.profile = { ...g.profile, debt: { ...g.profile.debt, mode: 'none' } }
+      g.debt = 0; g.escrow = 0
       return g
     },
   },
