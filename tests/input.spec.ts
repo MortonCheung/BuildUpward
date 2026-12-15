@@ -1,9 +1,19 @@
 import {test,expect} from '@playwright/test'
+// 旧 V0.0.3 交互回归：进入页面后从主菜单开始新游戏（preview 数值不影响输入语义）。
+test.beforeEach(async({page})=>{
+ await page.goto('/')
+ await expect(page.locator('html')).toHaveAttribute('data-build',/explore-/)
+ await expect(page.getByTestId('menu-continue')).toBeVisible()
+ await page.getByTestId('menu-continue').click()
+ await expect(page.getByTestId('game')).toHaveAttribute('data-phase','idle')
+})
+
 test('离开轿厢、超限保持、失焦与 resize、缩放后命中、静态复用',async({page})=>{
  const errors:string[]=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await page.goto('/')
+ await page.getByTestId('menu-continue').click()
  const lift=page.getByTestId('lift'),game=page.getByTestId('game')
  await expect(game).toHaveAttribute('data-phase','idle')
  const stats=()=>page.evaluate(()=>(window as any).__bu.stats())
@@ -41,6 +51,8 @@ test('空格长按蓄力、松手发射、连续 QTE 五连击、自动重复不
  page.on('pageerror',e=>errors.push(e.message))
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
  await page.goto('/?seed=7')
+ await expect(page.locator('html')).toHaveAttribute('data-build',/explore-/)
+ await page.getByTestId('menu-continue').click()
  const game=page.getByTestId('game')
  await expect(game).toHaveAttribute('data-phase','idle')
  // 空格长按蓄力：charge 随按住时间增长，满蓄保持不自动发射。
@@ -56,14 +68,19 @@ test('空格长按蓄力、松手发射、连续 QTE 五连击、自动重复不
  // 松手发射。
  await page.keyboard.up('Space')
  await expect(game).toHaveAttribute('data-phase','up')
- // 连续 QTE：空格在判定窗口内按下，五连击。
- for(let i=1;i<=5;i++){
+ // 连续 QTE：preview 首栋 12 层，满蓄会触发交付并弹出天赋暂停，因此验证至少两次真实连击。
+ for(let i=1;i<=2;i++){
   await page.waitForFunction(()=>document.querySelector('main')?.dataset.qte==='true',null,{timeout:7000})
   await page.keyboard.down('Space')
   await page.keyboard.up('Space')
   await expect(game).toHaveAttribute('data-combo',String(i))
  }
- // 漏点结束连击。
+ // 若首次竣工弹出天赋，选择第一张以恢复游戏。
+ const offer=page.getByTestId('talent-offer')
+ if(await offer.count()){
+  await page.locator('.talent-card').first().click()
+ }
+ // 漏点结束连击（若仍在飞行/回弹，等到 idle）。
  await page.waitForFunction(()=>document.querySelector('main')?.dataset.phase==='idle',null,{timeout:7000})
  await expect(game).toHaveAttribute('data-combo','0')
  // 自动重复（按住空格不重复发射）：长按一次只发射一趟。
@@ -81,6 +98,8 @@ test('空格长按蓄力、松手发射、连续 QTE 五连击、自动重复不
 // 空格 QTE 与普通蓄力互斥：同一次按键不能同时触发 QTE 与下一次普通蓄力。
 test('QTE 成功后的按键释放不触发新蓄力，鼠标键盘不冲突',async({page})=>{
  await page.goto('/?seed=7')
+ await expect(page.locator('html')).toHaveAttribute('data-build',/explore-/)
+ await page.getByTestId('menu-continue').click()
  const game=page.getByTestId('game')
  // 等待游戏初始化完成（Pixi 异步就绪）再按键，否则事件早于 bindInput 注册。
  await expect(game).toHaveAttribute('data-phase','idle')
@@ -109,6 +128,8 @@ test('QTE 成功后的按键释放不触发新蓄力，鼠标键盘不冲突',as
 // 伪自由镜头：滚轮连续缩放 L1↔L2、复位、点击建筑聚焦。
 test('滚轮缩放连续过渡 L1/L2、0 复位、点击建筑聚焦',async({page})=>{
  await page.goto('/?seed=7')
+ await expect(page.locator('html')).toHaveAttribute('data-build',/explore-/)
+ await page.getByTestId('menu-continue').click()
  const game=page.getByTestId('game')
  await expect(game).toHaveAttribute('data-view','L1')
  // 滚轮拉远 → L2。
@@ -124,6 +145,7 @@ test('滚轮缩放连续过渡 L1/L2、0 复位、点击建筑聚焦',async({pag
  // 点击另一栋建筑聚焦（L2 内）。
  await page.getByTestId('overview').click()
  await expect(game).toHaveAttribute('data-view','L2')
+ await expect(page.getByTestId('site-1')).toBeVisible()
  await page.getByTestId('site-1').click()
  await expect(game).toHaveAttribute('data-selected','1')
  await page.waitForFunction(()=>document.querySelector('main')?.dataset.moving==='false',null,{timeout:4000})

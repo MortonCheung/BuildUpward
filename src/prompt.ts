@@ -19,7 +19,7 @@ export function createPrompt(label:HTMLElement,base:HTMLElement){
    const {phase,charge,qteOpen,qteSoon,combo}=b
    const state=!enabled?'':phase==='drag'?'pull':qteOpen?'hit':qteSoon?'soon':
    combo>0&&(phase==='rebound'||phase==='up')?'combo':
-   phase==='idle'&&!b.auto&&!b.autoFlight?'grab':''
+   phase==='idle'&&!b.auto&&!b.autoFlight&&!b.delivered?'grab':''
    const now=performance.now()
    // 教学提示淡出：前几次待机各闪现一次，此后只在久置时短暂提醒。
    let hint=true

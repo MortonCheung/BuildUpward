@@ -95,6 +95,9 @@ export interface ProfileDef {
     fakeRun: number // 首次到达终局的周目显示假结局
     trueRequiresClearDebt: boolean
   }
+  growthFloorShare: number
+  growthLevelShare: number
+  comboCap: number
 }
 
 export const STAGES: StageDef[] = [
@@ -217,7 +220,7 @@ const SKILLS: SkillDef[] = [
   skill('efficiency', '施工效率', '每趟额外插入一次前缀施工；额外施工不产普通金币、不递归。', 70, 1.75, 4, 1, l => `每趟 +${l - 1} 次额外覆盖`),
   skill('luck', '额外幸运', '提高每层普通施工的额外金币概率。', 50, 1.6, 8, 1, l => `额外概率 +${Math.round(3 * (l - 1))}%`),
   skill('operation', '运营管理', '提高所有已交付建筑的运营产出。', 60, 1.6, 10, 1, l => `运营 +${25 * (l - 1)}%`),
-  skill('autoGrowth', '自动成长', '提高自动施工允许达到的高度比例，满级可自行封顶。', 80, 1.7, 9, 1, l => `自动高度上限 ${Math.round(Math.min(1, 0.3 + 0.09 * (l - 1)) * 100)}%`),
+  skill('autoGrowth', '自动成长', '提高自动施工允许达到的高度比例，满级可自行封顶。', 80, 1.7, 9, 0, l => `自动高度上限 ${Math.round(Math.min(1, 0.32 + 0.085 * (l - 1)) * 100)}%`, 1),
 ]
 
 const LEGACY_SKILLS: SkillDef[] = [
@@ -258,6 +261,7 @@ export const PROFILES: Record<string, ProfileDef> = {
     crew: { firstCost: 60, costFactor: 1.8, maxByStage: [1, 3, 4, 5, 6] },
     debt: { mode: 'none', principal: 0, cycleSeconds: 45, interest: 0.01, releaseShare: 0.35, repayShare: 0.5, progressGrace: 60 },
     tech: { perTier: 0.1, cap: 2.5, mode: 'A' }, ending: { fakeRun: 0, trueRequiresClearDebt: true },
+    growthFloorShare: 0.1, growthLevelShare: 0.025, comboCap: 30,
   },
   preview: {
     id: 'preview', label: '快速试玩（推荐）', description: '完整五阶段与结局，缩短楼层和成本；不是正式时长平衡。',
@@ -268,6 +272,7 @@ export const PROFILES: Record<string, ProfileDef> = {
     crew: { firstCost: 55, costFactor: 1.75, maxByStage: [1, 3, 4, 5, 6] },
     debt: { mode: 'B', principal: 160, cycleSeconds: 40, interest: 0.008, releaseShare: 0.35, repayShare: 0.5, progressGrace: 55 },
     tech: { perTier: 0.1, cap: 2.5, mode: 'A' }, ending: { fakeRun: 0, trueRequiresClearDebt: true },
+    growthFloorShare: 0.16, growthLevelShare: 0.035, comboCap: 20,
   },
   standardCandidate: {
     id: 'standardCandidate', label: '常规数值候选', description: '更接近原策划的高楼与成本，用于节奏模拟，不代表正式平衡。',
@@ -279,6 +284,7 @@ export const PROFILES: Record<string, ProfileDef> = {
     crew: { firstCost: 80, costFactor: 1.8, maxByStage: [1, 3, 4, 5, 6] },
     debt: { mode: 'B', principal: 400, cycleSeconds: 60, interest: 0.01, releaseShare: 0.3, repayShare: 0.5, progressGrace: 75 },
     tech: { perTier: 0.1, cap: 2.5, mode: 'A' }, ending: { fakeRun: 0, trueRequiresClearDebt: true },
+    growthFloorShare: 0.1, growthLevelShare: 0.025, comboCap: 30,
   },
 }
 

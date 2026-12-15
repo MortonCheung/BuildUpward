@@ -13,6 +13,7 @@ import { Rng, seedFor } from './rng'
 const epsilon = 1e-9
 const normalize = (n: number) => Math.max(0, Math.min(1, n))
 const finite = (n: unknown, fallback = 0) => (typeof n === 'number' && Number.isFinite(n) ? n : fallback)
+const numFrom = (n: unknown, fallback = 0) => finite(n, fallback) as number
 
 export type Income = 'floor' | 'landing' | 'combo' | 'delivery' | 'operation' | 'milestone' | 'talent' | 'relic' | 'debt' | 'start' | 'refund'
 export type GameEvent = {
@@ -73,7 +74,7 @@ export class Game {
   // ---- 探索状态 ----
   readonly profile: ProfileDef
   readonly cfg: RuleSet
-  readonly meta: MetaState
+  meta: MetaState
   runId: string
   runSeed: number
   logicalTime = 0
@@ -94,6 +95,7 @@ export class Game {
   bankTimer = 0
   bankHistory: BankSettlement[] = []
   lastProgressAt = 0
+  debtStartDelay = 150 // 首个周期只计息不催收，给新手留出施工与理解时间
   debtGrace = 0
   offers: TalentOffer[] = []
   pendingTalents = 0
@@ -121,7 +123,6 @@ export class Game {
   runStartedAt = 0
   lab = false
   labTag = ''
-  private ended = false
 
   constructor(opts?: {
     profile?: string
@@ -194,6 +195,7 @@ export class Game {
     if (this.talents.joint && this.buildings.filter(x => x.started && !x.delivered).length >= 2) cost = Math.ceil(cost * 0.75)
     if (!this.spend(cost, 'start')) return false
     this.keys.add(`start_${b.def.key}`)
+    b.started = true
     this.emit({ kind: 'stage', index: id, floor: 0, amount: cost, text: `${b.def.name} 已开工` })
     return true
   }
@@ -237,7 +239,7 @@ export class Game {
     if (!s) return '未知技能'
     if (this.legacy) return this.levels[index] >= this.cap(index) ? '已满级' : ''
     if (this.currentStage < s.unlockStage) return `需要抵达${STAGES[s.unlockStage].name}`
-    if (s.requiresDelivered && this.deliveredCount() < s.requiresDelivered) return `需先交付 ${s.requiresDelivered} 栋建筑`
+    if (s.requiresDelivered && this.deliveredCount() < s.requiresDelivered) return `需先交付 ${s.requiresDelivered} 栋建筑（当前 ${this.deliveredCount()}）`
     if (this.levels[index] >= s.cap) return '已满级'
     return ''
   }
@@ -422,10 +424,22 @@ export class Game {
     if (!def || (this.talents[talentId] ?? 0) >= def.maxStack) return false
     this.talents[talentId] = (this.talents[talentId] ?? 0) + 1
     this.offers = this.offers.filter(o => o.id !== offerId)
+    this.sanitizeOffers()
     this.pendingTalents = this.offers.length
     this.emit({ kind: 'talent', index: this.selected, floor: 0, amount: 0, text: `获得天赋：${def.name}` })
     this.afterTalentChosen(talentId)
     return true
+  }
+  // 同时竣工可能生成重复候选；已选满的牌从后续 offer 移除，整份失效则自动跳过，绝不留死弹窗。
+  sanitizeOffers() {
+    for (const offer of this.offers) {
+      offer.options = offer.options.filter(id => {
+        const def = talentById(id)
+        return def && (this.talents[id] ?? 0) < def.maxStack
+      })
+    }
+    this.offers = this.offers.filter(o => o.options.length > 0)
+    this.pendingTalents = this.offers.length
   }
   rerollTalent(offerId: string) {
     if (!this.activeRelics.includes('stamp') || (this.relicUses.stamp ?? 0) >= 1) return false
@@ -510,7 +524,7 @@ export class Game {
   clearDebtForEnding() { return this.debt <= 0 }
   deepDelivered() { return !!this.buildings.find(b => b.def.key === 'deep_beacon')?.delivered }
   checkTrueEnding() {
-    if (!this.legacy && this.fakeEndingSeen && !this.trueEndingSeen && this.deepDelivered() && this.clearDebtForEnding()) {
+    if (!this.legacy && this.meta.totalRuns > 0 && this.fakeEndingSeen && !this.trueEndingSeen && this.deepDelivered() && this.clearDebtForEnding()) {
       this.reachTrueEnding()
       return true
     }
@@ -519,8 +533,7 @@ export class Game {
 
   // ---- 结局 / 周目 ----
   reachEnding() {
-    if (this.ended) return
-    this.ended = true
+    if (this.ending === 'fake' || this.ending === 'true') return
     this.fakeEndingSeen = true
     this.meta.fakeEndings++
     this.meta.farthestStage = 4
@@ -536,7 +549,7 @@ export class Game {
     this.ending = 'true'
     this.emit({ kind: 'ending', index: this.selected, floor: 0, amount: 0, text: '真结局：债务清偿，深空航线贯通' })
   }
-  continueFree() { this.continueAfterEnding = true; this.ending = null; this.ended = false }
+  continueFree() { this.continueAfterEnding = true; this.ending = null }
 
   prestige(): Game {
     // 先结算并迁移托管/债务；旧档由 Save 负责备份。
@@ -555,6 +568,66 @@ export class Game {
     return next
   }
 
+  // 从 snapshot 原地恢复（不重发钥匙/成就/奖励）。调用方保证 profile 匹配。
+  restore(data: Record<string, any>) {
+    const num = (k: string, d = 0) => finite(data[k], d) as number
+    this.coins = Math.max(0, num('coins'))
+    this.logicalTime = num('logicalTime')
+    this.runId = String(data.runId ?? this.runId)
+    this.runSeed = num('runSeed', this.runSeed)
+    this.selected = Math.min(this.buildings.length - 1, Math.max(0, num('selected')))
+    this.view = ['L1', 'L2', 'L3'].includes(data.view) ? data.view : 'L1'
+    if (Array.isArray(data.levels)) this.levels = this.profile.skills.map((_, i) => Math.max(1, numFrom(data.levels[i], 1)))
+    if (Array.isArray(data.keys)) this.keys = new Set(data.keys.map(String))
+    if (data.talents && typeof data.talents === 'object') this.talents = { ...data.talents }
+    if (Array.isArray(data.activeRelics)) this.activeRelics = data.activeRelics.filter((id: string) => this.meta.unlockedRelics.includes(id)).slice(0, RELIC_SLOTS)
+    this.relicUses = data.relicUses ?? {}
+    this.relicFlags = data.relicFlags ?? {}
+    this.skillPurchases = num('skillPurchases'); this.freeSkillUsed = !!data.freeSkillUsed
+    this.discountUses = num('discountUses'); this.crewRecruited = num('crewRecruited')
+    this.crewRoster = Array.isArray(data.crewRoster) ? data.crewRoster.map((c: any) => ({
+      id: Number(c.id), name: String(c.name ?? `施工队 ${c.id + 1}`),
+      building: c.building === null || c.building === undefined ? null : Number(c.building),
+      pending: c.pending === null || c.pending === undefined ? null : Number(c.pending),
+      boostUntil: numFrom(c.boostUntil),
+    })) : []
+    this.autoGrowthMode = data.autoGrowthMode === 'B' ? 'B' : 'A'
+    this.crew = this.crewRoster.some(c => c.building === 0) ? 0 : null
+    this.debt = Math.max(0, num('debt')); this.escrow = Math.max(0, num('escrow'))
+    this.bankTimer = num('bankTimer'); this.bankHistory = Array.isArray(data.bankHistory) ? data.bankHistory : []
+    this.debtStartDelay = num('debtStartDelay', 150)
+    this.lastProgressAt = num('lastProgressAt')
+    this.offers = Array.isArray(data.offers) ? data.offers.filter((o: any) => o && Array.isArray(o.options)) : []
+    this.pendingTalents = this.offers.length
+    this.ledger = data.ledger ?? this.ledger
+    this.stats = { ...this.stats, ...(data.stats ?? {}) }
+    this.ending = data.ending === 'true' ? 'true' : data.ending === 'fake' ? 'fake' : null
+    this.fakeEndingSeen = !!data.fakeEndingSeen; this.trueEndingSeen = !!data.trueEndingSeen
+    this.currentStage = Math.min(4, Math.max(0, num('currentStage')))
+    this.stageUnlocked = STAGES.map((_, i) => Array.isArray(data.stageUnlocked) ? !!data.stageUnlocked[i] : i === 0)
+    for (const s of STAGES) if (s.requires.every(k => this.keys.has(k))) this.stageUnlocked[s.index] = true
+    this.newStageNotice = num('newStageNotice', -1)
+    this.rng.state = num('rngState', this.runSeed)
+    this.rebatePool = num('rebatePool'); this.supportProgress = num('supportProgress')
+    this.relayReady = !!data.relayReady; this.deliverySerial = num('deliverySerial')
+    this.insuranceAvailable = data.insuranceAvailable ?? {}
+    this.relicInsuranceAvailable = data.relicInsuranceAvailable ?? {}
+    this.milestones = data.milestones ?? {}
+    this.returnFlights = data.returnFlights ?? {}; this.redpacketFlights = data.redpacketFlights ?? {}
+    this.continueAfterEnding = !!data.continueAfterEnding
+    if (data.lab) this.lab = true
+    this.labTag = String(data.labTag ?? '')
+    if (Array.isArray(data.buildings)) {
+      for (const bs of data.buildings) {
+        const b = this.buildings.find(x => x.id === Number(bs.id))
+        if (b) b.restore(bs)
+      }
+    }
+    for (const b of this.buildings) b.awaitingTalent = this.offers.some(o => o.id.startsWith(`delivery-${b.id}-`))
+    this.sanitizeOffers()
+    return this
+  }
+
   // ---- 时间推进 ----
   tick(dt: number) {
     if (!(dt > 0) || !Number.isFinite(dt) || this.paused) return
@@ -568,7 +641,7 @@ export class Game {
       let guard = 0
       while (this.bankTimer >= cycle && guard++ < 1000) {
         this.bankTimer -= cycle
-        this.bankCycle()
+        if (this.logicalTime >= this.debtStartDelay) this.bankCycle()
       }
     }
   }
@@ -585,7 +658,7 @@ export class Game {
     }
   }
 
-  serialize() { return { version: 2, ...this.snapshot() } }
+  serialize() { return { version: 2, lab: this.lab, labTag: this.labTag, ...this.snapshot() } }
   snapshot() {
     return {
       profileId: this.profile.id, runId: this.runId, runSeed: this.runSeed, logicalTime: this.logicalTime,
@@ -593,7 +666,7 @@ export class Game {
       keys: [...this.keys], talents: this.talents, activeRelics: this.activeRelics, relicUses: this.relicUses,
       relicFlags: this.relicFlags, skillPurchases: this.skillPurchases, freeSkillUsed: this.freeSkillUsed,
       discountUses: this.discountUses, crewRoster: this.crewRoster, crewRecruited: this.crewRecruited,
-      autoGrowthMode: this.autoGrowthMode, debt: this.debt, escrow: this.escrow, bankTimer: this.bankTimer,
+      autoGrowthMode: this.autoGrowthMode, debt: this.debt, escrow: this.escrow, bankTimer: this.bankTimer, debtStartDelay: this.debtStartDelay,
       bankHistory: this.bankHistory, lastProgressAt: this.lastProgressAt, offers: this.offers,
       pendingTalents: this.pendingTalents, ledger: this.ledger, stats: this.stats, ending: this.ending,
       fakeEndingSeen: this.fakeEndingSeen, trueEndingSeen: this.trueEndingSeen, currentStage: this.currentStage,
@@ -792,10 +865,15 @@ export class Building {
     this.flightTarget = target
     this.profile = flight(target, g.level('speed'), g.cfg, timeScale)
     this.gain = g.cfg.growthPerFlight + g.cfg.growthPerLevel * (g.level('growth') - 1)
+    if (!g.legacy) {
+      // 高楼下每趟成长必须随规模增长，否则 36→360 层会变成无效操作；
+      // 但仍低于楼高层级，需要多次有效飞行，而不是一两趟直达。
+      this.gain = this.def.floors * (g.profile.growthFloorShare + g.profile.growthLevelShare * (g.level('growth') - 1))
+    }
     if (g.talents.return && this.def.stage < g.currentStage && (g.returnFlights[this.id] ?? 0) <= 5) this.gain *= 1.5
     if (this.def.stage === 2) this.gain *= 1.1
     const overflow = Math.min(g.cfg.overflowCap, Math.max(1, (this.power * ratio) / this.def.floors))
-    let coinMult = overflow * (1 + this.combo * g.cfg.comboStep)
+    let coinMult = overflow * (1 + Math.min(g.profile.comboCap, this.combo) * g.cfg.comboStep)
     coinMult *= 1 + g.profile.coinPerSkillLevel * (g.level('coin') - 1)
     if (g.talents.reserve && this.power >= this.def.floors) coinMult *= 1.25
     if (g.talents.return && this.def.stage < g.currentStage && (g.returnFlights[this.id] ?? 0) <= 5) coinMult *= 1.5
@@ -1047,7 +1125,7 @@ export class Building {
     g.onDelivery?.(this.spec)
     // 终局：深空信标交付触发结局，但不阻止继续建设。
     if (this.def.key === 'deep_beacon') {
-      if (g.fakeEndingSeen && g.clearDebtForEnding()) g.reachTrueEnding()
+      if (g.meta.totalRuns > 0 && g.fakeEndingSeen && g.clearDebtForEnding()) g.reachTrueEnding()
       else if (!g.fakeEndingSeen) g.reachEnding()
     }
     // 队伍完工后待命，可由玩家调走。
@@ -1092,7 +1170,7 @@ export class Building {
     if (!c) return
     if (c.pending !== null) { /* 当前趟结束后由 tick 释放 */ }
     this.autoCooldown -= dt
-    if (this.phase === 'idle' && this.autoCooldown <= 0 && this.height < this.def.floors) {
+    if (this.phase === 'idle' && this.autoCooldown <= 0 && !this.saturated) {
       const rateSkill = this.game.level('autoRate')
       let interval = Math.max(
         this.game.profile.auto.minInterval,
