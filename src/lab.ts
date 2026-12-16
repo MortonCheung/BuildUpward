@@ -15,6 +15,7 @@ export function labConfig(q: URLSearchParams) {
     cooperation: q.get('coop') === '1',
     local: q.get('cross') === '0',
     queue: q.has('queue') ? (q.get('queue') ? q.get('queue')!.split(',').map(Number) : []) : null,
+    pending: q.get('pending') === '1',
     prize: bounded('prize', 0, 28),
     policy: bounded('policy', 0, 3),
     relic: q.get('relic'),
@@ -45,6 +46,7 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
     throw Error('实验队列无效')
   if (c.coins !== null) g.coins = c.coins
   if (c.prize) g.surprise.earn(0, c.prize / 4, c.site)
+  if (c.pending && g.surprise.pending) g.openPrize()
   if (c.policy && g.teamCount) g.teams[0].policy = c.policy
   const data = JSON.parse(g.checkpoint())
   if (c.relic) {
@@ -54,3 +56,16 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
   }
   return Game.restore(JSON.stringify(data), g.labCrew)
 }
+
+export const presets = [
+  ['基线开局', 'crew=locked'],
+  ['商务区', 'stage=2'],
+  ['珠峰', 'stage=3'],
+  ['月球', 'stage=4'],
+  ['深空', 'stage=5'],
+  ['无判定', 'growth=B&coins=0'],
+  ['饱和前缀', 'final=1'],
+  ['自动投资', 'stage=4&coins=20000'],
+  ['奖励待领', 'prize=1&pending=1'],
+  ['次周目', 'relic=helmet'],
+].map(([label, suffix]) => ({ label, query: '?lab=1&seed=41&campaign=1&' + suffix }))

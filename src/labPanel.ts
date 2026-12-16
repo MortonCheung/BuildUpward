@@ -1,5 +1,5 @@
 import { download } from './storage'
-import { labConfig } from './lab'
+import { labConfig, presets } from './lab'
 const fields = {
   seed: ['种子', 41, 0, 4294967295],
   site: ['站点编号', 0, 0, 6],
@@ -137,7 +137,15 @@ export function panel(
     ].join('\n')
   }
   info.ontoggle = update
-  box.append(info)
+  const nav = document.createElement('nav')
+  nav.style.cssText = 'max-width:380px;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0'
+  for (const p of presets) {
+    const a = document.createElement('a')
+    a.href = p.query
+    a.textContent = p.label
+    nav.append(a)
+  }
+  box.append(nav, info)
   const timer = setInterval(update, 500)
   document.body.append(btn, box)
   return () => {

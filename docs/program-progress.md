@@ -197,3 +197,21 @@ sh tools/sim.sh 三周目通过，REPLAY 传 JSON。60/144Hz 比较七楼趟次�
 起点 b088e03，终点见 git log --grep=^program/P07.04。文件 reports/program/grid.json,src/core/game.ts,src/simulate.ts,tests/program.test.ts,tools/grid.cjs。
 
 sh tools/sim.sh grid，基于 b088e03 及本提交，41/217 两种子五策略五组参数，50/50 完工。wait 是未能购买的3秒槽位，farmIncome 为额外一分钟，通行比仅模拟器重放时注入。非完整笛卡尔积。npm run typecheck、npm test 100 通过。下一 P07.05。
+
+## P07.05 十个跨阶段预设与恢复
+
+起点 11fc1d8，终点见 git log --grep=^program/P07.05。文件 docs/program-P07-report.md,src/lab.ts,src/labPanel.ts,tests/program.spec.ts。
+
+01 实验配置，02 本地统计，03 模拟器，04 网格，05 预设通过。npm run typecheck、npm test 100、build、test:e2e -g P07.05 双引擎 2/2。正式入口 / 无参数。开发 npm run dev 访问 /?lab=1 左上实验，选择链接进入 seed41 独立持久键。刷新恢复，__bu.reset() 只清当前实验。面板应用为新局，不恢复原预设。下一 P08。
+
+|预设|核对|
+|---|---|
+|基线|首栋前施工队锁定|
+|商务区、珠峰、月球、深空|楼表凭证、免费满力弹射及右侧施工状态|
+|无判定|B 模式先买力度，观察满蓄上限|
+|饱和前缀|满力末趟上下行及通电|
+|自动投资|月球派队，选择项目，保留金额|
+|奖励待领|刷新、领取、关闭，核对一次入账|
+|次周目|模拟安全帽已装备，核对力度|
+
+突破、曲线、协作、卡池与装备候选均待人工比较。统计需展开实验面板，刷新清零。模拟与复现见 reports/program，sh tools/sim.sh grid。

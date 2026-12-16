@@ -54,3 +54,16 @@ test('P07.01 面板拒绝非法配置并应用新局', async ({ page: p }) => {
   await p.getByText('应用', { exact: true }).click()
   await expect(p.locator('main')).toHaveAttribute('data-coins', '1234')
 })
+import { presets } from '../src/lab'
+test('P07.05 十组预设可恢复', async ({ page: p }) => {
+  test.setTimeout(65000)
+  for (const { query } of presets) {
+    await start(p, query.slice('?lab=1&seed=41'.length) + '&lab=1')
+    const main = p.locator('main')
+    const selected = await main.getAttribute('data-selected')
+    if (query.includes('pending')) await expect(p.getByTestId('prize')).toContainText('领取')
+    await p.reload()
+    await expect(main).toHaveAttribute('data-selected', selected!)
+    if (query.includes('pending')) await expect(p.getByTestId('prize')).toContainText('领取')
+  }
+})
