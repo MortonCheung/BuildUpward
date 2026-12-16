@@ -215,3 +215,9 @@ sh tools/sim.sh grid，基于 b088e03 及本提交，41/217 两种子五策略�
 |次周目|模拟安全帽已装备，核对力度|
 
 突破、曲线、协作、卡池与装备候选均待人工比较。统计需展开实验面板，刷新清零。模拟与复现见 reports/program，sh tools/sim.sh grid。
+
+## P08.01 运行采样、裁剪与销毁
+
+起点 dfa0871，终点见 git log --grep=^program/P08.01。文件 docs/program-performance.md,reports/program/after.json,reports/program/before.json,reports/program/switch.json,src/core/game.ts,src/main.tsx,tests/profile.spec.ts,tests/program.spec.ts。
+
+docs/program-performance.md 含前后实测与限制，P99 16.8ms。60次切换堆仍增约1.44 MiB，未证实收敛。独审后补异步清理，修复实验配置导入新增后测试选择器歧义。Chromium 离屏和导入复跑2通过。npm run typecheck、npm test 100 通过。下一 P08.02。

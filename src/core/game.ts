@@ -830,19 +830,24 @@ export class Game {
       for (const t of this.teams) {
         this.dispatch(t.id)
         const b = t.target === null ? undefined : this.buildings[t.target]
-        if (!this.running(t.id) && b?.phase === 'idle') {
+        if (b?.phase === 'idle' && !this.running(t.id)) {
           if (t.ready <= this.time + epsilon) b.startAuto()
           else step = Math.min(step, t.ready - this.time)
         }
       }
-      const active = this.buildings.filter((b) => b.autoFlight)
       for (const b of this.buildings)
         if ((b.phase === 'up' || b.phase === 'down') && b.timeToLand > 0) step = Math.min(step, b.timeToLand)
       if (!(step > 0) || this.time + step === this.time) throw Error('施工时钟无法前进')
-      for (const b of this.buildings) b.tick(step)
+      // Most ticks have no handover. Allocate a list only when a flight actually ends.
+      let completed: Building[] | undefined
+      for (const b of this.buildings) {
+        const active = b.autoFlight
+        b.tick(step)
+        if (active && !b.autoFlight) (completed ??= []).push(b)
+      }
       this.time += step
-      for (const b of active)
-        if (!b.autoFlight) {
+      if (completed)
+        for (const b of completed) {
           if (b.spec.id === 6 && this.plannedStop && b.progress * 4 >= this.plannedStop)
             this.assign(null, b.operator)
           this.settleInvestment()

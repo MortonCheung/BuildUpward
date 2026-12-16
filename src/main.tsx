@@ -112,17 +112,19 @@ function transfer(action: string, file?: File) {
       void file
         .text()
         .then((text) => {
+          if (disposed || resetting) return
           const next = decode(text, dev, true)
           if (confirm('用导入的进度替换当前存档？')) replace(serialize(next, dev))
         })
-        .catch(problem)
+        .catch((err) => {
+          if (!disposed && !resetting) problem(err)
+        })
   } catch (error) {
     problem(error)
   }
 }
 const camera = new DistrictCamera(params.get('zoom') !== 'direct'),
-  ui = surface(),
-  root = createRoot(ui.hud)
+  ui = surface()
 const feedback = new Feedback(),
   events = feedback.events
 const metrics = import.meta.env.DEV && lab ? analyze(game) : undefined
@@ -140,6 +142,7 @@ async function run() {
     sound.destroy()
     return
   }
+  const root = createRoot(ui.hud)
   const clock = new GameClock((dt) => game.tick(dt))
   clock.hide(document.hidden)
   const sync = clock.sync
@@ -208,8 +211,9 @@ async function run() {
       b = game.current,
       overview = game.view !== 'L1'
     camera.tick(dt, w, h, game)
-    frames = []
+    frames.length = 0
     for (const t of game.buildings) {
+      if (!t.unlocked && game.view !== 'L3') continue
       const view = camera.frame(t, w, h, game.selected, overview)
       if (
         game.view === 'L3' &&
@@ -222,10 +226,7 @@ async function run() {
       }
       if (!t.unlocked) continue
       if (view.selected) v = view
-      if (
-        view.selected ||
-        (visible(view) && view.ground >= 0 && view.ground - (t.height + 2) * view.floor <= h)
-      )
+      if (visible(view) && view.ground + view.pit >= 0 && view.ground - (t.height + 2) * view.floor <= h)
         frames.push({ id: t.spec.id, game: t, view })
       const name = '--cx' + (t.spec.id - game.district),
         cx = view.x + 'px'
@@ -378,6 +379,8 @@ async function run() {
   const removePanel = import.meta.env.DEV && lab && metrics ? panel(params, metrics.snapshot) : undefined
   cleanup = () => {
     removePanel?.()
+    warning.remove()
+    if (import.meta.env.DEV) Reflect.deleteProperty(window, '__bu')
     clearInterval(timer)
     window.removeEventListener('pagehide', save)
     document.removeEventListener('visibilitychange', resume)

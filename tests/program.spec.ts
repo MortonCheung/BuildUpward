@@ -35,7 +35,7 @@ test('P06.04 导出导入及确认重置', async ({ page: p }) => {
   await p.getByText('导出存档').click()
   const file = await (await dl).path()
   p.on('dialog', (d) => d.accept())
-  await Promise.all([p.waitForEvent('load'), p.locator('input[type=file]').setInputFiles(file)])
+  await Promise.all([p.waitForEvent('load'), p.locator('.settings input[type=file]').setInputFiles(file)])
   await expect(p.locator('main')).toHaveAttribute('data-coins', '50')
   await settings.click()
   await Promise.all([p.waitForEvent('load'), p.getByText('重置进度').click()])
