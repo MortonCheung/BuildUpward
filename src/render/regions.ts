@@ -19,3 +19,14 @@ export function resolveRegion(x: number) {
   }
   return [{ id: themes.at(-1)!.id, weight: 1 }]
 }
+export function layerPose(w: number, h: number, ox: number, base: number, floor: number, z: number) {
+  return { x: w * 0.5 + (ox - w * 0.5) * z, y: h * 0.766 + (base - h * 0.766) * z, scale: z * floor }
+}
+export const skyLayers = { depth: 0.15, zoom: 0.12, coverage: 0.84 }
+export const lighting: Record<string, [number, number]> = {
+  home: [0xffdc89, 1],
+  city: [0xb7d7ff, -1],
+  peak: [0xf1fcff, 1],
+  moon: [0x8ebdff, -1],
+  deep: [0xae88ff, 1],
+}

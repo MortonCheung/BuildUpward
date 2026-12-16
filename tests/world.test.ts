@@ -10,3 +10,12 @@ it('相邻区平滑过渡，可逆且无滞留', () => {
     }
   }
 })
+import { layerPose } from '../src/render/regions'
+it('相同位移在三层投影中按深度衰减', () => {
+  for (const depth of [0.15, 0.45, 1]) {
+    const a = layerPose(1280, 720, 300, 420, 42, depth),
+      b = layerPose(1280, 720, 400, 370, 42, depth)
+    expect(b.x - a.x).toBeCloseTo(100 * depth)
+    expect(b.y - a.y).toBeCloseTo(-50 * depth)
+  }
+})

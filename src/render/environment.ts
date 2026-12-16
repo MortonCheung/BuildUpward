@@ -1,12 +1,20 @@
 import { Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { skyGradient, skyline } from './site'
 import type { View } from '../camera'
-import { themes, resolveRegion } from './regions'
+import { paint } from './brush'
+import { themes, resolveRegion, layerPose, skyLayers, lighting } from './regions'
 export function environment(stage: Container) {
   const back = stage.addChild(new Container()),
     front = new Container()
   const sky = skyGradient(),
     district = skyline()
+  const wash = paint(128, 64, (c) => {
+    const grad = c.createLinearGradient(0, 0, 128, 64)
+    grad.addColorStop(0, '#ffffff42')
+    grad.addColorStop(1, '#ffffff00')
+    c.fillStyle = grad
+    c.fillRect(0, 0, 128, 64)
+  })
   function build(id: string) {
     const cfg = themes.find((t) => t.id === id)!
     const group = back.addChild(new Container()),
@@ -61,18 +69,22 @@ export function environment(stage: Container) {
           .ellipse(102, -134, 7, 1)
           .stroke({ width: 0.35, color: 0xffddac })
     }
-    return { group, detail, fill, far, mid, near, lights, city, sun }
+    const ambient = group.addChild(new Sprite(wash))
+    const [color, direction] = lighting[id]
+    ambient.tint = color
+    ambient.anchor.set(0.5)
+    return { ambient, direction, group, detail, fill, far, mid, near, lights, city, sun }
   }
   const cache = new Map<string, ReturnType<typeof build>>()
   let active: ReturnType<typeof resolveRegion> = []
   return {
     front,
-    textures: [sky, district],
+    textures: [sky, district, wash],
     stats: () => active,
     update({ w, h, originX, worldGround: b, floor }: View, lit: boolean) {
       active = resolveRegion((w * 0.5 - originX) / floor)
       for (const [id, c] of cache) c.group.visible = c.detail.visible = active.some((a) => a.id === id)
-      const offset = w * 0.5 + (originX - w * 0.5) * 0.13
+      const { x: offset, y: line } = layerPose(w, h, originX, b, floor, skyLayers.depth)
       for (const [index, { id, weight }] of active.entries()) {
         const c = cache.get(id) ?? build(id)
         cache.set(id, c)
@@ -81,14 +93,17 @@ export function environment(stage: Container) {
         group.alpha = index === 0 ? 1 : weight
         detail.alpha = weight
         fill.setSize(w, h)
+        c.ambient.setSize(w, h)
+        c.ambient.scale.x = Math.abs(c.ambient.scale.x) * c.direction
+        c.ambient.position.set(w / 2, h / 2)
         if (sun) {
-          sun.position.set(0.312 * w, 0.307 * h)
+          sun.position.set(0.312 * w + (offset - w * 0.5) * 0.22, 0.307 * h + (line - h * 0.766) * 0.22)
           sun.scale.set(Math.min(0.0495 * w, 0.08 * h))
         }
         if (city) {
-          const scale = 0.77 * h + 0.94 * floor
-          city.y = b - scale
-          city.setSize(w, scale)
+          const scale = h * skyLayers.coverage + floor * skyLayers.zoom
+          city.y = line - scale
+          city.setSize(w, scale + Math.max(0, Math.min(h, b) - line))
           city.tileScale.set(scale / district.height)
           city.tilePosition.x = offset - scale * 1.5
         }
@@ -98,8 +113,9 @@ export function environment(stage: Container) {
           [near, 1],
           [lights, 1],
         ] as const) {
-          layer.position.set(w * 0.5 * (1 - z) + originX * z, h * 0.76 * (1 - z) + b * z)
-          layer.scale.set(z * floor)
+          const p = layerPose(w, h, originX, b, floor, z)
+          layer.position.set(p.x, p.y)
+          layer.scale.set(p.scale)
         }
         lights.visible = lit
       }
