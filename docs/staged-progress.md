@@ -34,3 +34,7 @@
 ## 02.03 统一世界位置与珠峰山脚施工
 
 起始 HEAD 6e525c1198ec908f1fce288d27fe95424cb118b6，工程验证通过。npm run typecheck、npm test 65/65、build、WORLD_RECORD=1 BU_PREVIEW=http://127.0.0.1:5592/ node tests/campaign.mjs 通过。生产默认种子 1440×900，跨区七楼恢复二周目，reports/staged/02/region-*.png 与 completed.png。首次回住宅发现山体边角串入，西移山体后复测通过。保留楼数 ID 和存档。下一 02.04。
+
+## 02.04 提取工人云层并接入语义纹理
+
+起始 HEAD 41d358663ede84be60e389a926571ee24c7f93e0，工程验证通过。9a56e77 只读获取，见 docs/staged-assets.md。npm run typecheck、npm test 65/65、npm run build、npm run test:e2e -- tests/world.spec.ts 6/6。5192 双端 1440×900 seed41，reports/staged/02 下 quarry/graphite 对照，世界与命中一致。阶段二结束，依用户连续执行指令转 03。

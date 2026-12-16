@@ -1,3 +1,5 @@
+import { visual } from './catalog'
+import { cloudTexture } from './providers'
 import { positions as xWorld } from '../core/config'
 import { Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { skyGradient, skyline } from './site'
@@ -7,8 +9,9 @@ import { themes, resolveRegion, layerPose, skyLayers, lighting } from './regions
 export function environment(stage: Container) {
   const back = stage.addChild(new Container()),
     front = new Container()
-  const sky = skyGradient(),
-    district = skyline()
+  const sky = visual('home.sky', skyGradient()),
+    cloud = visual('home.cloud', cloudTexture()),
+    district = visual('home.city', skyline())
   const wash = paint(128, 64, (c) => {
     const grad = c.createLinearGradient(0, 0, 128, 64)
     grad.addColorStop(0, '#ffffff42')
@@ -82,17 +85,25 @@ export function environment(stage: Container) {
           .ellipse(xWorld[6] - 22, -134, 7, 1)
           .stroke({ width: 0.35, color: 0xffddac })
     }
+    const clouds =
+      id === 'home'
+        ? [0, 1, 2].map(() => {
+            const s = group.addChild(new Sprite(cloud))
+            s.anchor.set(0.5, 1)
+            return s
+          })
+        : []
     const ambient = group.addChild(new Sprite(wash))
     const [color, direction] = lighting[id]
     ambient.tint = color
     ambient.anchor.set(0.5)
-    return { ambient, direction, group, detail, fill, far, mid, near, lights, city, sun }
+    return { clouds, ambient, direction, group, detail, fill, far, mid, near, lights, city, sun }
   }
   const cache = new Map<string, ReturnType<typeof build>>()
   let active: ReturnType<typeof resolveRegion> = []
   return {
     front,
-    textures: [sky, district, wash],
+    textures: [sky, district, wash, cloud],
     stats: () => active,
     update({ w, h, originX, worldGround: b, floor }: View, lit: boolean) {
       active = resolveRegion((w * 0.5 - originX) / floor)
@@ -109,6 +120,10 @@ export function environment(stage: Container) {
         c.ambient.setSize(w, h)
         c.ambient.scale.x = Math.abs(c.ambient.scale.x) * c.direction
         c.ambient.position.set(w / 2, h / 2)
+        c.clouds.forEach((s, i) => {
+          s.position.set(offset + (i - 1) * w * 0.41, line - h * (0.48 + (i % 2) * 0.14))
+          s.setSize(h * 0.29, h * 0.0725)
+        })
         if (sun) {
           sun.position.set(0.312 * w + (offset - w * 0.5) * 0.22, 0.307 * h + (line - h * 0.766) * 0.22)
           sun.scale.set(Math.min(0.0495 * w, 0.08 * h))

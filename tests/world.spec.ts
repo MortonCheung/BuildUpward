@@ -68,3 +68,21 @@ test('02.02 视差与静止预算', async ({ browser, browserName }) => {
   if (process.env.EVIDENCE && browserName === 'chromium')
     await p.video()!.saveAs('reports/staged/02/parallax.webm')
 })
+test('02.04 资源替换不改变命中与运动', async ({ page: p }) => {
+  const runs = []
+  for (const skin of ['quarry', 'graphite']) {
+    await start(p, '&skin=' + skin)
+    const path = '/src/render/catalog.ts'
+    const names = await p.evaluate(async (path) => Object.keys((await import(path)).assets), path)
+    expect(names).toContain('home.cloud')
+    await p.waitForTimeout(400)
+    await shot(p, skin)
+    const box = await p.getByTestId('lift').boundingBox()
+    await p.keyboard.down('Space')
+    await p.waitForSelector('main[data-charge="1"]')
+    await p.keyboard.up('Space')
+    await p.waitForSelector('main[data-phase=idle]')
+    runs.push([box, await p.locator('main').getAttribute('data-coins')])
+  }
+  expect(runs[0]).toEqual(runs[1])
+})

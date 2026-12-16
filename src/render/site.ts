@@ -1,3 +1,4 @@
+import { workerTexture } from './providers'
 import { visual } from './catalog'
 import { paint, rect, line, amber, ink, dark } from './brush'
 
@@ -106,20 +107,7 @@ export function equipment() {
     rect(c, ink, 8, 0, 16, 10)
     line(c, ink, 4, 16, 8, 16, 26, 24, 26, 24, 19)
   })
-  const worker = paint(48, 72, (c) => {
-    rect(c, ink, 11, 47, 10, 24)
-    rect(c, ink, 27, 47, 10, 24)
-    rect(c, ink, 8, 29, 31, 26)
-    rect(c, '#e88124', 13, 29, 21, 22)
-    rect(c, '#ffe9a3', 13, 39, 21, 4)
-    rect(c, ink, 11, 8, 27, 22)
-    rect(c, '#daab76', 24, 15, 15, 11)
-    rect(c, ink, 31, 17, 4, 4)
-    rect(c, amber, 8, 6, 29, 12)
-    rect(c, amber, 15, 1, 16, 6)
-    rect(c, '#e6991c', 5, 14, 40, 5)
-    rect(c, ink, 33, 34, 14, 7)
-  })
+  const worker = workerTexture()
   const pallet = paint(128, 64, (c) => {
     rect(c, ink, 0, 56, 128, 8)
     for (let i = 0; i < 3; i++) {
@@ -154,5 +142,12 @@ export function equipment() {
     rect(c, '#9f580e', 21, 13, 6, 22)
     rect(c, '#fff5b3', 9, 13, 6, 8)
   })
-  return { crane, hook, worker: visual('worker.walk', worker), pallet, cone, coin: visual('fx.coin', coin) }
+  return {
+    crane: visual('equipment.crane', crane),
+    hook,
+    worker: visual('worker.walk', worker),
+    pallet: visual('equipment.pallet', pallet),
+    cone: visual('equipment.cone', cone),
+    coin: visual('fx.coin', coin),
+  }
 }

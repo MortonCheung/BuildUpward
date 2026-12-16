@@ -1,3 +1,4 @@
+import { visual } from './render/catalog'
 import { positions, elevations, summit } from './core/config'
 import { environment } from './render/environment'
 import { earth } from './render/site'
@@ -68,7 +69,7 @@ export async function scene(host: HTMLElement) {
   host.appendChild(app.canvas)
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   const mat = materials()
-  const terrain = earth()
+  const terrain = visual('home.earth', earth())
   const env = environment(app.stage)
   const earthFill = app.stage.addChild(new Sprite(Texture.WHITE))
   earthFill.tint = 0x3c3c39
