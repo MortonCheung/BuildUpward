@@ -2,7 +2,7 @@ import {paintWindow} from './prompt'
 import { layout, type View } from './camera'
 import type { Game } from './core/game'
 export const chargeSeconds = 0.52
-type Owner = { site: number; start: number; origin: number; travel: number; id: number | 'key' }
+type Owner = { empty:boolean; site: number; start: number; origin: number; travel: number; id: number | 'key' }
 export function bindInput(
   host: HTMLElement,
   game: Game,
@@ -28,7 +28,7 @@ export function bindInput(
     owner = null
     space = false
     if (!old) return
-    game.buildings[old.site].cancel()
+    if(old.empty)game.buildings[old.site].spring.held=false;else game.buildings[old.site].cancel()
     if (typeof old.id === 'number' && lift.hasPointerCapture(old.id)) lift.releasePointerCapture(old.id)
   }
   let target = game.selected,
@@ -74,7 +74,7 @@ export function bindInput(
       seen.add(id)
       if (z.hidden) z.hidden = false
       const active = multi ? target === id : true
-      const clickable = multi && ['idle', 'down', 'land', 'drag'].includes(b.phase)
+      const clickable = multi && ['idle','up', 'down', 'land', 'drag'].includes(b.phase)
       const y = (b.phase === 'drag' ? v.bottom : v.ground) - v.ch / 2
       const name = active
         ? multi
@@ -137,8 +137,9 @@ export function bindInput(
       lastTarget = site
       if (!locked) target = site
     }
-    if (!grabbed) return
-    owner = { id, site, start: game.time, origin, travel: view().drag }
+    const empty=!grabbed&&result==="outside"&&b.grabSpring()
+    if (!grabbed&&!empty) return
+    owner = { empty,id, site, start: game.time, origin, travel: view().drag }
     if (id !== 'key')
       try {
         lift.setPointerCapture(id)
@@ -153,11 +154,16 @@ export function bindInput(
     press(e.pointerId, e.clientY, e.currentTarget === lift, e.timeStamp)
   }
   for (const el of [lift, base, edge]) el.addEventListener('pointerdown', start, opt)
+  function pull(o:Owner,ratio:number){
+   const b=game.buildings[o.site]
+   if(!o.empty)b.drag(ratio)
+   else if(b.spring.held)b.spring.pull=Math.min(1,Math.max(0,ratio))
+  }
   function move(e: PointerEvent) {
     if (owner?.id !== e.pointerId) return
     if (e.cancelable) e.preventDefault()
     const dy = e.clientY - owner.origin
-    game.buildings[owner.site].drag(dy < layout.deadZone ? 0 : Math.min(1, dy / owner.travel))
+    pull(owner,dy < layout.deadZone ? 0 : Math.min(1, dy / owner.travel))
   }
   window.addEventListener('pointermove', move, opt)
   window.addEventListener(
@@ -166,13 +172,13 @@ export function bindInput(
       if (owner?.id !== e.pointerId) return
       sync(e.timeStamp)
       move(e)
-      game.buildings[owner.site].release()
+      if(owner.empty)game.buildings[owner.site].spring.held=false;else game.buildings[owner.site].release()
       owner = null
     },
     opt,
   )
   function update() {
-    if (owner?.id === 'key') game.buildings[owner.site].drag((game.time - owner.start) / chargeSeconds)
+    if (owner?.id === 'key') pull(owner,(game.time - owner.start) / chargeSeconds)
   }
   window.addEventListener(
     'keydown',
@@ -208,7 +214,7 @@ export function bindInput(
       e.preventDefault()
       sync(e.timeStamp)
       update()
-      game.buildings[owner.site].release()
+      if(owner.empty)game.buildings[owner.site].spring.held=false;else game.buildings[owner.site].release()
       owner = null
     },
     opt,

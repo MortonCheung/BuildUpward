@@ -617,6 +617,11 @@ export class Building {
   get decorationSeed() {
     return this.game.visualSeed ^ Math.imul(this.spec.id + 1, 0x45d9f3b)
   }
+  spring={held:false,pull:0}
+  grabSpring(){
+    if(this.auto||this.autoFlight||this.delivering||this.armed||!['up','down'].includes(this.phase))return false
+    return this.spring.held=true
+  }
   get serviceY() {
     if (!this.delivered || this.pendingChoice || this.phase !== 'idle' || !Number.isFinite(this.landingAge))
       return 0
@@ -741,6 +746,7 @@ export class Building {
   }
 
   private advanceFlight(dt: number) {
+    if(!this.spring.held)this.spring.pull*=Math.exp(-32*dt)
     this.flightAge += dt
     if (this.timeToLand <= epsilon) this.flightAge = this.flightSeconds
     const state = sample(this.profile!, this.flightAge)
@@ -758,6 +764,7 @@ export class Building {
     }
     if (this.delivering) this.light()
     if (this.timeToLand > 0) return
+    this.spring={held:false,pull:0}
     this.phase = 'land'
     this.landingAge = 0
     this.emit('land')

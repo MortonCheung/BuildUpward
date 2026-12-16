@@ -145,12 +145,12 @@ async function run() {
         !b.auto &&
         !b.autoFlight &&
         (phase === 'idle' || phase === 'drag'),
-      !multi && !overview && (phase === 'down' || phase==='land'),
+      !multi && !overview && (phase==='up'||phase === 'down' || phase==='land'),
     )
     if(multi)ui.outline.dataset.stage=""
     prompt(b, v, !b.pendingChoice && !b.serviceY && !multi && !overview, mode)
     const data = {
-      service: b.serviceY > 0,
+      spring:b.spring.pull,service: b.serviceY > 0,
       phase,
       charge,
       qte: qteOpen,

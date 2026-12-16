@@ -65,6 +65,7 @@ export type View = Projection & {
   width: number
   cab: number
   ch: number
+  spring:number
   bottom: number
   pit: number
   drag: number
@@ -173,6 +174,7 @@ export class DistrictCamera {
       ch: s * L.ch,
       pit: s * L.pit,
       drag: Math.min(L.maxDrag, h * L.drag),
+      spring:Math.max(pull,b.spring.pull*Math.min(1,b.timeToLand/.12))*L.travel,
       bottom: p.ground + (pull * L.travel - b.y - b.serviceY) * s,
       selected: selected === b.spec.id,
       overview,
