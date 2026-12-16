@@ -16,9 +16,9 @@ export const layout = {
   hudWidth: 1280,
   hudHeight: 760,
   hudMax: 1.27,
-  focusTime: 0.28,
-  growthTime: 0.29,
-  wheelTime: 0.088,
+  focusTime: 0.48,
+  growthTime: 0.52,
+  wheelTime: 0.14,
 }
 const L = layout
 export function viewport() {
@@ -93,7 +93,8 @@ export class DistrictCamera {
   private to(p: Projection, time: number) {
     this.start = copy(this.pose)
     this.goal = p
-    this.duration = time
+    const distance=Math.min(1,Math.abs(Math.log(p.floor/this.pose.floor))+Math.abs(p.originX-this.pose.originX)/1280)
+    this.duration = time===L.wheelTime?time:time*(.8+.2*distance)
     this.elapsed = 0
     if (!time) this.pose = copy(p)
   }
@@ -135,7 +136,8 @@ export class DistrictCamera {
     }
     if (this.moving) {
       this.elapsed = Math.min(this.duration, this.elapsed + dt)
-      const t = 1 - (1 - this.elapsed / this.duration) ** 3
+      const u=this.elapsed/this.duration
+      const t=this.manual?1-(1-u)**2:u*u*(3-2*u)
       for (const k of ['originX', 'floor', 'ground'] as const)
         this.pose[k] = this.start[k] + (this.goal[k] - this.start[k]) * t
       if (!this.moving) this.pose = copy(this.goal)

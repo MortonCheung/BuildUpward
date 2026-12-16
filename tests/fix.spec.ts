@@ -19,3 +19,21 @@ test('双尺度实录',async({browser,browserName})=>{
  await context.close()
  if(browserName==='chromium')await p.video()!.saveAs('reports/fix/motion.webm')
 })
+test('镜头实录',async({browser,browserName})=>{
+ const c=await browser.newContext({recordVideo:{dir:'test-results/movie'}})
+ const p=await c.newPage();await openGame(p)
+ for(const width of [1280,960]){
+ await p.setViewportSize({width,height:720})
+ await p.mouse.move(width/2,360)
+ for(const delta of [240,180,-100,-200]){await p.mouse.wheel(0,delta);await p.waitForTimeout(90)}
+ await p.keyboard.press('r')
+ await p.getByTestId('overview').click()
+ await p.getByTestId(width===1280?'site-1':'site-0').click()
+ await p.waitForTimeout(550);await launch(p)
+ await p.waitForFunction(()=>document.querySelector('main')?.dataset.qte==='true');await p.keyboard.press('Space')
+ await p.waitForSelector('main[data-combo="1"]')
+ await p.waitForSelector('main[data-phase=idle]')
+ }
+ await c.close()
+ if(browserName==='chromium')await p.video()!.saveAs('reports/fix/camera.webm')
+})

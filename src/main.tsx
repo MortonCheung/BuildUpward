@@ -32,7 +32,7 @@ if (params.has('final')) {
     b.restoreState({ ...b.snapshot(), topK, baseline: topK, growth: b.spec.floors - b.spec.initialPower })
   }
 }
-const camera = new DistrictCamera(params.get('zoom') === 'smooth'),
+const camera = new DistrictCamera(params.get('zoom') !== 'direct'),
   ui = surface(),
   root = createRoot(ui.hud)
 const feedback = new Feedback(),

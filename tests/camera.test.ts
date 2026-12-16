@@ -18,7 +18,7 @@ it('投影往返、各楼高相同比例和底座留白', () => {
 it('滚轮反转保留光标世界锚点、邻楼可见、复位无尾巴', () => {
   const c = new DistrictCamera(),
     g = new Game(),
-    tick = () => c.tick(0.4, 1280, 760, g)
+    tick = () => c.tick(0.55, 1280, 760, g)
   tick()
   const start = { ...c.pose },
     pt = inverse(c.pose, 700, 450)
