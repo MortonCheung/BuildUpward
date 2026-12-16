@@ -70,3 +70,47 @@ test('局部喷发实录',async({browser,browserName})=>{
  await c.close()
  if(browserName==='chromium')await p.video()!.saveAs('reports/fix/coins.webm')
 })
+test('离线实际事件混音测量',async({page:p,browserName})=>{
+ await openGame(p)
+ const result=await p.evaluate(async()=>{
+   const path='/src/audio.ts'
+   const {Sound}=await import(path)
+   async function measure(kind:string,volume:number){
+     const rate=48000,ctx=new OfflineAudioContext(1,rate*(kind==='dense'?12:1),rate)
+     const Native=window.AudioContext
+     const wrapper=new Proxy(ctx,{get(obj,k){
+       if(k==='state')return 'running'
+       if(k==='suspend'||k==='resume')return async()=>{}
+       const value=Reflect.get(obj,k,obj)
+       return typeof value==='function'?value.bind(obj):value
+     }})
+     let sound
+     try{
+       window.AudioContext=function(){return wrapper} as any
+       sound=new Sound();sound.set(volume)
+     }finally{window.AudioContext=Native}
+     const play=(kind:string)=>sound.cue({kind,amount:3,index:0,floor:1,source:'floor'})
+     if(kind==='dense'){
+       for(let i=1;i<149;i++){
+         const n=i
+         ctx.suspend(i*.08).then(()=>{
+           play('coin');if(n%10===0){play('land');play('combo')}
+           if(n%50===0)play('delivery')
+           void ctx.resume()
+         })
+       }
+     }else play(kind)
+     const samples=(await ctx.startRendering()).getChannelData(0)
+     let peak=0,sum=0
+     for(const x of samples){peak=Math.max(peak,Math.abs(x));sum+=x*x}
+     return {kind,volume,peak,rms:Math.sqrt(sum/samples.length),db:peak?20*Math.log10(peak):null}
+   }
+   const rows=[]
+   for(const v of [0,.5,1])rows.push(await measure('launch',v))
+   for(const k of ['coin','combo','delivery','upgrade','dense'])rows.push(await measure(k,1))
+   return rows
+ })
+ expect(result[0].peak).toBe(0)
+ for(const row of result.slice(1)){expect(row.peak).toBeGreaterThan(.05);expect(row.peak).toBeLessThan(.89)}
+ if(browserName==='chromium')(await import('node:fs')).writeFileSync('reports/fix/audio.json',JSON.stringify(result,null,2))
+})

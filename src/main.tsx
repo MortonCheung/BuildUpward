@@ -127,7 +127,7 @@ async function run() {
         e.kind === 'upgrade' ||
         e.kind === 'delivery'
       )
-        sound.cue(e)
+        sound.cue(e,overview?.72:e.index===game.selected?1:.62)
     render.draw(frames, dt, mode, events, v, quality === 'high' || quality === 'low' ? quality : 'auto')
     feedback.clear()
     const { phase, charge, qteOpen, height, combo, y } = b
