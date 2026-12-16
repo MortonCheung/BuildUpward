@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#78cde4">
+<title>向上施工 · 遗物扭蛋机</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<header>
+  <div class="brand"><canvas id="logo" width="28" height="28"></canvas><b>向上施工</b></div>
+  <nav>
+    <button id="albumBtn"><canvas id="book" width="22" height="22"></canvas>遗物图鉴 <small id="count">0/12</small></button>
+    <button id="sound" aria-label="关闭音效"><canvas id="speaker" width="22" height="22"></canvas></button>
+  </nav>
+</header>
+<main id="stage" data-step="idle">
+  <button id="mechanism" aria-label="转动扭蛋机"></button>
+  <div id="shade"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <button id="egg" aria-label="打开扭蛋"><canvas id="shell" width="150" height="160"></canvas></button>
+  <div id="focus">
+    <button id="card" aria-label="翻转遗物卡">
+      <div id="spin">
+        <div class="face front">
+          <canvas class="art" width="160" height="226"></canvas>
+          <canvas class="blueprint" width="160" height="226"></canvas>
+          <canvas class="object" width="160" height="226"></canvas>
+          <canvas class="border" width="160" height="226"></canvas>
+          <div class="foil"></div><div class="gloss"></div>
+          <div id="cardName"></div><span class="serial"></span>
+        </div>
+        <div class="face back">
+          <div class="foil"></div>
+          <div class="backContent">
+            <canvas width="60" height="60" id="mini"></canvas>
+            <b id="backName"></b><div class="divider">◆</div>
+            <p id="effect"></p><small id="kind"></small>
+          </div>
+        </div>
+      </div>
+    </button>
+    <button id="pack" aria-label="向右撕开卡包，或按空格键拆封">
+      <canvas id="wrapper" width="480" height="678"></canvas>
+    </button>
+  </div>
+  <div id="badge"></div>
+  <div id="actions">
+    <div id="hint" role="status" aria-live="polite"></div>
+    <div class="row">
+      <button id="flip" class="control">翻面</button>
+      <button id="draw" class="control yellow"><i></i><b id="actionText">抽取扭蛋</b><i></i></button>
+    </div>
+  </div>
+</main>
+<dialog id="album">
+  <div class="heading"><strong>遗物图鉴</strong><b id="total"></b><button id="close" aria-label="关闭图鉴">×</button></div>
+  <div id="shelf"></div>
+</dialog>
+<script src="paint.js"></script>
+<script src="site.js"></script>
+<script src="machine.js"></script>
+<script src="relics.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

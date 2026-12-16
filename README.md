@@ -22,6 +22,10 @@ npm run test:e2e
 
 浏览器安装只需一次。Playwright 复用本机 5186 服务或自行启动 Vite。截图输出在 test-results，下次运行会更新。已交付的截图在 screenshots。
 
+## 扭蛋机原型（Relic Lab）
+
+建造荒诞遗迹的扭蛋机小玩法原型，纯静态页（HTML + JS + 自带像素字体），放在 public/relic-lab/，不参与游戏主循环。`npm run dev` 后打开 [扭蛋机](http://127.0.0.1:5186/relic-lab/) 试玩；`npm run build` 会把它原样拷进 dist/relic-lab。字体 CutePixel 的授权见同目录 OFL.txt。
+
 ## 规则与调参
 
 | 位置 | 参数和含义 |
