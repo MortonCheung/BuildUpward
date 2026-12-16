@@ -24,6 +24,7 @@ export type Frame = {
     litCount?: number
     delivering?: boolean
     delivered?: boolean
+    decorationSeed?:number
     auto?: boolean
     autoFlight?: boolean
   }

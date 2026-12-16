@@ -169,7 +169,7 @@ export class DistrictCamera {
       ch: s * L.ch,
       pit: s * L.pit,
       drag: Math.min(L.maxDrag, h * L.drag),
-      bottom: p.ground + (pull * L.travel - b.y) * s,
+      bottom: p.ground + (pull * L.travel - b.y-b.serviceY) * s,
       selected: selected === b.spec.id,
       overview,
     }

@@ -87,6 +87,7 @@ export class Game {
   readonly rhythm = new Rhythm()
   draft = false
   private draftSeed = 0
+  get visualSeed(){return this.draftSeed}
   choices(index: number) {
     const b = this.buildings[index]
     if (!b?.pendingChoice) return []
@@ -111,9 +112,10 @@ export class Game {
       return false
     this.rhythm.active.push(talent)
     this.buildings[index].pendingChoice = false
+    this.buildings[index].landingAge=0
     // Two off-screen sites may have been waiting for the last unique candidate.
     if (this.rhythm.active.length === candidates.length) {
-      for (const site of this.buildings) site.pendingChoice = false
+      for (const site of this.buildings) if(site.pendingChoice){site.pendingChoice=false;site.landingAge=0}
     }
     return true
   }
@@ -589,8 +591,16 @@ export class Building {
     this.emit('coin', floor, amount, source)
   }
 
+  get decorationSeed(){return this.game.visualSeed^Math.imul(this.spec.id+1,0x45d9f3b)}
+  get serviceY(){
+    if(!this.delivered||this.pendingChoice||this.phase!=='idle'||!Number.isFinite(this.landingAge))return 0
+    const t=this.landingAge%5.6
+    const u=normalize(Math.min(t-1.3,5.6-t)/1.9)
+    return Math.max(1,this.spec.floors-1)*u*u*(3-2*u)
+  }
   begin() {
-    if (this.phase !== 'idle' || this.auto) return false
+    if (this.phase !== 'idle' || this.auto||this.serviceY>0||this.pendingChoice) return false
+    if(this.delivered)this.landingAge=0
     this.phase = 'drag'
     return true
   }

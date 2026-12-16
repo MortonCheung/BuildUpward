@@ -36,7 +36,7 @@ export function bindInput(
     const seen=new Set<number>()
     for(const {id,view:v} of frames){
       const b=game.buildings[id]
-      if(!b.unlocked||b.auto||b.autoFlight||b.delivering||v.x<0||v.x>v.w||v.ground<0||v.ground>v.h)continue
+      if(b.serviceY>0||b.pendingChoice||!b.unlocked||b.auto||b.autoFlight||b.delivering||v.x<0||v.x>v.w||v.ground<0||v.ground>v.h)continue
       if(!multi&&(id!==game.selected||game.view!=='L1'))continue
       let z=zones.get(id)
       if(!z){

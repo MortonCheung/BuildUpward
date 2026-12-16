@@ -44,6 +44,7 @@ export class Tower extends Container {
   private beams = [-1, 1].map(() => this.structure.addChild(new Sprite(Texture.WHITE)))
   private stripes = [-1, 1].map(() => this.structure.addChild(new Sprite()))
   private fences = [-1, 1].map(() => this.structure.addChild(new Sprite()))
+  private homes:Sprite[]=[]
   private labels: Text[] = []
   readonly impulse: Impulse
   private feedbackLayer: FeedbackLayer
@@ -191,6 +192,24 @@ export class Tower extends Container {
       height = h * (1 + this.impulse.stretch)
     this.lintel.tint = g.auto || g.autoFlight ? 0x329f8a : 0x343739
     this.car.tint = g.charge === 1 ? 0xfff6bf : 0xffffff
+    let used=0
+    if(g.delivered&&f>=12){
+      const low=Math.max(1,Math.floor((v.ground-v.h)/f)+1)
+      const high=Math.min(g.height,Math.ceil(v.ground/f))
+      for(let floor=low;floor<=high&&used<160;floor++){
+        for(const side of [-1,1]){
+          let seed=(g.decorationSeed??0)^Math.imul(floor,0x9e3779b1)^side
+          seed=Math.imul(seed^(seed>>>16),0x7feb352d)
+          const index=(seed^(seed>>>15))>>>0
+          if(index%5===4)continue
+          const s=this.homes[used]??(this.homes[used]=this.structure.addChild(new Sprite()))
+          s.visible=true;s.texture=this.mat.homes[index%4]
+          place(s,side*w*.335-27,-floor*U+20,54,61)
+          used++
+        }
+      }
+    }
+    for(;used<this.homes.length;used++)this.homes[used].visible=false
     place(this.car, -width / 2, y - height, width, height)
     return true
   }

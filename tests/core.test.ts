@@ -84,6 +84,7 @@ describe('施工', () => {
       if (e.kind === 'launch') launches++
     }
     for (let i = 0; i < 100; i++) {
+      if(g.current.serviceY)g.tick(5.6-g.current.landingAge%5.6+.01)
       launch(g)
       g.tick(4)
       expect(g.current.topK.length).toBe(4)
@@ -279,6 +280,7 @@ describe('共享建设与交付', () => {
     const before = g.coins
     g.tick(0.01)
     expect(g.coins).toBe(before + 1)
+    g.tick(.7) // 等运营电梯返回底座
     launch(g)
     g.tick(20)
     expect(g.coins).toBe(before + 5)

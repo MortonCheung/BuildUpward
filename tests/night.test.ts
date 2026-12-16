@@ -136,3 +136,14 @@ it('多次施工按逐层基准衰减，成长独立，快照保留趟次',()=>{
  for(let f=1;f<=9;f++)expect(h.current.count(f)).toBe(Math.min(4,baseline.filter(x=>x>=f).length+(f<=ratio*8?m:0)))
  }
 })
+it('运营仅影响姿态，停站手动，恢复保留外观与收益',()=>{
+ const g=new Game(undefined,36,22);g.assign(0);g.tick(30)
+ const b=g.current;expect(b.delivered).toBe(true)
+ const money=g.coins,k=b.topK.slice();g.tick(10)
+ expect(g.coins-money).toBe(2);expect(b.topK).toEqual(k)
+ g.tick(5.6-b.landingAge%5.6+2)
+ expect(b.serviceY).toBeGreaterThan(0);expect(g.begin()).toBe(false)
+ const c=Game.restore(g.checkpoint()).current
+ expect(c.serviceY).toBe(b.serviceY);expect(c.decorationSeed).toBe(b.decorationSeed)
+ g.tick(4);expect(g.begin()).toBe(true)
+})

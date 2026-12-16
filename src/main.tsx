@@ -135,12 +135,12 @@ async function run() {
     input.track(frames)
     ui.position(
       v,
-      !multi&&!overview && !b.auto && !b.autoFlight && (phase === 'idle' || phase === 'drag'),
+      !b.pendingChoice&&!b.serviceY&&!multi&&!overview && !b.auto && !b.autoFlight && (phase === 'idle' || phase === 'drag'),
       !multi&&!overview&&(phase==='down'||qteOpen),
     )
-    prompt(b, v,!multi&& !overview, mode)
+    prompt(b, v,!b.pendingChoice&&!b.serviceY&&!multi&& !overview, mode)
     const data = {
-      phase,
+      service:b.serviceY>0,phase,
       charge,
       qte: qteOpen,
       height,

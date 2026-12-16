@@ -156,6 +156,12 @@ export function materials() {
   const car = visual('elevator.car', machine()),
     stripe = warning()
   return {
+    homes:[0,1,2,3].map(i=>paint(48,64,c=>{
+      if(i===0){rect(c,'#efede2',1,36,46,24);rect(c,ink,6,40,17,16);rect(c,dark,30,43,13,4)}
+      if(i===1){rect(c,'#ae7254',0,0,14,62);rect(c,'#ce926d',34,0,14,62)}
+      if(i===2){for(let x=3;x<48;x+=10)rect(c,ink,x,18,3,44);rect(c,ink,0,34,48,3)}
+      if(i===3){rect(c,'#558956',9,28,30,19);rect(c,'#39694d',18,17,12,22);rect(c,'#be7143',12,46,24,16)}
+    })),
     tiles,
     symbols,
     digits,
