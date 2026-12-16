@@ -58,3 +58,9 @@ sh tools/program.sh curves 输出 reports/program/curves.json。lab=1&curve=stee
 起点 6e1238f，终点见 git log --grep=^program/P03.05。文件 。
 
 已有等效实现，跳过重复开发。5df82e1、a15ca0d、1ac9125。05.02 实际逐帧读取两个引擎 hit、ops，见 reports/staged/05；04/action.webm。飞行快照和寿命为唯一依据，非物理高刷实测。证据见 docs/staged-progress.md。下一 6。
+
+## P03.06 核心循环软锁检查
+
+起点 1df00c5，终点见 git log --grep=^program/P03.06。文件 docs/program-P03-report.md,tests/program.test.ts。
+
+01 统一入账，02 饱和复验，03 双曲线，04 三种突破，05 复用扫光，06 交叉回归。npm run typecheck、npm test 81、build 和 5592 生产 campaign.mjs 通过。seed41 六组合短程、连续判定、后台、回旧楼均有产出，三种突破无判定七楼可达。/?lab=1&growth=B&curve=steep 为候选，数值待试玩。下一 P04。

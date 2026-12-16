@@ -93,3 +93,42 @@ it('P03.04 三种突破均可从零不判定通关', () => {
     }
   }
 })
+it('P03.06 六种组合短拉、连击、切后台及旧楼回收无软锁', () => {
+  for (const curve of ['base', 'steep'] as const)
+    for (const mode of ['A', 'B', 'C'] as const) {
+      const g = new Game(undefined, undefined, 41, 'world', false)
+      g.curve = curve
+      g.breakthrough = mode
+      let income = 0
+      g.onEvent = (e) => {
+        if (e.kind === 'coin') income += e.amount
+      }
+      const b = g.current
+      g.begin()
+      g.drag(0.1)
+      g.release()
+      g.tick(3)
+      g.begin()
+      g.drag(1)
+      g.release()
+      for (let i = 0; i < 12000 && !b.delivered; i++) {
+        if (b.qteOpen) b.tap()
+        g.tick(1 / 60)
+      }
+      expect(b.delivered, mode + curve).toBe(true)
+      g.assign(1)
+      g.overview()
+      g.tick(400)
+      expect(g.buildings[1].delivered).toBe(true)
+      b.requestBase()
+      g.tick(8)
+      g.select(0)
+      const before = g.coins
+      expect(g.begin()).toBe(true)
+      g.drag(1)
+      g.release()
+      g.tick(4)
+      expect(g.coins).toBeGreaterThan(before)
+      expect(income).toBe(g.coins)
+    }
+})
