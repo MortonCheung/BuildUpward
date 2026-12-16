@@ -1,18 +1,18 @@
 /* Skin tokens are independent of geometry and the Pixi camera. */
 #hud .interface {
   --font: 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --text: #292f30;
-  --sub: #59594e;
-  --paper: #f7f3e8;
-  --edge: #303635;
-  --accent: #156855;
-  --gold: #ffbd32;
-  --gold-light: #ffdc74;
+  --text: #192b40;
+  --sub: #3e5362;
+  --paper: #fff4d8;
+  --edge: #183249;
+  --accent: #09635d;
+  --gold: #ffc344;
+  --gold-light: #ffe090;
   --gold-edge: #bd741a;
   --gold-ink: #5a3c18;
   --button: var(--gold);
   --button-edge: #935d16;
-  --surface: #e5e0cf;
+  --surface: #e2ddcb;
   --radius: 6px;
   --fast: 95ms;
   --press: 140ms;
@@ -291,7 +291,7 @@
 }
 #hud .track {
   height: 6px;
-  background: #ded9ca;
+  background: #b7c8be;
   overflow: hidden;
   border-radius: 2px;
   margin: 0.4em 0 0.75em;
@@ -813,7 +813,7 @@
   background: var(--surface);
 }
 #hud .ledger [aria-current='true'] {
-  background: #cce6d9;
+  background: #bbe5da;
   box-shadow: inset 3px 0 var(--accent);
 }
 #hud .ledger [aria-pressed='true'] {
@@ -915,3 +915,12 @@
   background: var(--paper);
   min-width: 28px;
 }
+
+#hud .skill .icon:not(.coin), #hud .icon.building {
+  color:var(--edge);
+  filter:drop-shadow(1px 2px 0 #ffbc45);
+}
+#hud .track {box-shadow:0 0 0 1px var(--edge);border-radius:2px}
+#hud .track i {background:linear-gradient(#30af93 35%, var(--accent) 36%)}
+#hud .ledger {box-shadow:0 3px 0 #192b4044}
+#hud .ledger [aria-current='true'] {box-shadow:inset 4px 0 var(--gold-edge)}

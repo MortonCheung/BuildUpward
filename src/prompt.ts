@@ -22,7 +22,11 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
                 ? 'soon'
                 : combo > 0 && (phase === 'rebound' || phase === 'up')
                   ? 'combo'
-                  : phase === 'idle' && !b.auto && !b.autoFlight && (b.flightId < 2 || b.landingAge > 12)
+                  : phase === 'idle' &&
+                      (!b.delivered || (b.service.manual && !b.service.duration && !b.service.from)) &&
+                      !b.auto &&
+                      !b.autoFlight &&
+                      (b.flightId < 2 || b.landingAge > 12)
                     ? 'grab'
                     : ''
     if (enabled) paintWindow(outline, b)

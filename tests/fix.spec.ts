@@ -174,6 +174,8 @@ test('离线实际事件混音测量', async ({ page: p, browserName }) => {
     expect(row.peak).toBeGreaterThan(0.05)
     expect(row.peak).toBeLessThan(0.89)
   }
+  if (browserName === 'chromium' && process.env.EVIDENCE)
+    (await import('node:fs')).writeFileSync('reports/staged/04/audio.json', JSON.stringify(result, null, 2))
   if (browserName === 'chromium' && process.env.BU_RECORD === '1')
     (await import('node:fs')).writeFileSync('reports/fix/audio.json', JSON.stringify(result, null, 2))
 })

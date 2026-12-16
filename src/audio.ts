@@ -53,7 +53,7 @@ export const audioCatalog = {
     0.085,
     ...[330, 440, 554, 660, 880].map((f, i): Note => [f, f, 312, i * 63, 'triangle']),
   ),
-  operation: spec('ambient', 0, 1, 800, 0.038, [622, 622, 135]),
+  operation: spec('ambient', 0, 1, 800, 0.036, [622, 622, 95], [932, 932, 110, 75]),
   ui: spec('ui', 1, 1, 85, 0.045, [485, 360, 65, 0, 'triangle']),
 }
 type Key = keyof typeof audioCatalog
@@ -302,7 +302,11 @@ export class Sound {
           e.source === 'floor' ||
           e.source === 'descent'
         )
-          this.play('coin', [1, 1.125, 1.25, 1.5, 1.67][++this.notes % 5], level)
+          this.play(
+            'coin',
+            [1, 1.125, 1.25, 1.5, 1.67][++this.notes % 5],
+            level * (e.source === 'passUp' || e.source === 'passDown' ? 0.55 : 1),
+          )
       // Combo and final delivery already carry their own musical resolution.
     }
   }

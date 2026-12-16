@@ -117,3 +117,16 @@ test('04.04 逐层通电运营召回', async ({ browser }) => {
   await c.close()
   if (process.env.EVIDENCE) await p.video()!.saveAs('reports/staged/04/service.webm')
 })
+test('04.05 HUD', async ({ page: p }) => {
+  await start(p)
+  for (const [width, height] of [
+    [1440, 900],
+    [960, 540],
+    [390, 844],
+  ]) {
+    await p.setViewportSize({ width, height })
+    await p.waitForTimeout(350)
+    await shot(p, 'hud' + width)
+    expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+})
