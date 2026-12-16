@@ -50,3 +50,16 @@ it('运营长短程双向运动连续且单调', () => {
     }
   }
 })
+import { DistrictCamera, inverse } from '../src/camera'
+it('滚轮世界锚点与自由视口中心稳定', () => {
+  const g = new Game(),
+    c = new DistrictCamera(false)
+  c.tick(0, 1280, 720, g)
+  const a = inverse(c.pose, 1120, 80)
+  c.wheel(1120, 80, -500, 1280, 720, 0)
+  expect(inverse(c.pose, 1120, 80).x).toBeCloseTo(a.x)
+  const center = inverse(c.pose, 640, 360)
+  c.tick(1, 960, 600, g)
+  expect(inverse(c.pose, 480, 300).x).toBeCloseTo(center.x)
+  expect(inverse(c.pose, 480, 300).y).toBeCloseTo(center.y)
+})

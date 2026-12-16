@@ -89,7 +89,29 @@ export class DistrictCamera {
   private target = ''
   private size = ''
   private planned = 0
+  private w = 0
+  private h = 0
+  private ceiling = 218
   manual = false
+  get mode() {
+    return this.manual ? 'free' : 'auto'
+  }
+  private bound(p: Projection) {
+    const margin = 12 * p.floor
+    p.originX = Math.min(
+      this.w * 0.5 + margin,
+      Math.max(this.w * 0.5 - siteX(elevations.length - 1) * p.floor - margin, p.originX),
+    )
+    p.ground = Math.min(
+      this.h * 0.5 + this.ceiling * p.floor + margin,
+      Math.max(this.h * 0.5 - margin, p.ground),
+    )
+    return p
+  }
+  pan(dx: number, dy: number) {
+    this.manual = true
+    this.to(this.bound({ ...this.pose, originX: this.pose.originX + dx, ground: this.pose.ground + dy }), 0)
+  }
   constructor(readonly smooth = true) {}
   get moving() {
     return this.elapsed < this.duration
@@ -109,24 +131,16 @@ export class DistrictCamera {
     this.elapsed = 0
     if (!time) this.pose = copy(p)
   }
-  wheel(x: number, y: number, delta: number, w: number, h: number, index: number) {
+  wheel(x: number, y: number, delta: number, w: number, h: number, _index?: number) {
     const anchor = inverse(this.pose, x, y)
     const reverse = (this.goal.floor - this.pose.floor) * delta > 0
     const base = this.manual && !reverse ? this.goal.floor : this.pose.floor
     const floor = Math.max(
-      Math.min(this.pose.floor, h / 84),
+      Math.min(this.pose.floor, h / 250, w / 160),
       Math.min(h * 0.26, base * Math.exp(-0.00183 * delta)),
     )
-    // Keep the selected shaft within reach. Preserve the cursor anchor elsewhere.
-    const focus = siteX(index) * floor
     this.to(
-      {
-        floor,
-        originX: Math.min(w * 0.95 - focus, Math.max(w * 0.05 - focus, x - anchor.x * floor)),
-        ground:
-          elevations[index] * floor +
-          Math.max(0.12 * h, Math.min(h * 1.8, y + (anchor.y - elevations[index]) * floor)),
-      },
+      this.bound({ floor, originX: x - anchor.x * floor, ground: y + anchor.y * floor }),
       this.smooth ? L.wheelTime : 0,
     )
     this.manual = true
@@ -135,6 +149,20 @@ export class DistrictCamera {
     const size = w + '/' + h,
       key = g.view + g.selected,
       group = g.view === 'L2'
+    if (this.manual && key === this.target && size !== this.size) {
+      this.to(
+        {
+          ...this.pose,
+          originX: this.pose.originX + (w - this.w) / 2,
+          ground: this.pose.ground + (h - this.h) / 2,
+        },
+        0,
+      )
+      this.size = size
+    }
+    this.w = w
+    this.h = h
+    this.ceiling = Math.max(218, g.current.spec.floors)
     const reach = (b: Building) =>
       Math.max(b.height, b.phase === 'up' || b.phase === 'down' ? b.flightTarget : 0)
     const height = group ? Math.max(...g.sites.filter((b) => b.unlocked).map(reach)) : reach(g.current)

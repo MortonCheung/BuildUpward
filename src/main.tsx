@@ -116,7 +116,7 @@ async function run() {
   function focus(x: number, y: number) {
     const found = frames.find(
       ({ view: t, game: b }) =>
-        (!t.selected || t.overview) &&
+        (!t.selected || t.overview || camera.manual) &&
         Math.abs(t.x - x) <= Math.max(22, t.width * 0.56) &&
         y >= t.ground - (b.height + 1) * t.floor &&
         y <= t.ground + t.pit,
@@ -131,6 +131,9 @@ async function run() {
     (x, y, d) => camera.wheel(x, y, d, v.w, v.h, game.selected),
     focus,
     () => camera.reset(),
+    (dx, dy) => {
+      if (dx || dy || camera.moving) camera.pan(dx, dy)
+    },
     multi,
   )
   let savedOpportunities = game.surprise.pending
@@ -187,20 +190,22 @@ async function run() {
     feedback.clear()
     const { phase, charge, qteOpen, height, combo, y } = b
     const { coins } = game
-    input.track(frames)
+    input.track(frames, camera.manual)
+    const onScreen = v.x >= 0 && v.x <= w && v.ground >= 0 && v.ground <= h
     ui.position(
       v,
-      !b.pendingChoice &&
+      onScreen &&
+        !b.pendingChoice &&
         !b.serviceY &&
         !multi &&
         !overview &&
         !b.auto &&
         !b.autoFlight &&
         (phase === 'idle' || phase === 'drag'),
-      !multi && !overview && (phase === 'up' || phase === 'down' || phase === 'land'),
+      onScreen && !multi && !overview && (phase === 'up' || phase === 'down' || phase === 'land'),
     )
     if (multi) ui.outline.dataset.stage = ''
-    prompt(b, v, !b.pendingChoice && !b.serviceY && !multi && !overview, mode)
+    prompt(b, v, onScreen && !b.pendingChoice && !b.serviceY && !multi && !overview, mode)
     const data = {
       spring: b.spring.pull,
       service: b.serviceY > 0,
@@ -213,6 +218,7 @@ async function run() {
       y,
       view: game.view,
       selected: game.selected,
+      camera: camera.mode,
       moving: camera.moving,
       scale: v.floor,
       origin: v.originX,

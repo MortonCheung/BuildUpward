@@ -18,6 +18,7 @@ export function bindInput(
   zoom: (x: number, y: number, delta: number) => void,
   focus: (x: number, y: number) => void,
   reset: () => void,
+  pan: (dx: number, dy: number) => void,
   multi = false,
 ) {
   const handlers = new AbortController()
@@ -27,10 +28,14 @@ export function bindInput(
   const edge = host.querySelector<HTMLElement>('#prompt')!
   const ui = (e: Event) =>
     e.target instanceof Element &&
-    e.target.closest('button,input,textarea,select,a,[contenteditable=true],[role=dialog]')
+    e.target.closest('button,input,textarea,select,a,.ledger,[contenteditable=true],[role=dialog]')
   let owner: Owner | null = null,
     space = false
+  let cameraDrag: { id: number; x: number; y: number; drag: boolean; middle: boolean } | null = null
   function cancel() {
+    const drag = cameraDrag
+    cameraDrag = null
+    if (drag && host.hasPointerCapture(drag.id)) host.releasePointerCapture(drag.id)
     const old = owner
     owner = null
     space = false
@@ -43,7 +48,7 @@ export function bindInput(
     locked = false,
     lastTarget = target
   const zones = new Map<number, HTMLElement>()
-  function track(frames: { id: number; view: View }[]) {
+  function track(frames: { id: number; view: View }[], free = false) {
     const seen = new Set<number>()
     for (const { id, view: v } of frames) {
       const b = game.buildings[id]
@@ -122,7 +127,7 @@ export function bindInput(
       }
     }
     for (const [id, z] of zones) if (!seen.has(id) && !z.hidden) z.hidden = true
-    if (multi && (!zones.has(target) || zones.get(target)?.hidden)) {
+    if (multi && !free && (!zones.has(target) || zones.get(target)?.hidden)) {
       locked = false
       target = -1
     }
@@ -136,7 +141,7 @@ export function bindInput(
     time: number,
     site = multi ? target : game.selected,
   ) {
-    if (owner || document.hidden || site < 0 || (!multi && game.view !== 'L1')) return
+    if (cameraDrag || owner || document.hidden || site < 0 || (!multi && game.view !== 'L1')) return
     const b = game.buildings[site]
     sync(time)
     const result = b.tryTap(),
@@ -169,6 +174,17 @@ export function bindInput(
     else if (b.spring.held) b.spring.pull = Math.min(1, Math.max(0, ratio))
   }
   function move(e: PointerEvent) {
+    const d = cameraDrag
+    if (d?.id === e.pointerId) {
+      const dx = e.clientX - d.x,
+        dy = e.clientY - d.y
+      if (!d.drag && Math.hypot(dx, dy) < layout.deadZone) return
+      d.drag = true
+      d.x = e.clientX
+      d.y = e.clientY
+      pan(dx, dy)
+      return
+    }
     if (owner?.id !== e.pointerId) return
     if (e.cancelable) e.preventDefault()
     const dy = e.clientY - owner.origin
@@ -178,6 +194,14 @@ export function bindInput(
   window.addEventListener(
     'pointerup',
     (e) => {
+      if (cameraDrag?.id === e.pointerId) {
+        move(e)
+        const d = cameraDrag
+        cameraDrag = null
+        const bounds = host.getBoundingClientRect()
+        if (!d.drag && !d.middle) focus(d.x - bounds.left, d.y - bounds.top)
+        return
+      }
       if (owner?.id !== e.pointerId) return
       sync(e.timeStamp)
       move(e)
@@ -233,16 +257,28 @@ export function bindInput(
   host.addEventListener(
     'pointerdown',
     (e) => {
-      if (owner || e.button !== 0 || !e.isPrimary || ui(e) || e.defaultPrevented) return
-      const bounds = host.getBoundingClientRect()
-      focus(e.clientX - bounds.left, e.clientY - bounds.top)
+      if (owner || cameraDrag || ![0, 1].includes(e.button) || !e.isPrimary || ui(e) || e.defaultPrevented)
+        return
+      e.preventDefault()
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+      cameraDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, drag: false, middle: e.button === 1 }
+      try {
+        host.setPointerCapture(e.pointerId)
+      } catch {
+        cameraDrag = null
+        return
+      }
+      pan(0, 0)
     },
     opt,
   )
   host.addEventListener(
     'wheel',
     (e) => {
-      if (ui(e) && !e.ctrlKey && !e.metaKey) return
+      if (ui(e) || cameraDrag || owner) {
+        if ((e.ctrlKey || e.metaKey) && e.cancelable) e.preventDefault()
+        return
+      }
       if (e.cancelable) e.preventDefault()
       const bounds = host.getBoundingClientRect()
       const factor = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? bounds.height : 1
@@ -250,17 +286,17 @@ export function bindInput(
     },
     opt,
   )
-  lift.addEventListener(
+  host.addEventListener(
     'lostpointercapture',
     (e) => {
-      if (owner?.id === e.pointerId) cancel()
+      if (owner?.id === e.pointerId || cameraDrag?.id === e.pointerId) cancel()
     },
     opt,
   )
   window.addEventListener(
     'pointercancel',
     (e) => {
-      if (owner?.id === e.pointerId) cancel()
+      if (owner?.id === e.pointerId || cameraDrag?.id === e.pointerId) cancel()
     },
     opt,
   )
