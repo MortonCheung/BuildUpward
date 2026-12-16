@@ -1,3 +1,4 @@
+import {relics} from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
 import type { Building, Game } from './core/game'
@@ -56,7 +57,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
     </svg>
   )
 }
-type Props = {
+type Props = {restart:()=>void;
   g: Game
   sound: Sound
   moving: boolean
@@ -104,7 +105,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
   ]
   return (
     <aside className="global">
-      <ResourceReadout coins={g.coins} />
+      <ResourceReadout coins={g.coins} />{g.equipped.map(k=><small key={k}>{relics[k]}</small>)}
       <button className="ledger" disabled={!g.coins||!g.debt.outstanding} onClick={()=>g.repay()}>债务 {g.debt.outstanding} · {g.debt.due?"偿到期 "+Math.min(g.coins,g.debt.due):"提前还 "+Math.min(g.coins,g.debt.outstanding)}</button>
       {g.view === 'L1' && (
         <>
@@ -364,7 +365,7 @@ function Mixer({ sound }: { sound: Sound }) {
   )
 }
 
-export function Hud({ g, sound, moving, navigate, onReset, onAssign, onChoose, onBuy }: Props) {
+export function Hud({ restart,g, sound, moving, navigate, onReset, onAssign, onChoose, onBuy }: Props) {
   return (
     <div
       className="interface"
@@ -383,6 +384,10 @@ export function Hud({ g, sound, moving, navigate, onReset, onAssign, onChoose, o
         if (e.target instanceof HTMLInputElement) e.target.blur()
       }}
     >
+      {g.preparing&&<aside className="prep" role="dialog"><b>第 {g.run+1} 周目 · 选择至多两件</b>
+       {g.collection.map(k=><button key={k} onClick={()=>g.equip(g.preparing!.includes(k)?g.preparing!.filter(t=>t!==k):[...g.preparing!,k])}>{g.preparing!.includes(k)?'✓ ':''}{relics[k]}</button>)}
+       <button onClick={()=>{g.preparing=null}}>返回</button><button onClick={restart}>确认开启</button></aside>}
+      {g.finished&&<button className="next-run" onClick={()=>g.prepare()}>{g.ending} · 准备下一周目</button>}
       <Skills g={g} onBuy={onBuy} />
       {g.view === 'L1' ? (
         <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />

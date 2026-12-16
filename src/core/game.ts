@@ -1,3 +1,4 @@
+import {type Relic,validSet} from './relics'
 import {Debt} from './debt'
 import { resolveStats, Rhythm, candidates, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
@@ -44,6 +45,27 @@ export class Game {
       this.notifying = false
     }
   }
+  collection:Relic[]=[]
+  private equipment:readonly Relic[]=[]
+  get equipped(){return this.equipment}
+  preparing:Relic[]|null=null
+  private confirmed=false
+  get finished(){return this.buildings.length>=2&&this.buildings.every(b=>b.delivered&&!b.pendingChoice)}
+  get ending(){return this.run>1&&!this.debt.outstanding?'真结局候选':'阶段结局'}
+  prepare(){if(!this.finished||this.confirmed||this.preparing)return false;this.preparing=[];return true}
+  equip(items:Relic[]){
+    if(!this.preparing||this.confirmed||!validSet(items,2)||!items.every(k=>this.collection.includes(k)))return false
+    this.preparing=[...items];return true
+  }
+  nextRun(){
+    if(!this.finished||!this.preparing||this.confirmed||!this.equip(this.preparing))return
+    const next=new Game(undefined,undefined,undefined,this.buildings.length>=4,this.crewUnlocked)
+    next.run=this.run+1;next.draft=this.draft;next.collection=[...this.collection]
+    next.equipment=Object.freeze([...this.preparing])
+    next.debt=Debt.restore(this.debt)
+    this.confirmed=true
+    return next
+  }
   run=1
   debt=new Debt()
   repay(amount=Math.min(this.coins,this.debt.due||this.debt.outstanding)){
@@ -51,6 +73,8 @@ export class Game {
     this.coins-=amount;return true
   }
   delivered(spec: BuildingSpec) {
+    const reward=(['helmet','watch','plan'] as const)[spec.id]
+    if(reward&&!this.collection.includes(reward))this.collection.push(reward)
     if(this.buildings[spec.id^1]?.delivered&&this.buildings[spec.id].delivered)this.debt.mark(this.run,Math.floor(spec.id/2))
     this.notifying = true
     try {
@@ -175,7 +199,7 @@ export class Game {
     if (this.externalRandom || this.notifying) throw Error('不可在外部随机源或结算回调中保存')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
-      schemaVersion:1,debt:this.debt,run:this.run,
+      schemaVersion:1,collection:this.collection,equipment:this.equipment,preparing:this.preparing,debt:this.debt,run:this.run,
       crewUnlocked: this.crewUnlocked,
       draft: this.draft,
       draftSeed: this.draftSeed,
@@ -201,6 +225,9 @@ export class Game {
     const n = data.sites.length === 1 ? data.sites[0].floors : undefined
     if (n !== undefined && (!natural(n) || !n || n > 1000000)) throw Error('非法压力场景')
     const g = new Game(undefined, n, 0, data.sites.length === 4, allowCrew && (data.crewUnlocked ?? true))
+    const owned=data.collection??[],items=data.equipment??[]
+    if(!validSet(owned,3)||!validSet(items,2)||!items.every((k:Relic)=>owned.includes(k))||data.run===1&&items.length)throw Error('遗物无效')
+    g.collection=owned;g.equipment=Object.freeze(items)
     if(data.debt)g.debt=Debt.restore(data.debt)
     g.run=data.run??1
     if(!natural(g.run)||!g.run)throw Error('周目无效')
@@ -271,6 +298,7 @@ export class Game {
           ['drag', 'land', 'rebound'].includes(g.buildings[crew].phase)))
     )
       throw Error('非法施工队状态')
+    if(data.preparing&&(!g.prepare()||!g.equip(data.preparing)))throw Error('准备状态无效')
     return g
   }
   get keys() {
@@ -602,7 +630,12 @@ export class Building {
     return Math.max(0, this.flightSeconds - this.flightAge)
   }
   private get stats() {
-    return resolveStats(this.spec, this.game.levels, this.game.tiers, this.growth)
+    const stats=resolveStats(this.spec,this.game.levels,this.game.tiers,this.growth)
+    const gear=this.game.equipped
+    if(gear.includes('helmet'))stats.power++
+    if(gear.includes('watch'))stats.speed++
+    if(gear.includes('plan'))stats.gain++
+    return stats
   }
   get maxHeight() {
     return Math.min(this.spec.floors, this.stats.power)

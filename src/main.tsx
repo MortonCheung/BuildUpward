@@ -15,7 +15,7 @@ import './style.css'
 const params = new URLSearchParams(import.meta.env.DEV ? location.search : '')
 const multi = import.meta.env.DEV && params.get('multi') === '1'
 const stress = Number(params.get('stress'))
-const game = new Game(
+let game = new Game(
   undefined,
   [6, 9, 18, 32, 36, 48, 1000, 1000000].includes(stress) ? stress : undefined,
   params.has('seed') ? Number(params.get('seed')) : undefined,
@@ -35,6 +35,26 @@ if (params.has('final')) {
     const topK = b.topK.map((_, i) => b.spec.floors - Number(i === 0))
     b.restoreState({ ...b.snapshot(), topK, baseline: topK, growth: b.spec.floors - b.spec.initialPower })
   }
+}
+const saveKey=import.meta.env.DEV?'bu-lab:'+location.search:'bu-main'
+const persistent=!import.meta.env.DEV||params.has('campaign')
+const storage=persistent?localStorage:sessionStorage
+const saved=storage.getItem(saveKey)
+if(saved){
+ try{game=Game.restore(saved,import.meta.env.DEV)}
+ catch(error){document.body.textContent='存档读取失败，原始数据已保留。'+String(error);throw error}
+ if(!persistent)storage.removeItem(saveKey)
+}
+function save(){
+ if(!persistent)return
+ const data=game.checkpoint()
+ const old=storage.getItem(saveKey)
+ if(old)storage.setItem(saveKey+'.backup',old)
+ storage.setItem(saveKey,data)
+}
+function restart(){
+ const next=game.nextRun();if(!next)return
+ game=next;storage.setItem(saveKey,next.checkpoint());location.reload()
 }
 const camera = new DistrictCamera(params.get('zoom') !== 'direct'),
   ui = surface(),
@@ -172,7 +192,7 @@ async function run() {
     for (const [k, value] of Object.entries(data))
       if (ui.main.dataset[k] !== String(value)) ui.main.dataset[k] = String(value)
     const next = [
-      game.view,
+      game.preparing?.join()??"-",game.view,
       game.selected,
       camera.moving,
       coins,
@@ -194,7 +214,7 @@ async function run() {
       hud++
       root.render(
         <Hud
-          g={game}
+          restart={restart} g={game}
           sound={sound}
           moving={camera.moving}
           navigate={navigate}
@@ -221,6 +241,8 @@ async function run() {
     sound.hidden(document.hidden)
     feedback.clear()
   }
+  window.addEventListener('pagehide',save)
+  const timer=persistent?window.setInterval(save,5000):0
   document.addEventListener('visibilitychange', resume)
   frame()
   if (import.meta.env.DEV)
@@ -228,6 +250,7 @@ async function run() {
       __bu: { stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }) },
     })
   cleanup = () => {
+    clearInterval(timer);window.removeEventListener('pagehide',save)
     document.removeEventListener('visibilitychange', resume)
     ui.host.removeEventListener('pointerdown', sound.unlock, true)
     window.removeEventListener('keydown', sound.unlock, true)

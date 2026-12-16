@@ -49,3 +49,11 @@ it('B02 债务按节点结转且无时间催收',()=>{
  expect(b.debt.due).toBe(400);fire(b);b.tick(3);expect(b.coins).toBeGreaterThan(0)
  b.coins=9400;expect(b.repay(9400)).toBe(true);b.debt.mark(2,1);expect(b.debt.outstanding).toBe(0)
 })
+it('B03 正常双楼结束、准备恢复、锁定装备',()=>{
+ const g=new Game()
+ for(const i of [0,1]){g.assign(i);g.tick(400)}
+ expect(g.equip(['helmet'])).toBe(false);expect(g.prepare()).toBe(true)
+ g.equip(['helmet']);const copy=Game.restore(g.checkpoint());const next=copy.nextRun()!
+ expect(next.current.maxHeight).toBe(9);expect(next.run).toBe(2);expect(next.coins).toBe(0)
+ expect(next.equip([])).toBe(false);expect(copy.nextRun()).toBeUndefined()
+})
