@@ -14,18 +14,26 @@ const epsilon = 1e-9
 const normalize = (n: number) => Math.max(0, Math.min(1, n))
 
 type LaunchSource = 'manual' | 'qte' | 'auto'
-type Income =
-  | 'passUp'
-  | 'passDown'
-  | 'recovery'
-  | 'descent'
-  | 'sweep'
-  | 'floor'
-  | 'landing'
-  | 'combo'
-  | 'delivery'
-  | 'operation'
+const channels = [
+  'passUp',
+  'passDown',
+  'recovery',
+  'descent',
+  'sweep',
+  'floor',
+  'landing',
+  'combo',
+  'delivery',
+  'operation',
+  'surprise',
+] as const
+export type Income = (typeof channels)[number]
+function emptyLedger() {
+  return Object.fromEntries(channels.map((k) => [k, 0])) as Record<Income, number>
+}
 export type GameEvent = {
+  uid?: string
+  leg?: 'up' | 'down' | 'other'
   id?: number
   flightId?: number
   launchSource?: LaunchSource
@@ -86,17 +94,48 @@ export class Game {
       a = s.award
     if (!a) return s.commit(this.run)
     if (a.state === 'committed') {
-      this.coins += pool[a.index].coins
+      const amount = pool[a.index].coins
+      this.deposit('surprise', amount)
       a.state = 'claimed'
+      this.notify({ kind: 'coin', index: this.selected, amount, source: 'surprise', floor: 0 })
     } else s.award = null
     return true
   }
+  private income = emptyLedger()
+  totals() {
+    return Object.freeze({ ...this.income })
+  }
+  deposit(source: Income, amount: number) {
+    if (
+      this.notifying ||
+      !natural(amount) ||
+      !natural(this.coins + amount) ||
+      !natural(this.income[source] + amount)
+    )
+      throw RangeError('非法入账')
+    this.coins += amount
+    this.income[source] += amount
+  }
   coins = 0
   notify(event: GameEvent) {
+    if (!natural(this.sequence + 1)) throw RangeError('事件序号溢出')
+    const leg =
+      event.source === 'passUp' || event.source === 'floor'
+        ? 'up'
+        : event.source === 'passDown' || event.source === 'descent' || event.source === 'sweep'
+          ? 'down'
+          : 'other'
     this.notifying = true
     try {
       this.onEvent(
-        Object.freeze({ ...event, id: ++this.sequence, balanceAfter: this.coins, at: event.at ?? this.time }),
+        Object.freeze({
+          ...event,
+          leg,
+          uid: this.run + '/' + (this.sequence + 1),
+          id: ++this.sequence,
+          balanceAfter: this.coins,
+          at: event.at ?? this.time,
+        }),
       )
     } finally {
       this.notifying = false
@@ -377,6 +416,7 @@ export class Game {
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
       schemaVersion: 1,
+      income: this.income,
       plannedStop: this.plannedStop,
       investment: this.investment,
       surprise: this.surprise,
@@ -417,6 +457,12 @@ export class Game {
       data.sites.length === 7 ? 'world' : data.sites.length === 4,
       allowCrew && (data.crewUnlocked ?? true),
     )
+    if (data.income !== undefined) {
+      for (const key of channels) {
+        if (!natural(data.income?.[key])) throw Error('收入记录无效')
+        g.income[key] = data.income[key]
+      }
+    }
     const owned = data.collection ?? [],
       items = data.equipment ?? []
     if (
@@ -1069,7 +1115,7 @@ export class Building {
     if (amount <= 0) return
     if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(this.game.coins + amount))
       throw RangeError('金币超过安全范围')
-    this.game.coins += amount
+    this.game.deposit(source, amount)
     if (source === 'floor' || source === 'descent' || source === 'landing') this.earnedCoins += amount
     this.emit('coin', floor, amount, source)
   }

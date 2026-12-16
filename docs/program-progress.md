@@ -28,3 +28,9 @@
 起点 9be898e，终点见 git log --grep=^program/P02.05。文件 docs/program-P02-report.md。
 
 见 docs/program-P02-report.md。下一 P03。
+
+## P03.01 金币事件标识及渠道总额
+
+起点 b541baf，终点见 git log --grep=^program/P03.01。文件 src/core/game.ts,src/feedback.ts,tests/program.test.ts。
+
+原事件增加周目序号、方向，惊喜走同一入口，旧档累计从恢复起算，保留65比35。npm run typecheck、npm test 77 通过。下一 P03.02。

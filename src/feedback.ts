@@ -4,6 +4,7 @@ export class Feedback {
   readonly events: (GameEvent & { hits?: number })[] = []
   private floorSums = new Map<number, GameEvent & { hits?: number }>()
   push(e: GameEvent) {
+    if (e.source === 'surprise') return // The prize view owns this global feedback.
     if (
       e.source === 'passUp' ||
       e.source === 'passDown' ||
