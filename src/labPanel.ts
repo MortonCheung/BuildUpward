@@ -40,6 +40,7 @@ export function configQuery(data: unknown) {
 }
 export function panel(
   q: URLSearchParams,
+  pause: (open: boolean) => void,
   snapshot: ReturnType<typeof import('./analysis').analyze>['snapshot'],
 ) {
   const cfg = labConfig(q)
@@ -47,11 +48,18 @@ export function panel(
     btn = document.createElement('button')
   btn.style.cssText = 'position:fixed;top:0;left:0;z-index:70'
   btn.textContent = '实验'
-  btn.onclick = () => box.showModal()
+  btn.onclick = () => {
+    box.showModal()
+    pause(true)
+  }
+  box.onclose = () => {
+    btn.blur()
+    pause(false)
+  }
   box.style.cssText = 'max-height:85vh;overflow:auto;padding:18px;user-select:text'
   box.setAttribute('role', 'dialog')
   box.innerHTML =
-    '<strong>实验 v1 · 应用后开始新局</strong><form style="display:grid;grid-template-columns:1fr 140px;gap:6px"></form><button>应用</button><button>导出配置</button><button>默认值</button><button>关闭</button><br>导入配置<input type="file" accept=".json"><output></output>'
+    '<strong>实验 v1 · 已暂停 · 应用后开始新局</strong><form style="display:grid;grid-template-columns:1fr 140px;gap:6px"></form><button>应用</button><button>导出配置</button><button>默认值</button><button>关闭</button><br>导入配置<input type="file" accept=".json"><output></output>'
   const form = box.querySelector('form')!,
     out = box.querySelector('output')!
   form.onsubmit = (e) => e.preventDefault()

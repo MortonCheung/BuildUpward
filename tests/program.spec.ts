@@ -67,3 +67,14 @@ test('P07.05 十组预设可恢复', async ({ page: p }) => {
     if (query.includes('pending')) await expect(p.getByTestId('prize')).toContainText('领取')
   }
 })
+test('P08.02 打开实验面板取消蓄力，空格松开不穿透', async ({ page: p }) => {
+  await start(p, '&lab=1')
+  await p.keyboard.down('Space')
+  await p.waitForTimeout(260)
+  await p.getByText('实验', { exact: true }).click()
+  await p.keyboard.up('Space')
+  await p.keyboard.press('ArrowLeft')
+  await p.keyboard.press('Escape')
+  await expect(p.locator('main')).toHaveAttribute('data-flight', '0', { timeout: 600 })
+  await expect(p.locator('main')).toHaveAttribute('data-phase', 'idle')
+})

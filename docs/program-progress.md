@@ -221,3 +221,9 @@ sh tools/sim.sh grid，基于 b088e03 及本提交，41/217 两种子五策略�
 起点 dfa0871，终点见 git log --grep=^program/P08.01。文件 docs/program-performance.md,reports/program/after.json,reports/program/before.json,reports/program/switch.json,src/core/game.ts,src/main.tsx,tests/profile.spec.ts,tests/program.spec.ts。
 
 docs/program-performance.md 含前后实测与限制，P99 16.8ms。60次切换堆仍增约1.44 MiB，未证实收敛。独审后补异步清理，修复实验配置导入新增后测试选择器歧义。Chromium 离屏和导入复跑2通过。npm run typecheck、npm test 100 通过。下一 P08.02。
+
+## P08.02 实验面板输入接管与模拟暂停
+
+起点 f514caa，终点见 git log --grep=^program/P08.02。文件 src/labPanel.ts,src/main.tsx,tests/program.spec.ts。
+
+复现蓄力中开面板松键额外飞行1次，现打开取消输入并暂停时钟，Esc 恢复。双引擎关键路径15通过，WebKit CDP跳过，触屏和Safari真机未测。npm run typecheck、npm test 100 通过。下一 P08.03。

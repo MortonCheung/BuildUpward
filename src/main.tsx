@@ -143,8 +143,9 @@ async function run() {
     return
   }
   const root = createRoot(ui.hud)
+  let labPaused = false
   const clock = new GameClock((dt) => game.tick(dt))
-  clock.hide(document.hidden)
+  clock.hide(document.hidden || labPaused)
   const sync = clock.sync
   let last = performance.now(),
     hudKey = '',
@@ -158,6 +159,7 @@ async function run() {
   ui.host.addEventListener('pointerdown', sound.unlock, true)
   window.addEventListener('keydown', sound.unlock, true)
   function toggle(e: KeyboardEvent) {
+    if (labPaused) return
     if (e.code === 'KeyF' && e.shiftKey && !e.repeat && !(e.target instanceof HTMLInputElement)) {
       mode = mode === 'A' ? 'B' : 'A'
     }
@@ -197,7 +199,7 @@ async function run() {
   let savedOpportunities = game.surprise.pending
   function frame() {
     raf = requestAnimationFrame(frame)
-    if (document.hidden) return
+    if (document.hidden || labPaused) return
     const now = performance.now(),
       dt = (now - last) / 1000
     last = now
@@ -350,9 +352,9 @@ async function run() {
     }
   }
   function resume() {
-    clock.hide(document.hidden)
+    clock.hide(document.hidden || labPaused)
     last = performance.now()
-    sound.hidden(document.hidden)
+    sound.hidden(document.hidden || labPaused)
     feedback.clear()
   }
   window.addEventListener('pagehide', save)
@@ -376,7 +378,18 @@ async function run() {
         stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }),
       },
     })
-  const removePanel = import.meta.env.DEV && lab && metrics ? panel(params, metrics.snapshot) : undefined
+  const removePanel =
+    import.meta.env.DEV && lab && metrics
+      ? panel(
+          params,
+          (open) => {
+            input.cancel()
+            labPaused = open
+            resume()
+          },
+          metrics.snapshot,
+        )
+      : undefined
   cleanup = () => {
     removePanel?.()
     warning.remove()
