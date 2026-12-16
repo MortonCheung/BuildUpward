@@ -30,3 +30,7 @@
 ## 02.02 分层投影与区域光照
 
 起始 HEAD 4652ca04674f7874fb40729a3978f027a9378e56，工程验证通过。npm run typecheck、npm test 63/63、Chromium 02.02 实录 reports/staged/02/parallax.webm，5192 1280×720 seed41 B auto，远中近 .15/.45/1。场景统计 1714088 纹理像素、101 对象、静止一秒 24 次呈现（包含工人动画，非 GPU 时间）。下一 02.03。
+
+## 02.03 统一世界位置与珠峰山脚施工
+
+起始 HEAD 6e525c1198ec908f1fce288d27fe95424cb118b6，工程验证通过。npm run typecheck、npm test 65/65、build、WORLD_RECORD=1 BU_PREVIEW=http://127.0.0.1:5592/ node tests/campaign.mjs 通过。生产默认种子 1440×900，跨区七楼恢复二周目，reports/staged/02/region-*.png 与 completed.png。首次回住宅发现山体边角串入，西移山体后复测通过。保留楼数 ID 和存档。下一 02.04。

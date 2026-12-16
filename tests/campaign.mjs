@@ -65,12 +65,13 @@ try {
     assert.equal(await by('focus-0').isVisible(), true)
   }
   const shot = async (name) => {
+    if (process.env.WORLD_RECORD) await p.screenshot({ path: 'reports/staged/02/' + name + '.png' })
     if (process.env.BU_RECORD) await p.screenshot({ path: 'reports/integration/' + name + '.png' })
   }
   await by('world').click()
   await advance(1000)
   await shot('completed')
-  for (const i of [2, 4, 5, 6]) {
+  for (const i of [2, 4, 5, 6, 0]) {
     await p.locator('.map-site').nth(i).click()
     await advance(1000)
     await shot('region-' + i)

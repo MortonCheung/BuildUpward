@@ -1,3 +1,4 @@
+import { positions as xWorld } from '../core/config'
 import { Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { skyGradient, skyline } from './site'
 import type { View } from '../camera'
@@ -49,24 +50,36 @@ export function environment(stage: Container) {
       }
     } else if (id === 'peak') {
       for (let i = 0; i < 6; i++) {
-        const x = 46 + 7 * i,
+        const x = xWorld[4] - 18 + 7 * i,
           y = 23 + ((i * 7) % 13)
         mid.poly([x - 12, 0, x, -y, x + 14, 0]).fill(0xafbecb)
         mid.poly([x - 4, -y * 0.67, x, -y, x + 4.65, -y * 0.67, x + 1, -y * 0.78]).fill(0xffffff)
       }
       for (let i = 0; i < 14; i++)
-        mid.ellipse(45 + i * 3, -22 - (i % 4), 6, 1.3).fill({ color: 0xffffff, alpha: 0.45 })
+        mid.ellipse(xWorld[4] - 19 + i * 3, -22 - (i % 4), 6, 1.3).fill({ color: 0xffffff, alpha: 0.45 })
     } else {
       for (let i = 0; i < 180; i++)
-        far.circle(((i * 37) % 183) - 16, -((i * 71) % 144) - 36, 0.09 + (i % 4) * 0.035).fill(0xfff6db)
+        far
+          .circle(
+            ((i * 37) % 183) + (id === 'moon' ? xWorld[5] : xWorld[6]) - 90,
+            -((i * 71) % 144) - 36,
+            0.09 + (i % 4) * 0.035,
+          )
+          .fill(0xfff6db)
       if (id === 'deep')
-        for (let i = 1; i <= 8; i++) far.ellipse(137, -137, 3 * i, i).fill({ color: 0x9988ef, alpha: 0.08 })
-      if (id === 'moon') far.circle(111, -86, 7).fill(0x4fa3cc).ellipse(109, -88, 4, 2).fill(0x94cea9)
+        for (let i = 1; i <= 8; i++)
+          far.ellipse(xWorld[6] + 13, -137, 3 * i, i).fill({ color: 0x9988ef, alpha: 0.08 })
+      if (id === 'moon')
+        far
+          .circle(xWorld[5] + 17, -86, 7)
+          .fill(0x4fa3cc)
+          .ellipse(xWorld[5] + 15, -88, 4, 2)
+          .fill(0x94cea9)
       if (id === 'deep')
         far
-          .circle(102, -134, 4)
+          .circle(xWorld[6] - 22, -134, 4)
           .fill(0xdca17c)
-          .ellipse(102, -134, 7, 1)
+          .ellipse(xWorld[6] - 22, -134, 7, 1)
           .stroke({ width: 0.35, color: 0xffddac })
     }
     const ambient = group.addChild(new Sprite(wash))

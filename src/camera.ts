@@ -1,4 +1,4 @@
-import { elevations } from './core/config'
+import { elevations, positions, bounds } from './core/config'
 import type { Building, Game } from './core/game'
 export const layout = {
   center: 0.5275,
@@ -8,7 +8,7 @@ export const layout = {
   ch: 0.76,
   pit: 1.85,
   travel: 1.03,
-  spacing: 12.8,
+  spacing: positions[1] - positions[0],
   drag: 0.146,
   maxDrag: 150,
   deadZone: 4,
@@ -44,7 +44,7 @@ export const inverse = (p: Projection, x: number, y: number) => ({
   x: (x - p.originX) / p.floor,
   y: (p.ground - y) / p.floor,
 })
-export const siteX = (index: number) => (index < 4 ? index * L.spacing : 64 + (index - 4) * 30)
+export const siteX = (index: number) => positions[index]
 export function fit(w: number, h: number, index: number, height: number, group = false): Projection {
   const ground = h * L.ground
   const floor = Math.min(
@@ -56,7 +56,7 @@ export function fit(w: number, h: number, index: number, height: number, group =
     ground: ground + elevations[index] * floor,
     floor,
     originX:
-      w * L.center - (group && index < 4 ? siteX(index < 2 ? 0 : 2) + L.spacing / 2 : siteX(index)) * floor,
+      w * L.center - (group && index < 4 ? (siteX(index & ~1) + siteX(index | 1)) / 2 : siteX(index)) * floor,
   }
 }
 export const contact = (v: View) => ({
@@ -92,7 +92,7 @@ export class DistrictCamera {
   private planned = 0
   private w = 0
   private h = 0
-  private ceiling = 218
+  private ceiling = bounds.top
   manual = false
   get mode() {
     return this.manual ? 'free' : 'auto'
@@ -100,8 +100,8 @@ export class DistrictCamera {
   private bound(p: Projection) {
     const margin = 12 * p.floor
     p.originX = Math.min(
-      this.w * 0.5 + margin,
-      Math.max(this.w * 0.5 - siteX(elevations.length - 1) * p.floor - margin, p.originX),
+      this.w * 0.5 - bounds.left * p.floor,
+      Math.max(this.w * 0.5 - bounds.right * p.floor, p.originX),
     )
     p.ground = Math.min(
       this.h * 0.5 + this.ceiling * p.floor + margin,
@@ -163,14 +163,18 @@ export class DistrictCamera {
     }
     this.w = w
     this.h = h
-    this.ceiling = Math.max(218, g.current.spec.floors)
+    this.ceiling = Math.max(bounds.top, g.current.spec.floors)
     const reach = (b: Building) =>
       Math.max(b.height, b.phase === 'up' || b.phase === 'down' ? b.flightTarget : 0)
     const height = group ? Math.max(...g.sites.filter((b) => b.unlocked).map(reach)) : reach(g.current)
-    const mapScale = Math.min((h * 0.78) / 218, (w * 0.7) / 136)
+    const mapScale = Math.min((h * 0.78) / bounds.top, (w * 0.62) / (bounds.right - bounds.left))
     const goal =
       g.view === 'L3'
-        ? { floor: mapScale, ground: h * 0.86, originX: w * 0.5 - 62 * mapScale }
+        ? {
+            floor: mapScale,
+            ground: h * 0.86,
+            originX: w * 0.5 - ((bounds.right + bounds.left) / 2) * mapScale,
+          }
         : fit(w, h, g.selected, height, group)
     if (size !== this.size || key !== this.target) {
       this.manual = false

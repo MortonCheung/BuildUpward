@@ -1,3 +1,4 @@
+import { positions, elevations, summit } from './core/config'
 import { environment } from './render/environment'
 import { earth } from './render/site'
 import { Application, Graphics, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
@@ -76,10 +77,34 @@ export async function scene(host: HTMLElement) {
   const textures = [...Object.values(owned).flat(), terrain, ...env.textures]
   const texturePixels = textures.reduce((n, t) => n + t.width * t.height, 0)
   const land = app.stage.addChild(new Graphics())
-  land.poly([45, 0, 60, -26, 68, -26, 85, 0]).fill(0x8c969c)
-  land.poly([56, -19, 60, -26, 68, -26, 72, -19, 64, -22]).fill(0xf3f3eb)
-  land.circle(94, -61, 15).fill(0xb7bcc2).circle(89, -66, 3).fill(0x949ba0)
-  land.rect(115, -126, 18, 1.8).fill(0x697c9a)
+  const { x: peak, y: top } = summit
+  const foot = positions[4] + 2.1
+  land.poly([foot, 0, peak - 5, -top * 0.74, peak, -top, peak + 10, -top * 0.58, peak + 32, 0]).fill(0x8395a2)
+  land.poly([peak, -top, peak + 10, -top * 0.58, peak + 32, 0, peak + 2, 0]).fill(0x576a82)
+  land
+    .poly([
+      peak - 5,
+      -top * 0.74,
+      peak,
+      -top,
+      peak + 6,
+      -top * 0.75,
+      peak + 1,
+      -top * 0.83,
+      peak - 1,
+      -top * 0.78,
+      peak - 2,
+      -top * 0.84,
+    ])
+    .fill(0xf7fbff)
+  const moon = positions[5],
+    surface = -elevations[5]
+  land
+    .circle(moon, surface + 15, 15)
+    .fill(0xb7bcc2)
+    .circle(moon - 5, surface + 10, 3)
+    .fill(0x949ba0)
+  land.rect(positions[6] - 9, -elevations[6], 18, 1.8).fill(0x697c9a)
   app.stage.addChild(env.front)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }

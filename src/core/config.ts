@@ -104,7 +104,15 @@ export const regions = [
   { name: '月球', sites: [5], key: '深空坐标' },
   { name: '深空', sites: [6], key: '信标回执' },
 ]
-export const elevations = [0, 0, 0, 0, 26, 76, 126]
+// Experimental world units. Index is the durable building ID, not spatial order.
+export const positions = [0, 12.8, 25.6, 38.4, -112, -168, 112]
+export const elevations = [0, 0, 0, 0, 0, 76, 126]
+export const summit = { x: positions[4] + 16, y: elevations[4] + frontier[0].floors }
+export const bounds = {
+  left: Math.min(...positions) - 16,
+  right: Math.max(...positions) + 16,
+  top: Math.max(...[...residences, ...business, ...frontier].map((b) => elevations[b.id] + b.floors)) + 4,
+}
 // Experimental unlocks by number of completed sites.
 export const automation = {
   first: 1,

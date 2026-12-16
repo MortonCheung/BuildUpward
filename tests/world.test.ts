@@ -19,3 +19,15 @@ it('相同位移在三层投影中按深度衰减', () => {
     expect(b.y - a.y).toBeCloseTo(-50 * depth)
   }
 })
+import { elevations, frontier } from '../src/core/config'
+import { siteX } from '../src/camera'
+it('珠峰从山脚起，解锁顺序独立于横向位置', () => {
+  expect(elevations[4]).toBe(0)
+  expect(siteX(4)).toBeLessThan(siteX(0))
+  expect(resolveRegion(siteX(4))).toEqual([{ id: 'peak', weight: 1 }])
+})
+import { summit } from '../src/core/config'
+it('施工终点与峰顶等高且侧向分开', () => {
+  expect(summit.y).toBe(elevations[4] + frontier[0].floors)
+  expect(summit.x - siteX(4)).toBeGreaterThan(3)
+})

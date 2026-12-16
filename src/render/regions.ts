@@ -1,9 +1,10 @@
+import { positions as x } from '../core/config'
 export const themes = [
-  { id: 'home', sky: 0xfff6e7, horizon: 0, split: 19.2 },
-  { id: 'city', sky: 0xe4eef3, horizon: 0, split: 51 },
-  { id: 'peak', sky: 0xc3dcee, horizon: 26, split: 79 },
-  { id: 'moon', sky: 0x14223e, horizon: 76, split: 109 },
-  { id: 'deep', sky: 0x100f26, horizon: 126, split: Infinity },
+  { id: 'moon', sky: 0x14223e, split: (x[5] + x[4]) / 2 },
+  { id: 'peak', sky: 0xc3dcee, split: (x[4] + x[0]) / 2 },
+  { id: 'home', sky: 0xfff6e7, split: (x[1] + x[2]) / 2 },
+  { id: 'city', sky: 0xe4eef3, split: (x[3] + x[6]) / 2 },
+  { id: 'deep', sky: 0x100f26, split: Infinity },
 ]
 export function resolveRegion(x: number) {
   for (let i = 0; i < themes.length - 1; i++) {
