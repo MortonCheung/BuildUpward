@@ -22,3 +22,9 @@
 起点 be184c0，终点见 git log --grep=^program/P02.04。文件 。
 
 已有等效实现，跳过重复开发。77e96ac 与 docs/staged-assets.md；catalog.ts 解码成功才清画布，scene.ts 统一销毁。tests/world.spec.ts 两皮肤命中及收益对照双引擎通过，失败回退仅代码核查，长期泄漏留 P08。证据见 docs/staged-progress.md。下一 5。
+
+## P02.05 世界回归与阶段报告
+
+起点 9be898e，终点见 git log --grep=^program/P02.05。文件 docs/program-P02-report.md。
+
+见 docs/program-P02-report.md。下一 P03。
