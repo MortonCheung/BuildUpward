@@ -323,3 +323,30 @@ it('P06.02 五区通行资格独立于当前镜头与未还款', () => {
   expect(g.debt.due).toBeGreaterThan(0)
   expect(g.finished).toBe(true)
 })
+it('P06.03 三周目连续确认、取消、准备状态恢复', () => {
+  let g = new Game(undefined, undefined, 41)
+  for (let run = 1; run <= 3; run++) {
+    expect(g.run).toBe(run)
+    g.rhythm.active = ['relay']
+    g.assign(0)
+    g.assign(1, 1)
+    g.tick(400)
+    const before = g.checkpoint()
+    expect(g.prepare()).toBe(true)
+    g.equip(['helmet'])
+    expect(g.cancelPreparation()).toBe(true)
+    expect(g.checkpoint()).toBe(before)
+    g.prepare()
+    g.equip(['watch'])
+    const c = Game.restore(g.checkpoint())
+    const n = g.nextRun()!
+    expect(n.checkpoint()).toBe(c.nextRun()!.checkpoint())
+    expect(g.nextRun()).toBeUndefined()
+    expect(n.visualSeed).not.toBe(g.visualSeed)
+    expect(n.coins).toBe(0)
+    expect(n.crew).toBeNull()
+    expect(n.equipped).toEqual(['watch'])
+    expect(n.debt.paid).toBe(g.debt.paid)
+    g = n
+  }
+})

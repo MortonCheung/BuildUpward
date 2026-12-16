@@ -631,6 +631,7 @@ export function Hud({
       {g.preparing && (
         <aside className="prep" role="dialog">
           <b>第 {g.run + 1} 周目 · 选择至多两件</b>
+          <small>保留收藏与债务，重置施工、技能、金币和未领惊喜。</small>
           {(selection?.kind === 'equipment' ? selection.options : []).map(({ id: k, name, description }) => (
             <button
               key={k}
@@ -644,7 +645,7 @@ export function Hud({
           ))}
           <button
             onClick={() => {
-              g.preparing = null
+              g.cancelPreparation()
             }}
           >
             返回

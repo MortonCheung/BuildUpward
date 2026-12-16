@@ -155,3 +155,9 @@ draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已
 起点 fe755cc，终点见 git log --grep=^program/P06.02。文件 src/Hud.tsx,tests/program.test.ts。
 
 沿用七栋五区，天赋可放弃，通关无还债门槛。无额外可选楼。npm run typecheck、npm test 94 通过。下一 P06.03。
+
+## P06.03 周目重开边界
+
+起点 fc361c0，终点见 git log --grep=^program/P06.03。文件 src/Hud.tsx,src/core/game.ts,tests/program.test.ts。
+
+保留收藏、债务及实验配置，装备来自预选，重开清空天赋、施工、队伍、金币和未领取机会；新种子由上轮种子和轮数派生。三次取消及刷新确认一致。npm run typecheck、npm test 95 通过。下一 P06.04。

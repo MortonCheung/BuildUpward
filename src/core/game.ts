@@ -190,12 +190,25 @@ export class Game {
     this.preparing = [...items]
     return true
   }
+  cancelPreparation() {
+    if (this.confirmed || !this.preparing || this.notifying) return false
+    this.preparing = null
+    return true
+  }
   nextRun() {
-    if (!this.finished || !this.preparing || this.confirmed || !this.equip(this.preparing)) return
+    if (
+      this.notifying ||
+      !natural(this.run + 1) ||
+      !this.finished ||
+      !this.preparing ||
+      this.confirmed ||
+      !this.equip(this.preparing)
+    )
+      return
     const next = new Game(
       undefined,
       undefined,
-      undefined,
+      (Math.imul(this.draftSeed, 1664525) + 1013904223 + this.run) >>> 0,
       this.buildings.length === 7 ? 'world' : this.buildings.length >= 4,
       this.labCrew,
     )
