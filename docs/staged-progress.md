@@ -66,3 +66,7 @@
 ## 03.07 后期能力入口与深空进度计划
 
 起始 HEAD 52ce2d316d78ce9bc7808575d30d976ce83d0e29，工程验证通过。npm run typecheck、npm test 72/72、build、5592 生产 campaign.mjs 首栋116趟、主线接班、深空停工再派、投资切换、二周目恢复通过。实验每25%落地停工，按阶段提示，解锁模拟秒见 automation.md。下一 03.08。
+
+## 03.08 实验天赋分流与已选旧能力兼容
+
+起始 HEAD 7f770665daf2b7377b3ad5d9fb2ae29013ff1ba8，工程验证通过。typecheck、npm test 73/73、Chromium 真实交付选择通过。见 reports/staged/03/choices.md。生产关闭，开发 draft=1，已选旧项继续生效。下一 03.09。

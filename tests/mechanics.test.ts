@@ -147,3 +147,23 @@ it('03.07 阶段能力、计划落地停工及跨周目重置', () => {
   const next = c.nextRun()!
   expect(next.canInvest || next.parallel || next.crewUnlocked).toBe(false)
 })
+it('03.08 动能仅真人二连触发，竣工接力给下一楼且只发一次', () => {
+  const g = new Game(undefined, undefined, 41)
+  g.rhythm.active = ['momentum']
+  fire(g)
+  for (let n = 0; n < 2; n++) {
+    g.tick(g.current.timeToLand)
+    expect(g.tap()).toBe(true)
+    g.tick(0.07)
+  }
+  expect(g.current.flightTarget).toBe(11)
+  const r = new Game(undefined, undefined, 41)
+  r.rhythm.active = ['relay', 'momentum']
+  r.assign(0)
+  r.tick(200)
+  expect(r.buildings[1].maxHeight).toBe(8)
+  const copy = Game.restore(r.checkpoint())
+  copy.tick(30)
+  expect(copy.buildings[1].maxHeight).toBe(8)
+  expect(copy.rhythm.successes).toBe(0)
+})

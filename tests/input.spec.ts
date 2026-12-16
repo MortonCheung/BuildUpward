@@ -147,7 +147,7 @@ test('真实交付后天赋选择一次，恢复运营', async ({ page }) => {
   await page.keyboard.up('Space')
   await expect(game).toHaveAttribute('data-delivered', 'true')
   await expect(page.locator('.choices button')).toHaveCount(3)
-  await page.getByTestId('choice-device').click()
+  await page.getByTestId('choice-momentum').click()
   await expect(page.locator('.choices button')).toHaveCount(0)
   await expect(page.locator('.status')).toHaveText('运营中')
 })

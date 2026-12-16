@@ -3,7 +3,7 @@ import { Surprise, pool } from './surprise'
 import { automation, regions, frontier } from './config'
 import { type Relic, validSet } from './relics'
 import { Debt } from './debt'
-import { resolveStats, Rhythm, candidates, type Talent } from './effects'
+import { resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
 import { countAt, insertTopK, progress } from './construction'
 import { servicePosition, createProfile, sample, crossingTime, type MotionProfile } from './motion'
@@ -260,7 +260,10 @@ export class Game {
   get visualSeed() {
     return this.draftSeed
   }
-  choices(index: number) {
+  get draftAvailable() {
+    return candidates.some((key) => !this.rhythm.active.includes(key))
+  }
+  choices(index: number): Talent[] {
     const b = this.buildings[index]
     if (!b?.pendingChoice) return []
     const pool = candidates.filter((t) => !this.rhythm.active.includes(t))
@@ -286,7 +289,7 @@ export class Game {
     this.buildings[index].pendingChoice = false
     this.buildings[index].landingAge = 0
     // Two off-screen sites may have been waiting for the last unique candidate.
-    if (this.rhythm.active.length === candidates.length) {
+    if (!this.draftAvailable) {
       for (const site of this.buildings)
         if (site.pendingChoice) {
           site.pendingChoice = false
@@ -431,7 +434,7 @@ export class Game {
       tiers.length !== 3 ||
       !tiers.every(natural) ||
       !Array.isArray(r?.active) ||
-      !r.active.every((v: unknown) => candidates.some((t) => t === v)) ||
+      !r.active.every((v: unknown) => supported.some((t) => t === v)) ||
       new Set(r.active).size !== r.active.length ||
       !natural(r.successes) ||
       !natural(r.stream) ||
@@ -947,7 +950,7 @@ export class Building {
         Math.floor((d.litCount * Math.floor(this.spec.deliveryReward * d.unit * rules.sweepShare)) / n) ||
       (d.delivered && d.litCount !== n) ||
       (d.delivering && d.topK[0] !== n) ||
-      (d.pendingChoice && this.game.rhythm.active.length === candidates.length) ||
+      (d.pendingChoice && !this.game.draftAvailable) ||
       (d.phase === 'land' && d.landingAge === null) ||
       (d.phase === 'rebound' && (!d.flightTarget || d.reboundAge >= rules.reboundSeconds)) ||
       d.operationAge > 10 ||
@@ -1177,6 +1180,13 @@ export class Building {
     this.phase = 'rebound'
     this.reboundAge = 0
     this.combo++
+    if (
+      !this.delivered &&
+      this.flightTarget > 1 &&
+      this.combo % talentTuning.chain === 0 &&
+      this.game.rhythm.active.includes('momentum')
+    )
+      this.growth += talentTuning.extra
     if (!this.delivered && this.flightTarget > 1) this.growth += rules.breakthrough
     // Extra prefixes have neither a coin roll nor recursive triggers. A newly
     // saturated roof receives its sweep on the guaranteed rebound descent.
@@ -1288,11 +1298,15 @@ export class Building {
       this.delivering = false
       this.delivered = true
       if (this.game.businessOpen) this.game.tiers = this.game.tiers.map((t) => Math.max(t, 2))
-      this.pendingChoice = this.game.draft && this.game.rhythm.active.length < candidates.length
+      this.pendingChoice = this.game.draft && this.game.draftAvailable
       this.phase = 'idle'
       this.combo = 0
       this.credit('delivery', this.spec.deliveryReward * this.unit - this.swept)
       this.emit('delivery', 0, this.spec.deliveryReward * this.unit)
+      if (this.game.rhythm.active.includes('relay')) {
+        const next = this.game.buildings.find((b) => b.unlocked && !b.delivered && !b.delivering)
+        if (next) next.growth += talentTuning.handover
+      }
       this.game.delivered(this.spec)
     } else if (this.pendingTap) this.rebound()
 
