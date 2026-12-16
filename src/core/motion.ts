@@ -112,3 +112,12 @@ export function crossingTime(p: MotionProfile, floor: number, leg: 'up' | 'down'
     ? p.upTime + Math.sqrt((2 * drop) / p.gravity)
     : p.duration - floor / p.fallCap
 }
+
+// Integral of a trapezoidal velocity profile, normalized by its area.
+export function servicePosition(from: number, to: number, t: number) {
+  if (t <= 0) return from
+  if (t >= 1) return to
+  const r = 0.24
+  const u = t < r ? (t * t) / (2 * r) : t > 1 - r ? 1 - r - (1 - t) ** 2 / (2 * r) : t - r / 2
+  return from + (to - from) * (u / (1 - r))
+}

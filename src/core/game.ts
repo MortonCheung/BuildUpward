@@ -5,7 +5,7 @@ import { Debt } from './debt'
 import { resolveStats, Rhythm, candidates, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
 import { countAt, insertTopK, progress } from './construction'
-import { createProfile, sample, crossingTime, type MotionProfile } from './motion'
+import { servicePosition, createProfile, sample, crossingTime, type MotionProfile } from './motion'
 
 // 仅消除跨帧累加在时间边界上的浮点误差。
 const natural = (v: number) => Number.isSafeInteger(v) && v >= 0
@@ -919,10 +919,7 @@ export class Building {
   get serviceY() {
     const s = this.service
     if (!this.delivered || this.pendingChoice || this.phase !== 'idle' || !s.duration) return s.from
-    const t = normalize((this.operationAge - s.wait) / s.duration)
-    const r = 0.24
-    const u = t < r ? (t * t) / (2 * r) : t > 1 - r ? 1 - r / 2 - (1 - t) ** 2 / (2 * r) : t - r / 2
-    return s.from + ((s.to - s.from) * u) / (1 - r)
+    return servicePosition(s.from, s.to, (this.operationAge - s.wait) / s.duration)
   }
   begin() {
     if (this.phase !== 'idle' || this.auto || this.serviceY > 0 || this.pendingChoice) return false
