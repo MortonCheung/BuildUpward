@@ -27,3 +27,20 @@ test('P02.01 隔离跳转与重置', async ({ page: p }) => {
   expect(await p.evaluate(() => localStorage.getItem('bu-main'))).toBe('sentinel')
   await expect(main).toHaveAttribute('data-selected', '5')
 })
+test('P06.04 导出导入及确认重置', async ({ page: p }) => {
+  await start(p, '&campaign=1&lab=1&coins=50')
+  const settings = p.getByRole('button', { name: '混音设置' })
+  await settings.click()
+  const dl = p.waitForEvent('download')
+  await p.getByText('导出存档').click()
+  const file = await (await dl).path()
+  p.on('dialog', (d) => d.accept())
+  await Promise.all([p.waitForEvent('load'), p.locator('input[type=file]').setInputFiles(file)])
+  await expect(p.locator('main')).toHaveAttribute('data-coins', '50')
+  await settings.click()
+  await Promise.all([p.waitForEvent('load'), p.getByText('重置进度').click()])
+  await expect(p.locator('main')).toHaveAttribute('data-coins', '50')
+  expect(
+    await p.evaluate(() => localStorage.getItem('bu-lab:' + location.search + '.beforeReplace')),
+  ).toBeTruthy()
+})

@@ -350,3 +350,23 @@ it('P06.03 三周目连续确认、取消、准备状态恢复', () => {
     g = n
   }
 })
+import { serialize, decode, writeSave } from '../src/storage'
+it('P06.04 导入隔离与原始备份不随轮转丢失', () => {
+  const g = new Game(undefined, undefined, 41, 'world', false)
+  expect(() => decode(serialize(g, true), false, true)).toThrow()
+  expect(decode(serialize(g, false), false, true).checkpoint()).toBe(g.checkpoint())
+  const m = new Map([['s', 'old']])
+  const st = {
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => m.set(k, v),
+    removeItem: (k: string) => m.delete(k),
+  } as unknown as Storage
+  writeSave(st, 's', 'next')
+  writeSave(st, 's', 'latest')
+  expect(m.get('s.original')).toBe('old')
+  st.setItem = () => {
+    throw Error('quota')
+  }
+  expect(() => writeSave(st, 's', 'lost')).toThrow()
+  expect(m.get('s')).toBe('latest')
+})

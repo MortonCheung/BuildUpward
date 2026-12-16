@@ -1021,6 +1021,7 @@ export class Building {
       window: this.window,
       attempt: this.attempt,
       pendingChoice: this.pendingChoice,
+      siteId: this.spec.id,
       floors: this.spec.floors,
       phase: this.phase === 'drag' ? 'idle' : this.phase,
       landingAge: Number.isFinite(this.landingAge) ? this.landingAge : null,
@@ -1057,6 +1058,8 @@ export class Building {
     }
   }
   restoreState(d: ReturnType<Building['snapshot']>) {
+    if (d.siteId === undefined) d.siteId = this.spec.id
+    if (d.siteId !== this.spec.id) throw Error('建筑编号无效')
     d.manualPriority ??= false
     d.operator ??= 0
     d.autoHit ??= false
@@ -1185,7 +1188,7 @@ export class Building {
       (d.pendingTap && d.phase !== 'down')
     )
       throw Error('非法施工状态')
-    const { floors, landingAge, ...state } = d
+    const { siteId, floors, landingAge, ...state } = d
     const profile = d.flightTarget ? createProfile(d.flightTarget, d.speedLevel) : undefined
     if (flight && (!profile || d.flightAge >= profile.duration)) throw Error('非法飞行进度')
     Object.assign(this, state, { landingAge: landingAge ?? Infinity, profile })

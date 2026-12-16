@@ -161,3 +161,9 @@ draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已
 起点 fc361c0，终点见 git log --grep=^program/P06.03。文件 src/Hud.tsx,src/core/game.ts,tests/program.test.ts。
 
 保留收藏、债务及实验配置，装备来自预选，重开清空天赋、施工、队伍、金币和未领取机会；新种子由上轮种子和轮数派生。三次取消及刷新确认一致。npm run typecheck、npm test 95 通过。下一 P06.04。
+
+## P06.04 本地导入导出与版本备份
+
+起点 02dde79，终点见 git log --grep=^program/P06.04。文件 src/Hud.tsx,src/core/game.ts,src/main.tsx,src/storage.ts,tests/program.spec.ts,tests/program.test.ts。
+
+schema1 兼容旧站点，新增 siteId、channel 和 revision2。混音设置内导入导出及重置，拒绝跨环境文件。首次写入前 original、轮转 backup、显式替换 beforeReplace。坏档仅可导出，配额异常明确提示。build、storage.mjs 三项与双引擎 P06.04 2 项通过。npm run typecheck、npm test 96 通过。下一 P06.05。

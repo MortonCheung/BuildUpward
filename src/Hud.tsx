@@ -61,6 +61,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
 }
 type Props = {
   prize: (id: string, action: 'open' | 'claim' | 'close') => void
+  transfer: (action: string, file?: File) => void
   restart: () => void
   g: Game
   sound: Sound
@@ -404,7 +405,7 @@ function Overview({ g, navigate, moving }: Pick<Props, 'g' | 'navigate' | 'movin
   )
 }
 const buses = { sfx: '音效', ambient: '环境', music: '音乐', ui: '界面' }
-function Mixer({ sound }: { sound: Sound }) {
+function Mixer({ sound, transfer }: Pick<Props, 'sound' | 'transfer'>) {
   const [open, setOpen] = useState(false)
   const [, redraw] = useState(0)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -443,6 +444,19 @@ function Mixer({ sound }: { sound: Sound }) {
       </button>
       {open && (
         <div className="settings">
+          <button onClick={() => transfer('export')}>导出存档</button>
+          <label>
+            导入
+            <input
+              type="file"
+              accept=".json"
+              onChange={(e) => {
+                transfer('import', e.target.files?.[0])
+                e.target.value = ''
+              }}
+            />
+          </label>
+          <button onClick={() => transfer('reset')}>重置进度</button>
           {(Object.keys(buses) as (keyof typeof buses)[]).map((k) => (
             <label key={k}>
               {buses[k]}
@@ -548,6 +562,7 @@ function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
 }
 export function Hud({
   prize,
+  transfer,
   restart,
   g,
   sound,
@@ -686,7 +701,7 @@ export function Hud({
       ) : (
         <Overview g={g} moving={moving} navigate={navigate} />
       )}
-      <Mixer sound={sound} />
+      <Mixer transfer={transfer} sound={sound} />
       <div className="map-buttons">
         {g.buildings.length === 7 && (
           <button data-testid="world" onClick={() => navigate(g.view === 'L3' ? g.selected : -1)}>

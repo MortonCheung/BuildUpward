@@ -1,3 +1,4 @@
+import { serialize, decode, writeSave, download } from './storage'
 import { labConfig, prepareLab } from './lab'
 import { candidates } from './core/effects'
 import { Hud } from './Hud'
@@ -51,32 +52,70 @@ if (params.has('final')) {
 }
 const saveKey = import.meta.env.DEV ? 'bu-lab:' + location.search : 'bu-main'
 const persistent = !import.meta.env.DEV || params.has('campaign')
-const storage = persistent ? localStorage : sessionStorage
-const saved = storage.getItem(saveKey)
-if (saved !== null) {
-  try {
-    game = Game.restore(saved, import.meta.env.DEV)
-  } catch (error) {
-    document.body.textContent = '存档读取失败，原始数据已保留。' + String(error)
-    throw error
+const dev = import.meta.env.DEV
+let storage: Storage, saved: string | null = null
+try {
+  storage = persistent ? localStorage : sessionStorage
+  saved = storage.getItem(saveKey)
+  if (saved !== null) {
+    game = decode(saved, dev)
+    if (!persistent) storage.removeItem(saveKey)
   }
-  if (!persistent) storage.removeItem(saveKey)
+} catch (error) {
+  document.body.textContent = '存档读取失败，原始数据已保留。' + String(error)
+  if (typeof saved !== 'undefined' && saved !== null) {
+    const button = document.createElement('button')
+    button.textContent = '导出原始数据'
+    button.onclick = () => download(saved!)
+    document.body.append(button)
+  }
+  throw error
 }
-if (import.meta.env.DEV && lab && saved === null) game = prepareLab(game, lab)
+if (dev && lab && saved === null) game = prepareLab(game, lab)
 let resetting = false
+const warning = document.createElement('output')
+warning.style.cssText = 'position:fixed;bottom:0;left:20%;background:#fff;color:#922;z-index:80'
+function problem(error: unknown) {
+  warning.textContent = '存档操作失败，请先导出。' + String(error)
+  document.body.append(warning)
+}
 function save() {
   if (!persistent || resetting) return
-  const data = game.checkpoint()
-  const old = storage.getItem(saveKey)
-  if (old) storage.setItem(saveKey + '.backup', old)
-  storage.setItem(saveKey, data)
+  try {
+    writeSave(storage, saveKey, serialize(game, dev))
+    warning.remove()
+  } catch (error) {
+    problem(error)
+  }
+}
+function replace(text: string | null) {
+  try {
+    writeSave(storage, saveKey, text, true)
+    resetting = true
+    location.reload()
+  } catch (error) {
+    problem(error)
+  }
 }
 function restart() {
-  const next = game.nextRun()
-  if (!next) return
-  game = next
-  storage.setItem(saveKey, next.checkpoint())
-  location.reload()
+  const next = Game.restore(game.checkpoint(), dev).nextRun()
+  if (next) replace(serialize(next, dev))
+}
+function transfer(action: string, file?: File) {
+  try {
+    if (action === 'export') download(serialize(game, dev))
+    if (action === 'reset' && confirm('确认重置当前存档？旧数据会留在本机备份。')) replace(null)
+    if (action === 'import' && file)
+      void file
+        .text()
+        .then((text) => {
+          const next = decode(text, dev, true)
+          if (confirm('用导入的进度替换当前存档？')) replace(serialize(next, dev))
+        })
+        .catch(problem)
+  } catch (error) {
+    problem(error)
+  }
 }
 const camera = new DistrictCamera(params.get('zoom') !== 'direct'),
   ui = surface(),
@@ -279,6 +318,7 @@ async function run() {
               sound.ui()
             }
           }}
+          transfer={transfer}
           restart={restart}
           g={game}
           sound={sound}
