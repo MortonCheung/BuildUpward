@@ -1,3 +1,4 @@
+import {environment} from './render/environment'
 import { skyline, earth, skyGradient } from './render/site'
 import { Application,Graphics, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
 import type { View } from './camera'
@@ -78,6 +79,7 @@ export async function scene(host: HTMLElement) {
   })
   const disk = app.stage.addChild(new Sprite(sun))
   disk.anchor.set(0.5)
+  const env=environment(app.stage)
   const city = app.stage.addChild(new TilingSprite({ texture: district }))
   const earthFill = app.stage.addChild(new Sprite(Texture.WHITE))
   earthFill.tint = 0x3c3c39
@@ -90,6 +92,7 @@ export async function scene(host: HTMLElement) {
   land.poly([56,-19,60,-26,68,-26,72,-19,64,-22]).fill(0xf3f3eb)
   land.circle(94,-61,15).fill(0xb7bcc2).circle(89,-66,3).fill(0x949ba0)
   land.rect(115,-126,18,1.8).fill(0x697c9a)
+  app.stage.addChild(env.near,env.lights)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }
   let viewport = '',
@@ -125,9 +128,10 @@ export async function scene(host: HTMLElement) {
       disk.setSize(diameter, diameter)
       counts.staticBuilds++
     }
-    const projection = [originX, b, floor].join('/')
+    const projection = [originX, b, floor,quality].join('/')
     if (dirty || projection !== camera) {
       camera = projection
+      disk.alpha=city.alpha=env.update(focus,quality!=='low')
       // A world-space strip: one texture every 12.8 floors, phase locked to world x=0.
       // No UV drift and no stretching the road to match the browser width.
       land.position.set(originX,b);land.scale.set(floor)
