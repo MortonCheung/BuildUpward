@@ -276,6 +276,7 @@ export class Game {
     return Math.ceil(rules.baseCosts[i] * rules.costFactor ** (this.levels[i] - 1))
   }
   cap(i: number): number {
+    if(i===2)return Math.max(...this.buildings.map(b=>b.topK.length))
     return this.buildings.some((b) => b.delivered && b.spec.branches.includes(i))
       ? rules.branchCap
       : rules.initialCap
@@ -392,6 +393,7 @@ export class Building {
     this.topK = [...spec.initialTopK]
     this.baseline = this.topK
   }
+  private work=1
   private speedLevel = 1
   snapshot() {
     const {
@@ -427,7 +429,7 @@ export class Building {
       speedLevel,
     } = this
     return {
-      attempt:this.attempt, pendingChoice: this.pendingChoice,
+      work:this.work, attempt:this.attempt, pendingChoice: this.pendingChoice,
       floors: this.spec.floors,
       phase: this.phase === 'drag' ? 'idle' : this.phase,
       landingAge: Number.isFinite(this.landingAge) ? this.landingAge : null,
@@ -464,6 +466,8 @@ export class Building {
     }
   }
   restoreState(d: ReturnType<Building['snapshot']>) {
+    d.work??=1
+    if(!natural(d.work)||!d.work||d.work>this.topK.length)throw Error("非法施工量")
     d.attempt ??= d.pendingTap ? "accepted":"ready"
     if(!["ready","early","accepted","expired"].includes(d.attempt))throw Error("非法判定")
     const n = this.spec.floors
@@ -616,6 +620,7 @@ export class Building {
     this.releaseCharge = ratio
     this.charge = 0
     this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
+    this.work=this.stats.work
     this.speedLevel = this.stats.speed
     this.profile = createProfile(this.flightTarget, this.speedLevel)
     this.flightId++
@@ -684,7 +689,9 @@ export class Building {
   private cover(covered: number) {
     if (covered <= this.reached) return
     // 上升中的施工快照总从发射前的 Top-K 推导，不会累计同一趟的预览。
-    this.topK = insertTopK(this.baseline, covered)
+    let below=0
+    while(below<this.baseline.length&&this.baseline[below]<covered)below++
+    this.topK=this.baseline.map((h,i)=>i>=below?h:i+this.work>=below?covered:this.baseline[i+this.work])
     const k = this.baseline.length
     // 饱和层整段跳过。游标跨越每个边界至多一次，每个有效楼层仍独立抽取额外金币。
     let first = Math.max(this.reached, this.baseline[0]) + 1
@@ -692,11 +699,13 @@ export class Building {
     while (first <= covered) {
       while (this.cursor < k && this.baseline[this.cursor] < first) this.cursor++
       const last = this.spec.floors > 4096 ? Math.min(covered, this.baseline[this.cursor] ?? covered) : first
-      const base = Math.ceil((rules.coinsPerFloor * this.cursor) / k)
+      for(let pass=0;pass<Math.min(this.work,this.cursor);pass++){
+      const base = Math.ceil((rules.coinsPerFloor * (this.cursor-pass)) / k)
       this.gross += (last - first + 1) * Math.round(base * this.multiplier)
       for (let f = first; f <= last; f++) this.gross += Number(this.random() < rules.extraChance)
       const total = this.autoFlight ? Math.floor(this.gross * rules.crewRate) : this.gross
       this.credit('floor', total - Math.floor(total * this.share) - this.earnedCoins, last)
+      }
       first = last + 1
     }
     this.reached = covered

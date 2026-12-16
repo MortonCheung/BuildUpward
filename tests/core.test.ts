@@ -139,7 +139,7 @@ describe('输入与结算', () => {
       for (const dt of [5, 1 / 24, 1 / 144]) expect(run(dt, share)).toEqual(reference)
   })
 
-  it('升级只影响后续飞行，效率只改变高度成长', () => {
+  it('升级只影响后续飞行，效率改变每层施工次数', () => {
     const g = new Game()
     expect(g.buy(0)).toBe(false)
     g.coins = 70
@@ -151,8 +151,8 @@ describe('输入与结算', () => {
     expect(g.current.maxHeight).toBe(12)
     expect(launch(g, 8 / 12)).toBeLessThan(t)
     g.tick(5)
-    expect(g.current.count(8)).toBe(2)
-    expect(g.current.maxHeight).toBe(14)
+    expect(g.current.count(8)).toBe(3)
+    expect(g.current.maxHeight).toBe(13)
   })
 })
 

@@ -122,3 +122,17 @@ it('预约取消与已确认命中，落地结算后交接',()=>{
  b.tick(.6);expect(b.current.autoFlight).toBe(true);expect(bonus).toBe(5)
  expect(new Game(undefined,undefined,1,false,false).assign(0)).toBe(false)
 })
+it('多次施工按逐层基准衰减，成长独立，快照保留趟次',()=>{
+ for(let i=1;i<=80;i++){
+ const g=new Game(undefined,undefined,i),m=i%4+1
+ const baseline=Array.from({length:4},(_,j)=>(i*73+j*17)%9).sort((a,b)=>a-b)
+ g.current.topK=baseline;g.levels[2]=m
+ const ratio=(i%8+1)/8
+ g.begin();g.drag(ratio);g.release()
+ g.levels[2]=1;g.tick(.17)
+ const h=Game.restore(g.checkpoint());h.tick(3);g.tick(3)
+ expect(h.coins).toBe(g.coins)
+ expect(g.current.maxHeight).toBe(9)
+ for(let f=1;f<=9;f++)expect(h.current.count(f)).toBe(Math.min(4,baseline.filter(x=>x>=f).length+(f<=ratio*8?m:0)))
+ }
+})

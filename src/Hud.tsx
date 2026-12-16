@@ -100,7 +100,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
   const details = [
     `高度 +${rules.powerPerLevel} 层`,
     `往返 → ${seconds(g.levels[1] + 1)} 秒`,
-    `每趟成长 +${rules.growthPerLevel} 层`,
+    `每层施工 → ${g.levels[2]+1} 次`,
   ]
   return (
     <aside className="global">
