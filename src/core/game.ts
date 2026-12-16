@@ -9,7 +9,7 @@ const epsilon = 1e-9
 const normalize = (n: number) => Math.max(0, Math.min(1, n))
 
 type LaunchSource = 'manual' | 'qte' | 'auto'
-type Income = 'descent'| 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
+type Income = 'recovery'| 'descent'| 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
 export type GameEvent = {
   id?: number
   flightId?: number
@@ -276,6 +276,8 @@ export class Game {
       ? this.buildings.slice(this.district, this.district + 2)
       : this.buildings
   }
+  // In-flight, crew-owned, pending choice and operating sites each have a free handover.
+  canActivelyProgress(){return this.buildings.some(b=>b.unlocked&&(!b.pendingChoice||this.choices(b.spec.id).length>0)&&(!b.delivered||rules.recoveryCoins>0))}
   get current() {
     return this.buildings[this.selected]
   }
@@ -794,6 +796,7 @@ export class Building {
     this.phase = 'land'
     this.landingAge = 0
     this.emit('land')
+    if(this.delivered&&this.launchSource==='manual'&&this.flightTarget===this.spec.floors)this.credit('recovery',rules.recoveryCoins)
     this.v = this.a = 0
     this.credit(
       'landing',

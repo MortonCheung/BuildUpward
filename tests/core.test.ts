@@ -281,7 +281,7 @@ describe('共享建设与交付', () => {
     g.tick(7); expect(g.coins).toBeGreaterThan(before);b.requestBase();g.tick(6)
     launch(g)
     g.tick(20)
-    expect(g.coins).toBe(before+events.filter(e=>e.source==='operation').length)
+    expect(g.coins).toBe(before+rules.recoveryCoins+events.filter(e=>e.source==='operation').length)
     expect(events.filter((e) => e.kind === 'delivery')).toHaveLength(1)
     const payouts = events.filter((e) => e.source === 'sweep' || e.source === 'delivery')
     expect(payouts.reduce((sum, e) => sum + e.amount, 0)).toBe(b.spec.deliveryReward)

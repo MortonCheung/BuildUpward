@@ -40,6 +40,7 @@ export const rules = {
   secondUnlockHeight: 0, // 1 号楼达到该高度时解锁 2 号楼
   operationSeconds: 5,
   deliveredComboCoins: 1,
+  recoveryCoins:1,
   powerPerLevel: 3,
   growthPerFlight: 1,
   growthPerLevel: 1,

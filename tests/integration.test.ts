@@ -35,3 +35,10 @@ it('A04 两楼独立停站与分步一致',()=>{
  }
  expect(run(1/60)).toEqual(run(120));expect(run(1/144)).toEqual(run(120))
 })
+it('B01 全完工零余额可免费接管且不依赖判定或运营',()=>{
+ const g=new Game(undefined,36,14);g.assign(0);g.tick(40)
+ const b=g.current;b.requestBase();g.tick(6);g.coins=0
+ const copy=Game.restore(g.checkpoint());expect(copy.canActivelyProgress()).toBe(true)
+ fire(copy);copy.tick(copy.current.flightSeconds)
+ expect(copy.coins).toBe(1)
+})
