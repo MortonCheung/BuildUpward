@@ -130,3 +130,16 @@ draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已
 起点 1062e02，终点见 git log --grep=^program/P05.05。文件 src/Hud.tsx,src/core/game.ts,src/core/presentation.ts,tests/program.test.ts。
 
 沿用 rewardView、choiceView 和回调，奖励候选使用冻结 options，资源缺失仍有文字。未增加正式资产。npm run typecheck、npm test 91 通过。下一 P05.06。
+
+## P05.06 效果及跨周目奖励矩阵
+
+起点 5824042，终点见 git log --grep=^program/P05.06。文件 docs/program-P05-report.md,tests/program.test.ts。
+
+01 注册，02 快照，03 收藏，04 惊喜，05 展示，06 边界种子回归通过。npm run typecheck、npm test 92、build、双浏览器 B07 与真实交付 4/4。/?draft=1&final=1。下列池及触发均待确认，局内天赋不继承，装备仅预选两件。下一 P06。
+
+|效果|触发和指标|上限|
+|---|---|---|
+|动能、压轴、旧装置|真人二连增长、三击追加覆盖、独立随机追加覆盖|每项每次至多一次，不额外发普通收益|
+|接力、旧保险|交付后下一楼成长、失误保连|每楼一次、每局一次|
+|安全帽、怀表、图纸|发射时力度、速度、成长加一|同 ID 不叠加|
+|惊喜|进度四分点，揭晓固定金额|每资格只兑一次|

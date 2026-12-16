@@ -265,3 +265,33 @@ it('P05.05 展示项不可变，文字与资源键独立', () => {
   expect(Object.isFrozen(list[1])).toBe(true)
   expect(Object.isFrozen(list)).toBe(true)
 })
+it('P05.06 边界种子无表现层的跨周目领取与装备矩阵', () => {
+  for (const seed of [0, 4294967295]) {
+    const g = new Game(undefined, undefined, seed, 'world')
+    g.rhythm.active = ['relay']
+    for (let i = 0; i < 7; i++) {
+      g.assign(i)
+      g.tick(300)
+    }
+    const r = g.rewardView()!
+    g.respond(r.rewardId, 'open')
+    const award = g.rewardView()!
+    expect(g.respond(award.rewardId, 'claim')).toBe(true)
+    expect(g.respond(award.rewardId, 'claim')).toBe(false)
+    g.prepare()
+    g.equip(['plan', 'watch'])
+    const n = g.nextRun()!
+    expect(n.rhythm.active).toEqual([])
+    expect(n.rewardView()).toBeNull()
+    expect(n.respond(award.rewardId, 'claim')).toBe(false)
+    expect(n.current.crewPlan.growth).toBeCloseTo(g.current.crewPlan.growth * 2)
+    n.begin()
+    n.drag(1)
+    n.release()
+    const base = new Game()
+    base.begin()
+    base.drag(1)
+    base.release()
+    expect(n.current.flightSeconds).toBeLessThan(base.current.flightSeconds)
+  }
+})
