@@ -11,6 +11,40 @@ export function environment(stage: Container) {
     front = new Container()
   const sky = visual('home.sky', skyGradient()),
     cloud = visual('home.cloud', cloudTexture()),
+    tree = visual(
+      'home.tree',
+      paint(40, 64, (c) => {
+        c.fillStyle = '#514752'
+        c.fillRect(18, 22, 4, 42)
+        for (const [x, y, r] of [
+          [18, 15, 13],
+          [24, 27, 15],
+          [12, 32, 12],
+          [19, 39, 11],
+        ]) {
+          for (let j = -r; j <= r; j += 2) {
+            const w = Math.round(Math.sqrt(r * r - j * j))
+            c.fillStyle = '#386271'
+            c.fillRect(x - w, y + j, w * 2, 2)
+            c.fillStyle = j < -r * 0.55 ? '#b1ce83' : '#639c83'
+            c.fillRect(x - w, y + j, w * 1.45, 2)
+          }
+        }
+      }),
+    ),
+    sunTex = visual(
+      'home.sun',
+      paint(96, 96, (c) => {
+        for (let r = 46; r >= 24; r -= 2) {
+          c.fillStyle = r === 24 ? '#fffbd6' : '#fff7b326'
+          for (let j = -r; j <= r; j++) {
+            const w = Math.round(Math.sqrt(r * r - j * j))
+            c.fillRect(48 - w, 48 + j, w * 2, 1)
+          }
+        }
+      }),
+    ),
+    blocks = visual('home.mid', skyline(true)),
     district = visual('home.city', skyline())
   const wash = paint(128, 64, (c) => {
     const grad = c.createLinearGradient(0, 0, 128, 64)
@@ -30,10 +64,15 @@ export function environment(stage: Container) {
       near = detail.addChild(new Graphics()),
       lights = detail.addChild(new Graphics())
     const city = id === 'home' ? group.addChild(new TilingSprite({ texture: district })) : null
-    const sun = id === 'home' ? group.addChild(new Graphics().circle(0, 0, 1).fill(0xfffdf1)) : null
+    const street = city ? group.addChild(new TilingSprite({ texture: blocks })) : null
+    const sun = city ? group.addChild(new Sprite(sunTex)) : null
+    sun?.anchor.set(0.5)
     if (id === 'home') {
       for (const x of [-5, -3, 3, 6, 9, 16]) {
-        near.rect(x, -1.4, 0.11, 1.4).fill(0x685d50).ellipse(x, -1.65, 0.58, 0.96).fill(0x789584)
+        const t = near.addChild(new Sprite(tree))
+        t.anchor.set(0.5, 1)
+        t.x = x
+        t.setSize(1.18, 1.9 + (Math.abs(x) % 3) * 0.23)
         lights.ellipse(x + 0.43, -0.04, 0.97, 0.09).fill({ color: 0x383d38, alpha: 0.23 })
       }
       for (const x of [-2, 4, 11, 15, 23, 28, 36, 41]) {
@@ -97,13 +136,13 @@ export function environment(stage: Container) {
     const [color, direction] = lighting[id]
     ambient.tint = color
     ambient.anchor.set(0.5)
-    return { clouds, ambient, direction, group, detail, fill, far, mid, near, lights, city, sun }
+    return { clouds, ambient, direction, group, detail, fill, far, mid, near, lights, city, sun, street }
   }
   const cache = new Map<string, ReturnType<typeof build>>()
   let active: ReturnType<typeof resolveRegion> = []
   return {
     front,
-    textures: [sky, district, wash, cloud],
+    textures: [sky, district, wash, cloud, tree, sunTex, blocks],
     stats: () => active,
     update({ w, h, originX, worldGround: b, floor }: View, lit: boolean) {
       active = resolveRegion((w * 0.5 - originX) / floor)
@@ -112,7 +151,7 @@ export function environment(stage: Container) {
       for (const [index, { id, weight }] of active.entries()) {
         const c = cache.get(id) ?? build(id)
         cache.set(id, c)
-        const { group, detail, fill, far, mid, near, lights, city, sun } = c
+        const { group, detail, fill, far, mid, near, lights, city, sun, street } = c
         back.setChildIndex(group, back.children.length - 1)
         group.alpha = index === 0 ? 1 : weight
         detail.alpha = weight
@@ -126,12 +165,19 @@ export function environment(stage: Container) {
         })
         if (sun) {
           sun.position.set(0.312 * w + (offset - w * 0.5) * 0.22, 0.307 * h + (line - h * 0.766) * 0.22)
-          sun.scale.set(Math.min(0.0495 * w, 0.08 * h))
+          sun.setSize(Math.min(0.16 * w, 0.24 * h))
         }
         if (city) {
           const scale = h * skyLayers.coverage + floor * skyLayers.zoom
+          if (street) {
+            const pos = layerPose(w, h, originX, b, floor, 0.45)
+            street.y = pos.y - scale
+            street.setSize(w, scale)
+            street.tileScale.set(scale / 512)
+            street.tilePosition.x = pos.x - scale * 1.5
+          }
           city.y = line - scale
-          city.setSize(w, scale + Math.max(0, Math.min(h, b) - line))
+          city.setSize(w, scale)
           city.tileScale.set(scale / district.height)
           city.tilePosition.x = offset - scale * 1.5
         }

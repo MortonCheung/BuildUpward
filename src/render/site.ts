@@ -6,31 +6,32 @@ import { paint, rect, line, amber, ink, dark } from './brush'
 export function skyGradient() {
   return paint(8, 512, (c) => {
     const sky = c.createLinearGradient(0, 0, 0, 512)
-    sky.addColorStop(0, '#efeee6')
-    sky.addColorStop(0.56, '#fff8e8')
-    sky.addColorStop(1, '#ffebc9')
+    sky.addColorStop(0, '#70becf')
+    sky.addColorStop(0.56, '#ffedc3')
+    sky.addColorStop(1, '#ffc680')
     c.fillStyle = sky
     c.fillRect(0, 0, 8, 512)
   })
 }
-export function skyline() {
+export function skyline(mid = false) {
   return paint(1536, 512, (c) => {
-    for (const [x, y, w] of [
-      [0, 131, 200],
-      [415, 222, 148],
-      [971, 222, 152],
-      [1223, 89, 193],
-      [1390, 255, 267],
-    ]) {
-      rect(c, '#ffffff60', x, y, w, 5)
-      rect(c, '#ffffff60', x + w * 0.2, y - 6, w * 0.65, 6)
-      rect(c, '#ffffff60', x + w * 0.29, y - 11, w * 0.24, 5)
-    }
+    if (!mid)
+      for (const [x, y, w] of [
+        [0, 131, 200],
+        [415, 222, 148],
+        [971, 222, 152],
+        [1223, 89, 193],
+        [1390, 255, 267],
+      ]) {
+        rect(c, '#ffffff60', x, y, w, 5)
+        rect(c, '#ffffff60', x + w * 0.2, y - 6, w * 0.65, 6)
+        rect(c, '#ffffff60', x + w * 0.29, y - 11, w * 0.24, 5)
+      }
     // Static seeded geometry, independent of the economy's random stream.
-    let seed = 101
+    let seed = mid ? 305 : 101
     const rng = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296
-    for (let i = 0; i < 3; i++) {
-      const color = ['#eae4d4', '#dbd6c7', '#c6c3b7'][i]
+    for (let i = mid ? 1 : 0; i < (mid ? 3 : 1); i++) {
+      const color = ['#b2cac6', '#81a6b2', '#527690'][i]
       for (let x = -5; x < 1536;) {
         const w = 16 + Math.floor(45 * rng())
         const y = Math.round(482 - (42 + 104 * rng()) * (1 - i * 0.32))
@@ -44,12 +45,12 @@ export function skyline() {
         x += w + Math.floor(8 * rng())
       }
     }
-    // Bridge and distant crane.
+    if (!mid) return // Bridge and distant crane.
     for (const [x, y] of [
       [357, 315],
       [1235, 354],
     ]) {
-      const gray = '#d2c9b6'
+      const gray = '#6f8c9d'
       line(c, gray, 7, x, 462, x, y)
       line(c, gray, 6, x - 48, y + 19, x + 128, y + 19)
       line(c, gray, 1, x - 48, y + 19, x, y, x + 107, y + 19)
@@ -63,9 +64,9 @@ export function skyline() {
 }
 export function earth() {
   return paint(1024, 256, (c) => {
-    rect(c, '#484741', 0, 0, 1024, 256)
+    rect(c, '#314156', 0, 0, 1024, 256)
     for (let j = 0; j < 2; j++) {
-      c.fillStyle = j ? '#3c3c39' : '#52514a'
+      c.fillStyle = j ? '#223046' : '#415268'
       c.beginPath()
       c.moveTo(0, j ? 256 : 0)
       for (let i = 0; i <= 1024; i += 32)
@@ -76,9 +77,10 @@ export function earth() {
     for (let j = 0; j < 130; j++) {
       rect(c, '#ffefca0c', (j * 237) % 1024, 42 + ((j * j * 213) % 211), 4 + (j % 9), 3 + (j % 5))
     }
-    rect(c, '#625f57', 0, 0, 1024, 30)
-    rect(c, '#948c7d', 0, 0, 1024, 11)
+    rect(c, '#526377', 0, 0, 1024, 30)
+    rect(c, '#dbb68c', 0, 0, 1024, 11)
     rect(c, '#393936', 0, 0, 1024, 3)
+    for (let x = 0; x < 1024; x += 128) rect(c, '#ffdfa5', x, 18, 56, 3)
     rect(c, '#353530', 0, 29, 1024, 5)
     for (let i = 0; i < 1024; i += 64) rect(c, '#646056', i, 2, 1, 9)
   })

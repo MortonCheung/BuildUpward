@@ -73,7 +73,7 @@ export async function scene(host: HTMLElement) {
   const terrain = visual('home.earth', earth())
   const env = environment(app.stage)
   const earthFill = app.stage.addChild(new Sprite(Texture.WHITE))
-  earthFill.tint = 0x3c3c39
+  earthFill.tint = 0x223046
   const ground = app.stage.addChild(new TilingSprite({ texture: terrain }))
   const { digits, ...owned } = mat
   const textures = [...Object.values(owned).flat(), terrain, ...env.textures]

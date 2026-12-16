@@ -13,6 +13,9 @@ export const floors = [
 ] as const
 export const decor = ['decor.ac', 'decor.curtain', 'decor.grille', 'decor.plant'] as const
 export const assets = {
+  'home.sun': slot(96, 96, 0.5, 0.5),
+  'home.tree': slot(40, 64, 0.5, 1),
+  'home.mid': slot(1536, 512),
   'home.sky': slot(8, 512),
   'home.cloud': slot(256, 64, 0.5, 1),
   'home.city': slot(1536, 512),
