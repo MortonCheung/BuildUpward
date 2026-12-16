@@ -70,3 +70,20 @@ it('03.02 全饱和双程通行，刷新后不重复保底', () => {
   expect(copy.coins - before).toBe(14)
   expect(copy.current.topK).toEqual(k)
 })
+it('03.03 新阶段产出高，已解锁旧楼不减值', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  const logs = [0, 0, 0]
+  g.onEvent = (e) => {
+    if (e.kind === 'coin' && e.source === 'floor') logs[e.index] += e.amount
+  }
+  fire(g)
+  g.tick(3)
+  for (const i of [0, 1]) {
+    g.assign(i)
+    g.tick(250)
+  }
+  g.select(2)
+  fire(g)
+  g.tick(3)
+  expect(logs[2]).toBeGreaterThan(89)
+})

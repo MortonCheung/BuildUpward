@@ -1,3 +1,4 @@
+import { economy } from './config'
 import { Surprise, pool } from './surprise'
 import { automation, regions, frontier } from './config'
 import { type Relic, validSet } from './relics'
@@ -492,7 +493,11 @@ export class Game {
     this.view = 'L2'
   }
   cost(i: number) {
-    return Math.ceil(rules.baseCosts[i] * rules.costFactor ** (this.levels[i] - 1))
+    return Math.ceil(
+      rules.baseCosts[i] *
+        rules.costFactor ** Math.min(4, this.levels[i] - 1) *
+        economy.advancedPrice ** Math.max(0, this.levels[i] - 5),
+    )
   }
   cap(i: number): number {
     if (i === 2) return Math.max(...this.buildings.map((b) => b.topK.length))
@@ -621,6 +626,10 @@ export class Building {
     return this.profile?.duration ?? 0
   }
   private gain = 0
+  private unit = 1
+  get region() {
+    return regions.findIndex((r) => r.sites.includes(this.spec.id))
+  }
   private multiplier = 1
   private baseline: number[]
   private reached = 0
@@ -717,6 +726,7 @@ export class Building {
       autoRate: this.autoRate,
       work: this.work,
       service: this.service,
+      unit: this.unit,
       transit: this.transit,
       reserve: this.reserve,
       window: this.window,
@@ -780,6 +790,8 @@ export class Building {
       typeof d.service.manual !== 'boolean'
     )
       throw Error('非法运营计划')
+    d.unit ??= 1
+    if (d.unit !== 1 && d.unit !== economy.construction[this.region]) throw Error('阶段倍率无效')
     d.transit ??= this.transit
     const t = d.transit
     if (
@@ -868,7 +880,8 @@ export class Building {
       d.flightTarget > n ||
       d.litCount > n ||
       d.cursor > d.topK.length ||
-      d.swept !== Math.floor((d.litCount * Math.floor(this.spec.deliveryReward * rules.sweepShare)) / n) ||
+      d.swept !==
+        Math.floor((d.litCount * Math.floor(this.spec.deliveryReward * d.unit * rules.sweepShare)) / n) ||
       (d.delivered && d.litCount !== n) ||
       (d.delivering && d.topK[0] !== n) ||
       (d.pendingChoice && this.game.rhythm.active.length === candidates.length) ||
@@ -1026,11 +1039,16 @@ export class Building {
     if (this.autoFlight)
       this.gain *= rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1))
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
-    this.multiplier = overflow * (1 + this.combo * rules.comboStep)
+    if (!this.delivered) this.unit = economy.construction[this.region]
+    this.multiplier = overflow * (1 + Math.min(economy.comboCap, this.combo) * rules.comboStep)
     const limit = Math.min(this.topK[0], this.flightTarget),
       start = this.transit.carry
     const rate = Math.round(
-      rules.coinsPerFloor * rules.passPercent * 100 * (this.autoFlight ? this.autoRate : 1),
+      rules.coinsPerFloor *
+        rules.passPercent *
+        100 *
+        economy.pass[this.region] *
+        (this.autoFlight ? this.autoRate : 1),
     )
     this.transit = {
       carry: start,
@@ -1102,7 +1120,12 @@ export class Building {
     const extra = this.game.rhythm.hit()
     for (let i = 0; i < extra && !this.delivered; i++) this.topK = insertTopK(this.topK, this.flightTarget)
     this.emit('combo', 0, this.combo)
-    this.credit('combo', this.delivered ? rules.deliveredComboCoins : rules.bonusCoins * this.combo)
+    this.credit(
+      'combo',
+      this.delivered
+        ? rules.deliveredComboCoins
+        : rules.bonusCoins * Math.min(this.combo, economy.comboCap) * this.unit,
+    )
   }
 
   private cover(covered: number) {
@@ -1124,8 +1147,9 @@ export class Building {
       for (let pass = 0; pass < Math.min(this.work, this.cursor); pass++) {
         const base = Math.ceil((rules.coinsPerFloor * (this.cursor - pass)) / k)
         const previous = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
-        this.gross += (last - first + 1) * Math.round(base * this.multiplier)
-        for (let f = first; f <= last; f++) this.gross += Number(this.random() < rules.extraChance)
+        this.gross += (last - first + 1) * Math.round(base * this.multiplier) * this.unit
+        for (let f = first; f <= last; f++)
+          this.gross += Number(this.random() < rules.extraChance) * this.unit
         const total = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
         const amount = Math.floor(total * this.share) - Math.floor(previous * this.share)
         if (amount && this.spec.floors <= 4096) this.reserve.push({ floor: last, amount })
@@ -1202,8 +1226,8 @@ export class Building {
       this.pendingChoice = this.game.draft && this.game.rhythm.active.length < candidates.length
       this.phase = 'idle'
       this.combo = 0
-      this.credit('delivery', this.spec.deliveryReward - this.swept)
-      this.emit('delivery', 0, this.spec.deliveryReward)
+      this.credit('delivery', this.spec.deliveryReward * this.unit - this.swept)
+      this.emit('delivery', 0, this.spec.deliveryReward * this.unit)
       this.game.delivered(this.spec)
     } else if (this.pendingTap) this.rebound()
 
@@ -1215,7 +1239,7 @@ export class Building {
 
   private light(y = this.y) {
     const n = this.spec.floors,
-      budget = Math.floor(this.spec.deliveryReward * rules.sweepShare)
+      budget = Math.floor(this.spec.deliveryReward * this.unit * rules.sweepShare)
     const count = Math.min(n, Math.floor(n - y + epsilon))
     // Skip zero-value groups on virtual towers, without allocating a per-floor ledger.
     while (this.litCount < count) {

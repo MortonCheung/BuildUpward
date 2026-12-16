@@ -131,3 +131,10 @@ export const automation = {
   growthPerPowerLevel: 0.06,
   fastDelay: 0.23,
 }
+// Experimental purchasing-power curve. A site never changes scale after a later unlock.
+export const economy = {
+  construction: [1, 4, 16, 64, 256],
+  pass: [1, 2, 4, 8, 16],
+  comboCap: 6,
+  advancedPrice: 2.2,
+}

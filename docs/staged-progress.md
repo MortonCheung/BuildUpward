@@ -45,4 +45,8 @@
 
 ## 03.02 饱和通行定点账本与双程反馈
 
-起始 HEAD cb72e952e2a0660c9e99e1e9a8340e759855ea20，工程验证通过。npm run typecheck、npm test 68/68、Chromium 03.02 通过。5192 1440×900 seed41 stress36 final=1，reports/staged/03/pass.png。通行10
+起始 HEAD cb72e952e2a0660c9e99e1e9a8340e759855ea20，工程验证通过。npm run typecheck、npm test 68/68、Chromium 03.02 通过。5192 1440×900 seed41 stress36 final=1，reports/staged/03/pass.png。通行10%，下降35%，零入账仅浅色碎光，超高楼四批；旧在途无通行，下一趟生效。提交 fa219a7。下一 03.03。
+
+## 03.03 阶段购买力与旧楼主动策略对照
+
+起始 HEAD fa219a7f34e6e63b97e6c9faa5458a8ffe242831，工程验证通过。npm run typecheck、npm test 69/69、sh tools/stage-economy.sh，固定 seed41 120Hz 实测见 reports/staged/03/economy.md。施工与交付逐阶段×4，通行×2，连击经济上限6，不改显示计数，旧运营/债务和免费保障保留，旧在途 unit=1。首分钟增量回本过快待调，未做最终平衡。下一 03.04。
