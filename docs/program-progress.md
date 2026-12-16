@@ -227,3 +227,9 @@ docs/program-performance.md 含前后实测与限制，P99 16.8ms。60次切换�
 起点 f514caa，终点见 git log --grep=^program/P08.02。文件 src/labPanel.ts,src/main.tsx,tests/program.spec.ts。
 
 复现蓄力中开面板松键额外飞行1次，现打开取消输入并暂停时钟，Esc 恢复。双引擎关键路径15通过，WebKit CDP跳过，触屏和Safari真机未测。npm run typecheck、npm test 100 通过。下一 P08.03。
+
+## P08.03 可移植静态构建与离线试玩
+
+起点 80cbd62，终点见 git log --grep=^program/P08.03。文件 README.md,tests/campaign.mjs,vite.config.ts。
+
+临时目录 npm ci --offline --ignore-scripts --no-audit --no-fund 成功93包。相对路径 build、5592 production storage.mjs 及完整 campaign.mjs 通过，未观察外部请求。README 说明本机启动、导出和限制。主包大于500kB。npm run typecheck、npm test 100 通过。下一 P08.04。

@@ -9,6 +9,11 @@ const p = await browser.newPage({
   viewport: { width: 1440, height: 900 },
 })
 const errors = []
+const url = process.env.BU_PREVIEW ?? 'http://127.0.0.1:5592/'
+p.on('request', (req) => {
+  if (/^https?:/.test(req.url()) && new URL(req.url()).origin !== new URL(url).origin)
+    errors.push('external ' + req.url())
+})
 p.on('pageerror', (e) => errors.push(e.message))
 p.setDefaultTimeout(6500)
 try {
@@ -22,7 +27,7 @@ try {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
       })
   })
-  await p.goto(process.env.BU_PREVIEW ?? 'http://127.0.0.1:5392/')
+  await p.goto(url)
   const meta = (name) => p.locator('meta[name=' + name + ']').getAttribute('content')
   assert.equal(await meta('bu-head'), execSync('git rev-parse HEAD').toString().trim())
   assert.equal(await meta('build-upward'), 'BU-night-02:production')
