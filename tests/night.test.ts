@@ -108,7 +108,7 @@ it('早按不可重试，恢复后仍失败且只发一次', () => {
     g.onEvent = (e) => {
       if (e.kind === 'miss') misses++
     }
-    while (g.current.phase === 'up') g.tick(1 / fps)
+    while (!g.current.armed) g.tick(1 / fps)
     expect(g.tap()).toBe(false)
     const copy = Game.restore(g.checkpoint())
     copy.onEvent = g.onEvent

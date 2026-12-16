@@ -47,6 +47,7 @@ export const rules = {
   extraChance: 0.2,
   landingShare: 0.15,
   overflowCap: 1.2,
+  armBefore:.30,armAfter:.18,
   previewSeconds: 0.65,
   earlyWindow: 0.1,
   lateWindow: 0.1,

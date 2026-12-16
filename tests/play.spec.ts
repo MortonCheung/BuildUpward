@@ -122,7 +122,7 @@ test('下降早按后键鼠交替不能重试', async ({ page }) => {
   )
   await wait(page, 'phase', 'idle')
   await pull(page)
-  await wait(page, 'phase', 'down')
+  await page.waitForFunction(()=>document.querySelector<HTMLElement>('#contact')?.dataset.stage==='armed')
   await page.keyboard.press('Space')
   await expect(page.locator('#prompt')).toHaveText('过早')
   await page.getByTestId('base').click()

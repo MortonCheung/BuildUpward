@@ -1,3 +1,4 @@
+import {paintWindow} from './prompt'
 import { layout, type View } from './camera'
 import type { Game } from './core/game'
 export const chargeSeconds = 0.52
@@ -69,6 +70,7 @@ export function bindInput(
           opt,
         )
       }
+      if(multi)paintWindow(z,b)
       seen.add(id)
       if (z.hidden) z.hidden = false
       const active = multi ? target === id : true
@@ -84,9 +86,9 @@ export function bindInput(
             : ''
         : ''
       const label = b.qteOpen
-        ? '回弹'
+        ? ''
         : b.qteSoon
-          ? '准备'
+          ? ''
           : b.phase === 'drag'
             ? Math.round(b.charge * 100) + '%'
             : b.attempt === 'early' && b.phase === 'down'
@@ -128,10 +130,9 @@ export function bindInput(
   ) {
     if (owner || document.hidden || site < 0 || (!multi && game.view !== 'L1')) return
     const b = game.buildings[site]
-    const judging = b.phase === 'land' || b.phase === 'down'
     sync(time)
-    const hit = b.tap()
-    const grabbed = !hit && !judging && canGrab && b.begin()
+    const result=b.tryTap(), hit=result==='accepted'
+    const grabbed = result==="outside" && canGrab && b.begin()
     if (id !== 'key' && (hit || grabbed)) {
       lastTarget = site
       if (!locked) target = site

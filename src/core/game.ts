@@ -400,7 +400,8 @@ export class Building {
   private cursor = 0
   private gross = 0
   private share = 0
-  attempt: 'ready' | 'early' | 'accepted' | 'expired' = 'ready'
+  window:number[]=[rules.previewSeconds,rules.armBefore,rules.earlyWindow,rules.lateWindow,rules.armAfter]
+  attempt:'late'| 'ready' | 'early' | 'accepted' | 'expired' = 'ready'
   private pendingTap = false
   private reboundAge = 0
 
@@ -449,7 +450,7 @@ export class Building {
     } = this
     return {
       work: this.work,
-      attempt: this.attempt,
+      window:this.window,attempt: this.attempt,
       pendingChoice: this.pendingChoice,
       floors: this.spec.floors,
       phase: this.phase === 'drag' ? 'idle' : this.phase,
@@ -489,8 +490,11 @@ export class Building {
   restoreState(d: ReturnType<Building['snapshot']>) {
     d.work ??= 1
     if (!natural(d.work) || !d.work || d.work > this.topK.length) throw Error('非法施工量')
+    d.window??=this.window
+    const [p,a,h,l,e]=d.window
+    if(d.window.length!==5||!d.window.every(Number.isFinite)||!(p>=a&&a>h&&h>=0&&l>=0&&l<e))throw Error('判定时间非法')
     d.attempt ??= d.pendingTap ? 'accepted' : 'ready'
-    if (!['ready', 'early', 'accepted', 'expired'].includes(d.attempt)) throw Error('非法判定')
+    if (!['late','ready', 'early', 'accepted', 'expired'].includes(d.attempt)) throw Error('非法判定')
     const n = this.spec.floors
     const sorted = (v: number[]) =>
       Array.isArray(v) &&
@@ -671,45 +675,27 @@ export class Building {
     this.emit('launch')
   }
 
-  get qteOpen() {
-    return (
-      !this.auto &&
-      !this.delivering &&
-      !this.autoFlight &&
-      this.attempt === 'ready' &&
-      (this.phase === 'land' || (this.phase === 'down' && this.timeToLand <= rules.earlyWindow + epsilon))
-    )
-  }
-  get qteSoon() {
-    return (
-      this.phase === 'down' &&
-      !this.auto &&
-      !this.delivering &&
-      !this.autoFlight &&
-      this.attempt === 'ready' &&
-      !this.qteOpen &&
-      this.timeToLand <= rules.previewSeconds
-    )
-  }
-  tap() {
-    if (!this.qteOpen) {
-      if (
-        this.phase === 'down' &&
-        !this.auto &&
-        !this.delivering &&
-        !this.autoFlight &&
-        this.attempt === 'ready'
-      )
-        this.fail('early')
-      return false
+  get delta(){return this.phase==='land'?this.landingAge:-this.timeToLand}
+  get eligible(){return !this.auto&&!this.autoFlight&&!this.delivering&&(this.phase==='land'||this.phase==='down')}
+  get armed(){return this.eligible&&this.attempt==='ready'&&this.delta>=-this.window[1]-epsilon}
+  get qteOpen(){return this.armed&&this.delta>=-this.window[2]-epsilon&&this.delta<=this.window[3]+epsilon}
+  get qteSoon(){return this.eligible&&this.attempt==='ready'&&!this.qteOpen&&this.delta>=-this.window[0]}
+  tap(){return this.tryTap()==='accepted'}
+  tryTap(){
+    if(!this.eligible)return 'outside'
+    if(this.attempt!=='ready')return 'spent'
+    if(!this.armed)return 'outside'
+    if(!this.qteOpen){
+      const reason=this.delta<0?'early':'late'
+      this.fail(reason);return reason
     }
     this.attempt = 'accepted'
     this.emit('accepted')
     if (this.phase === 'down') this.pendingTap = true
     else this.rebound()
-    return true
+    return 'accepted'
   }
-  private fail(reason: 'early' | 'expired') {
+  private fail(reason:'late'| 'early' | 'expired') {
     this.attempt = reason
     if (!this.game.rhythm.protect(this.combo)) this.combo = 0
     this.emit('miss')
@@ -795,7 +781,7 @@ export class Building {
       this.emit('delivery', 0, this.spec.deliveryReward)
       this.game.delivered(this.spec)
     } else if (this.pendingTap) this.rebound()
-    else if (this.attempt === 'early') this.phase = 'idle'
+
     if (this.auto && !this.autoFlight) {
       this.phase = 'idle'
       this.combo = 0
@@ -846,7 +832,7 @@ export class Building {
         dt -= step
       } else {
         this.landingAge += dt
-        if (this.phase === 'land' && this.landingAge > rules.lateWindow + epsilon) {
+        if (this.phase === 'land' && this.landingAge > this.window[4] + epsilon) {
           if (this.attempt === 'ready') this.fail('expired')
           this.phase = 'idle'
         }

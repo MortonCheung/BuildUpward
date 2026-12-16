@@ -117,7 +117,7 @@ describe('输入与结算', () => {
     g.tick(t - g.current.profile!.upTime)
     expect(g.current.y).toBe(0)
     expect(g.begin()).toBe(false)
-    g.tick(rules.lateWindow + 0.01)
+    g.tick(rules.armAfter + 0.01)
     expect(g.begin()).toBe(true)
   })
 
@@ -198,7 +198,7 @@ describe('连击', () => {
     }
     g.tick(g.current.timeToLand)
     const coins = g.coins
-    g.tick(rules.lateWindow + 0.01)
+    g.tick(rules.armAfter + 0.01)
     expect(g.tap()).toBe(false)
     expect(g.coins).toBe(coins)
     expect(g.current.combo).toBe(0)

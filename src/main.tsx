@@ -145,8 +145,9 @@ async function run() {
         !b.auto &&
         !b.autoFlight &&
         (phase === 'idle' || phase === 'drag'),
-      !multi && !overview && (phase === 'down' || qteOpen),
+      !multi && !overview && (phase === 'down' || phase==='land'),
     )
+    if(multi)ui.outline.dataset.stage=""
     prompt(b, v, !b.pendingChoice && !b.serviceY && !multi && !overview, mode)
     const data = {
       service: b.serviceY > 0,
