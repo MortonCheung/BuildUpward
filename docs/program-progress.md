@@ -52,3 +52,9 @@ sh tools/program.sh curves 输出 reports/program/curves.json。lab=1&curve=stee
 起点 5a0eee7，终点见 git log --grep=^program/P03.04。文件 src/Hud.tsx,src/core/config.ts,src/core/game.ts,src/lab.ts,tests/program.test.ts。
 
 默认 A 四趟，lab=1&growth=B 普通不增长，每级力度8保证满级可达88；C 八趟。自动独立。零余额不判定三种均通七栋，B 需购买力度。npm run typecheck、npm test 80 通过。下一 P03.05。
+
+## P03.05 复核 独立井道扫光与双向拖尾
+
+起点 6e1238f，终点见 git log --grep=^program/P03.05。文件 。
+
+已有等效实现，跳过重复开发。5df82e1、a15ca0d、1ac9125。05.02 实际逐帧读取两个引擎 hit、ops，见 reports/staged/05；04/action.webm。飞行快照和寿命为唯一依据，非物理高刷实测。证据见 docs/staged-progress.md。下一 6。
