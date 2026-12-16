@@ -57,3 +57,15 @@ it('B03 正常双楼结束、准备恢复、锁定装备',()=>{
  expect(next.current.maxHeight).toBe(9);expect(next.run).toBe(2);expect(next.coins).toBe(0)
  expect(next.equip([])).toBe(false);expect(copy.nextRun()).toBeUndefined()
 })
+it('B04 正常零余额五阶段无队伍不升级，返回并结转',()=>{
+ const g=new Game(undefined,undefined,41,'world',false)
+ expect(g.select(6)).toBe(false)
+ for(const b of g.buildings){
+ expect(g.select(b.spec.id)).toBe(true)
+ for(let n=0;n<120&&!b.delivered;n++){fire(g);g.tick(2.5)}
+ expect(b.delivered).toBe(true)
+ }
+ expect(g.milestones.length).toBe(5);expect(g.debt.checkpoints.length).toBe(5)
+ const c=Game.restore(g.checkpoint());expect(c.select(0)).toBe(true);expect(c.prepare()).toBe(true)
+ expect(c.nextRun()?.buildings.length).toBe(7)
+})

@@ -27,3 +27,10 @@ test('A05 双高度回弹',async({browser,browserName})=>{
  await c.close()
  if(browserName==='chromium'&&process.env.BU_RECORD)await p.video()!.saveAs('reports/integration/beam.webm')
 })
+test('B04 世界视角',async({page:p,browserName})=>{
+ await p.getByTestId('world').click();await p.waitForTimeout(700)
+ await expect(p.locator('.map-site')).toHaveCount(7)
+ if(browserName==='chromium')await p.screenshot({path:'reports/integration/world.png'})
+ await p.locator('.map-site').nth(1).click()
+ await expect(p.locator('main')).toHaveAttribute('data-selected','1')
+})

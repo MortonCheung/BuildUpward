@@ -1,3 +1,4 @@
+import {regions,frontier} from './config'
 import {type Relic,validSet} from './relics'
 import {Debt} from './debt'
 import { resolveStats, Rhythm, candidates, type Talent } from './effects'
@@ -59,7 +60,7 @@ export class Game {
   }
   nextRun(){
     if(!this.finished||!this.preparing||this.confirmed||!this.equip(this.preparing))return
-    const next=new Game(undefined,undefined,undefined,this.buildings.length>=4,this.crewUnlocked)
+    const next=new Game(undefined,undefined,undefined,this.buildings.length===7?'world':this.buildings.length>=4,this.crewUnlocked)
     next.run=this.run+1;next.draft=this.draft;next.collection=[...this.collection]
     next.equipment=Object.freeze([...this.preparing])
     next.debt=Debt.restore(this.debt)
@@ -75,7 +76,8 @@ export class Game {
   delivered(spec: BuildingSpec) {
     const reward=(['helmet','watch','plan'] as const)[spec.id]
     if(reward&&!this.collection.includes(reward))this.collection.push(reward)
-    if(this.buildings[spec.id^1]?.delivered&&this.buildings[spec.id].delivered)this.debt.mark(this.run,Math.floor(spec.id/2))
+    const stage=regions.findIndex(r=>r.sites.includes(spec.id))
+    if(this.stageDone(stage))this.debt.mark(this.run,stage)
     this.notifying = true
     try {
       this.onDelivery?.(spec)
@@ -112,7 +114,7 @@ export class Game {
   landingShare: number = rules.landingShare
   readonly buildings: Building[]
   selected = 0
-  view: 'L1' | 'L2' = 'L1'
+  view: 'L1' | 'L2'|'L3' = 'L1'
   crew: number | null = null
   onEvent: (e: GameEvent) => void = () => {}
 
@@ -167,7 +169,7 @@ export class Game {
     random?: (index: number) => number,
     stressFloors?: number,
     seed?: number,
-    expansion = false,
+    expansion:boolean|'world' = false,
     readonly crewUnlocked = true,
   ) {
     this.externalRandom = !!random
@@ -185,7 +187,7 @@ export class Game {
               initialTopK: [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n],
             },
           ]
-        : expansion
+        : expansion==="world"?[...residences,...business,...frontier]: expansion
           ? [...residences, ...business]
           : residences
     this.draftSeed = (base ^ 0xbe53c7) >>> 0
@@ -220,11 +222,11 @@ export class Game {
   }
   static restore(text: string, allowCrew = true) {
     const data = JSON.parse(text)
-    if (data?.schemaVersion !== 1 || !Array.isArray(data.sites) || ![1, 2, 4].includes(data.sites.length))
+    if (data?.schemaVersion !== 1 || !Array.isArray(data.sites) || ![1, 2, 4,7].includes(data.sites.length))
       throw Error('无法读取存档版本')
     const n = data.sites.length === 1 ? data.sites[0].floors : undefined
     if (n !== undefined && (!natural(n) || !n || n > 1000000)) throw Error('非法压力场景')
-    const g = new Game(undefined, n, 0, data.sites.length === 4, allowCrew && (data.crewUnlocked ?? true))
+    const g = new Game(undefined, n, 0, data.sites.length===7?"world":data.sites.length === 4, allowCrew && (data.crewUnlocked ?? true))
     const owned=data.collection??[],items=data.equipment??[]
     if(!validSet(owned,3)||!validSet(items,2)||!items.every((k:Relic)=>owned.includes(k))||data.run===1&&items.length)throw Error('遗物无效')
     g.collection=owned;g.equipment=Object.freeze(items)
@@ -246,7 +248,7 @@ export class Game {
       !streams.every((v) => natural(v) && v < 2 ** 32) ||
       !natural(selected) ||
       !g.buildings[selected] ||
-      !['L1', 'L2'].includes(view) ||
+      !['L1', 'L2','L3'].includes(view) ||
       normalize(landingShare) !== landingShare ||
       (crew !== null && (!natural(crew) || !g.buildings[crew] || !Number.isFinite(nextAuto) || nextAuto < 0))
     )
@@ -301,18 +303,20 @@ export class Game {
     if(data.preparing&&(!g.prepare()||!g.equip(data.preparing)))throw Error('准备状态无效')
     return g
   }
+  stageDone(i:number){return regions[i]?.sites.every(id=>this.buildings[id]?.delivered)??false}
+  get milestones(){return regions.filter((_,i)=>this.stageDone(i)).map(r=>r.key)}
   get keys() {
     return districtKeys.filter((_, i) => this.buildings[i]?.delivered)
   }
   get businessOpen() {
-    return this.buildings.length === 4 && this.buildings[0].delivered && this.buildings[1].delivered
+    return this.buildings.length >= 4 && this.buildings[0].delivered && this.buildings[1].delivered
   }
   get district() {
-    return this.selected < 2 ? 0 : 2
+    return this.selected>=4?this.selected:this.selected < 2 ? 0 : 2
   }
   get sites() {
-    return this.buildings.length === 4
-      ? this.buildings.slice(this.district, this.district + 2)
+    return this.buildings.length >= 4
+      ? this.buildings.slice(this.district, this.district + (this.district>=4?1:2))
       : this.buildings
   }
   // In-flight, crew-owned, pending choice and operating sites each have a free handover.
@@ -614,6 +618,7 @@ export class Building {
     Object.assign(this, state, { landingAge: landingAge ?? Infinity, profile })
   }
   get unlocked() {
+    if(this.spec.id>=4)return this.game.stageDone(this.spec.id-3)
     if (this.spec.minTier === 2) return this.game.businessOpen
     return this.spec.id === 0 || this.game.buildings[0].height >= rules.secondUnlockHeight
   }

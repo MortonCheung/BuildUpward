@@ -594,3 +594,6 @@
 #hud .prep,#hud .next-run{position:absolute;top:8%;left:50%;transform:translateX(-50%);background:#fff6df;color:#292a28;padding:1em;z-index:15;pointer-events:auto}
 #hud .prep{top:24%;display:grid;gap:.7em;box-shadow:0 4px 22px #1113}
 #hud .prep button{padding:.55em;background:#eee3c6}
+#hud .map-site{position:absolute;transform:translate(-50%,6px);font-size:.8em;background:#222d;color:white;padding:5px;white-space:nowrap}
+#hud .map-site:nth-of-type(even){transform:translate(-50%,38px)}
+#hud .map-site:disabled{opacity:.65}

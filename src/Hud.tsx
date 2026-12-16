@@ -392,10 +392,11 @@ export function Hud({ restart,g, sound, moving, navigate, onReset, onAssign, onC
       {g.view === 'L1' ? (
         <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />
       ) : (
-        <Overview g={g} moving={moving} navigate={navigate} />
+        g.view==='L3'?<>{g.buildings.map((b,i)=><button className="map-site" key={i} style={{left:'var(--mx'+i+')',top:'var(--my'+i+')'}} disabled={!b.unlocked} onClick={()=>navigate(i)}>{b.unlocked?b.spec.name:'▥ '+b.spec.name}</button>)}</>:<Overview g={g} moving={moving} navigate={navigate} />
       )}
       <Mixer sound={sound} />
       <div className="map-buttons">
+        {g.buildings.length===7&&<button data-testid="world" onClick={()=>navigate(g.view==='L3'?g.selected:-1)}><span>世界</span></button>}
         {g.buildings.length === 4 && (
           <button
             data-testid="district"

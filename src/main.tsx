@@ -19,7 +19,7 @@ let game = new Game(
   undefined,
   [6, 9, 18, 32, 36, 48, 1000, 1000000].includes(stress) ? stress : undefined,
   params.has('seed') ? Number(params.get('seed')) : undefined,
-  params.get('districts') === '2',
+  params.get('districts') === '2'?true:'world',
   import.meta.env.DEV && params.get('crew') !== 'locked',
 )
 game.draft = params.get('draft') === '1'
@@ -95,7 +95,8 @@ async function run() {
   function navigate(i: number | null) {
     sync()
     input.cancel()
-    if (i === null) game.overview()
+    if(i===-1)game.view='L3'
+    else if (i === null) game.overview()
     else if (game.select(i)) input.select(i)
     camera.reset()
   }
@@ -129,14 +130,19 @@ async function run() {
     input.update()
     const { w, h } = ui.fit(),
       b = game.current,
-      overview = game.view === 'L2'
+      overview = game.view !== 'L1'
     camera.tick(dt, w, h, game)
     frames = []
-    for (const t of game.sites) {
-      if (!t.unlocked) continue
+    for (const t of game.buildings) {
+
       const view = camera.frame(t, w, h, game.selected, overview)
+      if(game.view==='L3'){
+        ui.hud.style.setProperty('--mx'+t.spec.id,view.x+'px')
+        ui.hud.style.setProperty('--my'+t.spec.id,view.ground+'px')
+      }
+      if(!t.unlocked)continue
       if (view.selected) v = view
-      if (view.selected || visible(view)) frames.push({ id: t.spec.id, game: t, view })
+      if (view.selected || visible(view)&&view.ground>=0&&view.ground-(t.height+2)*view.floor<=h) frames.push({ id: t.spec.id, game: t, view })
       const name = '--cx' + (t.spec.id - game.district),
         cx = view.x + 'px'
       if (overview && ui.hud.style.getPropertyValue(name) !== cx) ui.hud.style.setProperty(name, cx)

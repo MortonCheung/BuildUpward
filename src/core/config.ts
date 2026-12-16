@@ -87,3 +87,14 @@ export const business: readonly BuildingSpec[] = [
   },
 ]
 export const districtKeys = ['residential.0', 'residential.1'] as const
+export const frontier:BuildingSpec[]=['珠峰施工站','月面基地','深空信标'].map((name,i)=>({
+ id:4+i,name,floors:72+i*8,initialTopK:[0,0,0,0],initialPower:12+i*2,branches:[],deliveryReward:240+i*60
+}))
+export const regions=[
+ {name:'住宅区',sites:[0,1],key:'住宅验收证'},
+ {name:'商务区',sites:[2,3],key:'登山许可'},
+ {name:'珠峰',sites:[4],key:'月轨通行证'},
+ {name:'月球',sites:[5],key:'深空坐标'},
+ {name:'深空',sites:[6],key:'信标回执'}
+]
+export const elevations=[0,0,0,0,26,76,126]

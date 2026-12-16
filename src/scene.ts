@@ -1,5 +1,5 @@
 import { skyline, earth, skyGradient } from './render/site'
-import { Application, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
+import { Application,Graphics, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
 import type { View } from './camera'
 import { paint } from './render/brush'
 import { materials } from './render/materials'
@@ -85,6 +85,11 @@ export async function scene(host: HTMLElement) {
   const { digits, ...owned } = mat
   const textures = [...Object.values(owned).flat(), terrain, atmosphere, sun, district]
   const texturePixels = textures.reduce((n, t) => n + t.width * t.height, 0)
+  const land=app.stage.addChild(new Graphics())
+  land.poly([45,0,60,-26,68,-26,85,0]).fill(0x8c969c)
+  land.poly([56,-19,60,-26,68,-26,72,-19,64,-22]).fill(0xf3f3eb)
+  land.circle(94,-61,15).fill(0xb7bcc2).circle(89,-66,3).fill(0x949ba0)
+  land.rect(115,-126,18,1.8).fill(0x697c9a)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }
   let viewport = '',
@@ -106,7 +111,7 @@ export async function scene(host: HTMLElement) {
     if (disposed) return
     const focus = view ?? frames[0]?.view
     if (!focus) return
-    const { w, h, ground: b, originX, floor } = focus
+    const { w, h, worldGround: b, originX, floor } = focus
     const d = resolution(w, h, quality)
     const signature = [w, h, d].join('/')
     let dirty = signature !== viewport
@@ -125,6 +130,7 @@ export async function scene(host: HTMLElement) {
       camera = projection
       // A world-space strip: one texture every 12.8 floors, phase locked to world x=0.
       // No UV drift and no stretching the road to match the browser width.
+      land.position.set(originX,b);land.scale.set(floor)
       groundOrigin = originX
       groundPeriod = floor * 12.8
       ground.position.set(0, b)
