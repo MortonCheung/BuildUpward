@@ -1,0 +1,56 @@
+import { it, expect } from 'vitest'
+import { Game } from '../src/core/game'
+function fire(g: Game, power = 1) {
+  expect(g.begin()).toBe(true)
+  g.drag(power)
+  g.release()
+}
+it('03.01 四次满程积累，满蓄回弹仍能突破', () => {
+  const g = new Game(undefined, undefined, 41)
+  const heights = []
+  for (let i = 0; i < 5; i++) {
+    fire(g)
+    heights.push(g.current.flightTarget)
+    g.tick(3)
+  }
+  expect(heights).toEqual([8, 8, 8, 8, 9])
+  const c = new Game()
+  fire(c)
+  c.tick(c.current.flightSeconds)
+  expect(c.tap()).toBe(true)
+  const saved = Game.restore(c.checkpoint())
+  saved.tick(0.07)
+  expect(saved.current.flightTarget).toBe(9)
+  const short = new Game()
+  for (let i = 0; i < 10; i++) {
+    fire(short, 0.05)
+    short.tick(3)
+  }
+  expect(short.current.maxHeight).toBe(8)
+})
+it('03.01 对照同楼四趟', () => {
+  for (const route of ['普通', '回弹', '升级', '自动']) {
+    const g = new Game(undefined, undefined, 41)
+    if (route === '升级') {
+      g.coins = 20
+      g.buy(0)
+    }
+    if (route === '自动') g.assign(0)
+    const log: number[][] = []
+    g.onEvent = (e) => {
+      if (e.kind === 'apex') log.push([g.current.flightTarget, +g.current.progress.toFixed(4)])
+    }
+    if (route === '自动') g.tick(12)
+    else
+      for (let i = 0; i < 4; i++) {
+        if (!i || route !== '回弹') fire(g)
+        g.tick(g.current.timeToLand)
+        if (route === '回弹') {
+          expect(g.tap()).toBe(true)
+          g.tick(0.07)
+        } else g.tick(1)
+      }
+    expect(log.length).toBeGreaterThanOrEqual(4)
+    console.log(route, JSON.stringify(log.slice(0, 4)))
+  }
+})

@@ -855,7 +855,7 @@ export class Building {
     return Math.max(0, this.flightSeconds - this.flightAge)
   }
   private get stats() {
-    const stats = resolveStats(this.spec, this.game.levels, this.game.tiers, this.growth)
+    const stats = resolveStats(this.spec, this.game.levels, this.game.tiers, Math.floor(this.growth))
     const gear = this.game.equipped
     if (gear.includes('helmet')) stats.power++
     if (gear.includes('watch')) stats.speed++
@@ -966,7 +966,11 @@ export class Building {
     this.profile = createProfile(this.flightTarget, this.speedLevel)
     this.flightId++
     this.v = this.profile.v0
-    this.gain = this.stats.gain
+    this.gain = this.autoFlight
+      ? this.stats.gain
+      : ratio >= rules.growthThreshold && !this.delivered
+        ? rules.manualStep * this.stats.gain
+        : 0
     if (this.autoFlight)
       this.gain *= rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1))
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
@@ -1027,6 +1031,7 @@ export class Building {
     this.phase = 'rebound'
     this.reboundAge = 0
     this.combo++
+    if (!this.delivered && this.flightTarget > 1) this.growth += rules.breakthrough
     // Extra prefixes have neither a coin roll nor recursive triggers. A newly
     // saturated roof receives its sweep on the guaranteed rebound descent.
     const extra = this.game.rhythm.hit()

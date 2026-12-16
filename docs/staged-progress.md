@@ -38,3 +38,7 @@
 ## 02.04 提取工人云层并接入语义纹理
 
 起始 HEAD 41d358663ede84be60e389a926571ee24c7f93e0，工程验证通过。9a56e77 只读获取，见 docs/staged-assets.md。npm run typecheck、npm test 65/65、npm run build、npm run test:e2e -- tests/world.spec.ts 6/6。5192 双端 1440×900 seed41，reports/staged/02 下 quarry/graphite 对照，世界与命中一致。阶段二结束，依用户连续执行指令转 03。
+
+## 03.01 区分普通积累与回弹突破
+
+起始 HEAD 77e96ace1ce598af801acaf3cd8b9856b5fd776c，工程验证通过。npm run typecheck、npm test 67/67。seed41 同楼四趟对照见 reports/staged/03/growth.txt。满程阈值 .8，普通 .25 层，命中另加 1 层，旧在途 gain 原值继续结算。最大可达取整，目标锁定，施工高度取 Top-K 最大，进度取占比。零购买路径放宽测试趟数覆盖全通。下一 03.02。

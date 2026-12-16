@@ -59,7 +59,7 @@ describe('施工', () => {
     expect(events.filter((e) => e.kind === 'coin').reduce((n, e) => n + e.amount, 0)).toBe(g.coins)
   })
 
-  it('低层饱和后没有普通收入，仍继续自然成长', () => {
+  it('低层饱和后没有普通收入，短程不积累成长', () => {
     const g = new Game()
     for (let i = 0; i < 5; i++) {
       launch(g, 0.05)
@@ -69,7 +69,7 @@ describe('施工', () => {
     launch(g, 0.05)
     g.tick(5)
     expect(g.coins).toBe(before)
-    expect(g.current.maxHeight).toBe(14)
+    expect(g.current.maxHeight).toBe(8)
   })
 
   it('百万层保留四个高度，跳过已饱和区间，连续 100 趟后可操作', () => {
@@ -152,11 +152,11 @@ describe('输入与结算', () => {
     expect(g.coins).toBe(0)
     expect(g.current.timeToLand).toBe(t)
     g.tick(5)
-    expect(g.current.maxHeight).toBe(12)
-    expect(launch(g, 8 / 12)).toBeLessThan(t)
+    expect(g.current.maxHeight).toBe(11)
+    expect(launch(g, 8 / 11)).toBeLessThan(t)
     g.tick(5)
     expect(g.current.count(8)).toBe(3)
-    expect(g.current.maxHeight).toBe(13)
+    expect(g.current.maxHeight).toBe(11)
   })
 })
 
@@ -205,9 +205,9 @@ describe('连击', () => {
     expect(g.tap()).toBe(false)
     expect(g.coins).toBe(coins)
     expect(g.current.combo).toBe(0)
-    expect(g.current.height).toBe(13)
+    expect(g.current.height).toBe(14)
     expect(g.current.maxHeight).toBe(14)
-    expect(g.current.topK).toEqual([10, 11, 12, 13])
+    expect(g.current.topK).toEqual([10, 11, 13, 14])
     expect(g.current.phase).toBe('idle')
     expect(events.filter((e) => e.kind === 'launch')).toHaveLength(6)
     expect(events.filter((e) => e.kind === 'land')).toHaveLength(6)
@@ -235,14 +235,14 @@ describe('共享建设与交付', () => {
     expect(a.qteOpen).toBe(true)
     g.tick(3)
     expect(a.combo).toBe(0)
-    expect(a.maxHeight).toBe(9)
-    expect(b.maxHeight).toBe(7)
+    expect(a.maxHeight).toBe(8)
+    expect(b.maxHeight).toBe(6)
     expect(b.topK).toEqual([0, 0, 0, 6])
     const coins = g.coins
     expect(g.buy(0)).toBe(true)
     expect(g.coins).toBe(coins - 20)
-    expect(a.maxHeight).toBe(12)
-    expect(b.maxHeight).toBe(10)
+    expect(a.maxHeight).toBe(11)
+    expect(b.maxHeight).toBe(9)
     expect(g.select(0)).toBe(true)
     expect(a.topK).toEqual([2, 4, 6, 8])
     expect(g.begin()).toBe(true)

@@ -156,7 +156,7 @@ it('多次施工按逐层基准衰减，成长独立，快照保留趟次', () =
     h.tick(3)
     g.tick(3)
     expect(h.coins).toBe(g.coins)
-    expect(g.current.maxHeight).toBe(9)
+    expect(g.current.maxHeight).toBe(8)
     for (let f = 1; f <= 9; f++)
       expect(h.current.count(f)).toBe(
         Math.min(4, baseline.filter((x) => x >= f).length + (f <= ratio * 8 ? m : 0)),

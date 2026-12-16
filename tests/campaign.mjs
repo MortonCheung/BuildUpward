@@ -28,7 +28,7 @@ try {
   assert.equal(await by('crew').isDisabled(), true)
   assert.equal(await p.evaluate(() => !!window.__bu), false)
   const main = p.locator('main')
-  for (let i = 0; i < 70 && (await main.getAttribute('data-delivered')) === 'false'; i++) {
+  for (let i = 0; i < 150 && (await main.getAttribute('data-delivered')) === 'false'; i++) {
     const box = await by('lift').boundingBox()
     if (!box) throw Error('lift missing at ' + i)
     await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)

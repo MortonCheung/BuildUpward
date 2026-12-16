@@ -119,7 +119,7 @@ it('B04 正常零余额五阶段无队伍不升级，返回并结转', () => {
   expect(g.select(6)).toBe(false)
   for (const b of g.buildings) {
     expect(g.select(b.spec.id)).toBe(true)
-    for (let n = 0; n < 120 && !b.delivered; n++) {
+    for (let n = 0; n < 400 && !b.delivered; n++) {
       fire(g)
       g.tick(2.5)
     }
@@ -268,7 +268,7 @@ it('R01 后期施工队每分钟产出可超过同楼普通手动，自动命中
 it('R01 第二支队伍和自动成长按楼解锁，预约原趟在途可恢复', () => {
   const g = new Game(undefined, undefined, 41, 'world', false)
   expect(g.teamCount).toBe(0)
-  for (let i = 0; i < 50 && !g.current.delivered; i++) {
+  for (let i = 0; i < 150 && !g.current.delivered; i++) {
     fire(g)
     g.tick(4)
   }
