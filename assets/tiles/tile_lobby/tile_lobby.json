@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "tile_lobby",
+  "kind": "tile",
+  "image": "tile_lobby.png",
+  "size": {
+    "w": 224,
+    "h": 64
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "一层大堂：整跨落地开口，毛坯木过梁"
+}

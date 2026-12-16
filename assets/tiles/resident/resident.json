@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "resident",
+  "kind": "tile",
+  "image": "resident.png",
+  "size": {
+    "w": 24,
+    "h": 40
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "住户 36 高：Lv2 入住用，同一套骨架换色"
+}

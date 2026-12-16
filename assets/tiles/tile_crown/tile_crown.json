@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "tile_crown",
+  "kind": "tile",
+  "image": "tile_crown.png",
+  "size": {
+    "w": 224,
+    "h": 24
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "顶部收头：女儿墙 + 栏杆 + 井道顶机房 + 障碍灯"
+}

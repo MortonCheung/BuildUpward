@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "tile_ground",
+  "kind": "tile",
+  "image": "tile_ground.png",
+  "size": {
+    "w": 288,
+    "h": 64
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "街面：人行道 + 路缘 + 沥青 + 中线"
+}

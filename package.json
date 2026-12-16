@@ -1,0 +1,36 @@
+{
+  "name": "@buildupward/core-kit",
+  "version": "1.1.0",
+  "description": "《向上施工》核心玩法美术资产包：垂直切面母版（Lv1 / Lv2）+ 垂直可平铺楼层贴图 + 分层导出 + 生成脚本（比例尺 1m=20px，房间无内饰）",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": false,
+  "engines": { "node": ">=18" },
+  "main": "./manifest.json",
+  "exports": {
+    ".": "./manifest.json",
+    "./manifest.json": "./manifest.json",
+    "./assets/*": "./assets/*",
+    "./scenes/*": "./assets/scenes/*",
+    "./layers/*": "./assets/layers/*",
+    "./tiles/*": "./assets/tiles/*",
+    "./sprites/*": "./assets/sprites/*"
+  },
+  "files": [
+    "manifest.json",
+    "README.md",
+    "assets/**/*.png",
+    "assets/**/*.json",
+    "src/**/*.mjs",
+    "preview/**"
+  ],
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/check.mjs",
+    "preview": "node src/build.mjs && node -e \"console.log('open preview/index.html')\""
+  },
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "pngjs": "^7.0.0"
+  }
+}

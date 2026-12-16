@@ -1,0 +1,504 @@
+{
+  "name": "@buildupward/core-kit",
+  "version": "1.1.0",
+  "title": "《向上施工》核心玩法美术资产包 v1.1（比例尺重定 · 房间无内饰）",
+  "standard": {
+    "unit": "1 设计像素 = 1px（整数倍 1/2/3/4/6/8 放大，最近邻）",
+    "baseTile": 16,
+    "grid": 8,
+    "floorHeight": 64,
+    "buildingWidth": 224,
+    "scene": {
+      "w": 288,
+      "h": 448
+    },
+    "alpha": "0 或 255（软边仅限 cloud / fg 光效）",
+    "light": "左上暖主光，右下电力青补光",
+    "outline": "1px 暗描边，不抖动、不抗锯齿",
+    "scale": {
+      "pxPerMeter": 20,
+      "floorHeight": 64,
+      "workerHeight": 36,
+      "cab": {
+        "w": 30,
+        "h": 48
+      },
+      "door": {
+        "h": 40
+      },
+      "window": {
+        "w": 28,
+        "h": 36
+      },
+      "roomWidth": 80,
+      "shaftWidth": 36
+    },
+    "interior": "房间内不放任何家具/灯具/装饰，只有背墙、窗洞、楼板、层门",
+    "palette": {
+      "void": "#0b1017",
+      "deep": "#0f1622",
+      "steel0": "#0b0e14",
+      "steel1": "#141c28",
+      "steel2": "#1e2a3a",
+      "steel3": "#2b3a4d",
+      "steel4": "#3f5468",
+      "steel5": "#6b849b",
+      "steel6": "#9fb6c9",
+      "brass0": "#2a1a0c",
+      "brass1": "#553514",
+      "brass2": "#8a5a1d",
+      "brass3": "#c1892e",
+      "brass4": "#e8b04b",
+      "brass5": "#ffe6a8",
+      "teal0": "#0d2b2c",
+      "teal1": "#16544f",
+      "teal2": "#2b9d92",
+      "teal3": "#4fd1c5",
+      "teal4": "#a8f5ec",
+      "red0": "#3d1015",
+      "red1": "#8f3038",
+      "red2": "#cf4d57",
+      "wood0": "#26150a",
+      "wood1": "#3f2712",
+      "wood2": "#5b3a1c",
+      "wood3": "#7d5427",
+      "wood4": "#a0743a",
+      "stone0": "#171b22",
+      "stone1": "#232a33",
+      "stone2": "#333c47",
+      "stone3": "#4a5563",
+      "stone4": "#66727f",
+      "sky0": "#0a0f18",
+      "sky1": "#101a2c",
+      "sky2": "#182640",
+      "sky3": "#243a58",
+      "sky4": "#38546f",
+      "sky5": "#566f83",
+      "sky6": "#8a8072",
+      "sky7": "#b08a5a",
+      "sky8": "#d9a566",
+      "skin0": "#8a5636",
+      "skin1": "#c98f63",
+      "warm0": "#2a1f16",
+      "warm1": "#5a3a1a",
+      "warm2": "#8a5a1d",
+      "warm3": "#e8b04b",
+      "warm4": "#ffe6a8"
+    }
+  },
+  "scenes": [
+    {
+      "id": "lv1",
+      "title": "Lv1 · 起步（毛坯 + 木架卷扬）",
+      "size": {
+        "w": 288,
+        "h": 448
+      },
+      "image": "assets/scenes/lv1/scene.png",
+      "image2x": "assets/scenes/lv1/scene@2x.png",
+      "sheet": "assets/scenes/lv1/scene-sheet.png",
+      "gif": "assets/scenes/lv1/scene.gif",
+      "frames": 4,
+      "fps": 4,
+      "floors": [
+        {
+          "floor": 1,
+          "tile": "tile_lobby",
+          "variant": 0,
+          "ground": true
+        },
+        {
+          "floor": 2,
+          "tile": "tile_floor_bare",
+          "variant": 0,
+          "ground": false
+        },
+        {
+          "floor": 3,
+          "tile": "tile_floor_bare",
+          "variant": 0,
+          "ground": false
+        },
+        {
+          "floor": 4,
+          "tile": "tile_floor_bare",
+          "variant": 0,
+          "ground": false
+        }
+      ],
+      "elevator": {
+        "cab": "cab_lv1",
+        "floor": 2,
+        "doors": "open-at-cab"
+      },
+      "layers": {
+        "bg": "assets/layers/lv1/bg.png",
+        "structure": "assets/layers/lv1/structure.png",
+        "elevator": "assets/layers/lv1/elevator.png",
+        "actors": "assets/layers/lv1/actors.png",
+        "fg": "assets/layers/lv1/fg.png"
+      },
+      "layerOrder": [
+        "bg",
+        "structure",
+        "elevator",
+        "actors",
+        "fg"
+      ]
+    },
+    {
+      "id": "lv2",
+      "title": "Lv2 · 通电（装玻璃 + 黄铜曳引）",
+      "size": {
+        "w": 288,
+        "h": 448
+      },
+      "image": "assets/scenes/lv2/scene.png",
+      "image2x": "assets/scenes/lv2/scene@2x.png",
+      "sheet": "assets/scenes/lv2/scene-sheet.png",
+      "gif": "assets/scenes/lv2/scene.gif",
+      "frames": 4,
+      "fps": 4,
+      "floors": [
+        {
+          "floor": 1,
+          "tile": "tile_lobby",
+          "variant": 1,
+          "ground": true
+        },
+        {
+          "floor": 2,
+          "tile": "tile_floor_bare",
+          "variant": 0,
+          "ground": false
+        },
+        {
+          "floor": 3,
+          "tile": "tile_floor",
+          "variant": 1,
+          "ground": false
+        },
+        {
+          "floor": 4,
+          "tile": "tile_floor",
+          "variant": 1,
+          "ground": false
+        },
+        {
+          "floor": 5,
+          "tile": "tile_floor",
+          "variant": 1,
+          "ground": false
+        }
+      ],
+      "elevator": {
+        "cab": "cab_lv2",
+        "floor": 3,
+        "doors": "open-at-cab"
+      },
+      "layers": {
+        "bg": "assets/layers/lv2/bg.png",
+        "structure": "assets/layers/lv2/structure.png",
+        "elevator": "assets/layers/lv2/elevator.png",
+        "actors": "assets/layers/lv2/actors.png",
+        "fg": "assets/layers/lv2/fg.png"
+      },
+      "layerOrder": [
+        "bg",
+        "structure",
+        "elevator",
+        "actors",
+        "fg"
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "id": "cab_lv1",
+      "image": "assets/tiles/cab_lv1/cab_lv1.png",
+      "image2x": "assets/tiles/cab_lv1/cab_lv1@4x.png",
+      "size": {
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "最低级轿厢 30×48：木板 + 锈铁箍 + 单开门",
+      "frames": 1
+    },
+    {
+      "id": "cab_lv2",
+      "image": "assets/tiles/cab_lv2/cab_lv2.png",
+      "image2x": "assets/tiles/cab_lv2/cab_lv2@4x.png",
+      "size": {
+        "w": 32,
+        "h": 48
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "黄铜轿厢 30×48：双开门 + 黄铜包边",
+      "frames": 1
+    },
+    {
+      "id": "cone",
+      "image": "assets/tiles/cone/cone.png",
+      "image2x": "assets/tiles/cone/cone@4x.png",
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "交通锥 16×16",
+      "frames": 1
+    },
+    {
+      "id": "hoist_lv1",
+      "image": "assets/tiles/hoist_lv1/hoist_lv1.png",
+      "image2x": "assets/tiles/hoist_lv1/hoist_lv1@4x.png",
+      "size": {
+        "w": 40,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "一级卷扬架 40×24：木柱 + 滚筒 + 手摇轮",
+      "frames": 1
+    },
+    {
+      "id": "launchpad",
+      "image": "assets/tiles/launchpad/launchpad.png",
+      "image2x": "assets/tiles/launchpad/launchpad@4x.png",
+      "size": {
+        "w": 40,
+        "h": 16
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "发射底座 36 宽：井底黄铜台 + 弹簧 + 青能量环",
+      "frames": 1
+    },
+    {
+      "id": "resident",
+      "image": "assets/tiles/resident/resident.png",
+      "image2x": "assets/tiles/resident/resident@4x.png",
+      "size": {
+        "w": 24,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "住户 36 高：Lv2 入住用，同一套骨架换色",
+      "frames": 1
+    },
+    {
+      "id": "tile_crown",
+      "image": "assets/tiles/tile_crown/tile_crown.png",
+      "image2x": "assets/tiles/tile_crown/tile_crown@4x.png",
+      "size": {
+        "w": 224,
+        "h": 24
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "顶部收头：女儿墙 + 栏杆 + 井道顶机房 + 障碍灯",
+      "frames": 1
+    },
+    {
+      "id": "tile_floor",
+      "image": "assets/tiles/tile_floor/tile_floor.png",
+      "image2x": "assets/tiles/tile_floor/tile_floor@4x.png",
+      "size": {
+        "w": 224,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": true,
+        "h": false
+      },
+      "note": "Lv2 楼层：装玻璃、空房间，只有背墙/窗/楼板/层门",
+      "frames": 1
+    },
+    {
+      "id": "tile_floor_bare",
+      "image": "assets/tiles/tile_floor_bare/tile_floor_bare.png",
+      "image2x": "assets/tiles/tile_floor_bare/tile_floor_bare@4x.png",
+      "size": {
+        "w": 224,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": true,
+        "h": false
+      },
+      "note": "Lv1 楼层：毛坯洞窗 + 临时斜撑、木夹板外墙、粗糙楼板",
+      "frames": 1
+    },
+    {
+      "id": "tile_ground",
+      "image": "assets/tiles/tile_ground/tile_ground.png",
+      "image2x": "assets/tiles/tile_ground/tile_ground@4x.png",
+      "size": {
+        "w": 288,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "街面：人行道 + 路缘 + 沥青 + 中线",
+      "frames": 1
+    },
+    {
+      "id": "tile_lobby",
+      "image": "assets/tiles/tile_lobby/tile_lobby.png",
+      "image2x": "assets/tiles/tile_lobby/tile_lobby@4x.png",
+      "size": {
+        "w": 224,
+        "h": 64
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "一层大堂：整跨落地开口，毛坯木过梁",
+      "frames": 1
+    },
+    {
+      "id": "worker",
+      "image": "assets/tiles/worker/worker.png",
+      "image2x": "assets/tiles/worker/worker@4x.png",
+      "size": {
+        "w": 24,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "工人 36 高（画布 24×40，脚底贴最下行）",
+      "frames": 1
+    }
+  ],
+  "sprites": [
+    {
+      "id": "cloud",
+      "image": "assets/sprites/cloud/cloud.png",
+      "image2x": "assets/sprites/cloud/cloud@4x.png",
+      "size": {
+        "w": 240,
+        "h": 40
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "云带 240×40（压到 42%–50%）",
+      "frames": 1
+    },
+    {
+      "id": "skyline",
+      "image": "assets/sprites/skyline/skyline.png",
+      "image2x": "assets/sprites/skyline/skyline@4x.png",
+      "size": {
+        "w": 320,
+        "h": 56
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "城市天际线 320×56（切面里压暗到 16%–22%）",
+      "frames": 1
+    },
+    {
+      "id": "towerblock",
+      "image": "assets/sprites/towerblock/towerblock.png",
+      "image2x": "assets/sprites/towerblock/towerblock@4x.png",
+      "size": {
+        "w": 64,
+        "h": 160
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile": {
+        "v": false,
+        "h": false
+      },
+      "note": "远处板楼 64×160（压到 14%）",
+      "frames": 1
+    }
+  ]
+}

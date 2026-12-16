@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "cab_lv1",
+  "kind": "tile",
+  "image": "cab_lv1.png",
+  "size": {
+    "w": 32,
+    "h": 48
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "最低级轿厢 30×48：木板 + 锈铁箍 + 单开门"
+}

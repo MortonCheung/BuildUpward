@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "tile_floor_bare",
+  "kind": "tile",
+  "image": "tile_floor_bare.png",
+  "size": {
+    "w": 224,
+    "h": 64
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": true,
+    "h": false
+  },
+  "note": "Lv1 楼层：毛坯洞窗 + 临时斜撑、木夹板外墙、粗糙楼板"
+}

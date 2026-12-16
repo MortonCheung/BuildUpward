@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "cab_lv2",
+  "kind": "tile",
+  "image": "cab_lv2.png",
+  "size": {
+    "w": 32,
+    "h": 48
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "黄铜轿厢 30×48：双开门 + 黄铜包边"
+}

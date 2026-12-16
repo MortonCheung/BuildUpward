@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "cloud",
+  "kind": "sprite",
+  "image": "cloud.png",
+  "size": {
+    "w": 240,
+    "h": 40
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "云带 240×40（压到 42%–50%）"
+}

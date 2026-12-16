@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "tile_floor",
+  "kind": "tile",
+  "image": "tile_floor.png",
+  "size": {
+    "w": 224,
+    "h": 64
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": true,
+    "h": false
+  },
+  "note": "Lv2 楼层：装玻璃、空房间，只有背墙/窗/楼板/层门"
+}

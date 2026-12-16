@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "skyline",
+  "kind": "sprite",
+  "image": "skyline.png",
+  "size": {
+    "w": 320,
+    "h": 56
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "城市天际线 320×56（切面里压暗到 16%–22%）"
+}

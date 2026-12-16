@@ -1,0 +1,19 @@
+{
+  "app": "《向上施工》core-kit",
+  "id": "worker",
+  "kind": "tile",
+  "image": "worker.png",
+  "size": {
+    "w": 24,
+    "h": 40
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 1
+  },
+  "tile": {
+    "v": false,
+    "h": false
+  },
+  "note": "工人 36 高（画布 24×40，脚底贴最下行）"
+}
