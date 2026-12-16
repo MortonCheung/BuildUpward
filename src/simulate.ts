@@ -6,11 +6,22 @@ export interface Simulation {
   hz?: number
   growth?: Game['breakthrough']
   curve?: Game['curve']
+  passPercent?: number
   limit?: number
 }
 export function simulate(input: Simulation) {
-  const { seed, strategy, runs = 1, hz = 60, growth = 'A', curve = 'base', limit = 12000 } = input
+  const {
+    passPercent = 10,
+    seed,
+    strategy,
+    runs = 1,
+    hz = 60,
+    growth = 'A',
+    curve = 'base',
+    limit = 12000,
+  } = input
   if (
+    ![5, 10, 15].includes(passPercent) ||
     !Number.isSafeInteger(seed) ||
     seed < 0 ||
     seed > 0xffffffff ||
@@ -29,8 +40,18 @@ export function simulate(input: Simulation) {
   let g = new Game(undefined, undefined, seed, 'world', false)
   g.breakthrough = growth
   g.curve = curve
-  const timeline: { run: number; site: number; seconds: number; coins: number; flights: number }[] = []
-  const replay = { ...input, hz, runs, growth, curve, limit }
+  g.passPercent = passPercent
+  const timeline: {
+    wait: number
+    due: number
+    earned: number
+    run: number
+    site: number
+    seconds: number
+    coins: number
+    flights: number
+  }[] = []
+  const replay = { ...input, passPercent, hz, runs, growth, curve, limit }
   let steps = 0
   const fail = (reason: string) => ({ reason, replay, timeline, checkpoint: g.checkpoint(), steps })
   try {
@@ -42,10 +63,15 @@ export function simulate(input: Simulation) {
         const auto = strategy === 'auto' && g.crewUnlocked
         if (auto && !g.assign(site)) return fail('assignment')
         const start = g.time
+        let wait = 0,
+          earned = 0
+        g.onEvent = (e) => {
+          if (e.index === site && e.kind === 'coin' && e.source !== 'operation') earned += e.amount
+        }
         for (let n = 0; !b.delivered; n++) {
           if (++steps > Math.min(3e6, hz * limit) || g.coins > 1e12) return fail('limit')
           if (!auto && n % (3 * hz) === 0 && b.phase === 'idle') {
-            if (strategy === 'upgrade' || growth === 'B') g.buy(0)
+            if ((strategy === 'upgrade' || growth === 'B') && g.levels[0] < g.cap(0) && !g.buy(0)) wait += 3
             if (!g.begin()) return fail('input')
             g.drag(1)
             g.release()
@@ -54,6 +80,9 @@ export function simulate(input: Simulation) {
           g.tick(1 / hz)
         }
         timeline.push({
+          wait,
+          due: g.debt.due,
+          earned,
           run: round,
           site,
           seconds: +(g.time - start).toFixed(4),
@@ -69,6 +98,7 @@ export function simulate(input: Simulation) {
               b.release()
             }
             if (b.qteOpen) b.tap()
+            if (++steps > Math.min(3e6, hz * limit)) return fail('limit')
             g.tick(1 / hz)
           }
           farmTime = g.coins - timeline.at(-1)!.coins

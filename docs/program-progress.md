@@ -191,3 +191,9 @@ schema1 兼容旧站点，新增 siteId、channel 和 revision2。混音设置�
 起点 6d59d9a，终点见 git log --grep=^program/P07.03。文件 reports/program/simulation.json,src/simulate.ts,tests/program.test.ts,tools/sim.sh,tools/simulate.cjs。
 
 sh tools/sim.sh 三周目通过，REPLAY 传 JSON。60/144Hz 比较七楼趟次，普通首楼116与生产一致，精确重复和极短限时停机通过。reports/program/simulation.json，策略不能代表真人。npm run typecheck、npm test 99 通过。下一 P07.04。
+
+## P07.04 五十组限步软锁扫描
+
+起点 b088e03，终点见 git log --grep=^program/P07.04。文件 reports/program/grid.json,src/core/game.ts,src/simulate.ts,tests/program.test.ts,tools/grid.cjs。
+
+sh tools/sim.sh grid，基于 b088e03 及本提交，41/217 两种子五策略五组参数，50/50 完工。wait 是未能购买的3秒槽位，farmIncome 为额外一分钟，通行比仅模拟器重放时注入。非完整笛卡尔积。npm run typecheck、npm test 100 通过。下一 P07.05。

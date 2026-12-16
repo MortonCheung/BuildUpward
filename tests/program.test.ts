@@ -414,3 +414,11 @@ it('P07.03 机器人重放和截止', () => {
   expect(b.timeline.map((t) => t.flights)).toEqual(a.timeline.map((t) => t.flights))
   expect(simulate({ ...a.replay, limit: 1 }).reason).toBe('limit')
 })
+it('P07.04 通行候选只在模拟实例生效', () => {
+  const input = { seed: 41, strategy: 'farm' as const, hz: 30 }
+  const low = simulate({ ...input, passPercent: 5 }),
+    high = simulate({ ...input, passPercent: 15 })
+  if (!('farmIncome' in high && 'farmIncome' in low)) throw Error('未完成')
+  expect(high.farmIncome).toBeGreaterThan(low.farmIncome!)
+  expect(new Game().passPercent).toBe(10)
+})

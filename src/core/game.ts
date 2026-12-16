@@ -55,6 +55,7 @@ export class Game {
   get prices() {
     return this.curve === 'steep' ? steep : economy
   }
+  passPercent: number = rules.passPercent
   time = 0
   private sequence = 0
   private notifying = false
@@ -212,6 +213,7 @@ export class Game {
       this.buildings.length === 7 ? 'world' : this.buildings.length >= 4,
       this.labCrew,
     )
+    next.passPercent = this.passPercent
     next.breakthrough = this.breakthrough
     next.cooperation = this.cooperation
     next.curve = this.curve
@@ -1347,7 +1349,7 @@ export class Building {
       start = this.transit.carry
     const rate = Math.round(
       rules.coinsPerFloor *
-        rules.passPercent *
+        this.game.passPercent *
         100 *
         economy.pass[this.region] *
         (this.autoFlight ? this.autoRate : 1),
