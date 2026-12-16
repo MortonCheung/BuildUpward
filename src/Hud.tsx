@@ -2,7 +2,7 @@ import {relics} from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
 import type { Building, Game } from './core/game'
-import { rules } from './core/config'
+import { rules,regions } from './core/config'
 import { createProfile } from './core/motion'
 import { mix, type Sound } from './audio'
 import './hud.css'
@@ -365,6 +365,28 @@ function Mixer({ sound }: { sound: Sound }) {
   )
 }
 
+function Directory({g,navigate}:Pick<Props,'g'|'navigate'>){
+ const [open,toggle]=useState(false)
+ const [filter,set]=useState(0)
+ const [group,expand]=useState<number|null>(null)
+ const current=regions.findIndex(r=>r.sites.includes(g.selected))
+ return <nav className="directory">
+ {open&&<div className="ledger">
+ <div>{['全部','在建','自动','运营'].map((label,i)=><button key={i} aria-pressed={filter===i} onClick={()=>set(i)}>{label}</button>)}</div>
+ {regions.map((r,i)=>{
+ const unlocked=g.buildings[r.sites[0]].unlocked
+ const show=(group??current)===i
+ const rows=r.sites.map(id=>g.buildings[id]).filter(b=>[true,!b.delivered,b.auto||b.autoFlight,b.delivered][filter])
+ if(filter&&(!unlocked||!rows.length))return null
+ return <section key={i}>
+ <button disabled={!unlocked} aria-expanded={show} onClick={()=>expand(show?-1:i)}>{r.name} {unlocked?(show?'−':'+'):'· 需'+regions[i-1].key}</button>
+ {show&&rows.map(b=><button key={b.spec.id} data-testid={'focus-'+b.spec.id} aria-current={g.selected===b.spec.id} onClick={()=>{navigate(b.spec.id);toggle(false);expand(null)}}>
+ {b.spec.name} · {g.pendingCrewSite===b.spec.id?'预约':b.auto?'自动':b.autoFlight?'收尾':b.delivered?'运营':b.height?'施工':'免费开工'}
+ <small>{b.height}/{b.spec.floors} 层　{Math.floor(b.progress*100)}% {b.auto?'· 一队':''}</small></button>)}
+ </section>})}</div>}
+ <button data-testid="directory" aria-expanded={open} onClick={()=>toggle(!open)}>{open?'收起':'楼房表'} {open?'⌄':'⌃'}</button>
+ </nav>
+}
 export function Hud({ restart,g, sound, moving, navigate, onReset, onAssign, onChoose, onBuy }: Props) {
   return (
     <div
@@ -388,6 +410,7 @@ export function Hud({ restart,g, sound, moving, navigate, onReset, onAssign, onC
        {g.collection.map(k=><button key={k} onClick={()=>g.equip(g.preparing!.includes(k)?g.preparing!.filter(t=>t!==k):[...g.preparing!,k])}>{g.preparing!.includes(k)?'✓ ':''}{relics[k]}</button>)}
        <button onClick={()=>{g.preparing=null}}>返回</button><button onClick={restart}>确认开启</button></aside>}
       {g.finished&&<button className="next-run" onClick={()=>g.prepare()}>{g.ending} · 准备下一周目</button>}
+       {g.buildings.length===7&&<Directory g={g} navigate={navigate}/>}
       <Skills g={g} onBuy={onBuy} />
       {g.view === 'L1' ? (
         <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />

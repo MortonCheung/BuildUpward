@@ -34,3 +34,13 @@ test('B04 世界视角',async({page:p,browserName})=>{
  await p.locator('.map-site').nth(1).click()
  await expect(p.locator('main')).toHaveAttribute('data-selected','1')
 })
+test('B06 筛选不切换操作对象',async({page:p})=>{
+ await p.getByTestId('crew').click()
+ await p.getByTestId('directory').click()
+ await p.getByRole('button',{name:'自动',exact:true}).click()
+ await expect(p.getByTestId('focus-0')).toBeVisible()
+ await expect(p.getByTestId('focus-1')).toHaveCount(0)
+ await p.getByRole('button',{name:'全部',exact:true}).click()
+ await p.getByTestId('focus-1').click()
+ await expect(p.locator('main')).toHaveAttribute('data-selected','1')
+})

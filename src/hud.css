@@ -597,3 +597,9 @@
 #hud .map-site{position:absolute;transform:translate(-50%,6px);font-size:.8em;background:#222d;color:white;padding:5px;white-space:nowrap}
 #hud .map-site:nth-of-type(even){transform:translate(-50%,38px)}
 #hud .map-site:disabled{opacity:.65}
+#hud .directory{position:absolute;right:var(--gutter);bottom:calc(var(--bottom) + 56px);z-index:5;display:grid;justify-items:end;font-size:var(--caption)}
+#hud .directory button{background:var(--paper);padding:7px 9px;border-radius:5px;text-align:left}
+#hud .ledger{background:var(--paper);padding:6px;max-height:45vh;overflow:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}
+#hud .ledger section button{display:block;width:100%}
+#hud .ledger small{display:block;color:var(--sub)}
+#hud .ledger :is([aria-current=true],[aria-pressed=true]){background:#bfe3ce}
