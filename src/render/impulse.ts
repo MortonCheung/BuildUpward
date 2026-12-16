@@ -94,12 +94,12 @@ export class Impulse extends Container {
     for (let i = 0; i < 4; i++) {
       const beam = this.beams[i],
         side = i % 2 ? 1 : -1
-      const t = i < 2 ? this.burst / 0.28 : this.celebration / 0.68
+      const t = i < 2 ? g.launchSource==='qte'&&g.profile&&['up','down'].includes(g.phase)?clamp01(((g.flightAge??0)-g.profile.upTime)/.22):1 : this.celebration / 0.68
       beam.visible = t < 1
       if (!beam.visible) continue
       beam.tint = i < 2 ? 0x69ffdc : 0xffdc64
       beam.position.set(side * (i < 2 ? v.cab * 0.52 : v.width * 0.5), v.ground)
-      beam.setSize(i < 2 ? 9 : 5, i < 2 ? Math.min(245, v.h * 0.34) * (1 - (1 - t) ** 3) : v.floor * g.height)
+      beam.setSize(i < 2 ? Math.min(9,Math.max(2,v.cab*.13)) : 5, i < 2 ? v.floor*Math.min(g.profile!.target,g.phase==='up'?g.y:g.profile!.target) : v.floor * g.height)
       beam.alpha = (1 - t) * cfg.kick
     }
     for (let i = 0; i < this.confetti.length; i++) {

@@ -691,7 +691,7 @@ export class Building {
     this.pendingTap = false
     this.attempt = 'ready'
     this.phase = 'up'
-    this.emit('launch')
+    this.emit('launch',this.flightTarget)
   }
 
   get delta(){return this.phase==='land'?this.landingAge:-this.timeToLand}

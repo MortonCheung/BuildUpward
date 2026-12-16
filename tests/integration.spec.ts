@@ -14,3 +14,16 @@ test('A02 空弹簧',async({page:p,browserName})=>{
  await p.waitForSelector('main[data-phase=idle]');await p.keyboard.up('Space')
  await expect(p.locator('main')).toHaveAttribute('data-flight','1')
 })
+test('A05 双高度回弹',async({browser,browserName})=>{
+ const c=await browser.newContext({recordVideo:{dir:'test-results/movie'}})
+ const p=await c.newPage()
+ for(const n of [9,48]){
+ await p.goto('/?stress='+n);await p.waitForSelector('main[data-phase=idle]')
+ await p.keyboard.down('Space');await p.waitForTimeout(n===9?250:600);await p.keyboard.up('Space')
+ await p.waitForFunction(()=>document.querySelector('main')?.dataset.qte==='true')
+ await p.keyboard.press('Space');await p.waitForSelector('main[data-flight="2"]')
+ await p.waitForTimeout(1150)
+ }
+ await c.close()
+ if(browserName==='chromium'&&process.env.BU_RECORD)await p.video()!.saveAs('reports/integration/beam.webm')
+})

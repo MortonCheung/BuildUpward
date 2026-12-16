@@ -16,7 +16,7 @@ export type Frame = {
     qteOpen: boolean
     v?: number
     a?: number
-    profile?: { impactSpeed: number }
+    profile?: { impactSpeed: number;target:number;upTime:number }
     flightId?: number
     flightAge?: number
     releaseCharge?: number
