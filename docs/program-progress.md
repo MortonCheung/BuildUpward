@@ -124,3 +124,9 @@ draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已
 起点 24db4d7，终点见 git log --grep=^program/P05.04。文件 src/core/game.ts,src/core/surprise.ts,tests/program.test.ts。
 
 每个资格记录楼号，揭晓锁定实际金额，旧来源未知记 -1。余额与领取记录保存在同一存档，跨周目清空局内机会。npm run typecheck、npm test 90 通过。下一 P05.05。
+
+## P05.05 只读展示项及资源键
+
+起点 1062e02，终点见 git log --grep=^program/P05.05。文件 src/Hud.tsx,src/core/game.ts,src/core/presentation.ts,tests/program.test.ts。
+
+沿用 rewardView、choiceView 和回调，奖励候选使用冻结 options，资源缺失仍有文字。未增加正式资产。npm run typecheck、npm test 91 通过。下一 P05.06。

@@ -262,13 +262,6 @@ function status(b: Building) {
                 ? '手动施工'
                 : '待开工'
 }
-const talentLabels = {
-  momentum: ['动能累积', '有效二连时本楼额外成长一层'],
-  relay: ['竣工接力', '此后交付让首栋在建楼手动力度加两层'],
-  insurance: ['节奏保险', '失误保留一次连击'],
-  finisher: ['压轴一击', '每三次命中追加施工'],
-  device: ['回弹装置', '命中有 25% 追加施工'],
-}
 function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | 'onChoose'>) {
   const b = g.current
   const [busy, setBusy] = useState(false)
@@ -315,10 +308,10 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
       {b.pendingChoice && <button onClick={() => onChoose(b.spec.id, null)}>放弃本次天赋</button>}
       {b.pendingChoice ? (
         <div className="choices">
-          {(choices?.kind === 'talent' ? choices.candidates : []).map((t) => (
+          {(choices?.kind === 'talent' ? choices.options : []).map(({ id: t, name, description }) => (
             <button key={t} data-testid={'choice-' + t} onClick={() => onChoose(b.spec.id, t)}>
-              <b>{talentLabels[t][0]}</b>
-              <small>{talentLabels[t][1]}</small>
+              <b>{name}</b>
+              <small>{description}</small>
             </button>
           ))}
         </div>
@@ -591,7 +584,7 @@ export function Hud({
           )}
           {preview && !award && (
             <small>
-              每完成 25% 施工可免费开启一次
+              {reward.description}
               <br />
               {pool.map((p, i) => p.coins + ' 金 ' + (p.end - (pool[i - 1]?.end ?? 0)) + '%').join(' · ')}
             </small>
@@ -616,7 +609,7 @@ export function Hud({
                 +{award.coins} 金 · {award.state === 'claimed' ? '已领取 ×' : '领取'}
               </b>
             ) : (
-              '惊喜 × ' + reward.pending
+              reward.name + ' × ' + reward.pending
             )}
           </button>
           {!award && (
@@ -629,7 +622,7 @@ export function Hud({
       {g.preparing && (
         <aside className="prep" role="dialog">
           <b>第 {g.run + 1} 周目 · 选择至多两件</b>
-          {(selection?.kind === 'equipment' ? selection.candidates : []).map((k) => (
+          {(selection?.kind === 'equipment' ? selection.options : []).map(({ id: k, name, description }) => (
             <button
               key={k}
               onClick={() =>
@@ -637,7 +630,7 @@ export function Hud({
               }
             >
               {g.preparing!.includes(k) ? '✓ ' : ''}
-              {relics[k]}
+              {name} · {description}
             </button>
           ))}
           <button

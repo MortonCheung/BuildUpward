@@ -1,3 +1,4 @@
+import { options } from './presentation'
 import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
 import { Surprise } from './surprise'
@@ -63,6 +64,10 @@ export class Game {
     if (!award && !pending) return null
     return Object.freeze({
       kind: 'surprise' as const,
+      name: '惊喜',
+      description: '每完成 25% 施工可免费开启一次',
+      asset: 'fx.coin',
+      options: Object.freeze([]),
       pending,
       rewardId: award?.id ?? 'open/' + this.run + '/' + (sequence + 1),
       state: award?.state ?? 'available',
@@ -75,6 +80,10 @@ export class Game {
     if (this.preparing)
       return Object.freeze({
         kind: 'equipment',
+        name: '预装备',
+        description: '选择至多两件',
+        asset: 'ui.equipment',
+        options: options(this.collection),
         rewardId: 'equip/' + this.run,
         candidates: Object.freeze([...this.collection]),
         selected: Object.freeze([...this.preparing]),
@@ -82,6 +91,10 @@ export class Game {
     if (this.current.pendingChoice)
       return Object.freeze({
         kind: 'talent',
+        name: '竣工天赋',
+        description: '本周目生效',
+        asset: 'ui.talent',
+        options: options(this.choices(this.selected)),
         rewardId: 'choice/' + this.run + '/' + this.selected,
         candidates: Object.freeze(this.choices(this.selected)),
       })

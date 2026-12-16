@@ -258,3 +258,10 @@ it('P05.04 多来源逐次排队，揭晓后固定金额', () => {
   save.surprise.origins = [9]
   expect(() => Game.restore(JSON.stringify(save))).toThrow()
 })
+import { options } from '../src/core/presentation'
+it('P05.05 展示项不可变，文字与资源键独立', () => {
+  const list = options(['helmet', 'relay'])
+  expect(list[0].asset).toBe('relic.helmet')
+  expect(Object.isFrozen(list[1])).toBe(true)
+  expect(Object.isFrozen(list)).toBe(true)
+})
