@@ -1,0 +1,102 @@
+import { expect, it } from 'vitest'
+import { Game, type GameEvent } from '../src/core/game'
+import { rules } from '../src/core/config'
+import { eventTime } from '../src/clock'
+import { Feedback } from '../src/feedback'
+const launch = (g: Game) => {
+  expect(g.begin()).toBe(true)
+  g.drag(1)
+  expect(g.release()).toBe(true)
+}
+it('不同帧率的交付、逐层金币与真实余额守恒', () => {
+  function replay(fps: number) {
+    const g = new Game(() => 0.8, 36)
+    const log: unknown[] = []
+    let balance = 0,
+      last = 0
+    g.onEvent = (e) => {
+      expect(e.id).toBeGreaterThan(last)
+      last = e.id!
+      if (e.kind === 'coin') balance += e.amount
+      expect(e.balanceAfter).toBe(balance)
+      log.push([e.kind, e.flightId, e.source, e.floor, e.amount])
+    }
+    for (let i = 0; i < 3; i++) {
+      launch(g)
+      while (g.current.phase !== 'idle') g.tick(fps ? 1 / fps : 4)
+    }
+    return log
+  }
+  const ref = replay(0)
+  for (const fps of [30, 60, 120, 144, 240]) expect(replay(fps)).toEqual(ref)
+})
+it('自动趟低于同种子手动趟，调离后不双开，施工和收益独立于视角', () => {
+  const m = new Game(() => 0.9)
+  launch(m)
+  m.tick(4)
+  const g = new Game(() => 0.9)
+  g.assign(0)
+  g.tick(0.6)
+  expect(g.current.autoFlight).toBe(true)
+  expect(g.begin()).toBe(false)
+  expect(g.assign(1)).toBe(true)
+  expect(g.begin()).toBe(false)
+  g.tick(g.current.timeToLand)
+  expect(g.coins).toBe(Math.floor(m.coins * rules.crewRate))
+  expect(g.current.topK).toEqual(m.current.topK)
+  expect(g.buildings[1].flightId).toBe(0)
+  launch(g)
+  g.tick(0.75)
+  expect(g.buildings[1].autoFlight).toBe(true)
+  expect(g.current.autoFlight).toBe(false)
+  const run = (small: boolean) => {
+    const sim = new Game(() => 0.1)
+    sim.assign(1)
+    if (small) sim.overview()
+    const dt = small ? 0.01 : 1
+    for (let i = 0; i < 200 / dt; i++) sim.tick(dt)
+    const b = sim.buildings[1]
+    expect(b.delivered).toBe(true)
+    expect(b.combo).toBe(0)
+    expect(sim.crew).toBe(null)
+    return [sim.coins, b.topK, b.flightId]
+  }
+  expect(run(true)).toEqual(run(false))
+})
+it('精确时间窗、按下消耗与独立的短接触', () => {
+  for (const offset of [-0.180001, -0.18, 0.2, 0.200001]) {
+    const g = new Game()
+    launch(g)
+    g.tick(g.current.timeToLand + offset)
+    const valid = offset >= -0.18 && offset <= 0.2
+    expect(g.tap()).toBe(valid)
+    expect(g.tap()).toBe(false)
+    if (valid) {
+      g.tick(Math.max(0, -offset) + 0.02)
+      expect(g.current.charge).toBe(0)
+      g.tick(0.03)
+      expect(g.current.launchSource).toBe('qte')
+      expect(g.current.flightId).toBe(2)
+    }
+  }
+  expect(eventTime(1700000000003, 80, 1700000000000)).toBe(3)
+  expect(eventTime(210, 80, 0)).toBe(80)
+})
+it('不让事件观察者二次购买或重入，表现汇总不污染账本', () => {
+  const g = new Game(() => 0.5),
+    f = new Feedback()
+  let first: GameEvent | undefined
+  g.onEvent = (e) => {
+    if (e.kind === 'coin') {
+      first ??= e
+      expect(g.buy(0)).toBe(false)
+      g.tick(42)
+      f.push(e)
+    }
+  }
+  launch(g)
+  g.tick(3)
+  expect(first?.floor).toBe(1)
+  expect(f.events.reduce((sum, e) => sum + e.amount, 0)).toBe(g.coins)
+  expect(g.time).toBe(3)
+})

@@ -1,0 +1,614 @@
+[
+  {
+    "seed": 41,
+    "first": 0,
+    "order": [
+      0,
+      2,
+      1
+    ],
+    "qteEvery": 1,
+    "seconds": 150.05,
+    "income": {
+      "floor": 1161,
+      "landing": 149,
+      "combo": 2480,
+      "sweep": 200,
+      "delivery": 50,
+      "operation": 16
+    },
+    "spent": 0,
+    "coins": 4056,
+    "events": [
+      [
+        "delivery",
+        0,
+        100,
+        66.424
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        150.039
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  },
+  {
+    "seed": 41,
+    "first": 0,
+    "order": [
+      0,
+      2,
+      1
+    ],
+    "qteEvery": 3,
+    "seconds": 50.6,
+    "income": {
+      "floor": 598,
+      "landing": 87,
+      "combo": 20,
+      "sweep": 200,
+      "delivery": 50,
+      "operation": 3
+    },
+    "spent": 548,
+    "coins": 410,
+    "events": [
+      [
+        "upgrade",
+        0,
+        0,
+        1.45
+      ],
+      [
+        "upgrade",
+        0,
+        0,
+        3.15
+      ],
+      [
+        "upgrade",
+        0,
+        0,
+        6.9
+      ],
+      [
+        "upgrade",
+        0,
+        0,
+        9.1
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        13.7
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        16.15
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        21.2
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        24
+      ],
+      [
+        "upgrade",
+        0,
+        1,
+        29.5
+      ],
+      [
+        "upgrade",
+        0,
+        1,
+        32.2
+      ],
+      [
+        "delivery",
+        0,
+        100,
+        34.586
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        50.596
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  },
+  {
+    "seed": 41,
+    "first": 0,
+    "order": [
+      1,
+      2,
+      0
+    ],
+    "qteEvery": 1,
+    "seconds": 150.05,
+    "income": {
+      "floor": 1161,
+      "landing": 149,
+      "combo": 2480,
+      "sweep": 200,
+      "delivery": 50,
+      "operation": 16
+    },
+    "spent": 0,
+    "coins": 4056,
+    "events": [
+      [
+        "delivery",
+        0,
+        100,
+        66.424
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        150.039
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  },
+  {
+    "seed": 41,
+    "first": 0,
+    "order": [
+      1,
+      2,
+      0
+    ],
+    "qteEvery": 3,
+    "seconds": 49.15,
+    "income": {
+      "floor": 605,
+      "landing": 85,
+      "combo": 25,
+      "sweep": 200,
+      "delivery": 50,
+      "operation": 3
+    },
+    "spent": 548,
+    "coins": 420,
+    "events": [
+      [
+        "upgrade",
+        0,
+        1,
+        1.45
+      ],
+      [
+        "upgrade",
+        0,
+        1,
+        2.95
+      ],
+      [
+        "upgrade",
+        0,
+        1,
+        5.9
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        7.55
+      ],
+      [
+        "upgrade",
+        0,
+        0,
+        10.8
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        12.8
+      ],
+      [
+        "upgrade",
+        0,
+        1,
+        16.85
+      ],
+      [
+        "upgrade",
+        0,
+        0,
+        19.1
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        23.9
+      ],
+      [
+        "upgrade",
+        0,
+        2,
+        26.4
+      ],
+      [
+        "delivery",
+        0,
+        100,
+        31.024
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        49.149
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  },
+  {
+    "seed": 41,
+    "first": 1,
+    "order": [
+      0,
+      2,
+      1
+    ],
+    "qteEvery": 1,
+    "seconds": 104.8,
+    "income": {
+      "floor": 1875,
+      "landing": 280,
+      "combo": 5175,
+      "sweep": 200,
+      "delivery": 50,
+      "operation": 1
+    },
+    "spent": 0,
+    "coins": 7581,
+    "events": [
+      [
+        "delivery",
+        0,
+        100,
+        96.914
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        104.753
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  },
+  {
+    "seed": 41,
+    "first": 1,
+    "order": [
+      0,
+      2,
+      1
+    ],
+    "qteEvery": 3,
+    "seconds": 43,
+    "income": {
+      "floor": 656,
+      "landing": 100,
+      "combo": 25,
+      "sweep": 200,
+      "delivery": 50
+    },
+    "spent": 752,
+    "coins": 279,
+    "events": [
+      [
+        "upgrade",
+        1,
+        0,
+        1.3
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        2.85
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        6.35
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        8.45
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        12.9
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        15.25
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        20.1
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        22.8
+      ],
+      [
+        "upgrade",
+        1,
+        1,
+        28.55
+      ],
+      [
+        "upgrade",
+        1,
+        1,
+        31.6
+      ],
+      [
+        "upgrade",
+        1,
+        1,
+        37.4
+      ],
+      [
+        "delivery",
+        0,
+        100,
+        38.467
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        40.3
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        42.984
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  },
+  {
+    "seed": 41,
+    "first": 1,
+    "order": [
+      1,
+      2,
+      0
+    ],
+    "qteEvery": 1,
+    "seconds": 104.8,
+    "income": {
+      "floor": 1875,
+      "landing": 280,
+      "combo": 5175,
+      "sweep": 200,
+      "delivery": 50,
+      "operation": 1
+    },
+    "spent": 0,
+    "coins": 7581,
+    "events": [
+      [
+        "delivery",
+        0,
+        100,
+        96.914
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        104.753
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  },
+  {
+    "seed": 41,
+    "first": 1,
+    "order": [
+      1,
+      2,
+      0
+    ],
+    "qteEvery": 3,
+    "seconds": 41.6,
+    "income": {
+      "floor": 661,
+      "landing": 96,
+      "combo": 30,
+      "sweep": 200,
+      "delivery": 50
+    },
+    "spent": 842,
+    "coins": 195,
+    "events": [
+      [
+        "upgrade",
+        1,
+        1,
+        1.3
+      ],
+      [
+        "upgrade",
+        1,
+        1,
+        2.65
+      ],
+      [
+        "upgrade",
+        1,
+        1,
+        5.35
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        6.85
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        9.9
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        11.8
+      ],
+      [
+        "upgrade",
+        1,
+        1,
+        15.7
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        17.9
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        22.6
+      ],
+      [
+        "upgrade",
+        1,
+        2,
+        25.2
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        30.55
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        33.4
+      ],
+      [
+        "delivery",
+        0,
+        100,
+        38.389
+      ],
+      [
+        "upgrade",
+        1,
+        0,
+        38.95
+      ],
+      [
+        "delivery",
+        1,
+        150,
+        41.583
+      ]
+    ],
+    "progress": [
+      1,
+      1
+    ],
+    "talents": [
+      "device",
+      "finisher"
+    ]
+  }
+]

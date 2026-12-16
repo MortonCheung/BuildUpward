@@ -1,0 +1,1241 @@
+{
+  "mode": "final",
+  "head": "6ebc1ca78c95fe82ae496ddcd865ca119c59de23",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "dpr": 1,
+  "machine": "Apple M5",
+  "os": "27.2.1",
+  "started": "2026-12-15T22:20:09.964Z",
+  "cases": [
+    {
+      "label": "prod36",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.2,
+          "p95": 0.5,
+          "p99": 0.7,
+          "max": 0.7
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.1,
+          "max": 0.1
+        },
+        "render": {
+          "p50": 0,
+          "p95": 0.3,
+          "p99": 0.4,
+          "max": 0.4
+        },
+        "rendered": 29,
+        "draws": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "averageDraws": 2,
+        "bufferSubmissions": 29,
+        "longTasks": []
+      },
+      "idle": {
+        "rss": 756.83,
+        "processes": {
+          "browser": 189.8,
+          "GPU": 104.66,
+          "network.mojom.NetworkService": 53.08,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 318.56,
+          "audio.mojom.AudioService": 52.52
+        },
+        "heap": 7.56,
+        "textureCount": 27,
+        "pixels": 1486338,
+        "peakPixels": 1486338,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 111,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 64,
+          "rangeUpdates": 1,
+          "staticBuilds": 2,
+          "peakParticles": 0,
+          "objects": 56,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 227.48275862068965,
+          "cityOffset": 725.148,
+          "hud": 1,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 17.772090517241377
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "36",
+          "coins": "0",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "17.772090517241377",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "0",
+          "lit": "0"
+        }
+      },
+      "play": {
+        "frames": 399,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.4,
+          "p95": 1,
+          "p99": 1.4,
+          "max": 1.6
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.2,
+          "max": 0.3
+        },
+        "render": {
+          "p50": 0.2,
+          "p95": 0.3,
+          "p99": 0.4,
+          "max": 0.8
+        },
+        "rendered": 396,
+        "draws": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 3,
+          "max": 3
+        },
+        "averageDraws": 2.02,
+        "bufferSubmissions": 537,
+        "longTasks": []
+      },
+      "end": {
+        "rss": 794.91,
+        "processes": {
+          "browser": 191.3,
+          "GPU": 112.42,
+          "network.mojom.NetworkService": 53.05,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 343.36,
+          "audio.mojom.AudioService": 56.58
+        },
+        "heap": 9.7,
+        "textureCount": 33,
+        "pixels": 1638658,
+        "peakPixels": 1638658,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 111,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 463,
+          "rangeUpdates": 61,
+          "staticBuilds": 2,
+          "peakParticles": 15,
+          "objects": 95,
+          "ranges": 2,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 227.48275862068965,
+          "cityOffset": 725.148,
+          "hud": 63,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 17.772090517241377
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "36",
+          "coins": "122",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "17.772090517241377",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "2",
+          "lit": "0"
+        }
+      },
+      "gc": {
+        "rss": 787.77,
+        "processes": {
+          "browser": 191.31,
+          "GPU": 112.42,
+          "network.mojom.NetworkService": 53.05,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 336.2,
+          "audio.mojom.AudioService": 56.58
+        },
+        "heap": 6.09,
+        "textureCount": 33,
+        "pixels": 1638658,
+        "peakPixels": 1638658,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 111,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 464,
+          "rangeUpdates": 61,
+          "staticBuilds": 2,
+          "peakParticles": 15,
+          "objects": 95,
+          "ranges": 2,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 227.48275862068965,
+          "cityOffset": 725.148,
+          "hud": 63,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 17.772090517241377
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "36",
+          "coins": "122",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "17.772090517241377",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "2",
+          "lit": "0"
+        }
+      }
+    },
+    {
+      "label": "prod",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.2,
+          "p95": 0.6,
+          "p99": 0.7,
+          "max": 0.7
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.1,
+          "max": 0.1
+        },
+        "render": {
+          "p50": 0,
+          "p95": 0.3,
+          "p99": 0.4,
+          "max": 0.4
+        },
+        "rendered": 28,
+        "draws": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "averageDraws": 2,
+        "bufferSubmissions": 28,
+        "longTasks": []
+      },
+      "idle": {
+        "rss": 755.52,
+        "processes": {
+          "browser": 189.25,
+          "GPU": 103.86,
+          "network.mojom.NetworkService": 52.94,
+          "storage.mojom.StorageService": 38.23,
+          "renderer": 318.81,
+          "audio.mojom.AudioService": 52.42
+        },
+        "heap": 6.25,
+        "textureCount": 26,
+        "pixels": 1482754,
+        "peakPixels": 1482754,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 115,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 64,
+          "rangeUpdates": 1,
+          "staticBuilds": 2,
+          "peakParticles": 0,
+          "objects": 55,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 1185.9775280898875,
+          "cityOffset": 725.148,
+          "hud": 1,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 92.65449438202246
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "6",
+          "coins": "0",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "92.65449438202246",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "0",
+          "lit": "0"
+        }
+      },
+      "play": {
+        "frames": 235,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.9,
+          "p95": 1.6,
+          "p99": 4.5,
+          "max": 6
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.2,
+          "max": 0.3
+        },
+        "render": {
+          "p50": 0.4,
+          "p95": 0.6,
+          "p99": 3.1,
+          "max": 4.3
+        },
+        "rendered": 232,
+        "draws": {
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "averageDraws": 2.92,
+        "bufferSubmissions": 346,
+        "longTasks": []
+      },
+      "end": {
+        "rss": 793.8,
+        "processes": {
+          "browser": 190.8,
+          "GPU": 113.09,
+          "network.mojom.NetworkService": 52.91,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 342.36,
+          "audio.mojom.AudioService": 56.42
+        },
+        "heap": 7.7,
+        "textureCount": 36,
+        "pixels": 1644802,
+        "peakPixels": 1644802,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 115,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 299,
+          "rangeUpdates": 17,
+          "staticBuilds": 3,
+          "peakParticles": 16,
+          "objects": 135,
+          "ranges": 4,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 2,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 834.4031620553359,
+          "cityOffset": 725.148,
+          "hud": 21,
+          "visible": 2,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 65.18774703557311
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "9",
+          "coins": "39",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "65.18774703557311",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "2",
+          "lit": "0"
+        }
+      },
+      "gc": {
+        "rss": 787.5,
+        "processes": {
+          "browser": 190.81,
+          "GPU": 113.09,
+          "network.mojom.NetworkService": 52.91,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 336.05,
+          "audio.mojom.AudioService": 56.42
+        },
+        "heap": 6.14,
+        "textureCount": 36,
+        "pixels": 1644802,
+        "peakPixels": 1644802,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 115,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 300,
+          "rangeUpdates": 17,
+          "staticBuilds": 3,
+          "peakParticles": 16,
+          "objects": 135,
+          "ranges": 4,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 2,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 834.4031620553359,
+          "cityOffset": 725.148,
+          "hud": 21,
+          "visible": 2,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 65.18774703557311
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "9",
+          "coins": "39",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "65.18774703557311",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "2",
+          "lit": "0"
+        }
+      }
+    },
+    {
+      "label": "thousand",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.2,
+          "p95": 0.3,
+          "p99": 0.5,
+          "max": 0.5
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.1,
+          "max": 0.1
+        },
+        "render": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rendered": 0,
+        "draws": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "averageDraws": 0,
+        "bufferSubmissions": 0,
+        "longTasks": []
+      },
+      "idle": {
+        "rss": 757.22,
+        "processes": {
+          "browser": 189.59,
+          "GPU": 105.92,
+          "network.mojom.NetworkService": 53,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 317.98,
+          "audio.mojom.AudioService": 52.52
+        },
+        "heap": 6.69,
+        "textureCount": 24,
+        "pixels": 1202282,
+        "peakPixels": 1202282,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 111,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 1,
+          "rangeUpdates": 1,
+          "staticBuilds": 2,
+          "peakParticles": 0,
+          "objects": 59,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 1,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 8.434713121304139,
+          "cityOffset": 725.148,
+          "hud": 1,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 0.6589619626018858
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "1000",
+          "coins": "0",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "0.6589619626018858",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "0",
+          "lit": "0"
+        }
+      },
+      "gc": {
+        "rss": 756.25,
+        "processes": {
+          "browser": 189.61,
+          "GPU": 105.92,
+          "network.mojom.NetworkService": 53,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 317,
+          "audio.mojom.AudioService": 52.52
+        },
+        "heap": 5.12,
+        "textureCount": 24,
+        "pixels": 1202282,
+        "peakPixels": 1202282,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 111,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 1,
+          "rangeUpdates": 1,
+          "staticBuilds": 2,
+          "peakParticles": 0,
+          "objects": 59,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 1,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 8.434713121304139,
+          "cityOffset": 725.148,
+          "hud": 1,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 0.6589619626018858
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "1000",
+          "coins": "0",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "0.6589619626018858",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "0",
+          "lit": "0"
+        }
+      }
+    },
+    {
+      "label": "million",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.2,
+          "p95": 0.3,
+          "p99": 0.5,
+          "max": 0.5
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.1,
+          "max": 0.1
+        },
+        "render": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "rendered": 0,
+        "draws": {
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "averageDraws": 0,
+        "bufferSubmissions": 0,
+        "longTasks": []
+      },
+      "idle": {
+        "rss": 758.58,
+        "processes": {
+          "browser": 189.77,
+          "GPU": 106.44,
+          "network.mojom.NetworkService": 53,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 318.78,
+          "audio.mojom.AudioService": 52.39
+        },
+        "heap": 6.71,
+        "textureCount": 23,
+        "pixels": 940138,
+        "peakPixels": 940138,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 111,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 1,
+          "rangeUpdates": 1,
+          "staticBuilds": 2,
+          "peakParticles": 0,
+          "objects": 59,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 1,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 0.008444150542551392,
+          "cityOffset": 725.148,
+          "hud": 1,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 0.0006596992611368275
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "1000000",
+          "coins": "0",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "0.0006596992611368275",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "0",
+          "lit": "0"
+        }
+      },
+      "gc": {
+        "rss": 758.05,
+        "processes": {
+          "browser": 189.78,
+          "GPU": 106.44,
+          "network.mojom.NetworkService": 53,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 318.23,
+          "audio.mojom.AudioService": 52.39
+        },
+        "heap": 5.12,
+        "textureCount": 23,
+        "pixels": 940138,
+        "peakPixels": 940138,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 111,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 1,
+          "rangeUpdates": 1,
+          "staticBuilds": 2,
+          "peakParticles": 0,
+          "objects": 59,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 1,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 0.008444150542551392,
+          "cityOffset": 725.148,
+          "hud": 1,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 0.0006596992611368275
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "1000000",
+          "coins": "0",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "0.0006596992611368275",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "0",
+          "lit": "0"
+        }
+      }
+    },
+    {
+      "label": "dev36",
+      "errors": [],
+      "idleFrames": {
+        "frames": 72,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.8,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.3,
+          "p95": 0.7,
+          "p99": 0.8,
+          "max": 0.8
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.1,
+          "max": 0.1
+        },
+        "render": {
+          "p50": 0,
+          "p95": 0.4,
+          "p99": 0.5,
+          "max": 0.5
+        },
+        "rendered": 29,
+        "draws": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 2,
+          "max": 2
+        },
+        "averageDraws": 2,
+        "bufferSubmissions": 29,
+        "longTasks": []
+      },
+      "idle": {
+        "rss": 801.72,
+        "processes": {
+          "browser": 189.91,
+          "GPU": 104.11,
+          "network.mojom.NetworkService": 64.58,
+          "storage.mojom.StorageService": 38.22,
+          "renderer": 352.47,
+          "audio.mojom.AudioService": 52.44
+        },
+        "heap": 10.04,
+        "textureCount": 27,
+        "pixels": 1486338,
+        "peakPixels": 1486338,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 107,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 64,
+          "rangeUpdates": 1,
+          "staticBuilds": 2,
+          "peakParticles": 0,
+          "objects": 56,
+          "ranges": 3,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 227.48275862068965,
+          "cityOffset": 725.148,
+          "hud": 1,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 17.772090517241377
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "36",
+          "coins": "0",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "17.772090517241377",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "0",
+          "lit": "0"
+        }
+      },
+      "play": {
+        "frames": 398,
+        "interval": {
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "max": 16.8
+        },
+        "over33": 0,
+        "over50": 0,
+        "missedEstimate": 0,
+        "rafCpu": {
+          "p50": 0.6,
+          "p95": 1.7,
+          "p99": 2.2,
+          "max": 2.4
+        },
+        "logic": {
+          "p50": 0,
+          "p95": 0.1,
+          "p99": 0.2,
+          "max": 0.2
+        },
+        "render": {
+          "p50": 0.3,
+          "p95": 0.5,
+          "p99": 0.6,
+          "max": 0.9
+        },
+        "rendered": 396,
+        "draws": {
+          "p50": 2,
+          "p95": 2,
+          "p99": 3,
+          "max": 3
+        },
+        "averageDraws": 2.02,
+        "bufferSubmissions": 534,
+        "longTasks": []
+      },
+      "end": {
+        "rss": 838.53,
+        "processes": {
+          "browser": 191.42,
+          "GPU": 111.8,
+          "network.mojom.NetworkService": 64.53,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 376.09,
+          "audio.mojom.AudioService": 56.48
+        },
+        "heap": 10.98,
+        "textureCount": 33,
+        "pixels": 1638658,
+        "peakPixels": 1638658,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 107,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 463,
+          "rangeUpdates": 61,
+          "staticBuilds": 2,
+          "peakParticles": 15,
+          "objects": 95,
+          "ranges": 2,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 227.48275862068965,
+          "cityOffset": 725.148,
+          "hud": 63,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 17.772090517241377
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "36",
+          "coins": "122",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "17.772090517241377",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "2",
+          "lit": "0"
+        }
+      },
+      "gc": {
+        "rss": 825.2,
+        "processes": {
+          "browser": 191.44,
+          "GPU": 111.8,
+          "network.mojom.NetworkService": 64.53,
+          "storage.mojom.StorageService": 38.2,
+          "renderer": 362.75,
+          "audio.mojom.AudioService": 56.48
+        },
+        "heap": 7.62,
+        "textureCount": 33,
+        "pixels": 1638658,
+        "peakPixels": 1638658,
+        "buffers": 2,
+        "peakParticles": 0,
+        "nodes": 107,
+        "canvases": 1,
+        "canvas": [
+          1440,
+          900
+        ],
+        "stats": {
+          "renders": 464,
+          "rangeUpdates": 61,
+          "staticBuilds": 2,
+          "peakParticles": 15,
+          "objects": 95,
+          "ranges": 2,
+          "resolution": 1,
+          "textures": 31,
+          "texturePixels": 1697704,
+          "towers": 1,
+          "trailPx": 0,
+          "particles": 0,
+          "lod": 0,
+          "groundOrigin": 759.5999999999999,
+          "groundPeriod": 227.48275862068965,
+          "cityOffset": 725.148,
+          "hud": 63,
+          "visible": 1,
+          "pose": {
+            "originX": 759.5999999999999,
+            "ground": 689.4,
+            "floor": 17.772090517241377
+          }
+        },
+        "state": {
+          "testid": "game",
+          "phase": "idle",
+          "charge": "0",
+          "qte": "false",
+          "height": "36",
+          "coins": "122",
+          "combo": "0",
+          "y": "0",
+          "view": "L1",
+          "selected": "0",
+          "moving": "false",
+          "scale": "17.772090517241377",
+          "origin": "759.5999999999999",
+          "auto": "false",
+          "delivered": "false",
+          "mode": "B",
+          "flight": "2",
+          "lit": "0"
+        }
+      }
+    }
+  ],
+  "entrySha": "c7d06f7311fe846b456b1a2f5157fa8993528e15f1382f4491d958ca7e325953",
+  "browser": "159.0.8154.6",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 27.2.1 (Build 26B131))"
+}

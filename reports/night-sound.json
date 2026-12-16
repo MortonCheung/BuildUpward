@@ -1,0 +1,24 @@
+[
+  {
+    "browser": "chromium",
+    "version": "159.0.8154.6",
+    "startup": 107.09999999403954,
+    "gesture": 0.19999998807907104,
+    "peak": 0.23193833231925964,
+    "maxVoices": 10,
+    "backlog": 0,
+    "mutedVoices": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "version": "27.2",
+    "startup": 15,
+    "gesture": 0,
+    "peak": 0.262245774269104,
+    "maxVoices": 10,
+    "backlog": 0,
+    "mutedVoices": 0,
+    "errors": []
+  }
+]

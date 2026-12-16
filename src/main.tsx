@@ -1,95 +1,231 @@
-import {Hud} from './Hud'
-import {Sound} from './audio'
-import {createPrompt} from './prompt'
-import {createRoot} from 'react-dom/client'
-import {Feedback} from './feedback'
-import {Game} from './core/game'
-import {surface} from './surface'
-import {DistrictCamera} from './camera'
-import {bindInput} from './input'
-import {scene} from './scene'
+import { candidates } from './core/effects'
+import { Hud } from './Hud'
+import { Sound } from './audio'
+import { createPrompt } from './prompt'
+import { createRoot } from 'react-dom/client'
+import { Feedback } from './feedback'
+import { Game } from './core/game'
+import { GameClock } from './clock'
+import { surface } from './surface'
+import { DistrictCamera, visible, type View } from './camera'
+import { bindInput } from './input'
+import { scene, type Frame } from './scene'
 import './style.css'
 
-const params=new URLSearchParams(location.search)
-const stress=Number(params.get('stress'))
-const seeds=[1,2].map(i=>i+Number(params.get('seed')))
-const random=params.has('seed')?(i:number)=>((seeds[i]=Math.imul(seeds[i],1664525)+1013904223>>>0)/4294967296):undefined
-const game=new Game(random,[36,1000,1000000].includes(stress)?stress:undefined)
-if(params.get('share')==='0')game.landingShare=0
-const camera=new DistrictCamera(),ui=surface(),root=createRoot(ui.hud)
-const feedback=new Feedback(),events=feedback.events
-game.onEvent=e=>feedback.push(e)
-let disposed=false,cleanup=()=>{}
-async function run(){
- const render=await scene(ui.world)
- if(disposed){render.destroy();return}
- let last=performance.now(),hudKey='',hud=0,raf=0
- let mode:'A'|'B'=params.get('feel')==='A'?'A':'B'
- function sync(){
-   const t=performance.now(),dt=(t-last)/1000
-   last=t
-   if(!document.hidden)game.tick(dt)
-   return dt
- }
- let v=camera.frame(game.current,innerWidth,innerHeight,0,0)
- const sound=new Sound()
- const prompt=createPrompt(ui.prompt,ui.base)
- ui.host.addEventListener('pointerdown',sound.unlock,true)
- ui.host.addEventListener('keydown',sound.unlock,true)
- function toggle(e:KeyboardEvent){
-   if(e.code==='KeyF'&&e.shiftKey&&!e.repeat&&!(e.target instanceof HTMLInputElement)){
-     mode=mode==='A'?'B':'A'
-     console.info('手感方案',mode)
-   }
- }
- window.addEventListener('keydown',toggle)
- const input=bindInput(ui.host,game,()=>v,sync)
- function frame(){
- const dt=sync(),{w,h}=ui.fit()
- const b=game.current
- const overview=game.view==='L2'
- camera.tick(dt,overview)
- const interactive=!overview&&!camera.moving
- const visible=interactive?[b]:game.buildings.filter(t=>t.unlocked)
- const frames=visible.map(t=>({id:t.spec.id,game:t,view:camera.frame(t,w,h,t.spec.id,game.selected)}))
- v=frames.find(f=>f.game===b)!.view
- sound.mode=mode
- sound.charge(b.phase==='drag'?b.charge:0)
- for(const e of events)if(overview||e.index===game.selected||e.kind==='upgrade'||e.kind==='delivery')sound.cue(e)
- render.draw(frames,dt,mode,events)
- feedback.clear()
- const {phase,charge,qteOpen,height,combo,y}=b
- const {coins}=game
- ui.position(v,interactive&&!b.auto&&!b.autoFlight&&(phase==='idle'||phase==='drag'),interactive&&qteOpen)
- prompt(b,v,interactive,mode)
- const data={phase,charge,qte:qteOpen,height,coins,combo,y,view:game.view,selected:game.selected,moving:camera.moving,auto:b.auto,delivered:b.delivered,mode}
- for(const [k,value] of Object.entries(data)){
-  if(ui.main.dataset[k]!==String(value))ui.main.dataset[k]=String(value)
- }
- const next=[game.view,game.selected,camera.moving,coins,game.crew,...game.levels,...game.buildings.flatMap(t=>[t.progress,t.height,t.autoFlight,t.delivering,t.delivered,t.unlocked])].join()
- if(hudKey!==next){
-   hudKey=next;hud++
-   root.render(<Hud g={game} sound={sound} moving={camera.moving} navigate={i=>{
-     if(camera.moving)return
-     sync();input.cancel()
-     if(i===null)game.overview()
-     else game.select(i)
-   }}/>)
- }
- raf=requestAnimationFrame(frame)
- }
- function resume(){last=performance.now()}
- document.addEventListener('visibilitychange',resume)
- frame()
- Object.assign(window,{__bu:{stats:()=>({...render.stats(),hud,visible:render.stats().towers})}})
- cleanup=()=>{
-   document.removeEventListener('visibilitychange',resume)
-   ui.host.removeEventListener('pointerdown',sound.unlock,true)
-   ui.host.removeEventListener('keydown',sound.unlock,true)
-   window.removeEventListener('keydown',toggle)
-   sound.destroy()
-   cancelAnimationFrame(raf);input.destroy();render.destroy();root.unmount()
- }
+const params = new URLSearchParams(location.search)
+const stress = Number(params.get('stress'))
+const game = new Game(
+  undefined,
+  [6, 9, 18, 32, 36, 48, 1000, 1000000].includes(stress) ? stress : undefined,
+  params.has('seed') ? Number(params.get('seed')) : undefined,
+  params.get('districts') === '2',
+)
+game.draft = params.get('draft') === '1'
+game.rhythm.active = candidates.filter((t) => params.getAll('talent').includes(t))
+if (params.get('share') === '0') game.landingShare = 0
+if (params.has('speed'))
+  game.levels[1] = Math.max(1, Math.min(10, Math.floor(Number(params.get('speed'))) || 1))
+if (params.has('final')) {
+  for (const b of params.get('final') === 'pair' ? game.sites : [game.current]) {
+    // The fixture advances only this building. Global skills must stay at their real levels.
+    const topK = b.topK.map((_, i) => b.spec.floors - Number(i === 0))
+    b.restoreState({ ...b.snapshot(), topK, baseline: topK, growth: b.spec.floors - b.spec.initialPower })
+  }
 }
-if(import.meta.hot)import.meta.hot.dispose(()=>{disposed=true;cleanup()})
+const camera = new DistrictCamera(params.get('zoom') === 'smooth'),
+  ui = surface(),
+  root = createRoot(ui.hud)
+const feedback = new Feedback(),
+  events = feedback.events
+game.onEvent = (e) => feedback.push(e)
+let disposed = false,
+  cleanup = () => {}
+async function run() {
+  const sound = new Sound()
+  const render = await scene(ui.world)
+  if (disposed) {
+    render.destroy()
+    sound.destroy()
+    return
+  }
+  const clock = new GameClock((dt) => game.tick(dt))
+  clock.hide(document.hidden)
+  const sync = clock.sync
+  let last = performance.now(),
+    hudKey = '',
+    hud = 0,
+    raf = 0
+  let mode: 'A' | 'B' = params.get('feel') === 'A' ? 'A' : 'B'
+  const quality = params.get('quality')
+  let v: View,
+    frames: Frame[] = []
+  const prompt = createPrompt(ui.prompt, ui.outline)
+  ui.host.addEventListener('pointerdown', sound.unlock, true)
+  window.addEventListener('keydown', sound.unlock, true)
+  function toggle(e: KeyboardEvent) {
+    if (e.code === 'KeyF' && e.shiftKey && !e.repeat && !(e.target instanceof HTMLInputElement)) {
+      mode = mode === 'A' ? 'B' : 'A'
+    }
+  }
+  window.addEventListener('keydown', toggle)
+  function navigate(i: number | null) {
+    sync()
+    input.cancel()
+    if (i === null) game.overview()
+    else game.select(i)
+    camera.reset()
+  }
+  function focus(x: number, y: number) {
+    const found = frames.find(
+      ({ view: t, game: b }) =>
+        (!t.selected || t.overview) &&
+        Math.abs(t.x - x) <= Math.max(22, t.width * 0.56) &&
+        y >= t.ground - (b.height + 1) * t.floor &&
+        y <= t.ground + t.pit,
+    )
+    if (found) navigate(found.id)
+  }
+  const input = bindInput(
+    ui.host,
+    game,
+    () => v,
+    sync,
+    (x, y, d) => camera.wheel(x, y, d, v.w, v.h, game.selected),
+    focus,
+    () => camera.reset(),
+  )
+  function frame() {
+    raf = requestAnimationFrame(frame)
+    if (document.hidden) return
+    const now = performance.now(),
+      dt = (now - last) / 1000
+    last = now
+    sync()
+    input.update()
+    const { w, h } = ui.fit(),
+      b = game.current,
+      overview = game.view === 'L2'
+    camera.tick(dt, w, h, game)
+    frames = []
+    for (const t of game.sites) {
+      if (!t.unlocked) continue
+      const view = camera.frame(t, w, h, game.selected, overview)
+      if (view.selected) v = view
+      if (view.selected || visible(view)) frames.push({ id: t.spec.id, game: t, view })
+      const name = '--cx' + (t.spec.id - game.district),
+        cx = view.x + 'px'
+      if (overview && ui.hud.style.getPropertyValue(name) !== cx) ui.hud.style.setProperty(name, cx)
+    }
+    sound.mode = mode
+    sound.charge(b.phase === 'drag' ? b.charge : 0)
+    for (const e of events)
+      if (
+        (overview && Math.floor(e.index / 2) === game.district / 2) ||
+        e.index === game.selected ||
+        e.kind === 'upgrade' ||
+        e.kind === 'delivery'
+      )
+        sound.cue(e)
+    render.draw(frames, dt, mode, events, v, quality === 'high' || quality === 'low' ? quality : 'auto')
+    feedback.clear()
+    const { phase, charge, qteOpen, height, combo, y } = b
+    const { coins } = game
+    ui.position(
+      v,
+      !overview && !b.auto && !b.autoFlight && (phase === 'idle' || phase === 'drag'),
+      (!overview && phase === 'down') || (!overview && qteOpen),
+    )
+    prompt(b, v, !overview, mode)
+    const data = {
+      phase,
+      charge,
+      qte: qteOpen,
+      height,
+      coins,
+      combo,
+      y,
+      view: game.view,
+      selected: game.selected,
+      moving: camera.moving,
+      scale: v.floor,
+      origin: v.originX,
+      auto: b.auto,
+      delivered: b.delivered,
+      mode,
+      flight: b.flightId,
+      lit: b.litCount,
+    }
+    for (const [k, value] of Object.entries(data))
+      if (ui.main.dataset[k] !== String(value)) ui.main.dataset[k] = String(value)
+    const next = [
+      game.view,
+      game.selected,
+      camera.moving,
+      coins,
+      game.crew,
+      ...game.levels,
+      ...game.buildings.flatMap((t) => [
+        t.progress,
+        t.height,
+        t.autoFlight,
+        t.delivering,
+        t.delivered,
+        t.pendingChoice,
+        t.unlocked,
+      ]),
+    ].join()
+    if (hudKey !== next) {
+      hudKey = next
+      hud++
+      root.render(
+        <Hud
+          g={game}
+          sound={sound}
+          moving={camera.moving}
+          navigate={navigate}
+          onBuy={(i) => {
+            sync()
+            return game.buy(i)
+          }}
+          onChoose={(index, t) => {
+            sync()
+            game.choose(index, t)
+          }}
+          onAssign={(i) => {
+            sync()
+            return game.assign(i)
+          }}
+          onReset={() => camera.reset()}
+        />,
+      )
+    }
+  }
+  function resume() {
+    clock.hide(document.hidden)
+    last = performance.now()
+    sound.hidden(document.hidden)
+    feedback.clear()
+  }
+  document.addEventListener('visibilitychange', resume)
+  frame()
+  Object.assign(window, {
+    __bu: { stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }) },
+  })
+  cleanup = () => {
+    document.removeEventListener('visibilitychange', resume)
+    ui.host.removeEventListener('pointerdown', sound.unlock, true)
+    window.removeEventListener('keydown', sound.unlock, true)
+    window.removeEventListener('keydown', toggle)
+    sound.destroy()
+    cancelAnimationFrame(raf)
+    input.destroy()
+    render.destroy()
+    root.unmount()
+  }
+}
+if (import.meta.hot)
+  import.meta.hot.dispose(() => {
+    disposed = true
+    cleanup()
+  })
 run()

@@ -1,28 +1,60 @@
-import type {Building} from './core/game'
-import type {View} from './camera'
-import {rules} from './core/config'
-import type {Feel} from './audio'
+import type { Building } from './core/game'
+import type { View } from './camera'
+import { rules } from './core/config'
+import type { Feel } from './audio'
 
-export function createPrompt(label:HTMLElement,base:HTMLElement){
- let previous=''
- return (b:Building,v:View,enabled:boolean,mode:Feel)=>{
-   const {phase,charge,qteOpen,qteSoon,combo}=b
-   const state=!enabled?'':phase==='drag'?'pull':qteOpen?'hit':qteSoon?'soon':
-   combo>0&&(phase==='rebound'||phase==='up')?'combo':
-   phase==='idle'&&!b.auto&&!b.autoFlight?'grab':''
-   const pct=Math.floor(charge*100)
-   const message=state==='pull'?(charge<rules.minCharge?'继续下拉':pct===100?'满蓄力 · 松手':'松手弹射'):
-   state==='hit'?'点击底座！':state==='soon'?'准备回弹':state==='combo'?'连击 × '+combo:
-   state==='grab'?'按住电梯下拉':''
-   const key=[v.w,v.h,v.x,v.cab,state,pct,message,mode].join()
-   if(previous===key)return
-   previous=key
-   base.className=state
-   label.className=state+' '+mode
-   label.style.left=v.x+v.cab*.89+'px'
-   label.style.top=v.ground+v.pit*.47+'px'
-   label.hidden=!state
-   label.innerText=state==='pull'?pct+'%  '+message:message
-   label.style.setProperty('--power',pct+'%')
- }
+export function createPrompt(label: HTMLElement, outline: HTMLElement) {
+  let previous = ''
+  return (b: Building, v: View, enabled: boolean, mode: Feel) => {
+    const { phase, charge, qteOpen, qteSoon, combo } = b
+    const state = !enabled
+      ? ''
+      : phase === 'drag'
+        ? 'pull'
+        : b.accepted
+          ? 'accepted'
+          : qteOpen
+            ? 'hit'
+            : qteSoon
+              ? 'soon'
+              : combo > 0 && (phase === 'rebound' || phase === 'up')
+                ? 'combo'
+                : phase === 'idle' && !b.auto && !b.autoFlight && (b.flightId < 2 || b.landingAge > 12)
+                  ? 'grab'
+                  : ''
+    const pct = Math.floor(charge * 100)
+    const text =
+      state === 'pull'
+        ? charge < rules.minCharge
+          ? '继续下拉'
+          : pct === 100
+            ? '满蓄 · 松开发射'
+            : '松开发射'
+        : state === 'hit'
+          ? '点击回弹 · 空格'
+          : state === 'accepted'
+            ? '命中！'
+            : state === 'soon'
+              ? '准备回弹'
+              : state === 'combo'
+                ? '连击 × ' + combo
+                : state === 'grab'
+                  ? '下拉电梯  /  按住空格'
+                  : ''
+    const off =
+      v.ground > v.h - 20 || v.ground - v.ch < 0 || v.cab < 30 || v.x < v.w * 0.24 || v.x > v.w * 0.76
+    const key = [v.w, v.h, v.x, v.floor, v.ground, state, pct, text, mode].join()
+    if (previous === key) return
+    previous = key
+    outline.className = off && v.cab < 8 ? '' : state
+    label.className = state + ' ' + mode
+    label.hidden = !state
+    if (!state) return
+    const x = off ? v.w * 0.5 : v.x + v.cab * 0.88 + 100
+    const y = off ? v.h * 0.865 : v.ground + Math.max(50, v.pit * 0.47)
+    label.style.left = Math.max(112, Math.min(v.w - 112, x)) + 'px'
+    label.style.top = Math.max(48, Math.min(v.h - 45, y)) + 'px'
+    label.textContent = state === 'pull' ? pct + '%  ' + text : text
+    label.style.setProperty('--power', pct + '%')
+  }
 }

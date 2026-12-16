@@ -1,3 +1,4 @@
+import { crossingTime } from '../src/core/motion'
 import { describe, expect, it } from 'vitest'
 import { countAt, insertTopK } from '../src/core/construction'
 import { rules } from '../src/core/config'
@@ -40,16 +41,17 @@ describe('施工', () => {
     const events: GameEvent[] = []
     g.onEvent = (e) => events.push(e)
     const t = launch(g)
-    g.tick(t / 4)
-    expect(b.y).toBe(6)
+    const atSix = crossingTime(b.profile!, 6, 'up')
+    g.tick(atSix)
+    expect(b.y).toBeCloseTo(6)
     expect(b.topK).toEqual([2, 4, 6, 6])
     expect(rolls).toBe(6)
     expect(g.coins).toBe(13)
-    g.tick(t / 4)
+    g.tick(b.profile!.upTime - atSix)
     expect(b.topK).toEqual([2, 4, 6, 8])
     expect(b.progress).toBeCloseTo(20 / 144)
     expect(g.coins).toBe(21)
-    g.tick(t / 2)
+    g.tick(t - b.profile!.upTime)
     expect(rolls).toBe(8)
     expect(g.coins).toBe(24)
     expect(events.filter((e) => e.source === 'floor').map((e) => e.floor)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
@@ -109,9 +111,9 @@ describe('输入与结算', () => {
     g.cancel()
     g.drag(1)
     expect(g.release()).toBe(false)
-    g.tick(t / 2)
+    g.tick(g.current.profile!.upTime)
     expect(g.current.y).toBe(4)
-    g.tick(t / 2)
+    g.tick(t - g.current.profile!.upTime)
     expect(g.current.y).toBe(0)
     expect(g.begin()).toBe(false)
     g.tick(rules.lateWindow + 0.01)
@@ -160,10 +162,10 @@ describe('连击', () => {
     const events: GameEvent[] = []
     g.onEvent = (e) => events.push(e)
     const t = launch(g, 0.5)
-    g.tick(t - 0.5)
+    g.tick(t - 0.35)
     expect(g.current.qteSoon).toBe(true)
     expect(g.tap()).toBe(false)
-    g.tick(0.4)
+    g.tick(0.25)
     expect(g.tap()).toBe(true)
     expect(g.tap()).toBe(false)
     expect(g.current.combo).toBe(0)
@@ -218,14 +220,14 @@ describe('共享建设与交付', () => {
     const [a, b] = g.buildings
     expect(b.height).toBe(0)
     const t = launch(g)
-    g.tick(t / 4)
+    g.tick(t * 0.45)
     const h = a.y
     g.overview()
     expect(g.begin()).toBe(false)
     expect(a.y).toBe(h)
     expect(g.select(1)).toBe(true)
     launch(g)
-    g.tick(t * 0.75)
+    g.tick(t * 0.55)
     expect(g.tap()).toBe(false)
     expect(a.qteOpen).toBe(true)
     g.tick(3)
@@ -282,9 +284,9 @@ describe('共享建设与交付', () => {
     g.tick(20)
     expect(g.coins).toBe(before + 5)
     expect(events.filter((e) => e.kind === 'delivery')).toHaveLength(1)
-    expect(events.filter((e) => e.source === 'delivery').map((e) => e.amount)).toEqual([
-      b.spec.deliveryReward,
-    ])
+    const payouts = events.filter((e) => e.source === 'sweep' || e.source === 'delivery')
+    expect(payouts.reduce((sum, e) => sum + e.amount, 0)).toBe(b.spec.deliveryReward)
+    expect(payouts.slice(0, -1).map((e) => e.floor)).toEqual(Array.from({ length: 36 }, (_, i) => 36 - i))
     expect(hooks).toEqual([0])
   })
 

@@ -1,14 +1,23 @@
-import { type BuildingSpec, residences, rules } from './config'
+import { resolveStats, Rhythm, candidates, type Talent } from './effects'
+import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
 import { countAt, insertTopK, progress } from './construction'
-import { duration, position } from './motion'
+import { createProfile, sample, crossingTime, type MotionProfile } from './motion'
 
 // 仅消除跨帧累加在时间边界上的浮点误差。
+const natural = (v: number) => Number.isSafeInteger(v) && v >= 0
 const epsilon = 1e-9
 const normalize = (n: number) => Math.max(0, Math.min(1, n))
 
-type Income = 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
+type LaunchSource = 'manual' | 'qte' | 'auto'
+type Income = 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
 export type GameEvent = {
-  kind: 'launch' | 'coin' | 'apex' | 'land' | 'combo' | 'upgrade' | 'delivery'
+  id?: number
+  flightId?: number
+  launchSource?: LaunchSource
+  at?: number
+  impact?: number
+  balanceAfter?: number
+  kind: 'accepted' | 'miss' | 'launch' | 'coin' | 'apex' | 'land' | 'combo' | 'upgrade' | 'delivery'
   index: number
   floor: number
   amount: number
@@ -16,7 +25,50 @@ export type GameEvent = {
 }
 
 export class Game {
+  time = 0
+  private sequence = 0
+  private notifying = false
+  private nextAuto = Infinity
+  get untilCrew() {
+    return this.nextAuto - this.time
+  }
   coins = 0
+  notify(event: GameEvent) {
+    this.notifying = true
+    try {
+      this.onEvent(
+        Object.freeze({ ...event, id: ++this.sequence, balanceAfter: this.coins, at: event.at ?? this.time }),
+      )
+    } finally {
+      this.notifying = false
+    }
+  }
+  delivered(spec: BuildingSpec) {
+    this.notifying = true
+    try {
+      this.onDelivery?.(spec)
+    } finally {
+      this.notifying = false
+    }
+  }
+  assign(index: number | null) {
+    if (this.notifying) return false
+    if (index === this.crew) return true
+    if (index !== null) {
+      const b = this.buildings[index]
+      if (
+        !Number.isInteger(index) ||
+        !b?.unlocked ||
+        b.delivered ||
+        b.delivering ||
+        (b.phase !== 'idle' && !b.autoFlight)
+      )
+        return false
+    }
+    this.crew = index
+    this.nextAuto = index === null ? Infinity : this.time + rules.crewDelay
+    return true
+  }
   levels = [1, 1, 1]
   landingShare: number = rules.landingShare
   readonly buildings: Building[]
@@ -28,7 +80,47 @@ export class Game {
   // 留给后续一次性天赋选择与主线道具。当前原型直接投入运营。
   onDelivery?: (spec: BuildingSpec) => void
 
-  constructor(random: (index: number) => number = Math.random, stressFloors?: number) {
+  readonly rhythm = new Rhythm()
+  draft = false
+  private draftSeed = 0
+  choices(index: number) {
+    const b = this.buildings[index]
+    if (!b?.pendingChoice) return []
+    const pool = candidates.filter((t) => !this.rhythm.active.includes(t))
+    let seed = (this.draftSeed + index) >>> 0
+    for (let i = pool.length - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+      const j = Math.floor(((i + 1) * seed) / 2 ** 32)
+      const temp = pool[j]
+      pool[j] = pool[i]
+      pool[i] = temp
+    }
+    return pool.slice(0, 3)
+  }
+  choose(index: number, talent: Talent) {
+    if (
+      this.notifying ||
+      this.view !== 'L1' ||
+      index !== this.selected ||
+      !this.choices(index).includes(talent)
+    )
+      return false
+    this.rhythm.active.push(talent)
+    this.buildings[index].pendingChoice = false
+    // Two off-screen sites may have been waiting for the last unique candidate.
+    if (this.rhythm.active.length === candidates.length) {
+      for (const site of this.buildings) site.pendingChoice = false
+    }
+    return true
+  }
+  tiers = [1, 1, 1]
+  private streams: number[] = []
+  private externalRandom = false
+  constructor(random?: (index: number) => number, stressFloors?: number, seed?: number, expansion = false) {
+    this.externalRandom = !!random
+    const base = seed ?? Math.floor(Math.random() * 2 ** 32)
+    const draw = (i: number) =>
+      (this.streams[i] = (Math.imul(this.streams[i], 1664525) + 1013904223) >>> 0) / 2 ** 32
     const n = stressFloors
     const specs =
       n && Number.isSafeInteger(n) && n > 0
@@ -40,21 +132,139 @@ export class Game {
               initialTopK: [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n],
             },
           ]
-        : residences
-    this.buildings = specs.map((s) => new Building(s, this, () => random(s.id)))
+        : expansion
+          ? [...residences, ...business]
+          : residences
+    this.draftSeed = (base ^ 0xbe53c7) >>> 0
+    this.rhythm.stream = (base ^ 0xa31c22) >>> 0
+    this.streams = specs.map((s) => (base + s.id + 1) >>> 0)
+    this.buildings = specs.map((s) => new Building(s, this, () => (random ?? draw)(s.id)))
   }
 
+  // Kernel checkpoint only. No wall clock, DOM, callbacks or externally supplied RNG.
+  checkpoint() {
+    if (this.externalRandom || this.notifying) throw Error('不可在外部随机源或结算回调中保存')
+    const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
+    return JSON.stringify({
+      schemaVersion: 1,
+      draft: this.draft,
+      draftSeed: this.draftSeed,
+      rhythm: this.rhythm,
+      tiers: this.tiers,
+      time,
+      sequence,
+      coins,
+      levels,
+      selected,
+      view,
+      crew,
+      landingShare,
+      streams,
+      nextAuto: crew === null ? null : this.nextAuto,
+      sites: this.buildings.map((b) => b.snapshot()),
+    })
+  }
+  static restore(text: string) {
+    const data = JSON.parse(text)
+    if (data?.schemaVersion !== 1 || !Array.isArray(data.sites) || ![1, 2, 4].includes(data.sites.length))
+      throw Error('无法读取存档版本')
+    const n = data.sites.length === 1 ? data.sites[0].floors : undefined
+    if (n !== undefined && (!natural(n) || !n || n > 1000000)) throw Error('非法压力场景')
+    const g = new Game(undefined, n, 0, data.sites.length === 4)
+    const { time, sequence, coins, levels, selected, view, crew, landingShare, streams, nextAuto } = data
+    if (
+      !natural(coins) ||
+      !natural(sequence) ||
+      !Number.isFinite(time) ||
+      time < 0 ||
+      time > 1e10 ||
+      !Array.isArray(levels) ||
+      levels.length !== 3 ||
+      !levels.every((v) => natural(v) && v >= 1 && v <= 100) ||
+      !Array.isArray(streams) ||
+      streams.length !== g.buildings.length ||
+      !streams.every((v) => natural(v) && v < 2 ** 32) ||
+      !natural(selected) ||
+      !g.buildings[selected] ||
+      !['L1', 'L2'].includes(view) ||
+      normalize(landingShare) !== landingShare ||
+      (crew !== null && (!natural(crew) || !g.buildings[crew] || !Number.isFinite(nextAuto) || nextAuto < 0))
+    )
+      throw Error('非法全局状态')
+    Object.assign(g, {
+      time,
+      sequence,
+      coins,
+      levels,
+      selected,
+      view,
+      crew,
+      landingShare,
+      streams,
+      nextAuto: crew === null ? Infinity : nextAuto,
+    })
+    const { rhythm: r, tiers } = data
+    if (
+      !Array.isArray(tiers) ||
+      tiers.length !== 3 ||
+      !tiers.every(natural) ||
+      !Array.isArray(r?.active) ||
+      !r.active.every((v: unknown) => candidates.some((t) => t === v)) ||
+      new Set(r.active).size !== r.active.length ||
+      !natural(r.successes) ||
+      !natural(r.stream) ||
+      typeof r.insured !== 'boolean'
+    )
+      throw Error('非法成长状态')
+    if (typeof data.draft !== 'boolean' || !natural(data.draftSeed)) throw Error('非法抽取状态')
+    g.draft = data.draft
+    g.draftSeed = data.draftSeed
+    g.tiers = tiers
+    Object.assign(g.rhythm, {
+      active: r.active,
+      insured: r.insured,
+      successes: r.successes,
+      stream: r.stream,
+    })
+    g.buildings.forEach((b, i) => b.restoreState(data.sites[i]))
+    if (
+      !g.current.unlocked ||
+      (crew !== null && !g.buildings[crew].unlocked) ||
+      g.buildings.some((b) => !b.unlocked && (b.delivered || b.flightId > 0)) ||
+      g.buildings.filter((b) => b.autoFlight).length > 1 ||
+      (crew !== null &&
+        (g.buildings[crew].delivered ||
+          (!g.buildings[crew].autoFlight && g.buildings[crew].phase !== 'idle')))
+    )
+      throw Error('非法施工队状态')
+    return g
+  }
+  get keys() {
+    return districtKeys.filter((_, i) => this.buildings[i]?.delivered)
+  }
+  get businessOpen() {
+    return this.buildings.length === 4 && this.buildings[0].delivered && this.buildings[1].delivered
+  }
+  get district() {
+    return this.selected < 2 ? 0 : 2
+  }
+  get sites() {
+    return this.buildings.length === 4
+      ? this.buildings.slice(this.district, this.district + 2)
+      : this.buildings
+  }
   get current() {
     return this.buildings[this.selected]
   }
   select(index: number) {
-    if (!this.buildings[index]?.unlocked) return false
+    if (this.notifying || !Number.isInteger(index) || !this.buildings[index]?.unlocked) return false
     this.cancel()
     this.selected = index
     this.view = 'L1'
     return true
   }
   overview() {
+    if (this.notifying) return
     this.cancel()
     this.view = 'L2'
   }
@@ -67,31 +277,50 @@ export class Game {
       : rules.initialCap
   }
   buy(i: number) {
+    if (this.notifying || !Number.isInteger(i) || i < 0 || i >= this.levels.length) return false
     const price = this.cost(i)
+    if (!Number.isSafeInteger(price) || price <= 0) return false
     if (!(price <= this.coins) || this.levels[i] >= this.cap(i)) return false
     this.coins -= price
     this.levels[i]++
-    this.onEvent({ kind: 'upgrade', index: this.selected, floor: 0, amount: i })
+    this.notify({ kind: 'upgrade', index: this.selected, floor: 0, amount: i })
     return true
   }
   begin() {
-    return this.view === 'L1' && this.current.begin()
+    return !this.notifying && this.view === 'L1' && this.current.begin()
   }
   drag(ratio: number) {
-    this.current.drag(ratio)
+    if (!this.notifying) this.current.drag(ratio)
   }
   cancel() {
-    this.current.cancel()
+    if (!this.notifying) this.current.cancel()
   }
   release() {
-    return this.view === 'L1' && this.current.release()
+    return !this.notifying && this.view === 'L1' && this.current.release()
   }
   tap() {
-    return this.view === 'L1' && this.current.tap()
+    return !this.notifying && this.view === 'L1' && this.current.tap()
   }
   tick(dt: number) {
     if (!(dt > 0) || !Number.isFinite(dt)) return
-    for (const b of this.buildings) b.tick(dt)
+    if (this.notifying) return
+    const end = this.time + dt
+    if (!Number.isFinite(end) || end > Number.MAX_SAFE_INTEGER) throw RangeError('时钟越界')
+    // A transferred crew can start only after the previous automatic car lands.
+    while (this.time < end) {
+      const target = this.crew === null ? undefined : this.buildings[this.crew]
+      const running = this.buildings.find((b) => b.autoFlight)
+      if (target && !running && this.nextAuto <= this.time + epsilon) target.startAuto()
+      const owner = running ?? this.buildings.find((b) => b.autoFlight)
+      let step = end - this.time
+      if (owner) step = Math.min(step, owner.timeToLand)
+      else if (target) step = Math.min(step, this.nextAuto - this.time)
+      if (!(step > 0) || this.time + step === this.time) throw Error('施工时钟无法前进')
+      for (const b of this.buildings) b.tick(step)
+      this.time += step
+      if (owner && !owner.autoFlight) this.nextAuto = this.time + rules.crewDelay
+      if (target?.delivered) this.assign(null)
+    }
   }
 }
 
@@ -108,11 +337,37 @@ export class Building {
   flightTarget = 0
   delivering = false
   delivered = false
+  pendingChoice = false
+  launchSource: LaunchSource = 'manual'
   autoFlight = false
+  litCount = 0
+  private swept = 0
+  private launchTime = 0
+  private now = 0
+  get accepted() {
+    return this.pendingTap
+  }
+  get contactRatio() {
+    return this.reboundAge / rules.reboundSeconds
+  }
+  get autoCharge() {
+    if (!this.auto || this.phase !== 'idle' || this.game.buildings.some((b) => b.autoFlight)) return 0
+    return normalize(1 - this.game.untilCrew / 0.16)
+  }
+  startAuto() {
+    if (!this.auto || this.phase !== 'idle' || this.delivered) return
+    this.launch(rules.crewPower, 'auto')
+  }
 
   private operationAge = 0
   private growth = 0
-  private flightSeconds = 0
+  profile?: MotionProfile
+  flightId = 0
+  v = 0
+  a = 0
+  get flightSeconds() {
+    return this.profile?.duration ?? 0
+  }
   private gain = 0
   private multiplier = 1
   private baseline: number[]
@@ -131,7 +386,145 @@ export class Building {
     this.topK = [...spec.initialTopK]
     this.baseline = this.topK
   }
+  private speedLevel = 1
+  snapshot() {
+    const {
+      y,
+      earnedCoins,
+      combo,
+      topK,
+      flightAge,
+      releaseCharge,
+      flightTarget,
+      delivering,
+      delivered,
+      launchSource,
+      autoFlight,
+      litCount,
+      swept,
+      launchTime,
+      now,
+      operationAge,
+      growth,
+      flightId,
+      v,
+      a,
+      gain,
+      multiplier,
+      baseline,
+      reached,
+      cursor,
+      gross,
+      share,
+      pendingTap,
+      reboundAge,
+      speedLevel,
+    } = this
+    return {
+      pendingChoice: this.pendingChoice,
+      floors: this.spec.floors,
+      phase: this.phase === 'drag' ? 'idle' : this.phase,
+      landingAge: Number.isFinite(this.landingAge) ? this.landingAge : null,
+      y,
+      earnedCoins,
+      combo,
+      topK,
+      flightAge,
+      releaseCharge,
+      flightTarget,
+      delivering,
+      delivered,
+      launchSource,
+      autoFlight,
+      litCount,
+      swept,
+      launchTime,
+      now,
+      operationAge,
+      growth,
+      flightId,
+      v,
+      a,
+      gain,
+      multiplier,
+      baseline,
+      reached,
+      cursor,
+      gross,
+      share,
+      pendingTap,
+      reboundAge,
+      speedLevel,
+    }
+  }
+  restoreState(d: ReturnType<Building['snapshot']>) {
+    const n = this.spec.floors
+    const sorted = (v: number[]) =>
+      Array.isArray(v) &&
+      v.length === this.topK.length &&
+      v.every((x, i) => natural(x) && x <= n && (!i || v[i - 1] <= x))
+    const shape = this.snapshot()
+    const flight = d.phase === 'up' || d.phase === 'down'
+    if (
+      (d.pendingChoice && (!d.delivered || !this.game.draft)) ||
+      Object.keys(d).length !== Object.keys(shape).length ||
+      Object.entries(shape).some(([k, t]) => {
+        const x = d[k as keyof typeof shape]
+        if (k === 'landingAge') return x !== null && (typeof x !== 'number' || !Number.isFinite(x) || x < 0)
+        return (
+          typeof x !== typeof t ||
+          (typeof x === 'number' &&
+            (!Number.isFinite(x) ||
+              Math.abs(x) > Number.MAX_SAFE_INTEGER ||
+              (x < 0 && !['v', 'a'].includes(k))))
+        )
+      }) ||
+      d.floors !== n ||
+      !sorted(d.topK) ||
+      !sorted(d.baseline) ||
+      !['idle', 'up', 'down', 'land', 'rebound'].includes(d.phase) ||
+      !['manual', 'qte', 'auto'].includes(d.launchSource) ||
+      d.autoFlight !== (flight && d.launchSource === 'auto') ||
+      (d.delivering && (d.phase !== 'down' || d.delivered)) ||
+      (d.delivered && d.topK[0] !== n) ||
+      ![
+        d.earnedCoins,
+        d.gross,
+        d.combo,
+        d.flightId,
+        d.flightTarget,
+        d.litCount,
+        d.swept,
+        d.reached,
+        d.cursor,
+        d.speedLevel,
+      ].every(natural) ||
+      d.reached > d.flightTarget ||
+      d.flightTarget > n ||
+      d.litCount > n ||
+      d.cursor > d.topK.length ||
+      d.swept !== Math.floor((d.litCount * Math.floor(this.spec.deliveryReward * rules.sweepShare)) / n) ||
+      (d.delivered && d.litCount !== n) ||
+      (d.delivering && d.topK[0] !== n) ||
+      (d.pendingChoice && this.game.rhythm.active.length === candidates.length) ||
+      (d.phase === 'land' && d.landingAge === null) ||
+      (d.phase === 'rebound' && (!d.flightTarget || d.reboundAge >= rules.reboundSeconds)) ||
+      d.operationAge >= rules.operationSeconds ||
+      d.speedLevel < 1 ||
+      d.speedLevel > 100 ||
+      d.share > 1 ||
+      d.releaseCharge > 1 ||
+      d.reboundAge > rules.reboundSeconds + epsilon ||
+      (d.pendingTap && d.phase !== 'down')
+    )
+      throw Error('非法施工状态')
+    const { floors, landingAge, ...state } = d
+    const profile = d.flightTarget ? createProfile(d.flightTarget, d.speedLevel) : undefined
+    if (flight && (!profile || d.flightAge >= profile.duration)) throw Error('非法飞行进度')
+    Object.assign(this, state, { landingAge: landingAge ?? Infinity, profile })
+  }
   get unlocked() {
+    if (this.spec.minTier === 2) return this.game.businessOpen
     return this.spec.id === 0 || this.game.buildings[0].height >= rules.secondUnlockHeight
   }
   get auto() {
@@ -146,21 +539,39 @@ export class Building {
   get timeToLand() {
     return Math.max(0, this.flightSeconds - this.flightAge)
   }
-  private get power() {
-    return this.spec.initialPower + this.growth + (this.game.levels[0] - 1) * rules.powerPerLevel
+  private get stats() {
+    return resolveStats(this.spec, this.game.levels, this.game.tiers, this.growth)
   }
   get maxHeight() {
-    return Math.min(this.spec.floors, this.power)
+    return Math.min(this.spec.floors, this.stats.power)
   }
   count(floor: number) {
     return countAt(this.topK, floor)
   }
 
   private emit(kind: GameEvent['kind'], floor = 0, amount = 0, source?: Income) {
-    this.game.onEvent({ kind, index: this.spec.id, floor, amount, source })
+    let at = Math.max(this.now, this.game.time)
+    if (this.profile) {
+      if (source === 'floor') at = this.launchTime + crossingTime(this.profile, floor, 'up')
+      if (source === 'sweep') at = this.launchTime + crossingTime(this.profile, floor - 1, 'down')
+      if (kind === 'apex') at = this.launchTime + this.profile.upTime
+    }
+    this.game.notify({
+      kind,
+      index: this.spec.id,
+      floor,
+      amount,
+      source,
+      at,
+      flightId: this.flightId,
+      launchSource: this.launchSource,
+      impact: this.profile?.impactSpeed,
+    })
   }
   private credit(source: Income, amount: number, floor = 0) {
     if (amount <= 0) return
+    if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(this.game.coins + amount))
+      throw RangeError('金币超过安全范围')
     this.game.coins += amount
     if (source === 'floor' || source === 'landing') this.earnedCoins += amount
     this.emit('coin', floor, amount, source)
@@ -190,13 +601,20 @@ export class Building {
   }
 
   // 运动、成长及分成在发射时锁定，中途升级从下一趟生效。
-  private launch(ratio: number) {
+  private launch(ratio: number, source: LaunchSource = 'manual') {
+    this.launchTime = Math.max(this.now, this.game.time)
+    this.launchSource = source
+    this.autoFlight = source === 'auto'
     this.releaseCharge = ratio
     this.charge = 0
     this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
-    this.flightSeconds = duration(this.flightTarget, this.game.levels[1])
-    this.gain = rules.growthPerFlight + rules.growthPerLevel * (this.game.levels[2] - 1)
-    const overflow = Math.min(rules.overflowCap, Math.max(1, (this.power * ratio) / this.spec.floors))
+    this.speedLevel = this.stats.speed
+    this.profile = createProfile(this.flightTarget, this.speedLevel)
+    this.flightId++
+    this.v = this.profile.v0
+    this.gain = this.stats.gain
+    if (this.autoFlight) this.gain *= rules.crewGrowth
+    const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
     this.multiplier = overflow * (1 + this.combo * rules.comboStep)
     this.share = normalize(this.game.landingShare)
     this.baseline = this.topK
@@ -210,6 +628,7 @@ export class Building {
   get qteOpen() {
     return (
       !this.delivering &&
+      !this.autoFlight &&
       !this.pendingTap &&
       (this.phase === 'land' || (this.phase === 'down' && this.timeToLand <= rules.earlyWindow + epsilon))
     )
@@ -218,6 +637,7 @@ export class Building {
     return (
       this.phase === 'down' &&
       !this.delivering &&
+      !this.autoFlight &&
       !this.pendingTap &&
       !this.qteOpen &&
       this.timeToLand <= rules.previewSeconds
@@ -225,6 +645,7 @@ export class Building {
   }
   tap() {
     if (!this.qteOpen) return false
+    this.emit('accepted')
     if (this.phase === 'down') this.pendingTap = true
     else this.rebound()
     return true
@@ -234,6 +655,10 @@ export class Building {
     this.phase = 'rebound'
     this.reboundAge = 0
     this.combo++
+    // Extra prefixes have neither a coin roll nor recursive triggers. A newly
+    // saturated roof receives its sweep on the guaranteed rebound descent.
+    const extra = this.game.rhythm.hit()
+    for (let i = 0; i < extra && !this.delivered; i++) this.topK = insertTopK(this.topK, this.flightTarget)
     this.emit('combo', 0, this.combo)
     this.credit('combo', this.delivered ? rules.deliveredComboCoins : rules.bonusCoins * this.combo)
   }
@@ -244,13 +669,17 @@ export class Building {
     this.topK = insertTopK(this.baseline, covered)
     const k = this.baseline.length
     // 饱和层整段跳过。游标跨越每个边界至多一次，每个有效楼层仍独立抽取额外金币。
-    for (let f = Math.max(this.reached, this.baseline[0]) + 1; f <= covered; f++) {
-      while (this.cursor < k && this.baseline[this.cursor] < f) this.cursor++
+    let first = Math.max(this.reached, this.baseline[0]) + 1
+    // 常规楼仍逐层入账。压力场景仅在同帧同施工区间合并，逐层保留原随机序列。
+    while (first <= covered) {
+      while (this.cursor < k && this.baseline[this.cursor] < first) this.cursor++
+      const last = this.spec.floors > 4096 ? Math.min(covered, this.baseline[this.cursor] ?? covered) : first
       const base = Math.ceil((rules.coinsPerFloor * this.cursor) / k)
-      this.gross += Math.round(base * this.multiplier) + Number(this.random() < rules.extraChance)
-      // 累计取整，避免给每层分别取整导致低额收益永远没有落地分成。
-      const due = this.gross - Math.floor(this.gross * this.share)
-      this.credit('floor', due - this.earnedCoins, f)
+      this.gross += (last - first + 1) * Math.round(base * this.multiplier)
+      for (let f = first; f <= last; f++) this.gross += Number(this.random() < rules.extraChance)
+      const total = this.autoFlight ? Math.floor(this.gross * rules.crewRate) : this.gross
+      this.credit('floor', total - Math.floor(total * this.share) - this.earnedCoins, last)
+      first = last + 1
     }
     this.reached = covered
   }
@@ -258,9 +687,12 @@ export class Building {
   private advanceFlight(dt: number) {
     this.flightAge += dt
     if (this.timeToLand <= epsilon) this.flightAge = this.flightSeconds
-    this.y = position(this.flightTarget, this.flightAge, this.flightSeconds)
+    const state = sample(this.profile!, this.flightAge)
+    this.y = state.y
+    this.v = state.v
+    this.a = state.a
     if (this.phase === 'up') {
-      const falling = this.flightAge + epsilon >= this.flightSeconds / 2
+      const falling = this.flightAge + epsilon >= this.profile!.upTime
       this.cover(falling ? this.flightTarget : Math.floor(this.y + epsilon))
       if (!falling) return
       this.phase = 'down'
@@ -268,53 +700,80 @@ export class Building {
       this.delivering = !this.delivered && this.topK[0] === this.spec.floors
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)
     }
+    if (this.delivering) this.light()
     if (this.timeToLand > 0) return
     this.phase = 'land'
     this.landingAge = 0
     this.emit('land')
-    this.credit('landing', this.gross - this.earnedCoins)
+    this.v = this.a = 0
+    this.credit(
+      'landing',
+      (this.autoFlight ? Math.floor(this.gross * rules.crewRate) : this.gross) - this.earnedCoins,
+    )
+    if (this.autoFlight) {
+      this.autoFlight = false
+      this.phase = 'idle'
+    }
     if (this.delivering) {
       this.delivering = false
       this.delivered = true
+      if (this.game.businessOpen) this.game.tiers = this.game.tiers.map((t) => Math.max(t, 2))
+      this.pendingChoice = this.game.draft && this.game.rhythm.active.length < candidates.length
       this.phase = 'idle'
       this.combo = 0
-      this.credit('delivery', this.spec.deliveryReward)
-      this.emit('delivery')
-      this.game.onDelivery?.(this.spec)
+      this.credit('delivery', this.spec.deliveryReward - this.swept)
+      this.emit('delivery', 0, this.spec.deliveryReward)
+      this.game.delivered(this.spec)
     } else if (this.pendingTap) this.rebound()
+  }
+
+  private light() {
+    const n = this.spec.floors,
+      budget = Math.floor(this.spec.deliveryReward * rules.sweepShare)
+    const count = Math.min(n, Math.floor(n - this.y + epsilon))
+    // Skip zero-value groups on virtual towers, without allocating a per-floor ledger.
+    while (this.litCount < count) {
+      const end = budget ? Math.min(count, Math.ceil(((this.swept + 1) * n) / budget)) : count
+      this.litCount = Math.max(this.litCount + 1, end)
+      const due = Math.floor((this.litCount * budget) / n)
+      const delta = due - this.swept
+      this.swept = due
+      this.credit('sweep', delta, n - this.litCount + 1)
+    }
   }
 
   private operate(dt: number) {
     this.operationAge += dt
     const coins = Math.floor((this.operationAge + epsilon) / rules.operationSeconds)
-    this.operationAge -= coins * rules.operationSeconds
+    this.operationAge = Math.max(0, this.operationAge - coins * rules.operationSeconds)
     this.credit('operation', coins)
   }
 
   // 同一帧可能跨过触底、回弹和下一趟起飞，余时不能舍弃。
   tick(dt: number) {
-    if (this.delivered) this.operate(dt)
+    this.now = this.game.time
+    if (this.delivered && !this.pendingChoice) this.operate(dt)
     while (dt > 0) {
       if (this.phase === 'up' || this.phase === 'down') {
         const step = Math.min(dt, this.timeToLand)
         const operating = this.delivered
+        this.now += step
         this.advanceFlight(step)
         dt -= step
-        if (!operating && this.delivered) this.operate(dt) // 只累计交付当帧的剩余时间
+        if (!operating && this.delivered && !this.pendingChoice) this.operate(dt) // 只累计交付当帧的剩余时间
       } else if (this.phase === 'rebound') {
         const step = Math.min(dt, rules.reboundSeconds - this.reboundAge)
         this.landingAge += step
+        this.now += step
         this.reboundAge += step
-        this.charge =
-          normalize(this.releaseCharge + rules.reboundBoost) *
-          Math.sin(((Math.PI / 2) * this.reboundAge) / rules.reboundSeconds)
         if (this.reboundAge + epsilon >= rules.reboundSeconds)
-          this.launch(normalize(this.releaseCharge + rules.reboundBoost))
+          this.launch(normalize(this.releaseCharge + rules.reboundBoost), 'qte')
         dt -= step
       } else {
         this.landingAge += dt
         if (this.phase === 'land' && this.landingAge > rules.lateWindow + epsilon) {
-          this.combo = 0
+          this.emit('miss')
+          if (!this.game.rhythm.protect(this.combo)) this.combo = 0
           this.phase = 'idle'
         }
         return

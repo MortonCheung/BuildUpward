@@ -1,80 +1,409 @@
-import {useState} from 'react'
-import {district} from './camera'
-import {Game,type Building} from './core/game'
-import {rules} from './core/config'
-import type {Sound} from './audio'
+import type { Talent } from './core/effects'
+import { useEffect, useRef, useState } from 'react'
+import type { Building, Game } from './core/game'
+import { rules } from './core/config'
+import { createProfile } from './core/motion'
+import { mix, type Sound } from './audio'
+import './hud.css'
 
-const paths={
- power:'M5 26h22M7 21l18-4-18-4 18-4M16 8V2m-4 4 4-4 4 4',
- speed:'M2 10h7m-8 6h6m-4 6h6m3-16a11 11 0 1 1 0 20m4-10 6-6m-6 6h.1',
- work:'M2 26h28v-7H2zM5 19v-7h22v7M9 12V5h14v7M16 19v7M11 12v7m10-7v7',
- building:'M3 28h26M6 27V7h12v20m0-15h8v15M10 12h4m-4 5h4m-4 5h4M9 7V4h6v3',
- area:'M3 26h26M5 26V12h7v14m0 0V5h9v21m0-12h6v12M15 10h3m-3 5h3m-3 5h3',
- team:'M3 20h26M5 20v-2a11 11 0 0 1 22 0v2M13 14V5h6v9M6 24h20',
- arrow:'m10 13 6 6 6-6',
- volume:'M4 13h5l7-6v18l-7-6H4zM21 11a8 8 0 0 1 0 10m4-14a13 13 0 0 1 0 18',
- quiet:'M4 13h5l7-6v18l-7-6H4zM21 13l7 7m0-7-7 7'
+// Unitless 32×32 glyphs. Both skins use the same hit geometry and status logic.
+const icons = {
+  power: 'M5 27h22M7 22l18-4-18-4 18-4M16 8V2m-4 4 4-4 4 4',
+  speed: 'M2 10h6m-7 6h6m-4 6h5m4-16a11 11 0 1 1 0 20m4-10 6-6m-6 6h.1',
+  work: 'M2 26h28v-7H2zM5 19v-7h22v7M9 12V5h14v7M16 19v7M11 12v7m10-7v7',
+  building: 'M3 28h26M6 27V7h12v20m0-15h8v15M10 12h4m-4 5h4m-4 5h4M9 7V4h6v3',
+  area: 'M3 26h26M5 26V12h7v14m0 0V5h9v21m0-12h6v12M15 10h3m-3 5h3m-3 5h3',
+  team: 'M3 20h26M5 20v-2a11 11 0 0 1 22 0v2M13 14V5h6v9M6 24h20',
+  arrow: 'm9 13 7 7 7-7',
+  volume: 'M4 13h5l7-6v18l-7-6H4zM21 11a8 8 0 0 1 0 10m4-14a13 13 0 0 1 0 18',
+  quiet: 'M4 13h5l7-6v18l-7-6H4zM21 13l7 7m0-7-7 7',
+  reset: 'M4 12V5h7M21 5h7v7m0 8v7h-7m-10 0H4v-7M16 11a5 5 0 1 1 0 10a5 5 0 0 1 0-10Z',
+  sliders: 'M4 8h13m7 0h4M4 16h5m7 0h12M4 24h13m7 0h4M17 5h6v6h-6zM9 13h6v6H9zM17 21h6v6h-6z',
+  coin: 'M16 8 21 15 16 22 11 15Z',
 }
-export function Icon({name}:{name:keyof typeof paths}){
- return <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>
+const skin = new URLSearchParams(location.search).get('skin') === 'graphite' ? 'graphite' : 'quarry'
+const glyphs =
+  skin === 'graphite'
+    ? { ...icons, coin: 'M12 9h8v12h-8Z', power: 'M5 26h22M9 17l7-7 7 7M9 10l7-7 7 7' }
+    : icons
+function Icon({ name }: { name: keyof typeof icons }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={'icon ' + name}
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.35"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === 'coin' && (
+        <>
+          <circle cx="16" cy="17" r="14" fill="var(--gold-edge)" stroke="var(--gold-ink)" strokeWidth="1.8" />
+          <circle cx="16" cy="15" r="13" fill="var(--gold)" stroke="var(--gold-ink)" strokeWidth="1.6" />
+          <circle
+            cx="16"
+            cy="15"
+            r="10"
+            fill="var(--gold-light)"
+            stroke="var(--gold-edge)"
+            strokeWidth="1.4"
+          />
+        </>
+      )}
+      <path d={glyphs[name]} />
+    </svg>
+  )
 }
-function Coin(){
- return <svg className="coin" aria-hidden="true" viewBox="0 0 32 32">
- <circle cx="16" cy="17" r="14" fill="#bd741c" stroke="#3c3429" strokeWidth="2"/>
- <circle cx="16" cy="15" r="13.3" fill="#ffbb32" stroke="#3c3429" strokeWidth="1.7"/>
- <circle cx="16" cy="15" r="10" fill="#ffd865" stroke="#d38819" strokeWidth="1.4"/>
- <path d="M16 7 21 15 16 23 11 15Z" fill="#a96413"/>
- <path d="M6 10 Q8 5 14 4" fill="none" stroke="#fff8c0" strokeWidth="2.6" strokeLinecap="round"/>
- </svg>
+type Props = {
+  g: Game
+  sound: Sound
+  moving: boolean
+  navigate: (i: number | null) => void
+  onReset: () => void
+  onChoose: (index: number, talent: Talent) => void
+  onAssign: (i: number | null) => boolean
+  onBuy: (i: number) => boolean
 }
-function Mixer({sound}:{sound:Sound}){
- const [,rerender]=useState(0)
- function change(v:number,m=false){sound.set(v,m);rerender(n=>n+1)}
- return <div className="mixer">
- <button aria-label={sound.muted?'打开声音':'静音'} onClick={()=>change(sound.volume||.38,!sound.muted)}><Icon name={sound.muted||!sound.volume?'quiet':'volume'}/></button>
- <input aria-label="音量" type="range" min="0" max="1" step=".01" value={sound.muted?0:sound.volume} onChange={e=>change(Number(e.target.value))}/>
- </div>
+const names = ['弹射力度', '运行速度', '施工效率']
+const digits = new Intl.NumberFormat('zh-CN')
+function compact(value: number) {
+  if (value < 100000) return digits.format(value)
+  const [unit, divisor] = value >= 1e8 ? (['亿', 1e8] as const) : (['万', 1e4] as const)
+  return Math.floor((value / divisor) * 10) / 10 + unit
 }
-function Skills({g}:{g:Game}){
- const [open,set]=useState(true)
- const tips=[`满蓄力高度 +${rules.powerPerLevel} 层`,`往返速度 +${Math.round(rules.speedPerLevel*100)}%`,`每趟高度成长 +${rules.growthPerLevel} 层`]
- return <aside className="global">
- <div className="balance" aria-label="金币"><Coin/><strong key={g.coins}>{g.coins.toLocaleString('en-US')}</strong></div>
- {g.view==='L1'&&<><button className="toggle" aria-expanded={open} onClick={()=>set(!open)}>全局技能<Icon name="arrow"/></button>
- <div className={'skills '+(open?'open':'')}><div>
- {(['power','speed','work'] as const).map((icon,i)=>{
- const name=['弹射力度','运行速度','施工效率'][i],cost=g.cost(i),capped=g.levels[i]>=g.cap(i)
- return <div key={i} className="skill" tabIndex={open?0:-1}>
- <Icon name={icon}/><span>{name}<small>Lv.{g.levels[i]}</small></span>
- <button data-testid={'upgrade-'+i} aria-label={'升级'+name} disabled={!open||capped||g.coins<cost} onClick={()=>g.buy(i)}>
- {capped?'已满':<><Coin/>{cost}</>}</button>
- <div className="detail">{capped?'已达当前等级上限':tips[i]}</div>
- </div>})}
- </div></div></>}
- </aside>
+function ResourceReadout({ coins }: { coins: number }) {
+  return (
+    <div className="balance" aria-label={coins + ' 金币'}>
+      <Icon name="coin" />
+      <strong key={coins}>{compact(coins)}</strong>
+    </div>
+  )
 }
-function status(b:Building){
- return b.delivered?'运营中':b.delivering?'交付通电中':b.auto?'自动施工':b.autoFlight?'本趟结束后交接':b.height?'手动施工':'待开工'
+
+function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
+  const [unavailable, notify] = useState<number | null>(null)
+  useEffect(() => {
+    if (unavailable === null) return
+    const t = setTimeout(() => notify(null), 950)
+    return () => clearTimeout(t)
+  }, [unavailable])
+  const [open, set] = useState(() => !matchMedia('(max-width: 850px), (max-height: 540px)').matches)
+  useEffect(() => {
+    const size = matchMedia('(max-width: 850px), (max-height: 540px)')
+    const resize = () => set(!size.matches)
+    size.addEventListener('change', resize)
+    return () => size.removeEventListener('change', resize)
+  }, [])
+  const seconds = (level: number) => createProfile(g.current.maxHeight, level).duration.toFixed(2)
+  const details = [
+    `高度 +${rules.powerPerLevel} 层`,
+    `往返 → ${seconds(g.levels[1] + 1)} 秒`,
+    `每趟成长 +${rules.growthPerLevel} 层`,
+  ]
+  return (
+    <aside className="global">
+      <ResourceReadout coins={g.coins} />
+      {g.view === 'L1' && (
+        <>
+          <button
+            className="toggle"
+            aria-label="全局技能"
+            aria-controls="skill-list"
+            aria-expanded={open}
+            onClick={() => set(!open)}
+          >
+            技能
+            <Icon name="arrow" />
+          </button>
+          <div id="skill-list" aria-hidden={!open} className={'skills' + (open ? ' expanded' : '')}>
+            <div>
+              {(['power', 'speed', 'work'] as const).map((icon, i) => {
+                const price = g.cost(i),
+                  level = g.levels[i],
+                  full = level >= g.cap(i),
+                  disabled = full || g.coins < price
+                const detail = full
+                  ? '已达当前上限'
+                  : disabled && unavailable === i
+                    ? '还差 ' + compact(price - g.coins) + ' 金币'
+                    : details[i]
+                return (
+                  <button
+                    className="skill"
+                    data-testid={'upgrade-' + i}
+                    key={i}
+                    aria-label={'升级' + names[i]}
+                    disabled={!open}
+                    aria-disabled={disabled}
+                    aria-describedby={'info-' + i}
+                    onClick={() => {
+                      if (disabled) notify(i)
+                      else if (open) onBuy(i)
+                    }}
+                  >
+                    <span className="skill-face">
+                      <Icon name={icon} />
+                      <span className="label">
+                        <span>
+                          {names[i]}
+                          <small key={level}>Lv.{level}</small>
+                        </span>
+                        <span id={'info-' + i} className="detail">
+                          {detail}
+                        </span>
+                      </span>
+                      <span className="price">
+                        {full ? (
+                          '已满'
+                        ) : (
+                          <>
+                            <Icon name="coin" />
+                            {compact(price)}
+                          </>
+                        )}
+                      </span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </>
+      )}
+    </aside>
+  )
 }
-type Props={g:Game,sound:Sound,moving:boolean,navigate:(i:number|null)=>void}
-export function Hud({g,sound,moving,navigate}:Props){
- const b=g.current
- const pct=b.progress*100
- return <>
- <Skills g={g}/>
- {g.view==='L1'?<aside className="local">
- <h1><Icon name="building"/>{b.spec.name}</h1>
- <div className="metrics"><span><b>{b.height}</b> / {b.spec.floors} 层</span><strong>{pct.toFixed(1)}%</strong></div>
- <div className="track" aria-label="施工进度"><i style={{width:pct+'%'}}/></div>
- <div className="status"><i/>{status(b)}</div>
- {b.delivered&&<div className="unlocked">已开放{b.spec.branches.map(i=>['弹射力度','运行速度','施工效率'][i]).join('、')}进阶</div>}
- {g.buildings.length>1&&<button data-testid="overview" className="overview" disabled={moving} onClick={()=>navigate(null)}><Icon name="area"/>查看建筑群</button>}
- </aside>:<nav aria-label="建筑群">
- {g.buildings.map((t,i)=><button key={i} data-testid={'site-'+i} disabled={moving||!t.unlocked}
- className="site" style={{left:district.centers[i]*100+'%'}} onClick={()=>navigate(i)}>
- <span><b>{t.spec.name}　›</b><small>{t.unlocked?status(t)+' · '+t.height+' / '+t.spec.floors+' 层 · '+(100*t.progress).toFixed(1)+'%':'未开放'}</small></span>
- </button>)}
- </nav>}
- <Mixer sound={sound}/>
- </>
+
+function status(b: Building) {
+  return b.pendingChoice
+    ? '选择天赋后运营'
+    : b.delivered
+      ? '运营中'
+      : b.delivering
+        ? '通电交付'
+        : b.auto
+          ? '自动施工'
+          : b.autoFlight
+            ? '回程后交接'
+            : b.height
+              ? '手动施工'
+              : '待开工'
+}
+const talentLabels = {
+  insurance: ['节奏保险', '失误保留一次连击'],
+  finisher: ['压轴一击', '每三次命中追加施工'],
+  device: ['回弹装置', '命中有 25% 追加施工'],
+}
+function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | 'onChoose'>) {
+  const b = g.current
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    if (!busy) return
+    const timeout = setTimeout(() => setBusy(false), 1100)
+    return () => clearTimeout(timeout)
+  }, [busy])
+  function assign() {
+    setBusy(!onAssign(b.auto ? null : b.spec.id))
+  }
+  const crew = b.auto ? '收回施工队' : g.crew === null ? '派施工队' : '调施工队来'
+  return (
+    <aside className="local">
+      <h1>
+        <Icon name="building" />
+        {b.spec.name}
+      </h1>
+      <div className="metrics">
+        <span>
+          <b>{compact(b.height)}</b> / {compact(b.spec.floors)} 层
+        </span>
+        <strong>{(100 * b.progress).toFixed(1)}%</strong>
+      </div>
+      <div className="track" aria-label="施工进度">
+        <i style={{ transform: 'scaleX(' + b.progress + ')' }} />
+      </div>
+      <div className="status">
+        <i />
+        {status(b)}
+      </div>
+      {b.pendingChoice ? (
+        <div className="choices">
+          {g.choices(b.spec.id).map((t) => (
+            <button key={t} data-testid={'choice-' + t} onClick={() => onChoose(b.spec.id, t)}>
+              <b>{talentLabels[t][0]}</b>
+              <small>{talentLabels[t][1]}</small>
+            </button>
+          ))}
+        </div>
+      ) : b.delivered ? (
+        <div className="unlocked">
+          {b.spec.branches.length
+            ? '已开放' + b.spec.branches.map((i) => names[i]).join('、') + '进阶'
+            : '已投入运营'}
+        </div>
+      ) : (
+        <button data-testid="crew" disabled={b.delivering} className="crew" onClick={assign}>
+          <span>
+            <Icon name="team" />
+            {busy ? '落地后再派' : crew}
+          </span>
+        </button>
+      )}
+    </aside>
+  )
+}
+function Overview({ g, navigate, moving }: Pick<Props, 'g' | 'navigate' | 'moving'>) {
+  return (
+    <nav aria-label="建筑群">
+      {g.sites.map((b) => (
+        <button
+          key={b.spec.id}
+          data-testid={'site-' + b.spec.id}
+          disabled={moving || !b.unlocked}
+          className="site"
+          onClick={() => navigate(b.spec.id)}
+        >
+          <span>
+            <b>{b.spec.name}　›</b>
+            <small>
+              {b.unlocked
+                ? status(b) +
+                  ' · ' +
+                  b.height +
+                  ' / ' +
+                  b.spec.floors +
+                  ' 层 · ' +
+                  (100 * b.progress).toFixed(1) +
+                  '%'
+                : '未开放'}
+            </small>
+          </span>
+        </button>
+      ))}
+    </nav>
+  )
+}
+const buses = { sfx: '音效', ambient: '环境', music: '音乐', ui: '界面' }
+function Mixer({ sound }: { sound: Sound }) {
+  const [open, setOpen] = useState(false)
+  const [, redraw] = useState(0)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const muted = sound.muted || !sound.volume
+  const change = (volume: number, mute = false) => {
+    sound.set(volume, mute)
+    redraw((i) => i + 1)
+  }
+  return (
+    <div
+      className="mixer"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          setOpen(false)
+          toggle.current?.focus()
+        }
+      }}
+    >
+      <button
+        aria-label={muted ? '打开声音' : '静音'}
+        onClick={() => change(sound.volume || mix.volume, !muted)}
+      >
+        <Icon name={muted ? 'quiet' : 'volume'} />
+      </button>
+      <input
+        aria-label="音量"
+        type="range"
+        min="0"
+        max="1"
+        step=".01"
+        value={muted ? 0 : sound.volume}
+        onChange={(e) => change(e.target.valueAsNumber)}
+      />
+      <button ref={toggle} aria-label="混音设置" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Icon name="sliders" />
+      </button>
+      {open && (
+        <div className="settings">
+          {(Object.keys(buses) as (keyof typeof buses)[]).map((k) => (
+            <label key={k}>
+              {buses[k]}
+              <input
+                aria-label={buses[k] + '音量'}
+                type="range"
+                min="0"
+                max="1"
+                step=".01"
+                value={sound.buses[k]}
+                onChange={(e) => {
+                  sound.setBus(k, e.target.valueAsNumber)
+                  redraw((i) => i + 1)
+                }}
+              />
+            </label>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function Hud({ g, sound, moving, navigate, onReset, onAssign, onChoose, onBuy }: Props) {
+  return (
+    <div
+      className="interface"
+      data-skin={skin}
+      onClickCapture={(e) => {
+        // Return mouse play to the game without taking focus from keyboard activation.
+        if (
+          e.detail > 0 &&
+          e.target instanceof Element &&
+          e.target.closest('button,input') &&
+          document.activeElement instanceof HTMLElement
+        )
+          document.activeElement.blur()
+      }}
+      onPointerUpCapture={(e) => {
+        if (e.target instanceof HTMLInputElement) e.target.blur()
+      }}
+    >
+      <Skills g={g} onBuy={onBuy} />
+      {g.view === 'L1' ? (
+        <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />
+      ) : (
+        <Overview g={g} moving={moving} navigate={navigate} />
+      )}
+      <Mixer sound={sound} />
+      <div className="map-buttons">
+        {g.buildings.length === 4 && (
+          <button
+            data-testid="district"
+            disabled={!g.businessOpen || moving}
+            onClick={() => navigate(g.district ? 0 : 2)}
+          >
+            <span>
+              {g.district ? '住宅区' : g.businessOpen ? '商务区' : '商务区 ' + g.keys.length + '/2'}
+            </span>
+          </button>
+        )}
+        <button data-testid="reset" onClick={onReset}>
+          <span>
+            <Icon name="reset" />
+            复位
+          </span>
+        </button>
+        {g.buildings.length > 1 && (
+          <button
+            data-testid="overview"
+            disabled={moving}
+            onClick={() => navigate(g.view === 'L1' ? null : g.selected)}
+          >
+            <span>
+              <Icon name="area" />
+              {g.view === 'L1' ? '工地' : '聚焦'}
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  )
 }

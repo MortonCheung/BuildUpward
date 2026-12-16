@@ -1,5 +1,6 @@
 // V0.0.2 实验参数。高度以楼层计，时间为秒。每栋 K = initialTopK.length，升序，不足补零。
 export interface BuildingSpec {
+  minTier?: number
   id: number
   name: string
   floors: number
@@ -32,10 +33,6 @@ export const residences: readonly BuildingSpec[] = [
 
 export const rules = {
   minCharge: 0.035,
-  baseSeconds: 1.25,
-  secondsPerFloor: 0.09,
-  minSeconds: 1.05,
-  maxSeconds: 3.6,
   baseCosts: [20, 20, 30],
   costFactor: 1.65,
   initialCap: 5,
@@ -44,7 +41,6 @@ export const rules = {
   operationSeconds: 5,
   deliveredComboCoins: 1,
   powerPerLevel: 3,
-  speedPerLevel: 0.18,
   growthPerFlight: 1,
   growthPerLevel: 1,
   coinsPerFloor: 4,
@@ -54,8 +50,38 @@ export const rules = {
   previewSeconds: 0.65,
   earlyWindow: 0.18,
   lateWindow: 0.2,
-  reboundSeconds: 0.14,
+  reboundSeconds: 0.042,
+  sweepShare: 0.8,
+  crewDelay: 0.46,
+  crewGrowth: 0.8,
+  crewRate: 0.65,
+  crewPower: 1,
   reboundBoost: 0.08,
   bonusCoins: 5,
   comboStep: 0.15,
 } as const
+
+// Experimental second district. Completion keys are derived from durable delivery flags.
+export const business: readonly BuildingSpec[] = [
+  {
+    id: 2,
+    name: '商务楼 A',
+    floors: 56,
+    initialTopK: [0, 0, 0, 0],
+    initialPower: 9,
+    branches: [2],
+    deliveryReward: 180,
+    minTier: 2,
+  },
+  {
+    id: 3,
+    name: '商务楼 B',
+    floors: 64,
+    initialTopK: [0, 0, 0, 0],
+    initialPower: 10,
+    branches: [],
+    deliveryReward: 200,
+    minTier: 2,
+  },
+]
+export const districtKeys = ['residential.0', 'residential.1'] as const

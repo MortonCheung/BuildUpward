@@ -1,0 +1,592 @@
+/* Skin tokens are independent of geometry and the Pixi camera. */
+#hud .interface {
+  --font: 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --text: #292f30;
+  --sub: #59594e;
+  --paper: #f7f3e8;
+  --edge: #303635;
+  --accent: #156855;
+  --gold: #ffbd32;
+  --gold-light: #ffdc74;
+  --gold-edge: #bd741a;
+  --gold-ink: #5a3c18;
+  --button: var(--gold);
+  --button-edge: #935d16;
+  --surface: #e5e0cf;
+  --radius: 6px;
+  --fast: 95ms;
+  --press: 140ms;
+  --panel: 205ms;
+  --ease: cubic-bezier(0.19, 0.77, 0.3, 1);
+  --gutter: clamp(24px, 2.8vw, 54px);
+  --top: clamp(22px, 4.2vh, 52px);
+  --bottom: clamp(18px, 4vh, 46px);
+  --skill-width: clamp(225px, 19vw, 285px);
+  --site-width: clamp(187px, 15.5vw, 235px);
+  --row: clamp(56px, 7.2vh, 72px);
+  --size: clamp(15px, 1.2vw, 18px);
+  --caption: clamp(12px, 0.93vw, 15px);
+  --icon: 1.55em;
+  color: var(--text);
+  font: 550 var(--size)/1.35 var(--font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#hud .interface[data-skin='graphite'] {
+  --font: 'Avenir Next', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --accent: #14497b;
+  --button: #9ed5df;
+  --button-edge: #39788c;
+  --text: #182b40;
+  --radius: 12px;
+}
+#hud button,
+#hud input {
+  cursor: pointer;
+  touch-action: manipulation;
+  font: inherit;
+  pointer-events: auto;
+  color: inherit;
+}
+#hud button {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 650;
+  border-radius: var(--radius);
+  transition: color var(--fast);
+}
+#hud button:focus-visible,
+#hud input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#hud button:disabled,
+#hud button[aria-disabled='true'] {
+  cursor: default;
+}
+#hud button > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform var(--press) var(--ease);
+}
+#hud button:not(:disabled, [aria-disabled='true']):active > span {
+  transform: scale(0.97) translateY(1px);
+  transition-duration: 25ms;
+}
+#hud .icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+}
+#hud .coin {
+  fill: var(--gold-ink);
+  stroke: none;
+}
+#hud .global,
+#hud .local {
+  position: absolute;
+  top: var(--top);
+  pointer-events: none;
+}
+#hud .global {
+  left: var(--gutter);
+  width: var(--skill-width);
+}
+#hud .local {
+  right: var(--gutter);
+  width: var(--site-width);
+}
+/* Keep the information readable when the player zooms in over a darker wall. */
+#hud :is(.global, .local, .site)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -55px -45px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse closest-side,
+    var(--paper) 25%,
+    color-mix(in srgb, var(--paper) 82%, transparent) 68%,
+    transparent
+  );
+}
+#hud :is(.global, .local, .site) {
+  isolation: isolate;
+}
+#hud .balance {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.85em;
+  height: 1.5em;
+  line-height: 1;
+  font-weight: 750;
+}
+#hud .balance .coin {
+  --icon: 1.17em;
+}
+#hud .balance strong {
+  display: block;
+  animation: hud-count var(--press) var(--ease);
+  transform-origin: left center;
+}
+@keyframes hud-count {
+  from {
+    transform: translateY(-2px) scale(1.045);
+    color: #ab650f;
+  }
+}
+#hud .toggle {
+  margin-top: clamp(13px, 2.3vh, 29px);
+  gap: 2px;
+  letter-spacing: 0.08em;
+}
+#hud .toggle:hover,
+#hud .toggle:focus-visible {
+  color: var(--accent);
+}
+#hud .arrow {
+  --icon: 1.25em;
+  transition: transform var(--panel) var(--ease);
+}
+#hud .toggle[aria-expanded='true'] .arrow {
+  transform: rotate(180deg);
+}
+#hud .skills {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--panel) var(--ease),
+    opacity var(--press);
+}
+#hud .skills.expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+#hud .skills > div {
+  overflow: hidden;
+  padding: 5px;
+  margin: -5px;
+}
+#hud .skills:not(.expanded) button {
+  pointer-events: none;
+}
+#hud .skill {
+  width: 100%;
+  height: var(--row);
+  font-size: 1em;
+}
+#hud .skill-face {
+  width: 100%;
+  justify-content: start;
+  gap: 0.55em;
+}
+#hud .label {
+  display: flex;
+  text-align: left;
+  flex-direction: column;
+  gap: 2px;
+}
+#hud .label small {
+  display: inline-block;
+  font-size: var(--caption);
+  color: var(--sub);
+  font-weight: 550;
+  margin-left: 0.48em;
+}
+#hud .detail {
+  font-weight: 500;
+  font-size: var(--caption);
+  color: var(--sub);
+}
+#hud .price {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.6em;
+  height: 2.26em;
+  padding: 0 0.48em;
+  margin-left: auto;
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--text);
+  box-shadow: 0 2px var(--button-edge);
+  transition:
+    background var(--fast),
+    transform var(--fast),
+    box-shadow var(--fast);
+}
+#hud .price .coin {
+  --icon: 1.2em;
+}
+#hud .skill[aria-disabled='true'] .price {
+  color: var(--sub);
+  background: var(--surface);
+  box-shadow: 0 2px #c7c0ae;
+}
+#hud .skill[aria-disabled='true'] .price .coin {
+  opacity: 0.72;
+}
+#hud .skill[aria-disabled='false']:hover .price {
+  background: color-mix(in srgb, white 20%, var(--button));
+  transform: translateY(-1px);
+}
+#hud .skill[aria-disabled='false']:active .price {
+  box-shadow: none;
+  transform: translateY(1px);
+  transition-duration: 20ms;
+}
+#hud .skill .label small {
+  animation: hud-bought 0.32s var(--ease);
+}
+@keyframes hud-bought {
+  0%,
+  25% {
+    transform: translateY(-2px) scale(1.16);
+    color: var(--accent);
+  }
+}
+#hud .local h1 {
+  font-size: 1.27em;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  line-height: 1.5;
+  margin: 0.25em 0 0.78em;
+}
+#hud .building {
+  --icon: 1.25em;
+}
+#hud .metrics {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--sub);
+  font-size: 0.95em;
+  font-weight: 500;
+}
+#hud .metrics b {
+  font-size: 1.34em;
+  color: var(--text);
+}
+#hud .metrics strong {
+  color: var(--accent);
+}
+#hud .track {
+  height: 6px;
+  background: #ded9ca;
+  overflow: hidden;
+  border-radius: 2px;
+  margin: 0.4em 0 0.75em;
+}
+#hud .track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--accent);
+  transition: transform var(--press) var(--ease);
+}
+#hud .status {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--sub);
+  font-size: 0.92em;
+}
+#hud .status i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 100%;
+}
+#hud .crew {
+  margin-top: 0.72em;
+}
+#hud .crew span {
+  min-height: 2.4em;
+  border-radius: var(--radius);
+  padding: 0 0.95em;
+  font-size: 0.95em;
+  color: var(--paper);
+  background: var(--edge);
+  transition:
+    background var(--fast),
+    transform var(--press);
+}
+#hud .crew:hover:not(:disabled) span {
+  background: var(--accent);
+}
+#hud .team {
+  color: var(--gold-light);
+}
+#hud .unlocked {
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 0.92em;
+}
+#hud .map-buttons,
+#hud .mixer {
+  display: flex;
+  position: absolute;
+  bottom: var(--bottom);
+  gap: 8px;
+  align-items: center;
+  color: var(--paper);
+  isolation: isolate;
+}
+#hud .map-buttons {
+  right: var(--gutter);
+  gap: 1.3em;
+}
+#hud .mixer {
+  left: calc(var(--gutter) - 7px);
+  gap: 4px;
+}
+#hud :is(.map-buttons, .mixer)::before {
+  content: '';
+  position: absolute;
+  inset: -20px -36px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #302f2bdb 30%, #302f2baf 60%, transparent);
+}
+#hud .map-buttons button:hover,
+#hud .mixer button:hover {
+  color: var(--gold-light);
+}
+#hud .mixer .icon,
+#hud .map-buttons .icon {
+  transition: transform var(--press) var(--ease);
+}
+#hud :is(.mixer, .map-buttons) button:active .icon {
+  transform: scale(0.86);
+}
+#hud .mixer button[aria-expanded='true'] .icon {
+  transform: rotate(90deg);
+}
+#hud .mixer button:focus-visible,
+#hud .mixer > input:focus-visible,
+#hud .map-buttons button:focus-visible {
+  outline-color: var(--gold-light);
+}
+#hud input {
+  height: 36px;
+  width: 88px;
+  accent-color: var(--gold);
+  margin: 0;
+}
+#hud .settings {
+  position: absolute;
+  left: 6px;
+  bottom: calc(100% + 10px);
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  background: var(--paper);
+  color: var(--text);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px #2f230f2b;
+  pointer-events: auto;
+  animation: hud-settings 0.16s var(--ease);
+}
+#hud .settings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92em;
+}
+#hud .settings input {
+  width: 125px;
+}
+@keyframes hud-settings {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+#hud .site {
+  position: absolute;
+  top: var(--top);
+  transform: translateX(-50%);
+  text-align: center;
+  animation: hud-settings 0.2s ease-out;
+}
+#hud .site span {
+  flex-direction: column;
+  gap: 0.16em;
+  padding: 4px;
+}
+#hud .site b {
+  font-size: 1.28em;
+}
+#hud .site small {
+  color: var(--sub);
+  font-size: 0.92em;
+}
+#hud .site:hover b {
+  color: var(--accent);
+}
+@media (max-width: 1000px), (max-height: 610px) {
+  #hud .interface {
+    --gutter: 18px;
+    --bottom: 10px;
+    --top: 10px;
+    --skill-width: 204px;
+    --site-width: 168px;
+    --size: 14px;
+    --row: 49px;
+  }
+  #hud .toggle {
+    margin: 0;
+  }
+  #hud .crew {
+    margin-top: 4px;
+  }
+  #hud .global .icon:not(.coin) {
+    --icon: 1.35em;
+  }
+  #hud .local h1 {
+    margin-bottom: 0.4em;
+  }
+}
+@media (max-width: 850px), (max-height: 540px) {
+  #hud .interface {
+    --gutter: 12px;
+    --bottom: 6px;
+    --skill-width: 190px;
+    --site-width: 150px;
+    --size: 13px;
+  }
+  #hud .skills > div {
+    background: var(--paper);
+    box-shadow: 0 3px 16px #302b2426;
+    border-radius: var(--radius);
+  }
+  #hud .price {
+    min-width: 4em;
+    padding: 0 0.3em;
+  }
+  #hud .map-buttons {
+    gap: 8px;
+  }
+  #hud .balance {
+    font-size: 1.5em;
+  }
+  #hud .site small {
+    font-size: 12px;
+  }
+  #hud .mixer {
+    gap: 0;
+  }
+  #hud .mixer > input {
+    width: 60px;
+  }
+}
+@media (max-width: 570px) {
+  #hud .interface {
+    --gutter: 9px;
+    --site-width: 126px;
+  }
+  #hud .detail {
+    display: none;
+  }
+  #hud .global {
+    width: 150px;
+  }
+  #hud .label small {
+    display: block;
+    margin: 0;
+  }
+  #hud .map-buttons button span {
+    flex-direction: column;
+    gap: 0;
+    font-size: 12px;
+  }
+  #hud .mixer > input {
+    width: 43px;
+  }
+  #hud .site {
+    top: 58px;
+  }
+  #hud .site small {
+    white-space: normal;
+    max-width: 115px;
+  }
+  #hud .local h1 {
+    font-size: 1em;
+  }
+  #hud .metrics {
+    font-size: 12px;
+  }
+  #hud .settings input {
+    width: 95px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud *,
+  #hud *::before {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+/* Keep the two projected labels distinct when taller buildings fit the same frame. */
+#hud nav {
+  --site-gap: 6.5em;
+  --mid: clamp(25%, calc((var(--cx0, 35%) + var(--cx1, 70%)) / 2), 75%);
+}
+#hud .site:first-child {
+  left: max(var(--site-gap), min(var(--cx0, 35%), calc(var(--mid) - var(--site-gap))));
+}
+#hud .site:last-child {
+  left: min(calc(100% - var(--site-gap)), max(var(--cx1, 70%), calc(var(--mid) + var(--site-gap))));
+}
+@media (max-width: 570px) {
+  #hud nav {
+    --site-gap: 5.1em;
+  }
+  #hud .site b {
+    font-size: 1.1em;
+  }
+}
+
+.crew:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#hud .choices button {
+  display: grid;
+  width: 100%;
+  margin-top: 0.5em;
+  text-align: left;
+  padding: 0.45em 0.6em;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  color: var(--edge);
+}
+#hud .choices small {
+  font-size: 0.84em;
+  color: var(--sub);
+}
+#hud .choices button:hover {
+  background: var(--gold-light);
+}

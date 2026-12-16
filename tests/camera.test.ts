@@ -1,28 +1,38 @@
-import {expect,it} from 'vitest'
-import {Camera,layout} from '../src/camera'
-const camera=new Camera()
-const pose={height:6,y:0,phase:'idle',charge:0,releaseCharge:0,flightAge:0,landingAge:Infinity}
-it('镜头按楼高缩放，与回落和判定无关',()=>{
- for(const [w,h] of [[1920,1080],[900,600],[720,450]]){
-  for(const height of [0,6,7,12,36,1000,1e6]){
-   const idle=camera.frame({...pose,height},w,h)
-   const apex=camera.frame({...pose,height,y:height,phase:'down'},w,h)
-   expect(apex.floor).toBe(idle.floor)
-   expect(apex.ground).toBe(idle.ground)
-   expect(apex.bottom-apex.ch).toBeGreaterThan(h*.04)
-   expect(Math.abs(idle.x-w*.5275)).toBeLessThanOrEqual(.5)
-   expect(idle.ground+idle.pit).toBeLessThan(h)
-   expect(idle.drag).toBeLessThan(idle.pit)
+import { expect, it } from 'vitest'
+import { DistrictCamera, fit, layout, project, inverse, visible } from '../src/camera'
+import { Game } from '../src/core/game'
+it('投影往返、各楼高相同比例和底座留白', () => {
+  for (const n of [6, 9, 18, 32, 48, 1000, 1e6]) {
+    const p = fit(1280, 760, 1, n)
+    const v = project(p, layout.spacing, n)
+    expect(v.x).toBeCloseTo(0.5275 * 1280)
+    expect(inverse(p, v.x, v.y).y).toBeCloseTo(n)
+    expect(p.ground + layout.pit * p.floor).toBeLessThan(760)
+    const c = new DistrictCamera()
+    c.pose = p
+    const frame = c.frame(new Game().current, 1280, 760, 0, false)
+    expect(frame.width / frame.floor).toBeCloseTo(4.2)
+    expect(frame.ch / frame.floor).toBeCloseTo(0.76)
   }
- }
 })
-it('施工超出旧高度后每帧连续拉远，底座不漂移',()=>{
- let last=Infinity
- for(let y=6;y<=40;y+=.05){
-  const v=camera.frame({...pose,y},1440,900)
-  expect(v.floor).toBeLessThanOrEqual(last)
-  if(last!==Infinity)expect(last-v.floor).toBeLessThan(1)
-  expect(v.ground).toBe(Math.round(900*layout.ground))
-  last=v.floor
- }
+it('滚轮反转保留光标世界锚点、邻楼可见、复位无尾巴', () => {
+  const c = new DistrictCamera(),
+    g = new Game(),
+    tick = () => c.tick(0.4, 1280, 760, g)
+  tick()
+  const start = { ...c.pose },
+    pt = inverse(c.pose, 700, 450)
+  expect(visible(c.frame(g.buildings[1], 1280, 760, 0, false))).toBe(false)
+  for (let i = 0; i < 20; i++) {
+    c.wheel(700, 450, i % 2 ? -260 : 260, 1280, 760, 0)
+    tick()
+  }
+  expect(inverse(c.pose, 700, 450).x).toBeCloseTo(pt.x)
+  c.wheel(700, 450, 700, 1280, 760, 0)
+  tick()
+  expect(visible(c.frame(g.buildings[1], 1280, 760, 0, false))).toBe(true)
+  c.reset()
+  tick()
+  expect(c.pose).toEqual(start)
+  expect(c.moving).toBe(false)
 })

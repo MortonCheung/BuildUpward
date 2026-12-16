@@ -1,46 +1,178 @@
+import type { Building, Game } from './core/game'
 export const layout = {
-  center:.5275, ground:.758, width:.30, aspectLimit:.49, building:.63,
-  drag:.146, pit:.205, cab:.24, release:.085, landing:.165, rebound:.085,
-  comboSeconds:1.05, maxDrag:155, deadZone:4, transition:.38,
-  hudWidth:1280, hudHeight:760, hudMax:1.27,
+  center: 0.5275,
+  ground: 0.766,
+  building: 4.2,
+  cab: 1.02,
+  ch: 0.76,
+  pit: 1.85,
+  travel: 1.03,
+  spacing: 12.8,
+  drag: 0.146,
+  maxDrag: 150,
+  deadZone: 4,
+  release: 0.078,
+  landing: 0.15,
+  hudWidth: 1280,
+  hudHeight: 760,
+  hudMax: 1.27,
+  focusTime: 0.28,
+  growthTime: 0.29,
+  wheelTime: 0.088,
 }
-const L=layout
-export function viewport(){
-  const vv=window.visualViewport
-  const w=Math.round(vv?.width||innerWidth),h=Math.round(vv?.height||innerHeight)
-  return {w,h,left:vv?.offsetLeft||0,top:vv?.offsetTop||0,scale:Math.min(L.hudMax,w/L.hudWidth,h/L.hudHeight)}
-}
-type Pose={height:number,y:number,phase:string,charge:number,releaseCharge:number,flightAge:number,landingAge:number}
-export class Camera{
-  frame(b:Pose,w:number,h:number,center=L.center,zoom=1){
-    const x=Math.round(w*center),ground=Math.round(h*L.ground)
-    const width=Math.min(w*L.width,h*L.aspectLimit)*zoom
-    // Smooth the first zoom threshold. The roof never leaves the safe region.
-    const frontier=Math.max(b.height,b.y)
-    const span=frontier<5?6:frontier<7?6+(frontier-5)**2/4:frontier
-    const floor=h*L.building/span*zoom
-    const drag=Math.min(L.maxDrag,h*L.drag)*zoom
-    const cab=width*L.cab,ch=Math.min(cab*.78,h*.074*zoom)
-    const compression=b.phase==='drag'||b.phase==='rebound'?b.charge:
-      b.phase==='up'?b.releaseCharge*Math.max(0,1-b.flightAge/L.release)**2:
-      b.landingAge<L.landing?L.rebound*Math.sin(Math.PI*b.landingAge/L.landing):0
-    const bottom=ground-b.y*floor+drag*compression
-    return {w,h,x,ground,width,floor,drag,cab,ch,bottom,pit:h*L.pit*zoom}
+const L = layout
+export function viewport() {
+  const vv = window.visualViewport
+  const w = Math.max(1, Math.round(vv?.width || innerWidth)),
+    h = Math.max(1, Math.round(vv?.height || innerHeight))
+  return {
+    w,
+    h,
+    left: vv?.offsetLeft || 0,
+    top: vv?.offsetTop || 0,
+    scale: Math.min(L.hudMax, w / L.hudWidth, h / L.hudHeight),
   }
 }
-export type View=ReturnType<Camera['frame']>
-
-export const district={centers:[.365,.69],zoom:.70}
-export class DistrictCamera{
- private camera=new Camera()
- private amount=0
- get moving(){return this.amount>0&&this.amount<1}
- tick(dt:number,overview:boolean){
-   this.amount=Math.max(0,Math.min(1,this.amount+(overview?1:-1)*dt/layout.transition))
- }
- frame(b:Pose,w:number,h:number,index:number,selected:number){
-   const t=this.amount*this.amount*(3-2*this.amount)
-   const from=index===selected?layout.center:index<selected?-.24:1.24
-   return this.camera.frame(b,w,h,from+(district.centers[index]-from)*t,1-(1-district.zoom)*t)
- }
+export type Projection = { originX: number; ground: number; floor: number }
+export const project = (p: Projection, x: number, y: number) => ({
+  x: p.originX + x * p.floor,
+  y: p.ground - y * p.floor,
+})
+export const inverse = (p: Projection, x: number, y: number) => ({
+  x: (x - p.originX) / p.floor,
+  y: (p.ground - y) / p.floor,
+})
+export const siteX = (index: number) => (index % 2) * L.spacing
+export function fit(w: number, h: number, index: number, height: number, group = false): Projection {
+  const ground = h * L.ground
+  const floor = Math.min(
+    (ground - h * (group ? 0.18 : 0.033)) / (Math.max(height, 6) + 1.12),
+    w * (group ? 0.72 / (L.spacing + 6) : 0.31 / L.building),
+    (h - ground - h * 0.026) / L.pit,
+  )
+  return { ground, floor, originX: w * L.center - (group ? L.spacing / 2 : siteX(index)) * floor }
+}
+export const contact = (v: View) => ({
+  x: v.x,
+  y: v.ground - v.ch / 2,
+  width: v.cab * 1.13,
+  height: v.ch * 1.17,
+})
+export type View = Projection & {
+  x: number
+  w: number
+  h: number
+  width: number
+  cab: number
+  ch: number
+  bottom: number
+  pit: number
+  drag: number
+  selected: boolean
+  overview: boolean
+}
+const copy = (p: Projection) => ({ originX: p.originX, ground: p.ground, floor: p.floor })
+export class DistrictCamera {
+  pose = fit(1280, 760, 0, 6)
+  private start = copy(this.pose)
+  private goal = copy(this.pose)
+  private elapsed = 0
+  private duration = 0
+  private target = ''
+  private size = ''
+  private planned = 0
+  manual = false
+  constructor(readonly smooth = true) {}
+  get moving() {
+    return this.elapsed < this.duration
+  }
+  reset() {
+    this.target = ''
+    this.manual = false
+  }
+  private to(p: Projection, time: number) {
+    this.start = copy(this.pose)
+    this.goal = p
+    this.duration = time
+    this.elapsed = 0
+    if (!time) this.pose = copy(p)
+  }
+  wheel(x: number, y: number, delta: number, w: number, h: number, index: number) {
+    const anchor = inverse(this.pose, x, y)
+    const base = this.manual ? this.goal.floor : this.pose.floor
+    const floor = Math.max(
+      Math.min(this.pose.floor, h / 84),
+      Math.min(h * 0.26, base * Math.exp(-0.00183 * delta)),
+    )
+    // Keep the selected shaft within reach. Preserve the cursor anchor elsewhere.
+    const focus = siteX(index) * floor
+    this.to(
+      {
+        floor,
+        originX: Math.min(w * 0.95 - focus, Math.max(w * 0.05 - focus, x - anchor.x * floor)),
+        ground: Math.max(0.12 * h, Math.min(h * 1.8, y + anchor.y * floor)),
+      },
+      this.smooth ? L.wheelTime : 0,
+    )
+    this.manual = true
+  }
+  tick(dt: number, w: number, h: number, g: Game) {
+    const size = w + '/' + h,
+      key = g.view + g.selected,
+      group = g.view === 'L2'
+    const reach = (b: Building) =>
+      Math.max(b.height, b.phase === 'up' || b.phase === 'down' ? b.flightTarget : 0)
+    const height = group ? Math.max(...g.sites.filter((b) => b.unlocked).map(reach)) : reach(g.current)
+    if (size !== this.size || key !== this.target) {
+      this.manual = false
+      this.to(fit(w, h, g.selected, height, group), size !== this.size ? 0 : L.focusTime)
+      this.size = size
+      this.target = key
+      this.planned = height
+    } else if (!this.manual && height > this.planned) {
+      this.planned = height
+      this.to(fit(w, h, g.selected, height, group), L.growthTime)
+    }
+    if (this.moving) {
+      this.elapsed = Math.min(this.duration, this.elapsed + dt)
+      const t = 1 - (1 - this.elapsed / this.duration) ** 3
+      for (const k of ['originX', 'floor', 'ground'] as const)
+        this.pose[k] = this.start[k] + (this.goal[k] - this.start[k]) * t
+      if (!this.moving) this.pose = copy(this.goal)
+    }
+  }
+  frame(b: Building, w: number, h: number, selected: number, overview: boolean): View {
+    const p = this.pose,
+      s = p.floor,
+      x = project(p, siteX(b.spec.id), 0).x
+    const pull =
+      b.phase === 'drag'
+        ? b.charge
+        : b.phase === 'rebound'
+          ? 0.23 * Math.sin(Math.PI * b.contactRatio)
+          : b.phase === 'up'
+            ? (b.launchSource === 'qte' ? 0 : b.releaseCharge) * Math.max(0, 1 - b.flightAge / L.release) ** 2
+            : b.autoCharge > 0
+              ? b.autoCharge
+              : b.landingAge < L.landing
+                ? 0.13 * Math.sin((Math.PI * b.landingAge) / L.landing)
+                : 0
+    return {
+      ...p,
+      w,
+      h,
+      x,
+      width: s * L.building,
+      cab: s * L.cab,
+      ch: s * L.ch,
+      pit: s * L.pit,
+      drag: Math.min(L.maxDrag, h * L.drag),
+      bottom: p.ground + (pull * L.travel - b.y) * s,
+      selected: selected === b.spec.id,
+      overview,
+    }
+  }
+}
+export function visible(v: View) {
+  return v.x + v.width * 0.85 >= 0 && v.x - v.width * 0.85 <= v.w
 }
