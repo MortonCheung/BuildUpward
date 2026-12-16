@@ -242,3 +242,19 @@ it('P05.03 非字符串伪装收藏与未知收藏整档拒绝', () => {
   for (const collection of [[['helmet']], ['unknown'], ['plan', 'plan']])
     expect(() => Game.restore(JSON.stringify({ ...save, collection }))).toThrow('遗物无效')
 })
+it('P05.04 多来源逐次排队，揭晓后固定金额', () => {
+  const g = new Game()
+  g.surprise.earn(0, 0.25, 1)
+  g.surprise.earn(0, 0.25, 0)
+  g.openPrize()
+  const save = JSON.parse(g.checkpoint())
+  save.surprise.award.coins = 17
+  const r = Game.restore(JSON.stringify(save))
+  expect(r.rewardView()?.site).toBe(1)
+  r.openPrize()
+  r.openPrize()
+  expect(r.coins).toBe(17)
+  expect(r.rewardView()?.site).toBe(0)
+  save.surprise.origins = [9]
+  expect(() => Game.restore(JSON.stringify(save))).toThrow()
+})

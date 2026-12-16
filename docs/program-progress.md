@@ -118,3 +118,9 @@ draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已
 起点 88fd84f，终点见 git log --grep=^program/P05.03。文件 src/core/game.ts,src/core/relics.ts,tests/program.test.ts。
 
 沿用两槽、独立收藏及预装备。拒绝数组伪装字符串或未知 ID，原文保留。npm run typecheck、npm test 89 通过。下一 P05.04。
+
+## P05.04 惊喜来源队列与固定奖额
+
+起点 24db4d7，终点见 git log --grep=^program/P05.04。文件 src/core/game.ts,src/core/surprise.ts,tests/program.test.ts。
+
+每个资格记录楼号，揭晓锁定实际金额，旧来源未知记 -1。余额与领取记录保存在同一存档，跨周目清空局内机会。npm run typecheck、npm test 90 通过。下一 P05.05。

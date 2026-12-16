@@ -1,6 +1,6 @@
 import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
-import { Surprise, pool } from './surprise'
+import { Surprise } from './surprise'
 import { automation, regions, frontier } from './config'
 import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
@@ -66,7 +66,8 @@ export class Game {
       pending,
       rewardId: award?.id ?? 'open/' + this.run + '/' + (sequence + 1),
       state: award?.state ?? 'available',
-      coins: award ? pool[award.index].coins : 0,
+      coins: award?.coins ?? 0,
+      site: award?.site ?? this.surprise.origins[0] ?? -1,
       rarity: award?.index ?? -1,
     })
   }
@@ -100,10 +101,10 @@ export class Game {
       a = s.award
     if (!a) return s.commit(this.run)
     if (a.state === 'committed') {
-      const amount = pool[a.index].coins
+      const amount = a.coins
       this.deposit('surprise', amount)
       a.state = 'claimed'
-      this.notify({ kind: 'coin', index: this.selected, amount, source: 'surprise', floor: 0 })
+      this.notify({ kind: 'coin', index: a.site, amount, source: 'surprise', floor: 0 })
     } else s.award = null
     return true
   }
@@ -549,7 +550,7 @@ export class Game {
     g.equipment = Object.freeze(items)
     if (data.debt) g.debt = Debt.restore(data.debt)
     g.run = data.run ?? 1
-    if (data.surprise) g.surprise.restore(data.surprise, g.run)
+    if (data.surprise) g.surprise.restore(data.surprise, g.run, g.buildings.length)
     if (!natural(g.run) || !g.run) throw Error('周目无效')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams, nextAuto } = data
     if (
@@ -1470,7 +1471,7 @@ export class Building {
         if (this.autoHit)
           this.autoGrowth = Math.min(this.spec.floors, this.autoGrowth + automation.autoBreakthrough)
       }
-      this.game.surprise.earn(progress(this.baseline, this.spec.floors), this.progress)
+      this.game.surprise.earn(progress(this.baseline, this.spec.floors), this.progress, this.spec.id)
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)
     }
     while (this.reserve.length && this.reserve.at(-1)!.floor - 1 >= this.y - epsilon) {
