@@ -11,7 +11,8 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
       ? ''
       : phase === 'drag'
         ? 'pull'
-        : (b.attempt === 'early' || b.attempt==='late'||b.attempt === 'expired') && (phase === 'down' || b.landingAge < 0.5)
+        : (b.attempt === 'early' || b.attempt === 'late' || b.attempt === 'expired') &&
+            (phase === 'down' || b.landingAge < 0.5)
           ? 'miss'
           : b.accepted
             ? 'accepted'
@@ -24,7 +25,8 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
                   : phase === 'idle' && !b.auto && !b.autoFlight && (b.flightId < 2 || b.landingAge > 12)
                     ? 'grab'
                     : ''
-    if(enabled)paintWindow(outline,b)
+    if (enabled) paintWindow(outline, b)
+    else if (outline.dataset.stage) outline.dataset.stage = ''
     const pct = Math.floor(charge * 100)
     const text =
       state === 'pull'
@@ -36,7 +38,9 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
         : state === 'miss'
           ? b.attempt === 'early'
             ? '过早'
-            : b.attempt==='late'?'过晚':'错过回弹'
+            : b.attempt === 'late'
+              ? '过晚'
+              : '错过回弹'
           : state === 'hit'
             ? '点击回弹 · 空格'
             : state === 'accepted'
@@ -55,7 +59,7 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
     previous = key
     outline.className = off && v.cab < 8 ? '' : state
     label.className = state + ' ' + mode
-    label.hidden = !state||(!off&&(state==='soon'||state==='hit'))
+    label.hidden = !state || (!off && (state === 'soon' || state === 'hit'))
     if (!state) return
     const x = off ? v.w * 0.5 : v.x + v.cab * 0.88 + 100
     const y = off ? v.h * 0.865 : v.ground + Math.max(50, v.pit * 0.47)
@@ -66,11 +70,11 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
   }
 }
 
-export function paintWindow(el:HTMLElement,b:Building){
- const stage=b.qteOpen?'hit':b.armed?'armed':b.qteSoon?'preview':''
- if(el.dataset.stage!==stage)el.dataset.stage=stage
- if(!stage)return
- const t=Math.max(0,-b.delta/b.window[0])
- el.style.setProperty('--ring',String(1+t*1.2))
- el.style.setProperty('--solid',String(1-t*.82))
+export function paintWindow(el: HTMLElement, b: Building) {
+  const stage = b.qteOpen ? 'hit' : b.armed ? 'armed' : b.qteSoon ? 'preview' : ''
+  if (el.dataset.stage !== stage) el.dataset.stage = stage
+  if (!stage) return
+  const t = Math.max(0, -b.delta / b.window[0])
+  el.style.setProperty('--ring', String(1 + t * 1.2))
+  el.style.setProperty('--solid', String(1 - t * 0.82))
 }

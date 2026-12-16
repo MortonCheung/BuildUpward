@@ -1,9 +1,9 @@
-import {pool} from './core/surprise'
-import {relics} from './core/relics'
+import { pool } from './core/surprise'
+import { relics } from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
 import type { Building, Game } from './core/game'
-import { rules,regions } from './core/config'
+import { rules, regions } from './core/config'
 import { createProfile } from './core/motion'
 import { mix, type Sound } from './audio'
 import './hud.css'
@@ -58,14 +58,16 @@ function Icon({ name }: { name: keyof typeof icons }) {
     </svg>
   )
 }
-type Props = {prize:()=>void;restart:()=>void;
+type Props = {
+  prize: () => void
+  restart: () => void
   g: Game
   sound: Sound
   moving: boolean
   navigate: (i: number | null) => void
   onReset: () => void
   onChoose: (index: number, talent: Talent) => void
-  onAssign: (i: number | null,id?:number) => boolean
+  onAssign: (i: number | null, id?: number) => boolean
   onBuy: (i: number) => boolean
 }
 const names = ['弹射力度', '运行速度', '施工效率']
@@ -106,8 +108,16 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
   ]
   return (
     <aside className="global">
-      <ResourceReadout coins={g.coins} />{g.equipped.map(k=><small key={k}>{relics[k]}</small>)}
-      <button className="ledger" disabled={!g.coins||!g.debt.outstanding} onClick={()=>g.repay()}>债务 {g.debt.outstanding} · {g.debt.due?"偿到期 "+Math.min(g.coins,g.debt.due):"提前还 "+Math.min(g.coins,g.debt.outstanding)}</button>
+      <ResourceReadout coins={g.coins} />
+      {g.equipped.map((k) => (
+        <small key={k}>{relics[k]}</small>
+      ))}
+      <button className="debt" disabled={!g.coins || !g.debt.outstanding} onClick={() => g.repay()}>
+        债务 {g.debt.outstanding} ·{' '}
+        {g.debt.due
+          ? '到期 ' + g.debt.due + ' · 还 ' + Math.min(g.coins, g.debt.due)
+          : '提前还 ' + Math.min(g.coins, g.debt.outstanding)}
+      </button>
       {g.view === 'L1' && (
         <>
           <button
@@ -209,15 +219,15 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
     const timeout = setTimeout(() => setBusy(false), 1100)
     return () => clearTimeout(timeout)
   }, [busy])
-  const owner=g.teamAt(b.spec.id)
-  const [picked,pick]=useState(0)
-  const team=owner??g.teams[picked]
+  const owner = g.teamAt(b.spec.id)
+  const [picked, pick] = useState(0)
+  const team = owner ?? g.teams[picked]
   function assign() {
-    setBusy(!onAssign(b.auto ? null : b.spec.id,team.id))
+    setBusy(!onAssign(b.auto ? null : b.spec.id, team.id))
   }
   const crew = !g.crewUnlocked
     ? '首栋交付解锁施工队'
-    : owner&&g.intent(owner.id)==="move"
+    : owner && g.intent(owner.id) === 'move'
       ? '取消预约'
       : b.auto
         ? '收回施工队'
@@ -254,7 +264,15 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
         </div>
       ) : b.delivered ? (
         <div className="unlocked">
-          <button className="crew" disabled={b.service.manual} onClick={()=>b.requestBase()}><span>{b.service.manual?(b.service.from===0&&!b.service.duration?'可手动弹射':'返底中'):'召回电梯'}</span></button>
+          <button className="crew" disabled={b.service.manual} onClick={() => b.requestBase()}>
+            <span>
+              {b.service.manual
+                ? b.service.from === 0 && !b.service.duration
+                  ? '可手动弹射'
+                  : '返底中'
+                : '召回电梯'}
+            </span>
+          </button>
           {b.spec.branches.length
             ? '已开放' + b.spec.branches.map((i) => names[i]).join('、') + '进阶'
             : '已投入运营'}
@@ -272,11 +290,25 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
           </span>
         </button>
       )}
-    {g.crewUnlocked&&!b.delivered&&<div className="dispatch">
-    {g.teamCount>1&&<button data-testid="team" disabled={!!owner} onClick={()=>pick(1-picked)}>{team.id+1} 队 ⇄</button>}
-    <button data-testid="policy" onClick={()=>team.policy=(team.policy+1)%4}>接班 · {['关','主线','最快竣工','预估产出'][team.policy]}</button>
-    <small>{g.intent(team.id)==='release'?'落地撤回':team.target===null?'待命':(g.intent(team.id)==='move'?'预约 ':'')+g.buildings[team.target].spec.name}</small>
-    </div>}
+      {g.crewUnlocked && !b.delivered && (
+        <div className="dispatch">
+          {g.teamCount > 1 && (
+            <button data-testid="team" disabled={!!owner} onClick={() => pick(1 - picked)}>
+              {team.id + 1} 队 ⇄
+            </button>
+          )}
+          <button data-testid="policy" onClick={() => (team.policy = (team.policy + 1) % 4)}>
+            接班 · {['关', '主线', '最快竣工', '预估产出'][team.policy]}
+          </button>
+          <small>
+            {g.intent(team.id) === 'release'
+              ? '落地撤回'
+              : team.target === null
+                ? '待命'
+                : (g.intent(team.id) === 'move' ? '预约 ' : '') + g.buildings[team.target].spec.name}
+          </small>
+        </div>
+      )}
     </aside>
   )
 }
@@ -374,31 +406,89 @@ function Mixer({ sound }: { sound: Sound }) {
   )
 }
 
-function Directory({g,navigate}:Pick<Props,'g'|'navigate'>){
- const [open,toggle]=useState(false)
- const [filter,set]=useState(0)
- const [group,expand]=useState<number|null>(null)
- const current=regions.findIndex(r=>r.sites.includes(g.selected))
- return <nav className="directory">
- {open&&<div className="ledger">
- <div>{['全部','在建','自动','运营'].map((label,i)=><button key={i} aria-pressed={filter===i} onClick={()=>set(i)}>{label}</button>)}</div>
- {regions.map((r,i)=>{
- const unlocked=g.buildings[r.sites[0]].unlocked
- const show=(group??current)===i
- const rows=r.sites.map(id=>g.buildings[id]).filter(b=>[true,!b.delivered,b.auto||b.autoFlight,b.delivered][filter])
- if(filter&&(!unlocked||!rows.length))return null
- return <section key={i}>
- <button disabled={!unlocked} aria-expanded={show} onClick={()=>expand(show?-1:i)}>{r.name} {unlocked?(show?'−':'+'):'· 需'+regions[i-1].key}</button>
- {show&&rows.map(b=><button key={b.spec.id} data-testid={'focus-'+b.spec.id} aria-current={g.selected===b.spec.id} onClick={()=>{navigate(b.spec.id);toggle(false);expand(null)}}>
- {b.spec.name} · {b.auto&&g.intent(g.teamAt(b.spec.id)!.id)==='move'?'预约':b.auto?'自动':b.autoFlight?'收尾':b.delivered?'运营':b.height?'施工':'免费开工'}
- <small>{b.height}/{b.spec.floors} 层　{Math.floor(b.progress*100)}% {b.auto?'· '+(g.teamAt(b.spec.id)!.id+1)+' 队':''}</small></button>)}
- </section>})}</div>}
- <button data-testid="directory" aria-expanded={open} onClick={()=>toggle(!open)}>{open?'收起':'楼房表'} {open?'⌄':'⌃'}</button>
- </nav>
+function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
+  const [open, toggle] = useState(false)
+  const [filter, set] = useState(0)
+  const [group, expand] = useState<number | null>(null)
+  const current = regions.findIndex((r) => r.sites.includes(g.selected))
+  return (
+    <nav className="directory">
+      {open && (
+        <div className="ledger">
+          <div>
+            {['全部', '在建', '自动', '运营'].map((label, i) => (
+              <button key={i} aria-pressed={filter === i} onClick={() => set(i)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          {regions.map((r, i) => {
+            const unlocked = g.buildings[r.sites[0]].unlocked
+            const show = (group ?? current) === i
+            const rows = r.sites
+              .map((id) => g.buildings[id])
+              .filter((b) => [true, !b.delivered, b.auto || b.autoFlight, b.delivered][filter])
+            if (filter && (!unlocked || !rows.length)) return null
+            return (
+              <section key={i}>
+                <button disabled={!unlocked} aria-expanded={show} onClick={() => expand(show ? -1 : i)}>
+                  {r.name} {unlocked ? (show ? '−' : '+') : '· 需' + regions[i - 1].key}
+                </button>
+                {show &&
+                  rows.map((b) => (
+                    <button
+                      key={b.spec.id}
+                      data-testid={'focus-' + b.spec.id}
+                      aria-current={g.selected === b.spec.id}
+                      onClick={() => {
+                        navigate(b.spec.id)
+                        toggle(false)
+                        expand(null)
+                      }}
+                    >
+                      {b.spec.name} ·{' '}
+                      {b.auto && g.intent(g.teamAt(b.spec.id)!.id) === 'move'
+                        ? '预约'
+                        : b.auto
+                          ? '自动'
+                          : b.autoFlight
+                            ? '收尾'
+                            : b.delivered
+                              ? '运营'
+                              : b.height
+                                ? '施工'
+                                : '免费开工'}
+                      <small>
+                        {b.height}/{b.spec.floors} 层　{Math.floor(b.progress * 100)}%{' '}
+                        {b.auto ? '· ' + (g.teamAt(b.spec.id)!.id + 1) + ' 队' : ''}
+                      </small>
+                    </button>
+                  ))}
+              </section>
+            )
+          })}
+        </div>
+      )}
+      <button data-testid="directory" aria-expanded={open} onClick={() => toggle(!open)}>
+        {open ? '收起' : '楼房表'} {open ? '⌄' : '⌃'}
+      </button>
+    </nav>
+  )
 }
-export function Hud({ prize,restart,g, sound, moving, navigate, onReset, onAssign, onChoose, onBuy }: Props) {
-  const {pending,award}=g.surprise
-  const [preview,show]=useState(false)
+export function Hud({
+  prize,
+  restart,
+  g,
+  sound,
+  moving,
+  navigate,
+  onReset,
+  onAssign,
+  onChoose,
+  onBuy,
+}: Props) {
+  const { pending, award } = g.surprise
+  const [preview, show] = useState(false)
   return (
     <div
       className="interface"
@@ -417,25 +507,107 @@ export function Hud({ prize,restart,g, sound, moving, navigate, onReset, onAssig
         if (e.target instanceof HTMLInputElement) e.target.blur()
       }}
     >
-      {(pending>0||award)&&!g.preparing&&<div className="parcel">
- {preview&&!award&&<small>每完成 25% 施工可免费开启一次<br/>{pool.map((p,i)=>p.coins+' 金 '+(p.end-(pool[i-1]?.end??0))+'%').join(' · ')}</small>}
- {award?.state==='claimed'&&award.index===2&&<div className="goldfall">{Array.from({length:42},(_,i)=><i key={i} style={{left:i*37%100+'%',animationDelay:i%9*.06+'s'}}/> )}</div>}
- <button data-testid="prize" key={award?.state??'preview'} onClick={()=>{if(!award&&!preview)show(true);else{show(false);prize()}}}>{award?<b className="reveal">+{pool[award.index].coins} 金 · {award.state==='claimed'?'已领取 ×':'领取'}</b>:preview?'免费翻牌':'惊喜 × '+pending}</button>
- {preview&&!award&&<button onClick={()=>show(false)}>收起</button>}</div>}
- {g.preparing&&<aside className="prep" role="dialog"><b>第 {g.run+1} 周目 · 选择至多两件</b>
-       {g.collection.map(k=><button key={k} onClick={()=>g.equip(g.preparing!.includes(k)?g.preparing!.filter(t=>t!==k):[...g.preparing!,k])}>{g.preparing!.includes(k)?'✓ ':''}{relics[k]}</button>)}
-       <button onClick={()=>{g.preparing=null}}>返回</button><button onClick={restart}>确认开启</button></aside>}
-      {g.finished&&<button className="next-run" onClick={()=>g.prepare()}>{g.ending} · 准备下一周目</button>}
-       {g.buildings.length===7&&<Directory g={g} navigate={navigate}/>}
+      {(pending > 0 || award) && !g.preparing && (
+        <div className="parcel">
+          {preview && !award && (
+            <small>
+              每完成 25% 施工可免费开启一次
+              <br />
+              {pool.map((p, i) => p.coins + ' 金 ' + (p.end - (pool[i - 1]?.end ?? 0)) + '%').join(' · ')}
+            </small>
+          )}
+          {award?.state === 'claimed' && award.index === 2 && (
+            <div className="goldfall">
+              {Array.from({ length: 42 }, (_, i) => (
+                <i key={i} style={{ left: ((i * 37) % 100) + '%', animationDelay: (i % 9) * 0.06 + 's' }} />
+              ))}
+            </div>
+          )}
+          <button
+            data-testid="prize"
+            key={award?.state ?? 'preview'}
+            onClick={() => {
+              if (!award && !preview) show(true)
+              else {
+                show(false)
+                prize()
+              }
+            }}
+          >
+            {award ? (
+              <b className="reveal">
+                +{pool[award.index].coins} 金 · {award.state === 'claimed' ? '已领取 ×' : '领取'}
+              </b>
+            ) : preview ? (
+              '免费翻牌'
+            ) : (
+              '惊喜 × ' + pending
+            )}
+          </button>
+          {preview && !award && <button onClick={() => show(false)}>收起</button>}
+        </div>
+      )}
+      {g.preparing && (
+        <aside className="prep" role="dialog">
+          <b>第 {g.run + 1} 周目 · 选择至多两件</b>
+          {g.collection.map((k) => (
+            <button
+              key={k}
+              onClick={() =>
+                g.equip(g.preparing!.includes(k) ? g.preparing!.filter((t) => t !== k) : [...g.preparing!, k])
+              }
+            >
+              {g.preparing!.includes(k) ? '✓ ' : ''}
+              {relics[k]}
+            </button>
+          ))}
+          <button
+            onClick={() => {
+              g.preparing = null
+            }}
+          >
+            返回
+          </button>
+          <button onClick={restart}>确认开启</button>
+        </aside>
+      )}
+      {g.finished && !g.preparing && (
+        <button className="next-run" onClick={() => g.prepare()}>
+          {g.ending} · 准备下一周目
+        </button>
+      )}
+      {g.buildings.length === 7 && <Directory g={g} navigate={navigate} />}
       <Skills g={g} onBuy={onBuy} />
       {g.view === 'L1' ? (
         <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />
+      ) : g.view === 'L3' ? (
+        <>
+          {g.buildings.map((b, i) => (
+            <button
+              className="map-site"
+              aria-label={b.spec.name}
+              key={i}
+              style={{ left: 'var(--mx' + i + ')', top: 'var(--my' + i + ')' }}
+              disabled={!b.unlocked}
+              onClick={() => navigate(i)}
+            >
+              <span className="map-name">{b.unlocked ? b.spec.name : '▥ ' + b.spec.name}</span>
+              <span aria-hidden className="map-number">
+                {i + 1}
+              </span>
+            </button>
+          ))}
+        </>
       ) : (
-        g.view==='L3'?<>{g.buildings.map((b,i)=><button className="map-site" key={i} style={{left:'var(--mx'+i+')',top:'var(--my'+i+')'}} disabled={!b.unlocked} onClick={()=>navigate(i)}>{b.unlocked?b.spec.name:'▥ '+b.spec.name}</button>)}</>:<Overview g={g} moving={moving} navigate={navigate} />
+        <Overview g={g} moving={moving} navigate={navigate} />
       )}
       <Mixer sound={sound} />
       <div className="map-buttons">
-        {g.buildings.length===7&&<button data-testid="world" onClick={()=>navigate(g.view==='L3'?g.selected:-1)}><span>世界</span></button>}
+        {g.buildings.length === 7 && (
+          <button data-testid="world" onClick={() => navigate(g.view === 'L3' ? g.selected : -1)}>
+            <span>世界</span>
+          </button>
+        )}
         {g.buildings.length === 4 && (
           <button
             data-testid="district"

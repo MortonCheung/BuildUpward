@@ -100,7 +100,8 @@ export class Tower extends Container {
     this.coarse = f < (this.coarse ? 10 : 7)
     const signature = [w, g.topK.join(), g.delivered, this.coarse].join('/')
     const key = [
-      signature,v.spring,
+      signature,
+      v.spring,
       v.x,
       v.ground,
       f,
@@ -178,7 +179,7 @@ export class Tower extends Container {
       repeat(this.rails, -shaft / 2, roof, shaft, -roof, this.coarse ? -roof : 48 * scale)
       place(this.lintel, -shaft / 2 - 4 * scale, roof - 7 * scale, shaft + 8 * scale, 8 * scale)
     }
-    const cap=v.spring*U
+    const cap = v.spring * U
     place(
       this.spring,
       -c * 0.37 + this.impulse.shake * 1.65,

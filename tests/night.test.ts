@@ -50,7 +50,7 @@ it('自动趟低于同种子手动趟，调离后不双开，施工和收益独�
   expect(g.buildings[1].autoFlight).toBe(true)
   expect(g.current.autoFlight).toBe(false)
   const run = (small: boolean) => {
-    const sim = new Game(() => 0.1,undefined,41)
+    const sim = new Game(() => 0.1, undefined, 41)
     sim.assign(1)
     if (small) sim.overview()
     const dt = small ? 0.01 : 1
@@ -171,15 +171,17 @@ it('运营仅影响姿态，停站手动，恢复保留外观与收益', () => {
   expect(b.delivered).toBe(true)
   const money = g.coins,
     k = b.topK.slice()
-  const trips=b.service.trip;g.tick(10)
-  expect(g.coins-money).toBe(b.service.trip-trips)
+  const trips = b.service.trip
+  g.tick(10)
+  expect(g.coins - money).toBe(b.service.trip - trips)
   expect(b.topK).toEqual(k)
-  for(let i=0;i<60&&!b.serviceY;i++)g.tick(.1)
+  for (let i = 0; i < 60 && !b.serviceY; i++) g.tick(0.1)
   expect(b.serviceY).toBeGreaterThan(0)
   expect(g.begin()).toBe(false)
   const c = Game.restore(g.checkpoint()).current
   expect(c.serviceY).toBe(b.serviceY)
   expect(c.decorationSeed).toBe(b.decorationSeed)
-  b.requestBase();g.tick(6)
+  b.requestBase()
+  g.tick(6)
   expect(g.begin()).toBe(true)
 })

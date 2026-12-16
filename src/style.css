@@ -191,8 +191,25 @@ canvas {
   border-radius: 4px;
   pointer-events: none;
 }
-#contact:is(.soon,.hit){outline:none;animation:none;box-shadow:none}
-:is(#contact,.control-site):is([data-stage=preview],[data-stage=armed],[data-stage=hit])::before{
- content:'';position:absolute;inset:0;border:3px solid #eee;border-radius:5px;transform:scale(var(--ring));opacity:var(--solid);pointer-events:none}
-:is(#contact,.control-site):is([data-stage=armed],[data-stage=hit])::before{border-color:#41f7c4;box-shadow:0 0 12px #27e5bf88}
-:is(#contact,.control-site)[data-stage=hit]::before{background:#41f7c433}
+#contact:is(.soon, .hit) {
+  outline: none;
+  animation: none;
+  box-shadow: none;
+}
+:is(#contact, .control-site):is([data-stage='preview'], [data-stage='armed'], [data-stage='hit'])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid #eee;
+  border-radius: 5px;
+  transform: scale(var(--ring));
+  opacity: var(--solid);
+  pointer-events: none;
+}
+:is(#contact, .control-site):is([data-stage='armed'], [data-stage='hit'])::before {
+  border-color: #41f7c4;
+  box-shadow: 0 0 12px #27e5bf88;
+}
+:is(#contact, .control-site)[data-stage='hit']::before {
+  background: #41f7c433;
+}

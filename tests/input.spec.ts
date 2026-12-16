@@ -69,14 +69,18 @@ test('空格与指针互斥，重复键和失焦安全，滚轮反向与复位',
   // Wheel dispatch can arrive several animation frames after Playwright requests it.
   // Compare against the pose at actual dispatch, not the earlier polling sample.
   await page.evaluate(() => {
-    window.addEventListener('wheel', () => {
-      const node=document.querySelector('main')!
-      node.dataset.turnScale=node.dataset.scale
-    },{once:true,capture:true})
+    window.addEventListener(
+      'wheel',
+      () => {
+        const node = document.querySelector('main')!
+        node.dataset.turnScale = node.dataset.scale
+      },
+      { once: true, capture: true },
+    )
   })
   await page.mouse.wheel(0, -100)
   await expect(game).toHaveAttribute('data-turn-scale', /.+/)
-  const atTurn=Number(await game.getAttribute('data-turn-scale'))
+  const atTurn = Number(await game.getAttribute('data-turn-scale'))
   await expect.poll(scale).toBeGreaterThan(atTurn)
   await page.keyboard.press('r')
   await expect.poll(async () => Math.abs((await scale()) - base)).toBeLessThan(0.1)
@@ -173,6 +177,10 @@ test('两栋住宅实际通电后进入商务区，后台趟跨区完成', async
   await expect(main).toHaveAttribute('data-selected', '3')
   await click('crew')
   await expect(main).toHaveAttribute('data-phase', 'up')
+  // Limit this check to one flight. A second dispatch can now beat the return camera.
+  await click('crew')
+  await expect(main).toHaveAttribute('data-auto', 'false')
+  await expect(main).toHaveAttribute('data-flight', '1')
   await district.click()
   await expect(main).toHaveAttribute('data-delivered', 'true')
   await district.click()

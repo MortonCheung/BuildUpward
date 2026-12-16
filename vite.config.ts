@@ -2,7 +2,7 @@ import { execSync } from 'node:child_process'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     {
@@ -13,7 +13,13 @@ export default defineConfig({
             tag: 'meta',
             attrs: { name: 'bu-head', content: execSync('git rev-parse HEAD').toString().trim() },
           },
-          { tag: 'meta', attrs: { name: 'build-upward', content: 'BU-night-02:' + process.cwd() } },
+          {
+            tag: 'meta',
+            attrs: {
+              name: 'build-upward',
+              content: 'BU-night-02:' + (command === 'build' ? 'production' : process.cwd()),
+            },
+          },
         ]
       },
     },
@@ -31,4 +37,4 @@ export default defineConfig({
     include: ['tests/*.test.ts'],
     testTimeout: 20000,
   },
-})
+}))

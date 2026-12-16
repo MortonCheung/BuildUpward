@@ -40,7 +40,7 @@ export const rules = {
   secondUnlockHeight: 0, // 1 号楼达到该高度时解锁 2 号楼
   operationSeconds: 5,
   deliveredComboCoins: 1,
-  recoveryCoins:1,
+  recoveryCoins: 1,
   powerPerLevel: 3,
   growthPerFlight: 1,
   growthPerLevel: 1,
@@ -48,7 +48,8 @@ export const rules = {
   extraChance: 0.2,
   landingShare: 0.35,
   overflowCap: 1.2,
-  armBefore:.30,armAfter:.18,
+  armBefore: 0.3,
+  armAfter: 0.18,
   previewSeconds: 0.65,
   earlyWindow: 0.1,
   lateWindow: 0.1,
@@ -87,16 +88,34 @@ export const business: readonly BuildingSpec[] = [
   },
 ]
 export const districtKeys = ['residential.0', 'residential.1'] as const
-export const frontier:BuildingSpec[]=['珠峰施工站','月面基地','深空信标'].map((name,i)=>({
- id:4+i,name,floors:72+i*8,initialTopK:[0,0,0,0],initialPower:12+i*2,branches:[],deliveryReward:240+i*60
+export const frontier: BuildingSpec[] = ['珠峰施工站', '月面基地', '深空信标'].map((name, i) => ({
+  id: 4 + i,
+  name,
+  floors: 72 + i * 8,
+  initialTopK: [0, 0, 0, 0],
+  initialPower: 12 + i * 2,
+  branches: [],
+  deliveryReward: 240 + i * 60,
 }))
-export const regions=[
- {name:'住宅区',sites:[0,1],key:'住宅验收证'},
- {name:'商务区',sites:[2,3],key:'登山许可'},
- {name:'珠峰',sites:[4],key:'月轨通行证'},
- {name:'月球',sites:[5],key:'深空坐标'},
- {name:'深空',sites:[6],key:'信标回执'}
+export const regions = [
+  { name: '住宅区', sites: [0, 1], key: '住宅验收证' },
+  { name: '商务区', sites: [2, 3], key: '登山许可' },
+  { name: '珠峰', sites: [4], key: '月轨通行证' },
+  { name: '月球', sites: [5], key: '深空坐标' },
+  { name: '深空', sites: [6], key: '信标回执' },
 ]
-export const elevations=[0,0,0,0,26,76,126]
+export const elevations = [0, 0, 0, 0, 26, 76, 126]
 // Experimental unlocks by number of completed sites.
-export const automation={first:1,second:2,fast:2,rate:3,work:4,qte:4,chance:.52,cap:1,advancedRate:.86,fastDelay:.23}
+export const automation = {
+  first: 1,
+  second: 2,
+  fast: 2,
+  rate: 3,
+  work: 4,
+  qte: 4,
+  chance: 0.52,
+  cap: 1,
+  advancedRate: 0.94,
+  growthPerPowerLevel: 0.06,
+  fastDelay: 0.23,
+}

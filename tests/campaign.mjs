@@ -1,0 +1,82 @@
+// Run against the matching production preview. Advance browser time only; all game input uses real controls.
+import { chromium } from '@playwright/test'
+import { execSync } from 'node:child_process'
+import assert from 'node:assert/strict'
+const browser = await chromium.launch({ channel: 'chromium' })
+const p = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+const errors = []
+p.on('pageerror', (e) => errors.push(e.message))
+p.setDefaultTimeout(6500)
+try {
+  await p.addInitScript(() => {
+    const original = performance.now.bind(performance)
+    let offset = 0
+    performance.now = () => original() + offset
+    window.elapse = (ms) =>
+      new Promise((resolve) => {
+        offset += ms
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      })
+  })
+  await p.goto('http://127.0.0.1:5392/')
+  const meta = (name) => p.locator('meta[name=' + name + ']').getAttribute('content')
+  assert.equal(await meta('bu-head'), execSync('git rev-parse HEAD').toString().trim())
+  assert.equal(await meta('build-upward'), 'BU-night-02:production')
+  await p.waitForSelector('main[data-phase=idle]')
+  const by = (id) => p.getByTestId(id)
+  const advance = (ms) => p.evaluate((ms) => window.elapse(ms), ms)
+  assert.equal(await by('crew').isDisabled(), true)
+  assert.equal(await p.evaluate(() => !!window.__bu), false)
+  const main = p.locator('main')
+  for (let i = 0; i < 70 && (await main.getAttribute('data-delivered')) === 'false'; i++) {
+    const box = await by('lift').boundingBox()
+    if (!box) throw Error('lift missing at ' + i)
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await p.mouse.down()
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 150)
+    await p.mouse.up()
+    await advance(3500)
+  }
+  assert.equal(await main.getAttribute('data-delivered'), 'true')
+  console.log('first', await main.getAttribute('data-flight'))
+  await by('prize').click()
+  await by('prize').click()
+  await by('prize').click()
+  await by('prize').click()
+  await by('directory').click()
+  await by('focus-1').click()
+  await by('crew').click()
+  await by('policy').click()
+  for (let i = 0; i < 100 && !(await p.locator('.next-run').isVisible()); i++) await advance(15000)
+  const shot = async (name) => {
+    if (process.env.BU_RECORD) await p.screenshot({ path: 'reports/integration/' + name + '.png' })
+  }
+  await by('world').click()
+  await advance(1000)
+  await shot('completed')
+  for (const i of [2, 4, 5, 6]) {
+    await p.locator('.map-site').nth(i).click()
+    await advance(1000)
+    await shot('region-' + i)
+    assert.equal(await main.getAttribute('data-selected'), String(i))
+    await by('world').click()
+    await advance(1000)
+  }
+  await p.locator('.next-run').click()
+  await p.locator('.prep button').first().click()
+  await p.getByText('确认开启').click()
+  await p.waitForFunction(() => JSON.parse(localStorage.getItem('bu-main'))?.run === 2)
+  await p.reload()
+  await p.waitForSelector('main[data-phase=idle]')
+  const save = await p.evaluate(() => JSON.parse(localStorage.getItem('bu-main')))
+  assert.equal(save.run, 2)
+  assert.equal(save.equipment.length, 1)
+  assert.equal(save.debt.checkpoints.length, 5)
+  assert.deepEqual(errors, [])
+  console.log('production ok', save.run, save.equipment, save.debt)
+} catch (e) {
+  console.error(e.message, errors, await p.locator('body').innerText())
+  process.exitCode = 1
+} finally {
+  await browser.close()
+}

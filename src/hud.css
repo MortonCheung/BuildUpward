@@ -590,30 +590,193 @@
 #hud .choices button:hover {
   background: var(--gold-light);
 }
-#hud .ledger{font-size:.84em;margin:.6em 0;color:var(--sub)}#hud .ledger:hover{color:var(--accent)}
-#hud .prep,#hud .next-run{position:absolute;top:8%;left:50%;transform:translateX(-50%);background:#fff6df;color:#292a28;padding:1em;z-index:15;pointer-events:auto}
-#hud .prep{top:24%;display:grid;gap:.7em;box-shadow:0 4px 22px #1113}
-#hud .prep button{padding:.55em;background:#eee3c6}
-#hud .map-site{position:absolute;transform:translate(-50%,6px);font-size:.8em;background:#222d;color:white;padding:5px;white-space:nowrap}
-#hud .map-site:nth-of-type(even){transform:translate(-50%,38px)}
-#hud .map-site:disabled{opacity:.65}
-#hud .directory{position:absolute;right:var(--gutter);bottom:calc(var(--bottom) + 56px);z-index:5;display:grid;justify-items:end;font-size:var(--caption)}
-#hud .directory button{background:var(--paper);padding:7px 9px;border-radius:5px;text-align:left}
-#hud .ledger{background:var(--paper);padding:6px;max-height:45vh;overflow:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}
-#hud .ledger section button{display:block;width:100%}
-#hud .ledger small{display:block;color:var(--sub)}
-#hud .ledger :is([aria-current=true],[aria-pressed=true]){background:#bfe3ce}
-#hud .parcel{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);text-align:center;font-size:var(--caption);z-index:4}
-#hud .parcel :is(button,small){display:block;background:var(--paper);padding:7px;border-radius:6px;margin:auto}
-#hud .parcel button{background:var(--gold)}
-#hud .goldfall{position:fixed;width:100vw;left:50%;transform:translateX(-50%);top:-15vh;pointer-events:none}
-#hud .goldfall i{position:absolute;width:11px;height:14px;background:var(--gold);border:2px solid var(--gold-edge);border-radius:50%;animation:fall 1.3s ease-in both}
-@keyframes fall{to{transform:translateY(120vh) rotate(480deg)}}
-@media(prefers-reduced-motion:no-preference){
-#hud .reveal{display:block;animation:flipPrize .24s ease-out}
-@keyframes flipPrize{from{transform:rotateY(90deg)}}
+#hud .debt {
+  font-size: 0.84em;
+  margin: 0.6em 0;
+  color: var(--sub);
 }
-@media(prefers-reduced-motion:reduce){#hud .goldfall{display:none}}
-#hud .dispatch{font-size:var(--caption);margin-top:6px}
-#hud .dispatch button{padding:6px;background:var(--paper);border-radius:4px;margin-right:3px}
-#hud .dispatch small{display:block}
+#hud .debt:hover {
+  color: var(--accent);
+}
+#hud .prep,
+#hud .next-run {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff6df;
+  color: #292a28;
+  padding: 1em;
+  z-index: 15;
+  pointer-events: auto;
+}
+#hud .prep {
+  top: 24%;
+  display: grid;
+  gap: 0.7em;
+  box-shadow: 0 4px 22px #1113;
+}
+#hud .prep button {
+  padding: 0.55em;
+  background: #eee3c6;
+}
+#hud .map-site {
+  position: absolute;
+  transform: translate(-50%, 6px);
+  font-size: 0.8em;
+  background: #222d;
+  color: white;
+  padding: 5px;
+  white-space: nowrap;
+}
+#hud .map-site:nth-of-type(even) {
+  transform: translate(-50%, 52px);
+}
+#hud .map-site:disabled {
+  opacity: 0.65;
+}
+#hud .directory {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--bottom) + 56px);
+  z-index: 5;
+  display: grid;
+  justify-items: end;
+  font-size: var(--caption);
+}
+#hud .directory button {
+  background: var(--paper);
+  padding: 7px 9px;
+  border-radius: 5px;
+  text-align: left;
+}
+#hud .ledger {
+  background: var(--paper);
+  padding: 6px;
+  max-height: 45vh;
+  overflow: auto;
+  pointer-events: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+#hud .ledger section button {
+  display: block;
+  width: 100%;
+}
+#hud .ledger small {
+  display: block;
+  color: var(--sub);
+}
+#hud .ledger :is([aria-current='true'], [aria-pressed='true']) {
+  background: #bfe3ce;
+}
+#hud .parcel {
+  position: absolute;
+  top: var(--top);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: var(--caption);
+  z-index: 4;
+}
+#hud .parcel :is(button, small) {
+  display: block;
+  background: var(--paper);
+  padding: 7px;
+  border-radius: 6px;
+  margin: auto;
+}
+#hud .parcel button {
+  background: var(--gold);
+}
+#hud .goldfall {
+  position: fixed;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -15vh;
+  pointer-events: none;
+}
+#hud .goldfall i {
+  position: absolute;
+  width: 11px;
+  height: 14px;
+  background: var(--gold);
+  border: 2px solid var(--gold-edge);
+  border-radius: 50%;
+  animation: fall 1.3s ease-in both;
+}
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(480deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hud .reveal {
+    display: block;
+    animation: flipPrize 0.24s ease-out;
+  }
+  @keyframes flipPrize {
+    from {
+      transform: rotateY(90deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .goldfall {
+    display: none;
+  }
+}
+#hud .dispatch {
+  font-size: var(--caption);
+  margin-top: 6px;
+}
+#hud .dispatch button {
+  padding: 6px;
+  background: var(--paper);
+  border-radius: 4px;
+  margin-right: 3px;
+}
+#hud .dispatch small {
+  display: block;
+}
+
+#hud .map-site .map-number {
+  display: none;
+}
+@media (max-height: 850px), (max-width: 800px) {
+  #hud .map-site {
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 12px;
+  }
+  #hud .map-site .map-name {
+    display: none;
+  }
+  #hud .map-site .map-number {
+    display: inline;
+  }
+  #hud .map-site:nth-of-type(even) {
+    transform: translate(-50%, 36px);
+  }
+}
+#hud .dispatch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#hud .dispatch small {
+  width: 100%;
+}
+#hud .directory .ledger section button {
+  min-height: 32px;
+}
+#hud .ledger > div {
+  display: flex;
+}
+#hud .ledger > div button {
+  min-width: 0;
+}
+#hud .next-run {
+  top: calc(var(--top) + 55px);
+}

@@ -1,4 +1,4 @@
-import {elevations} from './core/config'
+import { elevations } from './core/config'
 import type { Building, Game } from './core/game'
 export const layout = {
   center: 0.5275,
@@ -43,7 +43,7 @@ export const inverse = (p: Projection, x: number, y: number) => ({
   x: (x - p.originX) / p.floor,
   y: (p.ground - y) / p.floor,
 })
-export const siteX = (index: number) => index<4?index*L.spacing:64+(index-4)*30
+export const siteX = (index: number) => (index < 4 ? index * L.spacing : 64 + (index - 4) * 30)
 export function fit(w: number, h: number, index: number, height: number, group = false): Projection {
   const ground = h * L.ground
   const floor = Math.min(
@@ -51,7 +51,12 @@ export function fit(w: number, h: number, index: number, height: number, group =
     w * (group ? 0.72 / (L.spacing + 6) : 0.31 / L.building),
     (h - ground - h * 0.026) / L.pit,
   )
-  return { ground:ground+elevations[index]*floor, floor, originX: w * L.center - (group&&index<4 ? siteX(index<2?0:2)+L.spacing / 2 : siteX(index)) * floor }
+  return {
+    ground: ground + elevations[index] * floor,
+    floor,
+    originX:
+      w * L.center - (group && index < 4 ? siteX(index < 2 ? 0 : 2) + L.spacing / 2 : siteX(index)) * floor,
+  }
 }
 export const contact = (v: View) => ({
   x: v.x,
@@ -66,8 +71,8 @@ export type View = Projection & {
   width: number
   cab: number
   ch: number
-  spring:number
-  worldGround:number
+  spring: number
+  worldGround: number
   bottom: number
   pit: number
   drag: number
@@ -118,7 +123,9 @@ export class DistrictCamera {
       {
         floor,
         originX: Math.min(w * 0.95 - focus, Math.max(w * 0.05 - focus, x - anchor.x * floor)),
-        ground: elevations[index]*floor+Math.max(0.12*h,Math.min(h*1.8,y+(anchor.y-elevations[index])*floor)),
+        ground:
+          elevations[index] * floor +
+          Math.max(0.12 * h, Math.min(h * 1.8, y + (anchor.y - elevations[index]) * floor)),
       },
       this.smooth ? L.wheelTime : 0,
     )
@@ -131,8 +138,11 @@ export class DistrictCamera {
     const reach = (b: Building) =>
       Math.max(b.height, b.phase === 'up' || b.phase === 'down' ? b.flightTarget : 0)
     const height = group ? Math.max(...g.sites.filter((b) => b.unlocked).map(reach)) : reach(g.current)
-    const mapScale=Math.min(h*.78/218,w*.7/136)
-    const goal=g.view==='L3'?{floor:mapScale,ground:h*.86,originX:w*.5-62*mapScale}:fit(w,h,g.selected,height,group)
+    const mapScale = Math.min((h * 0.78) / 218, (w * 0.7) / 136)
+    const goal =
+      g.view === 'L3'
+        ? { floor: mapScale, ground: h * 0.86, originX: w * 0.5 - 62 * mapScale }
+        : fit(w, h, g.selected, height, group)
     if (size !== this.size || key !== this.target) {
       this.manual = false
       this.to(goal, size !== this.size ? 0 : L.focusTime)
@@ -156,7 +166,7 @@ export class DistrictCamera {
     const p = this.pose,
       s = p.floor,
       x = project(p, siteX(b.spec.id), 0).x
-    const ground=p.ground-elevations[b.spec.id]*s
+    const ground = p.ground - elevations[b.spec.id] * s
     const pull =
       b.phase === 'drag'
         ? b.charge
@@ -170,7 +180,9 @@ export class DistrictCamera {
                 ? 0.13 * Math.sin((Math.PI * b.landingAge) / L.landing)
                 : 0
     return {
-      ...p,ground,worldGround:p.ground,
+      ...p,
+      ground,
+      worldGround: p.ground,
       w,
       h,
       x,
@@ -179,7 +191,7 @@ export class DistrictCamera {
       ch: s * L.ch,
       pit: s * L.pit,
       drag: Math.min(L.maxDrag, h * L.drag),
-      spring:Math.max(pull,b.spring.pull*Math.min(1,b.timeToLand/.12))*L.travel,
+      spring: Math.max(pull, b.spring.pull * Math.min(1, b.timeToLand / 0.12)) * L.travel,
       bottom: ground + (pull * L.travel - b.y - b.serviceY) * s,
       selected: selected === b.spec.id,
       overview,

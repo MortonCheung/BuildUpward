@@ -1,7 +1,7 @@
-import {Surprise,pool} from './surprise'
-import {automation,regions,frontier} from './config'
-import {type Relic,validSet} from './relics'
-import {Debt} from './debt'
+import { Surprise, pool } from './surprise'
+import { automation, regions, frontier } from './config'
+import { type Relic, validSet } from './relics'
+import { Debt } from './debt'
 import { resolveStats, Rhythm, candidates, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
 import { countAt, insertTopK, progress } from './construction'
@@ -13,7 +13,7 @@ const epsilon = 1e-9
 const normalize = (n: number) => Math.max(0, Math.min(1, n))
 
 type LaunchSource = 'manual' | 'qte' | 'auto'
-type Income = 'recovery'| 'descent'| 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
+type Income = 'recovery' | 'descent' | 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
 export type GameEvent = {
   id?: number
   flightId?: number
@@ -32,13 +32,16 @@ export class Game {
   time = 0
   private sequence = 0
   private notifying = false
-  surprise:Surprise
-  openPrize(){
-    if(this.notifying)return false
-    const s=this.surprise,a=s.award
-    if(!a)return s.commit(this.run)
-    if(a.state==='committed'){this.coins+=pool[a.index].coins;a.state='claimed'}
-    else s.award=null
+  surprise: Surprise
+  openPrize() {
+    if (this.notifying) return false
+    const s = this.surprise,
+      a = s.award
+    if (!a) return s.commit(this.run)
+    if (a.state === 'committed') {
+      this.coins += pool[a.index].coins
+      a.state = 'claimed'
+    } else s.award = null
     return true
   }
   coins = 0
@@ -52,38 +55,64 @@ export class Game {
       this.notifying = false
     }
   }
-  collection:Relic[]=[]
-  private equipment:readonly Relic[]=[]
-  get equipped(){return this.equipment}
-  preparing:Relic[]|null=null
-  private confirmed=false
-  get finished(){return this.buildings.length>=2&&this.buildings.every(b=>b.delivered&&!b.pendingChoice)}
-  get ending(){return this.run>1&&!this.debt.outstanding?'真结局候选':'阶段结局'}
-  prepare(){if(!this.finished||this.confirmed||this.preparing)return false;this.preparing=[];return true}
-  equip(items:Relic[]){
-    if(!this.preparing||this.confirmed||!validSet(items,2)||!items.every(k=>this.collection.includes(k)))return false
-    this.preparing=[...items];return true
+  collection: Relic[] = []
+  private equipment: readonly Relic[] = []
+  get equipped() {
+    return this.equipment
   }
-  nextRun(){
-    if(!this.finished||!this.preparing||this.confirmed||!this.equip(this.preparing))return
-    const next=new Game(undefined,undefined,undefined,this.buildings.length===7?'world':this.buildings.length>=4,this.labCrew)
-    next.run=this.run+1;next.draft=this.draft;next.collection=[...this.collection]
-    next.equipment=Object.freeze([...this.preparing])
-    next.debt=Debt.restore(this.debt)
-    this.confirmed=true
+  preparing: Relic[] | null = null
+  private confirmed = false
+  get finished() {
+    return this.buildings.length >= 2 && this.buildings.every((b) => b.delivered && !b.pendingChoice)
+  }
+  get ending() {
+    return this.run > 1 && !this.debt.outstanding ? '真结局候选' : '阶段结局'
+  }
+  prepare() {
+    if (!this.finished || this.confirmed || this.preparing) return false
+    this.preparing = []
+    return true
+  }
+  equip(items: Relic[]) {
+    if (
+      !this.preparing ||
+      this.confirmed ||
+      !validSet(items, 2) ||
+      !items.every((k) => this.collection.includes(k))
+    )
+      return false
+    this.preparing = [...items]
+    return true
+  }
+  nextRun() {
+    if (!this.finished || !this.preparing || this.confirmed || !this.equip(this.preparing)) return
+    const next = new Game(
+      undefined,
+      undefined,
+      undefined,
+      this.buildings.length === 7 ? 'world' : this.buildings.length >= 4,
+      this.labCrew,
+    )
+    next.run = this.run + 1
+    next.draft = this.draft
+    next.collection = [...this.collection]
+    next.equipment = Object.freeze([...this.preparing])
+    next.debt = Debt.restore(this.debt)
+    this.confirmed = true
     return next
   }
-  run=1
-  debt=new Debt()
-  repay(amount=Math.min(this.coins,this.debt.due||this.debt.outstanding)){
-    if(this.notifying||amount>this.coins||!this.debt.pay(amount))return false
-    this.coins-=amount;return true
+  run = 1
+  debt = new Debt()
+  repay(amount = Math.min(this.coins, this.debt.due || this.debt.outstanding)) {
+    if (this.notifying || amount > this.coins || !this.debt.pay(amount)) return false
+    this.coins -= amount
+    return true
   }
   delivered(spec: BuildingSpec) {
-    const reward=(['helmet','watch','plan'] as const)[spec.id]
-    if(reward&&!this.collection.includes(reward))this.collection.push(reward)
-    const stage=regions.findIndex(r=>r.sites.includes(spec.id))
-    if(this.stageDone(stage))this.debt.mark(this.run,stage)
+    const reward = (['helmet', 'watch', 'plan'] as const)[spec.id]
+    if (reward && !this.collection.includes(reward)) this.collection.push(reward)
+    const stage = regions.findIndex((r) => r.sites.includes(spec.id))
+    if (this.stageDone(stage)) this.debt.mark(this.run, stage)
     this.notifying = true
     try {
       this.onDelivery?.(spec)
@@ -91,52 +120,92 @@ export class Game {
       this.notifying = false
     }
   }
-  teams=[0,1].map(id=>({id,target:null as number|null,ready:0,policy:0}))
-  get crew(){return this.teams[0].target}
-  get completions(){return this.buildings.filter(b=>b.delivered).length}
-  get crewUnlocked(){return this.labCrew||this.completions>=automation.first}
-  get teamCount(){return this.labCrew||this.completions>=automation.second?2:this.crewUnlocked?1:0}
-  get delay(){return this.completions>=automation.fast?automation.fastDelay:rules.crewDelay}
-  teamAt(index:number){return this.teams.find(t=>t.target===index)}
-  running(id:number){return this.buildings.find(b=>b.autoFlight&&b.operator===id)}
-  intent(id:number){
-    const t=this.teams[id],active=this.running(id)
-    if(t.target===null)return active?'release':'none'
-    return active?active.spec.id===t.target?'none':'move':this.buildings[t.target].phase==='idle'?'none':'move'
+  teams = [0, 1].map((id) => ({ id, target: null as number | null, ready: 0, policy: 0 }))
+  get crew() {
+    return this.teams[0].target
   }
-  assign(index:number|null,id=0){
-    const t=this.teams[id]
-    if(this.notifying||!t||id>=this.teamCount)return false
-    if(index!==null){
-      const b=this.buildings[index]
-      if(!Number.isInteger(index)||!b?.unlocked||b.delivered||b.delivering||['drag','rebound','land'].includes(b.phase)||
-        (b.autoFlight&&b.operator!==id)||(b.auto&&t.target!==index))return false
+  get completions() {
+    return this.buildings.filter((b) => b.delivered).length
+  }
+  get crewUnlocked() {
+    return this.labCrew || this.completions >= automation.first
+  }
+  get teamCount() {
+    return this.labCrew || this.completions >= automation.second ? 2 : this.crewUnlocked ? 1 : 0
+  }
+  get delay() {
+    return this.completions >= automation.fast ? automation.fastDelay : rules.crewDelay
+  }
+  teamAt(index: number) {
+    return this.teams.find((t) => t.target === index)
+  }
+  running(id: number) {
+    return this.buildings.find((b) => b.autoFlight && b.operator === id)
+  }
+  intent(id: number) {
+    const t = this.teams[id],
+      active = this.running(id)
+    if (t.target === null) return active ? 'release' : 'none'
+    return active
+      ? active.spec.id === t.target
+        ? 'none'
+        : 'move'
+      : this.buildings[t.target].phase === 'idle'
+        ? 'none'
+        : 'move'
+  }
+  assign(index: number | null, id = 0) {
+    const t = this.teams[id]
+    if (this.notifying || !t || id >= this.teamCount) return false
+    if (index !== null) {
+      const b = this.buildings[index]
+      if (
+        !Number.isInteger(index) ||
+        !b?.unlocked ||
+        b.delivered ||
+        b.delivering ||
+        ['drag', 'rebound', 'land'].includes(b.phase) ||
+        (b.autoFlight && b.operator !== id) ||
+        (b.auto && t.target !== index)
+      )
+        return false
     }
-    if(index===null){
-      if(t.target!==null)this.buildings[t.target].manualPriority=true
-      t.policy=0
-    }else this.buildings[index].manualPriority=false
-    if(t.target!==index){t.target=index;t.ready=this.time+this.delay}
+    if (index === null) {
+      if (t.target !== null) this.buildings[t.target].manualPriority = true
+      t.policy = 0
+    } else this.buildings[index].manualPriority = false
+    if (t.target !== index) {
+      t.target = index
+      t.ready = this.time + this.delay
+    }
     return true
   }
-  get pendingCrewSite(){return this.intent(0)==='move'?this.crew:null}
-  private dispatch(id:number){
-    const team=this.teams[id]
-    if(!team.policy||team.target!==null||this.running(id))return
-    const score=(b:Building)=>{
-      const seconds=(createProfile(b.autoHeight,this.levels[1]).duration+this.delay)
-      if(team.policy===2)return (1-b.progress)*b.spec.floors*b.topK.length/b.autoHeight*seconds
-      if(team.policy===3)return -b.topK.reduce((s,n)=>s+Math.max(0,b.autoHeight-n),0)/seconds
+  get pendingCrewSite() {
+    return this.intent(0) === 'move' ? this.crew : null
+  }
+  private dispatch(id: number) {
+    const team = this.teams[id]
+    if (!team.policy || team.target !== null || this.running(id)) return
+    const score = (b: Building) => {
+      const seconds = createProfile(b.autoHeight, this.levels[1]).duration + this.delay
+      if (team.policy === 2)
+        return (((1 - b.progress) * b.spec.floors * b.topK.length) / b.autoHeight) * seconds
+      if (team.policy === 3) return -b.topK.reduce((s, n) => s + Math.max(0, b.autoHeight - n), 0) / seconds
       return b.spec.id
     }
-    const next=this.buildings.filter(b=>b.unlocked&&!b.manualPriority&&!b.delivered&&!b.auto&&!b.autoFlight&&b.phase==='idle').sort((a,b)=>score(a)-score(b)||a.spec.id-b.spec.id)[0]
-    if(next)this.assign(next.spec.id,id)
+    const next = this.buildings
+      .filter(
+        (b) =>
+          b.unlocked && !b.manualPriority && !b.delivered && !b.auto && !b.autoFlight && b.phase === 'idle',
+      )
+      .sort((a, b) => score(a) - score(b) || a.spec.id - b.spec.id)[0]
+    if (next) this.assign(next.spec.id, id)
   }
   levels = [1, 1, 1]
   landingShare: number = rules.landingShare
   readonly buildings: Building[]
   selected = 0
-  view: 'L1' | 'L2'|'L3' = 'L1'
+  view: 'L1' | 'L2' | 'L3' = 'L1'
 
   onEvent: (e: GameEvent) => void = () => {}
 
@@ -191,7 +260,7 @@ export class Game {
     random?: (index: number) => number,
     stressFloors?: number,
     seed?: number,
-    expansion:boolean|'world' = false,
+    expansion: boolean | 'world' = false,
     readonly labCrew = true,
   ) {
     this.externalRandom = !!random
@@ -209,10 +278,12 @@ export class Game {
               initialTopK: [0, Math.floor(n / 3), Math.floor((2 * n) / 3), n],
             },
           ]
-        : expansion==="world"?[...residences,...business,...frontier]: expansion
-          ? [...residences, ...business]
-          : residences
-    this.surprise=new Surprise((base^0x72ad1)>>>0)
+        : expansion === 'world'
+          ? [...residences, ...business, ...frontier]
+          : expansion
+            ? [...residences, ...business]
+            : residences
+    this.surprise = new Surprise((base ^ 0x72ad1) >>> 0)
     this.draftSeed = (base ^ 0xbe53c7) >>> 0
     this.rhythm.stream = (base ^ 0xa31c22) >>> 0
     this.streams = specs.map((s) => (base + s.id + 1) >>> 0)
@@ -224,8 +295,15 @@ export class Game {
     if (this.externalRandom || this.notifying) throw Error('不可在外部随机源或结算回调中保存')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
-      schemaVersion:1,surprise:this.surprise,collection:this.collection,equipment:this.equipment,preparing:this.preparing,debt:this.debt,run:this.run,
-      crewUnlocked: this.labCrew,teams:this.teams,
+      schemaVersion: 1,
+      surprise: this.surprise,
+      collection: this.collection,
+      equipment: this.equipment,
+      preparing: this.preparing,
+      debt: this.debt,
+      run: this.run,
+      crewUnlocked: this.labCrew,
+      teams: this.teams,
       draft: this.draft,
       draftSeed: this.draftSeed,
       rhythm: this.rhythm,
@@ -245,18 +323,32 @@ export class Game {
   }
   static restore(text: string, allowCrew = true) {
     const data = JSON.parse(text)
-    if (data?.schemaVersion !== 1 || !Array.isArray(data.sites) || ![1, 2, 4,7].includes(data.sites.length))
+    if (data?.schemaVersion !== 1 || !Array.isArray(data.sites) || ![1, 2, 4, 7].includes(data.sites.length))
       throw Error('无法读取存档版本')
     const n = data.sites.length === 1 ? data.sites[0].floors : undefined
     if (n !== undefined && (!natural(n) || !n || n > 1000000)) throw Error('非法压力场景')
-    const g = new Game(undefined, n, 0, data.sites.length===7?"world":data.sites.length === 4, allowCrew && (data.crewUnlocked ?? true))
-    const owned=data.collection??[],items=data.equipment??[]
-    if(!validSet(owned,3)||!validSet(items,2)||!items.every((k:Relic)=>owned.includes(k))||data.run===1&&items.length)throw Error('遗物无效')
-    g.collection=owned;g.equipment=Object.freeze(items)
-    if(data.debt)g.debt=Debt.restore(data.debt)
-    g.run=data.run??1
-    if(data.surprise)g.surprise.restore(data.surprise,g.run)
-    if(!natural(g.run)||!g.run)throw Error('周目无效')
+    const g = new Game(
+      undefined,
+      n,
+      0,
+      data.sites.length === 7 ? 'world' : data.sites.length === 4,
+      allowCrew && (data.crewUnlocked ?? true),
+    )
+    const owned = data.collection ?? [],
+      items = data.equipment ?? []
+    if (
+      !validSet(owned, 3) ||
+      !validSet(items, 2) ||
+      !items.every((k: Relic) => owned.includes(k)) ||
+      (data.run === 1 && items.length)
+    )
+      throw Error('遗物无效')
+    g.collection = owned
+    g.equipment = Object.freeze(items)
+    if (data.debt) g.debt = Debt.restore(data.debt)
+    g.run = data.run ?? 1
+    if (data.surprise) g.surprise.restore(data.surprise, g.run)
+    if (!natural(g.run) || !g.run) throw Error('周目无效')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams, nextAuto } = data
     if (
       !natural(coins) ||
@@ -272,7 +364,7 @@ export class Game {
       !streams.every((v) => natural(v) && v < 2 ** 32) ||
       !natural(selected) ||
       !g.buildings[selected] ||
-      !['L1', 'L2','L3'].includes(view) ||
+      !['L1', 'L2', 'L3'].includes(view) ||
       normalize(landingShare) !== landingShare ||
       (crew !== null && (!natural(crew) || !g.buildings[crew] || !Number.isFinite(nextAuto) || nextAuto < 0))
     )
@@ -284,10 +376,11 @@ export class Game {
       levels,
       selected,
       view,
-      landingShare,streams,
+      landingShare,
+      streams,
     })
-    if(data.teams)g.teams=data.teams
-    else Object.assign(g.teams[0],{target:crew,ready:nextAuto??0})
+    if (data.teams) g.teams = data.teams
+    else Object.assign(g.teams[0], { target: crew, ready: nextAuto ?? 0 })
     const { rhythm: r, tiers } = data
     if (
       !Array.isArray(tiers) ||
@@ -316,23 +409,40 @@ export class Game {
       !g.current.unlocked ||
       (crew !== null && !g.buildings[crew].unlocked) ||
       g.buildings.some((b) => !b.unlocked && (b.delivered || b.flightId > 0)) ||
-      !Array.isArray(g.teams)||g.teams.length!==2||g.crew!==crew||
-      g.teams.some((t,i)=>t.id!==i||!natural(t.policy)||t.policy>3||!Number.isFinite(t.ready)||t.ready<0||
-        (i>=g.teamCount&&(t.target!==null||t.policy||g.running(i)))||
-        g.buildings.filter(b=>b.autoFlight&&b.operator===i).length>1||
-        (t.target!==null&&(!natural(t.target)||!g.buildings[t.target]?.unlocked||g.buildings[t.target].delivered||g.teamAt(t.target)!==t||
-        (g.buildings[t.target].autoFlight&&g.buildings[t.target].operator!==i))))||
+      !Array.isArray(g.teams) ||
+      g.teams.length !== 2 ||
+      g.crew !== crew ||
+      g.teams.some(
+        (t, i) =>
+          t.id !== i ||
+          !natural(t.policy) ||
+          t.policy > 3 ||
+          !Number.isFinite(t.ready) ||
+          t.ready < 0 ||
+          (i >= g.teamCount && (t.target !== null || t.policy || g.running(i))) ||
+          g.buildings.filter((b) => b.autoFlight && b.operator === i).length > 1 ||
+          (t.target !== null &&
+            (!natural(t.target) ||
+              !g.buildings[t.target]?.unlocked ||
+              g.buildings[t.target].delivered ||
+              g.teamAt(t.target) !== t ||
+              (g.buildings[t.target].autoFlight && g.buildings[t.target].operator !== i))),
+      ) ||
       (crew !== null &&
         (g.buildings[crew].delivered ||
           !g.crewUnlocked ||
           ['drag', 'land', 'rebound'].includes(g.buildings[crew].phase)))
     )
       throw Error('非法施工队状态')
-    if(data.preparing&&(!g.prepare()||!g.equip(data.preparing)))throw Error('准备状态无效')
+    if (data.preparing && (!g.prepare() || !g.equip(data.preparing))) throw Error('准备状态无效')
     return g
   }
-  stageDone(i:number){return regions[i]?.sites.every(id=>this.buildings[id]?.delivered)??false}
-  get milestones(){return regions.filter((_,i)=>this.stageDone(i)).map(r=>r.key)}
+  stageDone(i: number) {
+    return regions[i]?.sites.every((id) => this.buildings[id]?.delivered) ?? false
+  }
+  get milestones() {
+    return regions.filter((_, i) => this.stageDone(i)).map((r) => r.key)
+  }
   get keys() {
     return districtKeys.filter((_, i) => this.buildings[i]?.delivered)
   }
@@ -340,15 +450,22 @@ export class Game {
     return this.buildings.length >= 4 && this.buildings[0].delivered && this.buildings[1].delivered
   }
   get district() {
-    return this.selected>=4?this.selected:this.selected < 2 ? 0 : 2
+    return this.selected >= 4 ? this.selected : this.selected < 2 ? 0 : 2
   }
   get sites() {
     return this.buildings.length >= 4
-      ? this.buildings.slice(this.district, this.district + (this.district>=4?1:2))
+      ? this.buildings.slice(this.district, this.district + (this.district >= 4 ? 1 : 2))
       : this.buildings
   }
   // In-flight, crew-owned, pending choice and operating sites each have a free handover.
-  canActivelyProgress(){return this.buildings.some(b=>b.unlocked&&(!b.pendingChoice||this.choices(b.spec.id).length>0)&&(!b.delivered||rules.recoveryCoins>0))}
+  canActivelyProgress() {
+    return this.buildings.some(
+      (b) =>
+        b.unlocked &&
+        (!b.pendingChoice || this.choices(b.spec.id).length > 0) &&
+        (!b.delivered || rules.recoveryCoins > 0),
+    )
+  }
   get current() {
     return this.buildings[this.selected]
   }
@@ -404,26 +521,28 @@ export class Game {
     const end = this.time + dt
     if (!Number.isFinite(end) || end > Number.MAX_SAFE_INTEGER) throw RangeError('时钟越界')
     // Split on either team's next release or contact, even off camera.
-    while(this.time<end){
-      let step=end-this.time
-      for(const t of this.teams){
+    while (this.time < end) {
+      let step = end - this.time
+      for (const t of this.teams) {
         this.dispatch(t.id)
-        const b=t.target===null?undefined:this.buildings[t.target]
-        if(!this.running(t.id)&&b?.phase==='idle'){
-          if(t.ready<=this.time+epsilon)b.startAuto()
-          else step=Math.min(step,t.ready-this.time)
+        const b = t.target === null ? undefined : this.buildings[t.target]
+        if (!this.running(t.id) && b?.phase === 'idle') {
+          if (t.ready <= this.time + epsilon) b.startAuto()
+          else step = Math.min(step, t.ready - this.time)
         }
       }
-      const active=this.buildings.filter(b=>b.autoFlight)
-      for(const b of this.buildings)if((b.auto||b.autoFlight||b.delivering)&&b.timeToLand>0)step=Math.min(step,b.timeToLand)
-      if(!(step>0)||this.time+step===this.time)throw Error('施工时钟无法前进')
-      for(const b of this.buildings)b.tick(step)
-      this.time+=step
-      for(const b of active)if(!b.autoFlight){
-        const t=this.teams[b.operator]
-        t.ready=this.time+(b.autoHit&&t.target===b.spec.id?rules.reboundSeconds:this.delay)
-      }
-      for(const t of this.teams)if(t.target!==null&&this.buildings[t.target].delivered)t.target=null
+      const active = this.buildings.filter((b) => b.autoFlight)
+      for (const b of this.buildings)
+        if ((b.phase === 'up' || b.phase === 'down') && b.timeToLand > 0) step = Math.min(step, b.timeToLand)
+      if (!(step > 0) || this.time + step === this.time) throw Error('施工时钟无法前进')
+      for (const b of this.buildings) b.tick(step)
+      this.time += step
+      for (const b of active)
+        if (!b.autoFlight) {
+          const t = this.teams[b.operator]
+          t.ready = this.time + (b.autoHit && t.target === b.spec.id ? rules.reboundSeconds : this.delay)
+        }
+      for (const t of this.teams) if (t.target !== null && this.buildings[t.target].delivered) t.target = null
     }
   }
 }
@@ -443,11 +562,11 @@ export class Building {
   delivered = false
   pendingChoice = false
   launchSource: LaunchSource = 'manual'
-  operator=0
-  manualPriority=false
-  autoHit=false
-  autoGrowth=0
-  autoRate:number=rules.crewRate
+  operator = 0
+  manualPriority = false
+  autoHit = false
+  autoGrowth = 0
+  autoRate: number = rules.crewRate
   autoFlight = false
   litCount = 0
   private swept = 0
@@ -461,23 +580,27 @@ export class Building {
   }
   get autoCharge() {
     if (!this.auto || this.phase !== 'idle' || this.game.running(this.game.teamAt(this.spec.id)!.id)) return 0
-    return normalize(1 - (this.game.teamAt(this.spec.id)!.ready-this.game.time) / 0.16)
+    return normalize(1 - (this.game.teamAt(this.spec.id)!.ready - this.game.time) / 0.16)
   }
   startAuto() {
     if (!this.auto || this.phase !== 'idle' || this.delivered) return
-    this.operator=this.game.teamAt(this.spec.id)!.id
-    this.autoHit=false
-    this.autoRate=this.game.completions>=automation.rate?automation.advancedRate:rules.crewRate
+    this.operator = this.game.teamAt(this.spec.id)!.id
+    this.autoHit = false
+    this.autoRate = this.game.completions >= automation.rate ? automation.advancedRate : rules.crewRate
     this.launch(rules.crewPower, 'auto')
   }
 
   private operationAge = 0
-  service={from:0,to:0,wait:0,duration:0,trip:0,manual:false}
-  requestBase(){
-    if(!this.delivered||this.pendingChoice||this.phase!=='idle')return
-    const s=this.service
-    s.manual=true
-    if(this.operationAge<=s.wait){s.duration=0;s.to=s.from;this.operationAge=0}
+  service = { from: 0, to: 0, wait: 0, duration: 0, trip: 0, manual: false }
+  requestBase() {
+    if (!this.delivered || this.pendingChoice || this.phase !== 'idle') return
+    const s = this.service
+    s.manual = true
+    if (this.operationAge <= s.wait) {
+      s.duration = 0
+      s.to = s.from
+      this.operationAge = 0
+    }
   }
   private growth = 0
   profile?: MotionProfile
@@ -492,11 +615,17 @@ export class Building {
   private baseline: number[]
   private reached = 0
   private cursor = 0
-  private reserve:{floor:number,amount:number}[]=[]
+  private reserve: { floor: number; amount: number }[] = []
   private gross = 0
   private share = 0
-  window:number[]=[rules.previewSeconds,rules.armBefore,rules.earlyWindow,rules.lateWindow,rules.armAfter]
-  attempt:'late'| 'ready' | 'early' | 'accepted' | 'expired' = 'ready'
+  window: number[] = [
+    rules.previewSeconds,
+    rules.armBefore,
+    rules.earlyWindow,
+    rules.lateWindow,
+    rules.armAfter,
+  ]
+  attempt: 'late' | 'ready' | 'early' | 'accepted' | 'expired' = 'ready'
   private pendingTap = false
   private reboundAge = 0
 
@@ -544,8 +673,16 @@ export class Building {
       speedLevel,
     } = this
     return {
-      manualPriority:this.manualPriority,operator:this.operator,autoHit:this.autoHit,autoGrowth:this.autoGrowth,autoRate:this.autoRate,work: this.work,
-      service:this.service,reserve:this.reserve,window:this.window,attempt: this.attempt,
+      manualPriority: this.manualPriority,
+      operator: this.operator,
+      autoHit: this.autoHit,
+      autoGrowth: this.autoGrowth,
+      autoRate: this.autoRate,
+      work: this.work,
+      service: this.service,
+      reserve: this.reserve,
+      window: this.window,
+      attempt: this.attempt,
       pendingChoice: this.pendingChoice,
       floors: this.spec.floors,
       phase: this.phase === 'drag' ? 'idle' : this.phase,
@@ -583,19 +720,58 @@ export class Building {
     }
   }
   restoreState(d: ReturnType<Building['snapshot']>) {
-    d.manualPriority??=false;d.operator??=0;d.autoHit??=false;d.autoGrowth??=0;d.autoRate??=rules.crewRate
-    if(![0,1].includes(d.operator)||d.autoRate>=1)throw Error('非法队伍参数')
+    d.manualPriority ??= false
+    d.operator ??= 0
+    d.autoHit ??= false
+    d.autoGrowth ??= d.growth
+    d.autoRate ??= rules.crewRate
+    if (![0, 1].includes(d.operator) || d.autoRate >= 1) throw Error('非法队伍参数')
     d.work ??= 1
     if (!natural(d.work) || !d.work || d.work > this.topK.length) throw Error('非法施工量')
-    if(!d.service){d.service=this.service;d.operationAge=d.operationAge/rules.operationSeconds*3}
-    if(!['from','to','wait','duration','trip'].every(k=>{const value=d.service[k as keyof typeof d.service];return typeof value==='number'&&Number.isFinite(value)&&value>=0})||d.service.to>this.spec.floors||d.service.from>this.spec.floors||typeof d.service.manual!=='boolean')throw Error('非法运营计划')
-    d.reserve??=[]
-    if(!Array.isArray(d.reserve)||d.reserve.length>16384||d.reserve.some((r,i)=>!natural(r.amount)||!natural(r.floor)||!r.floor||r.floor>d.flightTarget||i&&r.floor<d.reserve[i-1].floor))throw Error('非法下降预留')
-    d.window??=this.window
-    const [p,a,h,l,e]=d.window
-    if(d.window.length!==5||!d.window.every(Number.isFinite)||!(p>=a&&a>h&&h>=0&&l>=0&&l<e))throw Error('判定时间非法')
+    if (!d.service) {
+      d.service = this.service
+      d.operationAge = (d.operationAge / rules.operationSeconds) * 3
+    }
+    if (
+      !['from', 'to', 'wait', 'duration', 'trip'].every((k) => {
+        const value = d.service[k as keyof typeof d.service]
+        return typeof value === 'number' && Number.isFinite(value) && value >= 0
+      }) ||
+      d.service.to > this.spec.floors ||
+      d.service.from > this.spec.floors ||
+      typeof d.service.manual !== 'boolean'
+    )
+      throw Error('非法运营计划')
+    d.reserve ??= []
+    if (
+      !Array.isArray(d.reserve) ||
+      d.reserve.length > 16384 ||
+      d.reserve.some(
+        (r, i) =>
+          !natural(r.amount) ||
+          !natural(r.floor) ||
+          !r.floor ||
+          r.floor > d.flightTarget ||
+          (i && r.floor < d.reserve[i - 1].floor),
+      )
+    )
+      throw Error('非法下降预留')
+    if (
+      (d.phase === 'up' || d.phase === 'down') &&
+      d.reserve.reduce((sum, r) => sum + r.amount, d.earnedCoins) >
+        (d.autoFlight ? Math.floor(d.gross * d.autoRate) : d.gross)
+    )
+      throw Error('在途收入超过施工总额')
+    d.window ??= this.window
+    const [p, a, h, l, e] = d.window
+    if (
+      d.window.length !== 5 ||
+      !d.window.every(Number.isFinite) ||
+      !(p >= a && a > h && h >= 0 && l >= 0 && l < e)
+    )
+      throw Error('判定时间非法')
     d.attempt ??= d.pendingTap ? 'accepted' : 'ready'
-    if (!['late','ready', 'early', 'accepted', 'expired'].includes(d.attempt)) throw Error('非法判定')
+    if (!['late', 'ready', 'early', 'accepted', 'expired'].includes(d.attempt)) throw Error('非法判定')
     const n = this.spec.floors
     const sorted = (v: number[]) =>
       Array.isArray(v) &&
@@ -662,7 +838,7 @@ export class Building {
     Object.assign(this, state, { landingAge: landingAge ?? Infinity, profile })
   }
   get unlocked() {
-    if(this.spec.id>=4)return this.game.stageDone(this.spec.id-3)
+    if (this.spec.id >= 4) return this.game.stageDone(this.spec.id - 3)
     if (this.spec.minTier === 2) return this.game.businessOpen
     return this.spec.id === 0 || this.game.buildings[0].height >= rules.secondUnlockHeight
   }
@@ -679,19 +855,24 @@ export class Building {
     return Math.max(0, this.flightSeconds - this.flightAge)
   }
   private get stats() {
-    const stats=resolveStats(this.spec,this.game.levels,this.game.tiers,this.growth)
-    const gear=this.game.equipped
-    if(gear.includes('helmet'))stats.power++
-    if(gear.includes('watch'))stats.speed++
-    if(gear.includes('plan'))stats.gain++
+    const stats = resolveStats(this.spec, this.game.levels, this.game.tiers, this.growth)
+    const gear = this.game.equipped
+    if (gear.includes('helmet')) stats.power++
+    if (gear.includes('watch')) stats.speed++
+    if (gear.includes('plan')) stats.gain++
     return stats
   }
-  get autoHeight(){
-    const power=resolveStats(this.spec,this.game.levels,this.game.tiers,this.autoGrowth).power+Number(this.game.equipped.includes('helmet'))
-    return Math.max(1,Math.min(Math.round(power*rules.crewPower),Math.floor(this.spec.floors*automation.cap)))
+  get autoHeight() {
+    const power =
+      resolveStats(this.spec, this.game.levels, this.game.tiers, this.autoGrowth).power +
+      Number(this.game.equipped.includes('helmet'))
+    return Math.max(
+      1,
+      Math.min(Math.round(power * rules.crewPower), Math.floor(this.spec.floors * automation.cap)),
+    )
   }
   get maxHeight() {
-    return this.delivered?this.spec.floors:Math.min(this.spec.floors, this.stats.power)
+    return this.delivered ? this.spec.floors : Math.min(this.spec.floors, this.stats.power)
   }
   count(floor: number) {
     return countAt(this.topK, floor)
@@ -701,7 +882,8 @@ export class Building {
     let at = Math.max(this.now, this.game.time)
     if (this.profile) {
       if (source === 'floor') at = this.launchTime + crossingTime(this.profile, floor, 'up')
-      if (source === 'sweep'||source==='descent') at = this.launchTime + crossingTime(this.profile, floor - 1, 'down')
+      if (source === 'sweep' || source === 'descent')
+        at = this.launchTime + crossingTime(this.profile, floor - 1, 'down')
       if (kind === 'apex') at = this.launchTime + this.profile.upTime
     }
     this.game.notify({
@@ -721,29 +903,34 @@ export class Building {
     if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(this.game.coins + amount))
       throw RangeError('金币超过安全范围')
     this.game.coins += amount
-    if (source === 'floor'||source==='descent' || source === 'landing') this.earnedCoins += amount
+    if (source === 'floor' || source === 'descent' || source === 'landing') this.earnedCoins += amount
     this.emit('coin', floor, amount, source)
   }
 
   get decorationSeed() {
     return this.game.visualSeed ^ Math.imul(this.spec.id + 1, 0x45d9f3b)
   }
-  spring={held:false,pull:0}
-  grabSpring(){
-    if(this.auto||this.autoFlight||this.delivering||this.armed||!['up','down'].includes(this.phase))return false
-    return this.spring.held=true
+  spring = { held: false, pull: 0 }
+  grabSpring() {
+    if (this.auto || this.autoFlight || this.delivering || this.armed || !['up', 'down'].includes(this.phase))
+      return false
+    return (this.spring.held = true)
   }
-  get serviceY(){
-    const s=this.service
-    if(!this.delivered||this.pendingChoice||this.phase!=='idle'||!s.duration)return s.from
-    const t=normalize((this.operationAge-s.wait)/s.duration)
-    const r=.24
-    const u=t<r?t*t/(2*r):t>1-r?1-r/2-(1-t)**2/(2*r):t-r/2
-    return s.from+(s.to-s.from)*u/(1-r)
+  get serviceY() {
+    const s = this.service
+    if (!this.delivered || this.pendingChoice || this.phase !== 'idle' || !s.duration) return s.from
+    const t = normalize((this.operationAge - s.wait) / s.duration)
+    const r = 0.24
+    const u = t < r ? (t * t) / (2 * r) : t > 1 - r ? 1 - r / 2 - (1 - t) ** 2 / (2 * r) : t - r / 2
+    return s.from + ((s.to - s.from) * u) / (1 - r)
   }
   begin() {
     if (this.phase !== 'idle' || this.auto || this.serviceY > 0 || this.pendingChoice) return false
-    if(this.delivered){this.landingAge=0;this.operationAge=0;this.service={from:0,to:0,trip:this.service.trip,manual:false,wait:0,duration:0}}
+    if (this.delivered) {
+      this.landingAge = 0
+      this.operationAge = 0
+      this.service = { from: 0, to: 0, trip: this.service.trip, manual: false, wait: 0, duration: 0 }
+    }
     this.phase = 'drag'
     return true
   }
@@ -773,17 +960,21 @@ export class Building {
     this.releaseCharge = ratio
     this.charge = 0
     this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
-    if(this.autoFlight)this.flightTarget=this.autoHeight
-    this.work = Math.min(this.topK.length,this.stats.work+Number(this.autoFlight&&this.game.completions>=automation.work))
+    if (this.autoFlight) this.flightTarget = this.autoHeight
+    this.work = Math.min(
+      this.topK.length,
+      this.stats.work + Number(this.autoFlight && this.game.completions >= automation.work),
+    )
     this.speedLevel = this.stats.speed
     this.profile = createProfile(this.flightTarget, this.speedLevel)
     this.flightId++
     this.v = this.profile.v0
     this.gain = this.stats.gain
-    if (this.autoFlight) this.gain *= rules.crewGrowth*(1+.06*(this.game.levels[0]-1))
+    if (this.autoFlight)
+      this.gain *= rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1))
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
     this.multiplier = overflow * (1 + this.combo * rules.comboStep)
-    this.reserve=[]
+    this.reserve = []
     this.share = normalize(this.game.landingShare)
     this.baseline = this.topK
     this.gross = this.earnedCoins = this.reached = this.cursor = this.flightAge = 0
@@ -791,22 +982,37 @@ export class Building {
     this.pendingTap = false
     this.attempt = 'ready'
     this.phase = 'up'
-    this.emit('launch',this.flightTarget)
+    this.emit('launch', this.flightTarget)
   }
 
-  get delta(){return this.phase==='land'?this.landingAge:-this.timeToLand}
-  get eligible(){return !this.auto&&!this.autoFlight&&!this.delivering&&(this.phase==='land'||this.phase==='down')}
-  get armed(){return this.eligible&&this.attempt==='ready'&&this.delta>=-this.window[1]-epsilon}
-  get qteOpen(){return this.armed&&this.delta>=-this.window[2]-epsilon&&this.delta<=this.window[3]+epsilon}
-  get qteSoon(){return this.eligible&&this.attempt==='ready'&&!this.qteOpen&&this.delta>=-this.window[0]}
-  tap(){return this.tryTap()==='accepted'}
-  tryTap(){
-    if(!this.eligible)return 'outside'
-    if(this.attempt!=='ready')return 'spent'
-    if(!this.armed)return 'outside'
-    if(!this.qteOpen){
-      const reason=this.delta<0?'early':'late'
-      this.fail(reason);return reason
+  get delta() {
+    return this.phase === 'land' ? this.landingAge : -this.timeToLand
+  }
+  get eligible() {
+    return (
+      !this.auto && !this.autoFlight && !this.delivering && (this.phase === 'land' || this.phase === 'down')
+    )
+  }
+  get armed() {
+    return this.eligible && this.attempt === 'ready' && this.delta >= -this.window[1] - epsilon
+  }
+  get qteOpen() {
+    return this.armed && this.delta >= -this.window[2] - epsilon && this.delta <= this.window[3] + epsilon
+  }
+  get qteSoon() {
+    return this.eligible && this.attempt === 'ready' && !this.qteOpen && this.delta >= -this.window[0]
+  }
+  tap() {
+    return this.tryTap() === 'accepted'
+  }
+  tryTap() {
+    if (!this.eligible) return 'outside'
+    if (this.attempt !== 'ready') return 'spent'
+    if (!this.armed) return 'outside'
+    if (!this.qteOpen) {
+      const reason = this.delta < 0 ? 'early' : 'late'
+      this.fail(reason)
+      return reason
     }
     this.attempt = 'accepted'
     this.emit('accepted')
@@ -814,7 +1020,7 @@ export class Building {
     else this.rebound()
     return 'accepted'
   }
-  private fail(reason:'late'| 'early' | 'expired') {
+  private fail(reason: 'late' | 'early' | 'expired') {
     this.attempt = reason
     if (!this.game.rhythm.protect(this.combo)) this.combo = 0
     this.emit('miss')
@@ -849,12 +1055,12 @@ export class Building {
       const last = this.spec.floors > 4096 ? Math.min(covered, this.baseline[this.cursor] ?? covered) : first
       for (let pass = 0; pass < Math.min(this.work, this.cursor); pass++) {
         const base = Math.ceil((rules.coinsPerFloor * (this.cursor - pass)) / k)
-        const previous=this.autoFlight?Math.floor(this.gross*this.autoRate):this.gross
+        const previous = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
         this.gross += (last - first + 1) * Math.round(base * this.multiplier)
         for (let f = first; f <= last; f++) this.gross += Number(this.random() < rules.extraChance)
         const total = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
-        const amount=Math.floor(total*this.share)-Math.floor(previous*this.share)
-        if(amount&&this.spec.floors<=4096)this.reserve.push({floor:last,amount})
+        const amount = Math.floor(total * this.share) - Math.floor(previous * this.share)
+        if (amount && this.spec.floors <= 4096) this.reserve.push({ floor: last, amount })
         this.credit('floor', total - Math.floor(total * this.share) - this.earnedCoins, last)
       }
       first = last + 1
@@ -863,7 +1069,7 @@ export class Building {
   }
 
   private advanceFlight(dt: number) {
-    if(!this.spring.held)this.spring.pull*=Math.exp(-32*dt)
+    if (!this.spring.held) this.spring.pull *= Math.exp(-32 * dt)
     this.flightAge += dt
     if (this.timeToLand <= epsilon) this.flightAge = this.flightSeconds
     const state = sample(this.profile!, this.flightAge)
@@ -874,33 +1080,39 @@ export class Building {
       const falling = this.flightAge + epsilon >= this.profile!.upTime
       this.cover(falling ? this.flightTarget : Math.floor(this.y + epsilon))
       if (!falling) return
-      if(this.spec.floors>4096){
-        const amount=(this.autoFlight?Math.floor(this.gross*this.autoRate):this.gross)-this.earnedCoins
-        for(let i=1;i<=4;i++)this.reserve.push({floor:Math.ceil(i*this.flightTarget/4),amount:Math.floor(i*amount/4)-Math.floor((i-1)*amount/4)})
+      if (this.spec.floors > 4096) {
+        const amount =
+          (this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross) - this.earnedCoins
+        for (let i = 1; i <= 4; i++)
+          this.reserve.push({
+            floor: Math.ceil((i * this.flightTarget) / 4),
+            amount: Math.floor((i * amount) / 4) - Math.floor(((i - 1) * amount) / 4),
+          })
       }
       this.phase = 'down'
-      if(this.autoFlight)this.autoGrowth=Math.min(this.spec.floors,this.autoGrowth+this.gain)
+      if (this.autoFlight) this.autoGrowth = Math.min(this.spec.floors, this.autoGrowth + this.gain)
       else this.growth += this.gain
       this.delivering = !this.delivered && this.topK[0] === this.spec.floors
-      if(this.autoFlight&&!this.delivering&&this.game.completions>=automation.qte){
-        const roll=Math.imul(this.decorationSeed^Math.imul(this.flightId,0x9e3779b9),0x45d9f3b)>>>0
-        this.autoHit=roll/2**32<automation.chance
+      if (this.autoFlight && !this.delivering && this.game.completions >= automation.qte) {
+        const roll = Math.imul(this.decorationSeed ^ Math.imul(this.flightId, 0x9e3779b9), 0x45d9f3b) >>> 0
+        this.autoHit = roll / 2 ** 32 < automation.chance
       }
-      this.game.surprise.earn(progress(this.baseline,this.spec.floors),this.progress)
+      this.game.surprise.earn(progress(this.baseline, this.spec.floors), this.progress)
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)
     }
-    while(this.reserve.length&&this.reserve.at(-1)!.floor-1>=this.y-epsilon){
-      const r=this.reserve.pop()!
-      if(this.delivering)this.light(r.floor-1)
-      this.credit('descent',r.amount,r.floor)
+    while (this.reserve.length && this.reserve.at(-1)!.floor - 1 >= this.y - epsilon) {
+      const r = this.reserve.pop()!
+      if (this.delivering) this.light(r.floor - 1)
+      this.credit('descent', r.amount, r.floor)
     }
     if (this.delivering) this.light()
     if (this.timeToLand > 0) return
-    this.spring={held:false,pull:0}
+    this.spring = { held: false, pull: 0 }
     this.phase = 'land'
     this.landingAge = 0
     this.emit('land')
-    if(this.delivered&&this.launchSource==='manual'&&this.flightTarget===this.spec.floors)this.credit('recovery',rules.recoveryCoins)
+    if (this.delivered && this.launchSource === 'manual' && this.flightTarget === this.spec.floors)
+      this.credit('recovery', rules.recoveryCoins)
     this.v = this.a = 0
     this.credit(
       'landing',
@@ -928,7 +1140,7 @@ export class Building {
     }
   }
 
-  private light(y=this.y) {
+  private light(y = this.y) {
     const n = this.spec.floors,
       budget = Math.floor(this.spec.deliveryReward * rules.sweepShare)
     const count = Math.min(n, Math.floor(n - y + epsilon))
@@ -943,22 +1155,30 @@ export class Building {
     }
   }
 
-  private operate(dt:number){
-    const s=this.service,n=this.spec.floors
-    while(dt>0){
-      if(!s.duration){
-        if(s.manual&&s.from===0)return
-        const x=Math.imul(this.decorationSeed^Math.imul(s.trip+1,2654435761),0x45d9f3b)>>>0
-        s.to=s.manual||s.trip%4===3?0:1+x%Math.max(1,n-1)
-        if(s.to===s.from)s.to=s.from?0:1
-        s.wait=s.manual?.15:1.7+(x>>>16)/65536*1.9
-        s.duration=s.manual?1.05:1.4+1.8*Math.sqrt(Math.abs(s.to-s.from)/n)
+  private operate(dt: number) {
+    const s = this.service,
+      n = this.spec.floors
+    while (dt > 0) {
+      if (!s.duration) {
+        if (s.manual && s.from === 0) return
+        const x = Math.imul(this.decorationSeed ^ Math.imul(s.trip + 1, 2654435761), 0x45d9f3b) >>> 0
+        s.to = s.manual || s.trip % 4 === 3 ? 0 : 1 + (x % Math.max(1, n - 1))
+        if (s.to === s.from) s.to = s.from ? 0 : 1
+        s.wait = s.manual ? 0.15 : 1.7 + ((x >>> 16) / 65536) * 1.9
+        s.duration = s.manual ? 1.05 : 1.4 + 1.8 * Math.sqrt(Math.abs(s.to - s.from) / n)
       }
-      const left=s.wait+s.duration-this.operationAge
-      if(dt+epsilon<left){this.operationAge+=dt;return}
-      dt-=left;this.now+=left
-      this.operationAge=0;s.from=s.to;s.duration=0;s.trip++
-      this.credit('operation',1,s.from)
+      const left = s.wait + s.duration - this.operationAge
+      if (dt + epsilon < left) {
+        this.operationAge += dt
+        return
+      }
+      dt -= left
+      this.now += left
+      this.operationAge = 0
+      s.from = s.to
+      s.duration = 0
+      s.trip++
+      this.credit('operation', 1, s.from)
     }
   }
 
@@ -973,7 +1193,6 @@ export class Building {
         this.now += step
         this.advanceFlight(step)
         dt -= step
-
       } else if (this.phase === 'rebound') {
         const step = Math.min(dt, rules.reboundSeconds - this.reboundAge)
         this.landingAge += step
@@ -983,7 +1202,7 @@ export class Building {
           this.launch(normalize(this.releaseCharge + rules.reboundBoost), 'qte')
         dt -= step
       } else {
-        if(this.phase==="idle"&&this.delivered&&!this.pendingChoice)this.operate(dt)
+        if (this.phase === 'idle' && this.delivered && !this.pendingChoice) this.operate(dt)
         this.landingAge += dt
         if (this.phase === 'land' && this.landingAge > this.window[4] + epsilon) {
           if (this.attempt === 'ready') this.fail('expired')

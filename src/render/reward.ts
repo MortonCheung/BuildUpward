@@ -170,7 +170,7 @@ export class Rewards extends Container {
     if (e.amount <= 0) return
     const source = e.source || 'floor',
       sweep = source === 'sweep',
-      floor = source === 'floor'||source==='descent'
+      floor = source === 'floor' || source === 'descent'
     const importance =
       source === 'delivery' ? 4 : source === 'combo' || sweep ? 3 : source === 'operation' ? 1 : 2
     const interval = far ? 0.16 : sweep ? 0.075 : cfg.interval

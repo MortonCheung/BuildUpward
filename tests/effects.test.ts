@@ -107,5 +107,7 @@ it('两栋商务楼同时待选最后一张，选定后均运营并可恢复', (
   expect(g.buildings.some((b) => b.pendingChoice)).toBe(false)
   const restored = Game.restore(g.checkpoint())
   restored.tick(5)
-  expect(restored.coins-g.coins).toBe(restored.buildings.reduce((n,b,i)=>n+b.service.trip-g.buildings[i].service.trip,0))
+  expect(restored.coins - g.coins).toBe(
+    restored.buildings.reduce((n, b, i) => n + b.service.trip - g.buildings[i].service.trip, 0),
+  )
 })

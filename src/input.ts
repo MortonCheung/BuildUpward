@@ -1,8 +1,15 @@
-import {paintWindow} from './prompt'
+import { paintWindow } from './prompt'
 import { layout, type View } from './camera'
 import type { Game } from './core/game'
 export const chargeSeconds = 0.52
-type Owner = { empty:boolean; site: number; start: number; origin: number; travel: number; id: number | 'key' }
+type Owner = {
+  empty: boolean
+  site: number
+  start: number
+  origin: number
+  travel: number
+  id: number | 'key'
+}
 export function bindInput(
   host: HTMLElement,
   game: Game,
@@ -28,7 +35,8 @@ export function bindInput(
     owner = null
     space = false
     if (!old) return
-    if(old.empty)game.buildings[old.site].spring.held=false;else game.buildings[old.site].cancel()
+    if (old.empty) game.buildings[old.site].spring.held = false
+    else game.buildings[old.site].cancel()
     if (typeof old.id === 'number' && lift.hasPointerCapture(old.id)) lift.releasePointerCapture(old.id)
   }
   let target = game.selected,
@@ -70,18 +78,18 @@ export function bindInput(
           opt,
         )
       }
-      if(multi)paintWindow(z,b)
+      if (multi) paintWindow(z, b)
       seen.add(id)
       if (z.hidden) z.hidden = false
       const active = multi ? target === id : true
-      const clickable = multi && ['idle','up', 'down', 'land', 'drag'].includes(b.phase)
+      const clickable = multi && ['idle', 'up', 'down', 'land', 'drag'].includes(b.phase)
       const y = (b.phase === 'drag' ? v.bottom : v.ground) - v.ch / 2
       const name = active
         ? multi
           ? locked
             ? '锁定 · K'
             : '空格 · K 锁定'
-          : frames.some(t => t.id !== id && t.view.x > 0 && t.view.x < v.w)
+          : frames.some((t) => t.id !== id && t.view.x > 0 && t.view.x < v.w)
             ? '空格'
             : ''
         : ''
@@ -131,15 +139,16 @@ export function bindInput(
     if (owner || document.hidden || site < 0 || (!multi && game.view !== 'L1')) return
     const b = game.buildings[site]
     sync(time)
-    const result=b.tryTap(), hit=result==='accepted'
-    const grabbed = result==="outside" && canGrab && b.begin()
+    const result = b.tryTap(),
+      hit = result === 'accepted'
+    const grabbed = result === 'outside' && canGrab && b.begin()
     if (id !== 'key' && (hit || grabbed)) {
       lastTarget = site
       if (!locked) target = site
     }
-    const empty=!grabbed&&result==="outside"&&b.grabSpring()
-    if (!grabbed&&!empty) return
-    owner = { empty,id, site, start: game.time, origin, travel: view().drag }
+    const empty = !grabbed && result === 'outside' && b.grabSpring()
+    if (!grabbed && !empty) return
+    owner = { empty, id, site, start: game.time, origin, travel: view().drag }
     if (id !== 'key')
       try {
         lift.setPointerCapture(id)
@@ -154,16 +163,16 @@ export function bindInput(
     press(e.pointerId, e.clientY, e.currentTarget === lift, e.timeStamp)
   }
   for (const el of [lift, base, edge]) el.addEventListener('pointerdown', start, opt)
-  function pull(o:Owner,ratio:number){
-   const b=game.buildings[o.site]
-   if(!o.empty)b.drag(ratio)
-   else if(b.spring.held)b.spring.pull=Math.min(1,Math.max(0,ratio))
+  function pull(o: Owner, ratio: number) {
+    const b = game.buildings[o.site]
+    if (!o.empty) b.drag(ratio)
+    else if (b.spring.held) b.spring.pull = Math.min(1, Math.max(0, ratio))
   }
   function move(e: PointerEvent) {
     if (owner?.id !== e.pointerId) return
     if (e.cancelable) e.preventDefault()
     const dy = e.clientY - owner.origin
-    pull(owner,dy < layout.deadZone ? 0 : Math.min(1, dy / owner.travel))
+    pull(owner, dy < layout.deadZone ? 0 : Math.min(1, dy / owner.travel))
   }
   window.addEventListener('pointermove', move, opt)
   window.addEventListener(
@@ -172,13 +181,14 @@ export function bindInput(
       if (owner?.id !== e.pointerId) return
       sync(e.timeStamp)
       move(e)
-      if(owner.empty)game.buildings[owner.site].spring.held=false;else game.buildings[owner.site].release()
+      if (owner.empty) game.buildings[owner.site].spring.held = false
+      else game.buildings[owner.site].release()
       owner = null
     },
     opt,
   )
   function update() {
-    if (owner?.id === 'key') pull(owner,(game.time - owner.start) / chargeSeconds)
+    if (owner?.id === 'key') pull(owner, (game.time - owner.start) / chargeSeconds)
   }
   window.addEventListener(
     'keydown',
@@ -214,7 +224,8 @@ export function bindInput(
       e.preventDefault()
       sync(e.timeStamp)
       update()
-      if(owner.empty)game.buildings[owner.site].spring.held=false;else game.buildings[owner.site].release()
+      if (owner.empty) game.buildings[owner.site].spring.held = false
+      else game.buildings[owner.site].release()
       owner = null
     },
     opt,

@@ -19,7 +19,7 @@ let game = new Game(
   undefined,
   [6, 9, 18, 32, 36, 48, 1000, 1000000].includes(stress) ? stress : undefined,
   params.has('seed') ? Number(params.get('seed')) : undefined,
-  params.get('districts') === '2'?true:'world',
+  params.get('districts') === '2' ? true : 'world',
   import.meta.env.DEV && params.get('crew') !== 'locked',
 )
 game.draft = params.get('draft') === '1'
@@ -33,28 +33,41 @@ if (params.has('final')) {
   for (const b of params.get('final') === 'pair' ? game.sites : [game.current]) {
     // The fixture advances only this building. Global skills must stay at their real levels.
     const topK = b.topK.map((_, i) => b.spec.floors - Number(i === 0))
-    b.restoreState({ ...b.snapshot(), topK, baseline: topK, growth: b.spec.floors - b.spec.initialPower })
+    b.restoreState({
+      ...b.snapshot(),
+      topK,
+      baseline: topK,
+      autoGrowth: b.spec.floors - b.spec.initialPower,
+      growth: b.spec.floors - b.spec.initialPower,
+    })
   }
 }
-const saveKey=import.meta.env.DEV?'bu-lab:'+location.search:'bu-main'
-const persistent=!import.meta.env.DEV||params.has('campaign')
-const storage=persistent?localStorage:sessionStorage
-const saved=storage.getItem(saveKey)
-if(saved){
- try{game=Game.restore(saved,import.meta.env.DEV)}
- catch(error){document.body.textContent='存档读取失败，原始数据已保留。'+String(error);throw error}
- if(!persistent)storage.removeItem(saveKey)
+const saveKey = import.meta.env.DEV ? 'bu-lab:' + location.search : 'bu-main'
+const persistent = !import.meta.env.DEV || params.has('campaign')
+const storage = persistent ? localStorage : sessionStorage
+const saved = storage.getItem(saveKey)
+if (saved) {
+  try {
+    game = Game.restore(saved, import.meta.env.DEV)
+  } catch (error) {
+    document.body.textContent = '存档读取失败，原始数据已保留。' + String(error)
+    throw error
+  }
+  if (!persistent) storage.removeItem(saveKey)
 }
-function save(){
- if(!persistent)return
- const data=game.checkpoint()
- const old=storage.getItem(saveKey)
- if(old)storage.setItem(saveKey+'.backup',old)
- storage.setItem(saveKey,data)
+function save() {
+  if (!persistent) return
+  const data = game.checkpoint()
+  const old = storage.getItem(saveKey)
+  if (old) storage.setItem(saveKey + '.backup', old)
+  storage.setItem(saveKey, data)
 }
-function restart(){
- const next=game.nextRun();if(!next)return
- game=next;storage.setItem(saveKey,next.checkpoint());location.reload()
+function restart() {
+  const next = game.nextRun()
+  if (!next) return
+  game = next
+  storage.setItem(saveKey, next.checkpoint())
+  location.reload()
 }
 const camera = new DistrictCamera(params.get('zoom') !== 'direct'),
   ui = surface(),
@@ -95,7 +108,7 @@ async function run() {
   function navigate(i: number | null) {
     sync()
     input.cancel()
-    if(i===-1)game.view='L3'
+    if (i === -1) game.view = 'L3'
     else if (i === null) game.overview()
     else if (game.select(i)) input.select(i)
     camera.reset()
@@ -120,6 +133,7 @@ async function run() {
     () => camera.reset(),
     multi,
   )
+  let savedOpportunities = game.surprise.pending
   function frame() {
     raf = requestAnimationFrame(frame)
     if (document.hidden) return
@@ -128,21 +142,33 @@ async function run() {
     last = now
     sync()
     input.update()
+    if (game.surprise.pending !== savedOpportunities) {
+      if (game.surprise.pending > savedOpportunities) save()
+      savedOpportunities = game.surprise.pending
+    }
     const { w, h } = ui.fit(),
       b = game.current,
       overview = game.view !== 'L1'
     camera.tick(dt, w, h, game)
     frames = []
     for (const t of game.buildings) {
-
       const view = camera.frame(t, w, h, game.selected, overview)
-      if(game.view==='L3'){
-        ui.hud.style.setProperty('--mx'+t.spec.id,view.x+'px')
-        ui.hud.style.setProperty('--my'+t.spec.id,view.ground+'px')
+      if (
+        game.view === 'L3' &&
+        (camera.moving ||
+          ui.hud.style.getPropertyValue('--mx' + t.spec.id) !== view.x + 'px' ||
+          ui.hud.style.getPropertyValue('--my' + t.spec.id) !== view.ground + 'px')
+      ) {
+        ui.hud.style.setProperty('--mx' + t.spec.id, view.x + 'px')
+        ui.hud.style.setProperty('--my' + t.spec.id, view.ground + 'px')
       }
-      if(!t.unlocked)continue
+      if (!t.unlocked) continue
       if (view.selected) v = view
-      if (view.selected || visible(view)&&view.ground>=0&&view.ground-(t.height+2)*view.floor<=h) frames.push({ id: t.spec.id, game: t, view })
+      if (
+        view.selected ||
+        (visible(view) && view.ground >= 0 && view.ground - (t.height + 2) * view.floor <= h)
+      )
+        frames.push({ id: t.spec.id, game: t, view })
       const name = '--cx' + (t.spec.id - game.district),
         cx = view.x + 'px'
       if (overview && ui.hud.style.getPropertyValue(name) !== cx) ui.hud.style.setProperty(name, cx)
@@ -151,7 +177,7 @@ async function run() {
     sound.charge(b.phase === 'drag' ? b.charge : 0)
     for (const e of events)
       if (
-        (overview && Math.floor(e.index / 2) === game.district / 2) ||
+        (overview && frames.some((f) => f.id === e.index)) ||
         e.index === game.selected ||
         e.kind === 'upgrade' ||
         e.kind === 'delivery'
@@ -171,12 +197,13 @@ async function run() {
         !b.auto &&
         !b.autoFlight &&
         (phase === 'idle' || phase === 'drag'),
-      !multi && !overview && (phase==='up'||phase === 'down' || phase==='land'),
+      !multi && !overview && (phase === 'up' || phase === 'down' || phase === 'land'),
     )
-    if(multi)ui.outline.dataset.stage=""
+    if (multi) ui.outline.dataset.stage = ''
     prompt(b, v, !b.pendingChoice && !b.serviceY && !multi && !overview, mode)
     const data = {
-      spring:b.spring.pull,service: b.serviceY > 0,
+      spring: b.spring.pull,
+      service: b.serviceY > 0,
       phase,
       charge,
       qte: qteOpen,
@@ -198,11 +225,14 @@ async function run() {
     for (const [k, value] of Object.entries(data))
       if (ui.main.dataset[k] !== String(value)) ui.main.dataset[k] = String(value)
     const next = [
-      game.surprise.pending,game.surprise.award?.state,game.preparing?.join()??"-",game.view,
+      game.surprise.pending,
+      game.surprise.award?.state,
+      game.preparing?.join() ?? '-',
+      game.view,
       game.selected,
       camera.moving,
       coins,
-      ...game.teams.flatMap(t=>[t.target,t.policy,game.intent(t.id)]),
+      ...game.teams.flatMap((t) => [t.target, t.policy, game.intent(t.id)]),
       game.pendingCrewSite,
       ...game.levels,
       ...game.buildings.flatMap((t) => [
@@ -211,7 +241,9 @@ async function run() {
         t.autoFlight,
         t.delivering,
         t.delivered,
-        t.pendingChoice,t.service.manual,t.service.trip,
+        t.pendingChoice,
+        t.service.manual,
+        t.service.trip,
         t.unlocked,
       ]),
     ].join()
@@ -220,7 +252,15 @@ async function run() {
       hud++
       root.render(
         <Hud
-          prize={()=>{sync();if(game.openPrize())save()}} restart={restart} g={game}
+          prize={() => {
+            sync()
+            if (game.openPrize()) {
+              save()
+              sound.ui()
+            }
+          }}
+          restart={restart}
+          g={game}
           sound={sound}
           moving={camera.moving}
           navigate={navigate}
@@ -232,9 +272,9 @@ async function run() {
             sync()
             game.choose(index, t)
           }}
-          onAssign={(i,id) => {
+          onAssign={(i, id) => {
             sync()
-            return game.assign(i,id)
+            return game.assign(i, id)
           }}
           onReset={() => camera.reset()}
         />,
@@ -247,8 +287,8 @@ async function run() {
     sound.hidden(document.hidden)
     feedback.clear()
   }
-  window.addEventListener('pagehide',save)
-  const timer=persistent?window.setInterval(save,5000):0
+  window.addEventListener('pagehide', save)
+  const timer = persistent ? window.setInterval(save, 5000) : 0
   document.addEventListener('visibilitychange', resume)
   frame()
   if (import.meta.env.DEV)
@@ -256,7 +296,8 @@ async function run() {
       __bu: { stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }) },
     })
   cleanup = () => {
-    clearInterval(timer);window.removeEventListener('pagehide',save)
+    clearInterval(timer)
+    window.removeEventListener('pagehide', save)
     document.removeEventListener('visibilitychange', resume)
     ui.host.removeEventListener('pointerdown', sound.unlock, true)
     window.removeEventListener('keydown', sound.unlock, true)
