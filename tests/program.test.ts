@@ -404,3 +404,13 @@ it('P07.02 有界汇总跨切楼守恒', () => {
   expect(Object.keys(s.channels).length).toBeLessThan(20)
   expect(s.utilization[0]).toBeGreaterThan(0)
 })
+import { simulate } from '../src/simulate'
+it('P07.03 机器人重放和截止', () => {
+  const a = simulate({ seed: 41, strategy: 'plain' })
+  expect(a.reason).toBeNull()
+  expect(a.timeline[0].flights).toBe(116)
+  expect(simulate(a.replay)).toEqual(a)
+  const b = simulate({ ...a.replay, hz: 144 })
+  expect(b.timeline.map((t) => t.flights)).toEqual(a.timeline.map((t) => t.flights))
+  expect(simulate({ ...a.replay, limit: 1 }).reason).toBe('limit')
+})

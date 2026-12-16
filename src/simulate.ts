@@ -1,0 +1,96 @@
+import { Game } from './core/game'
+export interface Simulation {
+  seed: number
+  strategy: 'plain' | 'upgrade' | 'qte' | 'farm' | 'auto'
+  runs?: number
+  hz?: number
+  growth?: Game['breakthrough']
+  curve?: Game['curve']
+  limit?: number
+}
+export function simulate(input: Simulation) {
+  const { seed, strategy, runs = 1, hz = 60, growth = 'A', curve = 'base', limit = 12000 } = input
+  if (
+    !Number.isSafeInteger(seed) ||
+    seed < 0 ||
+    seed > 0xffffffff ||
+    !['plain', 'upgrade', 'qte', 'farm', 'auto'].includes(strategy) ||
+    ![30, 60, 120, 144].includes(hz) ||
+    !Number.isInteger(runs) ||
+    runs < 1 ||
+    runs > 10 ||
+    !Number.isInteger(limit) ||
+    limit < 1 ||
+    limit > 50000 ||
+    !['A', 'B', 'C'].includes(growth) ||
+    !['base', 'steep'].includes(curve)
+  )
+    throw Error('模拟参数无效')
+  let g = new Game(undefined, undefined, seed, 'world', false)
+  g.breakthrough = growth
+  g.curve = curve
+  const timeline: { run: number; site: number; seconds: number; coins: number; flights: number }[] = []
+  const replay = { ...input, hz, runs, growth, curve, limit }
+  let steps = 0
+  const fail = (reason: string) => ({ reason, replay, timeline, checkpoint: g.checkpoint(), steps })
+  try {
+    for (let round = 1; round <= runs; round++) {
+      let farmTime = 0
+      for (let site = 0; site < 7; site++) {
+        if (!g.select(site)) return fail('locked')
+        const b = g.current
+        const auto = strategy === 'auto' && g.crewUnlocked
+        if (auto && !g.assign(site)) return fail('assignment')
+        const start = g.time
+        for (let n = 0; !b.delivered; n++) {
+          if (++steps > Math.min(3e6, hz * limit) || g.coins > 1e12) return fail('limit')
+          if (!auto && n % (3 * hz) === 0 && b.phase === 'idle') {
+            if (strategy === 'upgrade' || growth === 'B') g.buy(0)
+            if (!g.begin()) return fail('input')
+            g.drag(1)
+            g.release()
+          }
+          if (strategy === 'qte' && b.qteOpen) b.tap()
+          g.tick(1 / hz)
+        }
+        timeline.push({
+          run: round,
+          site,
+          seconds: +(g.time - start).toFixed(4),
+          coins: g.coins,
+          flights: b.flightId,
+        })
+        if (!site && strategy === 'farm') {
+          b.requestBase()
+          g.tick(8)
+          for (let t = 0; t < 60 * hz; t++) {
+            if (b.phase === 'idle' && b.begin()) {
+              b.drag(1)
+              b.release()
+            }
+            if (b.qteOpen) b.tap()
+            g.tick(1 / hz)
+          }
+          farmTime = g.coins - timeline.at(-1)!.coins
+        }
+      }
+      if (!g.finished) return fail('incomplete')
+      if (round === runs)
+        return {
+          reason: null,
+          replay,
+          timeline,
+          steps,
+          coins: g.coins,
+          channels: g.totals(),
+          farmIncome: farmTime,
+        }
+      g.repay()
+      if (!g.prepare()) return fail('prepare')
+      g = g.nextRun()!
+    }
+  } catch (e) {
+    return fail(String(e))
+  }
+  return fail('invalid run')
+}

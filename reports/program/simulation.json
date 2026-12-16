@@ -1,0 +1,177 @@
+{
+  "reason": null,
+  "replay": {
+    "strategy": "auto",
+    "seed": 41,
+    "runs": 3,
+    "hz": 60,
+    "growth": "A",
+    "curve": "base",
+    "limit": 12000
+  },
+  "timeline": [
+    {
+      "run": 1,
+      "site": 0,
+      "seconds": 346.7667,
+      "coins": 1414,
+      "flights": 116
+    },
+    {
+      "run": 1,
+      "site": 1,
+      "seconds": 122.7833,
+      "coins": 2249,
+      "flights": 56
+    },
+    {
+      "run": 1,
+      "site": 2,
+      "seconds": 124.2667,
+      "coins": 5535,
+      "flights": 63
+    },
+    {
+      "run": 1,
+      "site": 3,
+      "seconds": 140.3167,
+      "coins": 10827,
+      "flights": 71
+    },
+    {
+      "run": 1,
+      "site": 4,
+      "seconds": 111.1833,
+      "coins": 29824,
+      "flights": 59
+    },
+    {
+      "run": 1,
+      "site": 5,
+      "seconds": 132.1667,
+      "coins": 110743,
+      "flights": 69
+    },
+    {
+      "run": 1,
+      "site": 6,
+      "seconds": 134.25,
+      "coins": 451565,
+      "flights": 71
+    },
+    {
+      "run": 2,
+      "site": 0,
+      "seconds": 346.7667,
+      "coins": 1415,
+      "flights": 116
+    },
+    {
+      "run": 2,
+      "site": 1,
+      "seconds": 122.7833,
+      "coins": 2255,
+      "flights": 56
+    },
+    {
+      "run": 2,
+      "site": 2,
+      "seconds": 124.2667,
+      "coins": 5548,
+      "flights": 63
+    },
+    {
+      "run": 2,
+      "site": 3,
+      "seconds": 140.3167,
+      "coins": 10845,
+      "flights": 71
+    },
+    {
+      "run": 2,
+      "site": 4,
+      "seconds": 111.5833,
+      "coins": 29980,
+      "flights": 59
+    },
+    {
+      "run": 2,
+      "site": 5,
+      "seconds": 122.9167,
+      "coins": 110070,
+      "flights": 65
+    },
+    {
+      "run": 2,
+      "site": 6,
+      "seconds": 138.95,
+      "coins": 455316,
+      "flights": 73
+    },
+    {
+      "run": 3,
+      "site": 0,
+      "seconds": 346.7667,
+      "coins": 1412,
+      "flights": 116
+    },
+    {
+      "run": 3,
+      "site": 1,
+      "seconds": 122.7833,
+      "coins": 2250,
+      "flights": 56
+    },
+    {
+      "run": 3,
+      "site": 2,
+      "seconds": 124.2667,
+      "coins": 5564,
+      "flights": 63
+    },
+    {
+      "run": 3,
+      "site": 3,
+      "seconds": 140.3167,
+      "coins": 10851,
+      "flights": 71
+    },
+    {
+      "run": 3,
+      "site": 4,
+      "seconds": 104.6833,
+      "coins": 29896,
+      "flights": 56
+    },
+    {
+      "run": 3,
+      "site": 5,
+      "seconds": 122.9167,
+      "coins": 110430,
+      "flights": 65
+    },
+    {
+      "run": 3,
+      "site": 6,
+      "seconds": 132.2667,
+      "coins": 455961,
+      "flights": 70
+    }
+  ],
+  "steps": 198799,
+  "coins": 455961,
+  "channels": {
+    "passUp": 24489,
+    "passDown": 12841,
+    "recovery": 0,
+    "descent": 105184,
+    "sweep": 93576,
+    "floor": 195970,
+    "landing": 0,
+    "combo": 0,
+    "delivery": 23394,
+    "operation": 507,
+    "surprise": 0
+  },
+  "farmIncome": 0
+}
