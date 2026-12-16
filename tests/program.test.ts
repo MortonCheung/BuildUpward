@@ -295,3 +295,17 @@ it('P05.06 边界种子无表现层的跨周目领取与装备矩阵', () => {
     expect(n.current.flightSeconds).toBeLessThan(base.current.flightSeconds)
   }
 })
+it('P06.01 还款不透支，重复节点不收费，损坏节点拒绝', () => {
+  const g = new Game()
+  g.coins = 30
+  expect(g.repay(31)).toBe(false)
+  expect(g.repay(20)).toBe(true)
+  g.debt.mark(1, 0)
+  g.debt.mark(1, 0)
+  g.tick(200)
+  const r = Game.restore(g.checkpoint())
+  expect(r.debt.due).toBe(1000)
+  expect(r.coins + r.debt.paid).toBe(30)
+  r.debt.checkpoints.push('1/00')
+  expect(() => Game.restore(r.checkpoint())).toThrow()
+})

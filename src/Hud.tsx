@@ -114,7 +114,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
         <small key={k}>{relics[k]}</small>
       ))}
       <button className="debt" disabled={!g.coins || !g.debt.outstanding} onClick={() => g.repay()}>
-        债务 {g.debt.outstanding} ·{' '}
+        债务 {g.debt.outstanding} · 已还 {g.debt.paid} ·{' '}
         {g.debt.due
           ? '到期 ' + g.debt.due + ' · 还 ' + Math.min(g.coins, g.debt.due)
           : '提前还 ' + Math.min(g.coins, g.debt.outstanding)}

@@ -9,6 +9,7 @@ export class Debt {
     return this.principal - this.paid
   }
   mark(run: number, stage: number) {
+    if (!Number.isSafeInteger(run) || run < 1 || !Number.isInteger(stage)) return
     const id = run + '/' + stage
     if (!this.outstanding || this.checkpoints.includes(id) || !notes[stage]) return
     this.checkpoints.push(id)
@@ -26,7 +27,14 @@ export class Debt {
       d.due > d.principal - d.paid ||
       !Array.isArray(d.checkpoints) ||
       new Set(d.checkpoints).size !== d.checkpoints.length ||
-      !d.checkpoints.every((s) => typeof s === 'string')
+      !d.checkpoints.every(
+        (s) =>
+          typeof s === 'string' &&
+          /^[1-9]\d*\/\d+$/.test(s) &&
+          Number.isSafeInteger(Number(s.split('/')[0])) &&
+          notes[Number(s.split('/')[1])] &&
+          String(Number(s.split('/')[1])) === s.split('/')[1],
+      )
     )
       throw Error('债务记录无效')
     const ledger = new Debt()
