@@ -16,6 +16,7 @@ const variation = [0.8, 0.52, 1, 0.67, 0.41, 0.95]
 // Motion relative to the world, never the camera. The sprite's lower edge stays
 // on the projected car contact even at maximum tension and on the first bounce.
 export class Impulse extends Container {
+  private heat = 0
   private beams: Sprite[] = []
   private confetti: Sprite[] = []
   private confirm = 1
@@ -173,6 +174,8 @@ export class Impulse extends Container {
       this.arc.position.set(0, v.ground - v.ch * 0.5)
       this.arc.setSize(Math.max(40, v.cab) * (1.55 - this.confirm * 4))
     }
+    const targetHeat = intense ? clamp01((g.combo ?? 0) / 10) : 0
+    this.heat += (targetHeat - this.heat) * (1 - Math.exp(-dt * 14))
     const speed = g.v ?? 0
     const px = Math.abs(speed) * v.floor
     const r = clamp01((px - speedLow) / (speedHigh - speedLow))
@@ -188,20 +191,35 @@ export class Impulse extends Container {
     const edge = up ? v.bottom : v.bottom - v.ch * (1 + this.stretch)
     const limit = up ? v.ground - edge : edge - (v.ground - Math.max(g.height, g.y) * v.floor - v.ch)
     this.longest = 0
-    const count = v.cab < 5 ? 0 : Math.min(intense ? cfg.trails : 2, Math.ceil(strength * 6))
+    const count =
+      v.cab < 5 ? 0 : Math.min(intense ? cfg.trails : 2, Math.ceil(strength * (6 + this.heat * 3)))
     for (let i = 0; i < 6; i++) {
       const line = this.lines[i],
         j = (i + this.preset) % 6
-      const length = Math.min(limit, Math.min(8 + strength * 68, v.cab * 1.35) * variation[j])
+      const length = Math.min(
+        limit,
+        Math.min(8 + strength * 68, v.cab * 1.35) * variation[j] * (1 + 0.94 * this.heat) * (up ? 1 : 1.17),
+      )
       line.visible = i < count && length > 1.25
       if (!line.visible) continue
       this.longest = Math.max(this.longest, length)
       line.anchor.set(0.5, 0)
       line.position.set(lanes[j] * v.cab, edge)
-      line.setSize(Math.min(3, Math.max(0.9, v.cab * 0.024)), length)
+      line.setSize(Math.min(3, Math.max(0.9, v.cab * 0.024)) * (1 + this.heat * 0.9), length)
       line.scale.y = (up ? 1 : -1) * Math.abs(line.scale.y)
-      line.alpha = (0.99 - 0.085 * i) * strength ** 0.72
-      line.tint = up ? (g.launchSource === 'qte' ? 0xa5ffe0 : 0xffca48) : 0xf9ead1
+      line.alpha = clamp01((0.99 - 0.085 * i) * strength ** 0.72 * (1 + this.heat * 0.48))
+      line.tint =
+        this.heat > 0.7
+          ? [0x98edff, 0xffa7ef, 0xfff2b6][j % 3]
+          : this.heat > 0.25
+            ? up
+              ? 0x69ffda
+              : 0x91bcff
+            : up
+              ? g.launchSource === 'qte'
+                ? 0xa5ffe0
+                : 0xffca48
+              : 0xf9ead1
     }
     return true
   }

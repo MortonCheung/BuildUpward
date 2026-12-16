@@ -27,3 +27,25 @@ test('03.02 饱和路段双程入账', async ({ page: p, browserName }) => {
   await p.waitForSelector('main[data-delivered=true]')
   expect(await balance()).toBeGreaterThan(up)
 })
+test('03.05 双向拖尾十连击', async ({ browser, browserName }) => {
+  test.setTimeout(50000)
+  const c = await browser.newContext({
+    viewport: { width: 1280, height: 720 },
+    recordVideo: { dir: 'test-results/movie', size: { width: 1280, height: 720 } },
+  })
+  const p = await c.newPage()
+  await start(p, '&speed=3')
+  await p.keyboard.down('Space')
+  await p.waitForSelector('main[data-charge="1"]')
+  await p.keyboard.up('Space')
+  for (let n = 0; n <= 10; n++) {
+    await p.waitForSelector('main[data-flight="' + (n + 1) + '"][data-phase=up]')
+    await p.waitForFunction(() => document.querySelector('main')?.dataset.qte === 'true')
+    if (n < 10) await p.keyboard.press('Space')
+  }
+  await p.waitForSelector('main[data-phase=idle]')
+  expect(await p.evaluate(() => (window as any).__bu.stats().trailPx)).toBe(0)
+  await c.close()
+  if (browserName === 'chromium' && process.env.EVIDENCE)
+    await p.video()!.saveAs('reports/staged/03/trails.webm')
+})

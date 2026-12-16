@@ -54,3 +54,7 @@
 ## 03.04 独立井道扫光领先回弹轿厢
 
 起始 HEAD 716886575f78846103c271a4e49866e87649f3e4，工程验证通过。复用带楼号、趟号、时间、目标的 launch 事件和 flightAge。160ms 内到顶再淡出240ms，短程按上行55%缩短。npm run typecheck、npm test 70/70，Chromium A05 9层低品质与48层自动品质、移动镜头见 reports/staged/03/sweep.webm。下一 03.05。
+
+## 03.05 双向拖尾随连击分层
+
+起始 HEAD 5df82e10ebcfce181a3e4eb59675fbbdd8cc33bc，工程验证通过。沿用六条速度线与双向裁剪，热度 10 连封顶，低品质两条。npm run typecheck、npm test 70/70、Chromium 03.05 连续10次命中后停稳归零，1280×720 speed3，reports/staged/03/trails.webm。下一 03.06。

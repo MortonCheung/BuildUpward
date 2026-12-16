@@ -15,6 +15,7 @@ export type Frame = {
     height: number
     y: number
     phase: string
+    combo?: number
     charge: number
     qteOpen: boolean
     v?: number
