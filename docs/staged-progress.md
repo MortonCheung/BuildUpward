@@ -22,3 +22,7 @@
 - npm run preview -- --host 127.0.0.1 --port 5492 --strictPort --bypass-lock，BU_PREVIEW=http://127.0.0.1:5492/ node tests/campaign.mjs。使用独立 Chromium 加速浏览器时钟，全程真实控件、生产随机种子、默认画质。零金币开局，手动首栋 32 趟，自动接班、跨区、七栋交付、五个债务节点、第二周目装备与刷新成功。1280×720 和 1440×900 七行列表均无溢出。
 - 证据在 reports/staged/01，list-1280、list-1440、list-720 为不同视口，all-1280 和 all-1440 为全开放。复测同步更新前三项画面和录像。
 - 本阶段提交索引为 7ac01de、2142131、b339761 和本条所在的 stage/01.04。下一步停止开发，等待人工验收与新指令。
+
+## 02.01 镜头坐标解析与按需创建区域背景
+
+起始 HEAD 2d9187f0cadf7d73b14e973ad47c90c49127a747，工程验证通过。npm run typecheck、npm test 62/62、Chromium 02.01 往返通过，独占 5192，1440×900 seed=41 B auto，reports/staged/02/home.png。过渡半宽暂用4层，解锁后返回随阶段末验证。下一 02.02。

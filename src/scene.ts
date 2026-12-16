@@ -1,8 +1,8 @@
 import { environment } from './render/environment'
-import { skyline, earth, skyGradient } from './render/site'
+import { earth } from './render/site'
 import { Application, Graphics, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
 import type { View } from './camera'
-import { paint } from './render/brush'
+
 import { materials } from './render/materials'
 import { Tower } from './render/tower'
 
@@ -67,32 +67,20 @@ export async function scene(host: HTMLElement) {
   host.appendChild(app.canvas)
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   const mat = materials()
-  const terrain = earth(),
-    atmosphere = skyGradient(),
-    district = skyline()
-  const sky = app.stage.addChild(new Sprite(atmosphere))
-  const sun = paint(160, 160, (c) => {
-    c.fillStyle = '#fffdf1'
-    c.beginPath()
-    c.arc(80, 80, 79, 0, Math.PI * 2)
-    c.fill()
-  })
-  const disk = app.stage.addChild(new Sprite(sun))
-  disk.anchor.set(0.5)
+  const terrain = earth()
   const env = environment(app.stage)
-  const city = app.stage.addChild(new TilingSprite({ texture: district }))
   const earthFill = app.stage.addChild(new Sprite(Texture.WHITE))
   earthFill.tint = 0x3c3c39
   const ground = app.stage.addChild(new TilingSprite({ texture: terrain }))
   const { digits, ...owned } = mat
-  const textures = [...Object.values(owned).flat(), terrain, atmosphere, sun, district]
+  const textures = [...Object.values(owned).flat(), terrain, ...env.textures]
   const texturePixels = textures.reduce((n, t) => n + t.width * t.height, 0)
   const land = app.stage.addChild(new Graphics())
   land.poly([45, 0, 60, -26, 68, -26, 85, 0]).fill(0x8c969c)
   land.poly([56, -19, 60, -26, 68, -26, 72, -19, 64, -22]).fill(0xf3f3eb)
   land.circle(94, -61, 15).fill(0xb7bcc2).circle(89, -66, 3).fill(0x949ba0)
   land.rect(115, -126, 18, 1.8).fill(0x697c9a)
-  app.stage.addChild(env.near, env.lights)
+  app.stage.addChild(env.front)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }
   let viewport = '',
@@ -122,16 +110,12 @@ export async function scene(host: HTMLElement) {
       viewport = signature
       if (w !== app.screen.width || h !== app.screen.height || d !== app.renderer.resolution)
         app.renderer.resize(w, h, d)
-      sky.setSize(w, h)
-      const diameter = Math.min(w * 0.099, h * 0.16)
-      disk.position.set(0.312 * w, h * 0.307)
-      disk.setSize(diameter, diameter)
       counts.staticBuilds++
     }
     const projection = [originX, b, floor, quality].join('/')
     if (dirty || projection !== camera) {
       camera = projection
-      disk.alpha = city.alpha = env.update(focus, quality !== 'low')
+      cityOffset = env.update(focus, quality !== 'low')
       // A world-space strip: one texture every 12.8 floors, phase locked to world x=0.
       // No UV drift and no stretching the road to match the browser width.
       land.position.set(originX, b)
@@ -146,14 +130,6 @@ export async function scene(host: HTMLElement) {
       ground.visible = ground.height >= 0.75
       earthFill.y = b
       earthFill.setSize(w, Math.max(0, h - b))
-      // The distant city is attached to the horizon. Its parallax only depends on camera pose.
-      const depthScale = 0.77 * h + 0.94 * floor
-      cityOffset = w * 0.5 + (originX - w * 0.5) * 0.13
-      city.y = b - depthScale
-      city.width = w
-      city.height = depthScale
-      city.tileScale.set(depthScale / district.height)
-      city.tilePosition.x = cityOffset - depthScale * 1.5
       dirty = true
     }
     for (const [id, t] of towers) {
@@ -198,6 +174,7 @@ export async function scene(host: HTMLElement) {
       groundOrigin,
       groundPeriod,
       cityOffset,
+      environment: env.stats(),
     }),
     destroy: () => {
       if (disposed) return
