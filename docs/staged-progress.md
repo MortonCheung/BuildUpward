@@ -8,3 +8,7 @@
 ## 01.02 自由镜头与操作目标解耦 · 工程通过
 
 起始 HEAD 7ac01de0d4f3178467cd615d6ed687435c72950a。平移门槛 4px，边界余量 12 层，光标锚定、缩放反向、自由视口中心和捕获取消。npm run typecheck、npm test 60/60、Chromium test:e2e 01.02 两项与双楼按下、空格与指针通过，含 CDP touchCancel、离屏空格。reports/staged/01/free.png。触屏真机待验，下一项 01.03。
+
+## 01.03 按时间步平移与按键清理 · 工程通过
+
+起始 HEAD 2142131ee5f04d27b6418dcc0817ec0621497288。实验 660 CSS 像素/秒。npm run typecheck、npm test 61/61，npm run test:e2e -- -g 01.03 双引擎 4/4，含失焦、模拟 visibilitychange、文本录入和拖动接管。reports/staged/01/keys.png。移动速度待试玩。下一 01.04。

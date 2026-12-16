@@ -144,7 +144,7 @@ async function run() {
       dt = (now - last) / 1000
     last = now
     sync()
-    input.update()
+    input.update(dt)
     if (game.surprise.pending !== savedOpportunities) {
       if (game.surprise.pending > savedOpportunities) save()
       savedOpportunities = game.surprise.pending

@@ -12,6 +12,7 @@ export const layout = {
   drag: 0.146,
   maxDrag: 150,
   deadZone: 4,
+  keyboardPixelsPerSecond: 660,
   release: 0.078,
   landing: 0.15,
   hudWidth: 1280,

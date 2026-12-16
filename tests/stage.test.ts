@@ -63,3 +63,12 @@ it('滚轮世界锚点与自由视口中心稳定', () => {
   expect(inverse(c.pose, 480, 300).x).toBeCloseTo(center.x)
   expect(inverse(c.pose, 480, 300).y).toBeCloseTo(center.y)
 })
+import { keyboardPan } from '../src/input'
+it('方向键按屏幕距离归一，重复绑定不加速', () => {
+  for (const hz of [30, 60, 120, 144]) {
+    const { dx, dy } = keyboardPan(new Set(['ArrowUp', 'KeyD', 'ArrowRight']), 1 / hz)
+    expect(Math.hypot(dx, dy) * hz).toBeCloseTo(660)
+    expect(dx).toBe(-dy)
+    expect(keyboardPan(new Set(['KeyS', 'ArrowDown']), 1 / hz).dy * hz).toBeCloseTo(-660)
+  }
+})

@@ -2,6 +2,23 @@ import { paintWindow } from './prompt'
 import { layout, type View } from './camera'
 import type { Game } from './core/game'
 export const chargeSeconds = 0.52
+const movementKeys = new Set([
+  'KeyW',
+  'KeyA',
+  'KeyS',
+  'KeyD',
+  'ArrowUp',
+  'ArrowDown',
+  'ArrowLeft',
+  'ArrowRight',
+])
+export function keyboardPan(keys: ReadonlySet<string>, dt: number) {
+  const axis = (letter: string, arrow: string) => Number(keys.has(letter) || keys.has(arrow))
+  const x = axis('KeyA', 'ArrowLeft') - axis('KeyD', 'ArrowRight')
+  const y = axis('KeyW', 'ArrowUp') - axis('KeyS', 'ArrowDown')
+  const step = (layout.keyboardPixelsPerSecond * dt) / Math.max(1, Math.hypot(x, y))
+  return { dx: x * step, dy: y * step }
+}
 type Owner = {
   empty: boolean
   site: number
@@ -32,7 +49,19 @@ export function bindInput(
   let owner: Owner | null = null,
     space = false
   let cameraDrag: { id: number; x: number; y: number; drag: boolean; middle: boolean } | null = null
+  const held = new Set<string>()
+  const blocked = () =>
+    game.preparing !== null ||
+    !!document.activeElement?.closest('button,input,textarea,select,[contenteditable=true],[role=dialog]')
+  window.addEventListener(
+    'focusin',
+    () => {
+      if (blocked()) held.clear()
+    },
+    opt,
+  )
   function cancel() {
+    held.clear()
     const drag = cameraDrag
     cameraDrag = null
     if (drag && host.hasPointerCapture(drag.id)) host.releasePointerCapture(drag.id)
@@ -211,7 +240,14 @@ export function bindInput(
     },
     opt,
   )
-  function update() {
+  function update(dt = 0) {
+    if (held.size && dt > 0 && !cameraDrag) {
+      if (blocked()) held.clear()
+      else {
+        const { dx, dy } = keyboardPan(held, dt)
+        if (dx || dy) pan(dx, dy)
+      }
+    }
     if (owner?.id === 'key') pull(owner, (game.time - owner.start) / chargeSeconds)
   }
   window.addEventListener(
@@ -223,6 +259,12 @@ export function bindInput(
         return
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (movementKeys.has(e.code)) {
+        if (blocked() || e.isComposing) return
+        e.preventDefault()
+        if (!e.repeat) held.add(e.code)
+        return
+      }
       if (e.code === 'Space') {
         e.preventDefault()
         if (space || e.repeat) return
@@ -233,7 +275,10 @@ export function bindInput(
         locked = !locked
         if (!locked) target = lastTarget
       }
-      if (e.code === 'KeyR' && !e.repeat) reset()
+      if (e.code === 'KeyR' && !e.repeat) {
+        held.clear()
+        reset()
+      }
       if (e.code === 'Equal' || e.code === 'Minus')
         zoom(view().x, view().ground, e.code === 'Equal' ? -180 : 180)
     },
@@ -242,6 +287,7 @@ export function bindInput(
   window.addEventListener(
     'keyup',
     (e) => {
+      held.delete(e.code)
       if (e.code !== 'Space') return
       space = false
       if (owner?.id !== 'key') return
