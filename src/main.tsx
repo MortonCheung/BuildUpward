@@ -13,6 +13,7 @@ import { scene, type Frame } from './scene'
 import './style.css'
 
 const params = new URLSearchParams(location.search)
+const multi=import.meta.env.DEV&&params.get('multi')==='1'
 const stress = Number(params.get('stress'))
 const game = new Game(
   undefined,
@@ -72,7 +73,7 @@ async function run() {
     sync()
     input.cancel()
     if (i === null) game.overview()
-    else game.select(i)
+    else if(game.select(i))input.select(i)
     camera.reset()
   }
   function focus(x: number, y: number) {
@@ -92,7 +93,7 @@ async function run() {
     sync,
     (x, y, d) => camera.wheel(x, y, d, v.w, v.h, game.selected),
     focus,
-    () => camera.reset(),
+    () => camera.reset(),multi,
   )
   function frame() {
     raf = requestAnimationFrame(frame)
@@ -130,12 +131,13 @@ async function run() {
     feedback.clear()
     const { phase, charge, qteOpen, height, combo, y } = b
     const { coins } = game
+    input.track(frames)
     ui.position(
       v,
-      !overview && !b.auto && !b.autoFlight && (phase === 'idle' || phase === 'drag'),
-      (!overview && phase === 'down') || (!overview && qteOpen),
+      !multi&&!overview && !b.auto && !b.autoFlight && (phase === 'idle' || phase === 'drag'),
+      !multi&&!overview&&(phase==='down'||qteOpen),
     )
-    prompt(b, v, !overview, mode)
+    prompt(b, v,!multi&& !overview, mode)
     const data = {
       phase,
       charge,

@@ -10,6 +10,7 @@ export function bindInput(
   zoom: (x: number, y: number, delta: number) => void,
   focus: (x: number, y: number) => void,
   reset: () => void,
+  multi=false,
 ) {
   const handlers = new AbortController()
   const opt = { signal: handlers.signal, passive: false }
@@ -29,12 +30,49 @@ export function bindInput(
     game.buildings[old.site].cancel()
     if (typeof old.id === 'number' && lift.hasPointerCapture(old.id)) lift.releasePointerCapture(old.id)
   }
-  function press(id: Owner['id'], origin: number, canGrab: boolean, time: number) {
-    if (owner || document.hidden) return
-    const judging=game.current.phase==="land"||game.current.phase==="down"
+  let target=game.selected,locked=false,lastTarget=target
+  const zones=new Map<number,HTMLElement>()
+  function track(frames:{id:number,view:View}[]){
+    const seen=new Set<number>()
+    for(const {id,view:v} of frames){
+      const b=game.buildings[id]
+      if(!b.unlocked||b.auto||b.autoFlight||b.delivering||v.x<0||v.x>v.w||v.ground<0||v.ground>v.h)continue
+      if(!multi&&(id!==game.selected||game.view!=='L1'))continue
+      let z=zones.get(id)
+      if(!z){
+        z=document.createElement('div');zones.set(id,z);host.append(z)
+        z.className='control-site';z.dataset.site=String(id)
+        z.addEventListener('pointerdown',e=>{
+          if(!multi||owner||!e.isPrimary||e.button!==0)return
+          e.preventDefault();press(e.pointerId,e.clientY,true,e.timeStamp,id)
+        },opt)
+      }
+      seen.add(id);if(z.hidden)z.hidden=false
+      const active=multi?target===id:true
+      const clickable=multi&&['idle','down','land','drag'].includes(b.phase)
+      const y=(b.phase==='drag'?v.bottom:v.ground)-v.ch/2
+      const name=active?(multi?(locked?'锁定 · K':'空格 · K 锁定'):frames.length>1?'空格':''):''
+      const label=b.qteOpen?'回弹':b.qteSoon?'准备':b.phase==='drag'?Math.round(b.charge*100)+'%':b.attempt==='early'&&b.phase==='down'?'过早':''
+      z.dataset.phase=b.phase
+      const text=multi?[name,label].filter(Boolean).join(' · '):name
+      if(z.dataset.label!==text)z.dataset.label=text
+      const css='left:'+v.x+'px;top:'+y+'px;width:'+Math.max(48,v.cab+8)+'px;height:'+Math.max(48,v.ch+8)+'px;pointer-events:'+(clickable?'auto':'none')
+      if(z.dataset.geometry!==css){z.dataset.geometry=css;z.style.cssText=css}
+    }
+    for(const [id,z] of zones)if(!seen.has(id)&&!z.hidden)z.hidden=true
+    if(multi&&(!zones.has(target)||zones.get(target)?.hidden)){locked=false;target=-1}
+    host.dataset.keyboard=String(multi?target:game.selected)
+  }
+  function press(id: Owner['id'], origin: number, canGrab: boolean, time: number,site=multi?target:game.selected) {
+    if (owner || document.hidden||site<0||(!multi&&game.view!=='L1')) return
+    const b=game.buildings[site]
+    const judging=b.phase==='land'||b.phase==='down'
     sync(time)
-    if (game.tap() || judging || !canGrab || !game.begin()) return
-    owner = { id, site: game.selected, start: game.time, origin, travel: view().drag }
+    const hit=b.tap()
+    const grabbed=!hit&&!judging&&canGrab&&b.begin()
+    if(id!=='key'&&(hit||grabbed)){lastTarget=site;if(!locked)target=site}
+    if(!grabbed)return
+    owner = { id, site, start: game.time, origin, travel: view().drag }
     if (id !== 'key')
       try {
         lift.setPointerCapture(id)
@@ -53,7 +91,7 @@ export function bindInput(
     if (owner?.id !== e.pointerId) return
     if (e.cancelable) e.preventDefault()
     const dy = e.clientY - owner.origin
-    game.drag(dy < layout.deadZone ? 0 : Math.min(1, dy / owner.travel))
+    game.buildings[owner.site].drag(dy < layout.deadZone ? 0 : Math.min(1, dy / owner.travel))
   }
   window.addEventListener('pointermove', move, opt)
   window.addEventListener(
@@ -62,13 +100,13 @@ export function bindInput(
       if (owner?.id !== e.pointerId) return
       sync(e.timeStamp)
       move(e)
+      game.buildings[owner.site].release()
       owner = null
-      game.release()
     },
     opt,
   )
   function update() {
-    if (owner?.id === 'key') game.drag((game.time - owner.start) / chargeSeconds)
+    if (owner?.id === 'key') game.buildings[owner.site].drag((game.time - owner.start) / chargeSeconds)
   }
   window.addEventListener(
     'keydown',
@@ -85,6 +123,7 @@ export function bindInput(
         space = true
         press('key', 0, true, e.timeStamp)
       }
+      if(multi&&e.code==='KeyK'&&!e.repeat&&target>=0){locked=!locked;if(!locked)target=lastTarget}
       if (e.code === 'KeyR' && !e.repeat) reset()
       if (e.code === 'Equal' || e.code === 'Minus')
         zoom(view().x, view().ground, e.code === 'Equal' ? -180 : 180)
@@ -100,8 +139,8 @@ export function bindInput(
       e.preventDefault()
       sync(e.timeStamp)
       update()
+      game.buildings[owner.site].release()
       owner = null
-      game.release()
     },
     opt,
   )
@@ -151,7 +190,7 @@ export function bindInput(
       opt,
     )
   return {
-    cancel,
+    track,select:(id:number)=>{if(!locked)target=lastTarget=id},cancel,
     update,
     destroy() {
       cancel()

@@ -43,3 +43,16 @@ test('空中预约接管',async({page:p})=>{
  await expect(p.locator('.status')).toContainText('已预约')
  await p.waitForSelector('main[data-flight="2"][data-auto=true]')
 })
+test('双楼按下捕获与键盘锁',async({page:p})=>{
+ await openGame(p,'multi=1')
+ await p.getByTestId('overview').click();await p.waitForTimeout(650)
+ await p.keyboard.press('k')
+ const b=p.locator('[data-site="1"]')
+ const box=(await b.boundingBox())!
+ await p.mouse.move(box.x+24,box.y+24);await p.mouse.down()
+ await p.mouse.move(50,850);await p.mouse.up()
+ await expect(b).toHaveAttribute('data-phase','up')
+ await expect(p.locator('#root')).toHaveAttribute('data-keyboard','0')
+ await launch(p);await p.keyboard.press('k')
+ await expect(p.locator('#root')).toHaveAttribute('data-keyboard','1')
+})
