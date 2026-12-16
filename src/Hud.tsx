@@ -67,7 +67,7 @@ type Props = {
   moving: boolean
   navigate: (i: number | null) => void
   onReset: () => void
-  onChoose: (index: number, talent: Talent) => void
+  onChoose: (index: number, talent: Talent | null) => void
   onAssign: (i: number | null, id?: number) => boolean
   onBuy: (i: number) => boolean
 }
@@ -312,6 +312,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
         <i />
         {status(b)}
       </div>
+      {b.pendingChoice && <button onClick={() => onChoose(b.spec.id, null)}>放弃本次天赋</button>}
       {b.pendingChoice ? (
         <div className="choices">
           {(choices?.kind === 'talent' ? choices.candidates : []).map((t) => (

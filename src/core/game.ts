@@ -386,9 +386,19 @@ export class Game {
   get draftAvailable() {
     return candidates.some((key) => !this.rhythm.active.includes(key))
   }
+  private offers: Record<number, Talent[]> = {}
+  decline(index: number) {
+    if (this.notifying || this.view !== 'L1' || this.selected !== index || !this.current.pendingChoice)
+      return false
+    this.current.pendingChoice = false
+    this.current.landingAge = 0
+    delete this.offers[index]
+    return true
+  }
   choices(index: number): Talent[] {
     const b = this.buildings[index]
     if (!b?.pendingChoice) return []
+    if (this.offers[index]) return this.offers[index].filter((k) => !this.rhythm.active.includes(k))
     const pool = candidates.filter((t) => !this.rhythm.active.includes(t))
     let seed = (this.draftSeed + index) >>> 0
     for (let i = pool.length - 1; i > 0; i--) {
@@ -398,7 +408,8 @@ export class Game {
       pool[j] = pool[i]
       pool[i] = temp
     }
-    return pool.slice(0, 3)
+    this.offers[index] = pool.slice(0, 3)
+    return this.offers[index].slice()
   }
   choose(index: number, talent: Talent) {
     if (
@@ -409,10 +420,12 @@ export class Game {
     )
       return false
     this.rhythm.active.push(talent)
+    delete this.offers[index]
     this.buildings[index].pendingChoice = false
     this.buildings[index].landingAge = 0
     // Two off-screen sites may have been waiting for the last unique candidate.
     if (!this.draftAvailable) {
+      this.offers = {}
       for (const site of this.buildings)
         if (site.pendingChoice) {
           site.pendingChoice = false
@@ -481,6 +494,7 @@ export class Game {
       teams: this.teams,
       routes: this.routes,
       draft: this.draft,
+      offers: this.offers,
       draftSeed: this.draftSeed,
       rhythm: this.rhythm,
       tiers: this.tiers,
@@ -600,6 +614,24 @@ export class Game {
       stream: r.stream,
     })
     g.buildings.forEach((b, i) => b.restoreState(data.sites[i]))
+    if (data.offers !== undefined) {
+      if (!data.offers || typeof data.offers !== 'object' || Array.isArray(data.offers))
+        throw Error('非法天赋快照')
+      for (const [id, list] of Object.entries(data.offers)) {
+        if (
+          String(+id) !== id ||
+          !g.buildings[+id]?.pendingChoice ||
+          !Array.isArray(list) ||
+          list.length > 3 ||
+          new Set(list).size !== list.length ||
+          !list.every((t) => candidates.includes(t)) ||
+          !list.some((t) => !g.rhythm.active.includes(t))
+        )
+          throw Error('非法候选')
+        g.offers[+id] = list
+      }
+    }
+    for (const b of g.buildings) if (b.pendingChoice) g.choices(b.spec.id)
     if (
       !g.current.unlocked ||
       (crew !== null && !g.buildings[crew].unlocked) ||
@@ -1473,6 +1505,7 @@ export class Building {
       this.delivered = true
       if (this.game.businessOpen) this.game.tiers = this.game.tiers.map((t) => Math.max(t, 2))
       this.pendingChoice = this.game.draft && this.game.draftAvailable
+      if (this.pendingChoice) this.game.choices(this.spec.id)
       this.phase = 'idle'
       this.combo = 0
       this.credit('delivery', this.spec.deliveryReward * this.unit - this.swept)

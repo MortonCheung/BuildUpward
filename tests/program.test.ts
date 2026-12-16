@@ -221,3 +221,19 @@ it('P05.01 注册顺序固定，重复无叠加，不认识的效果不执行', 
   expect(effectSet(['watch', 'helmet', 'watch', 'unknown' as never])).toEqual(['helmet', 'watch'])
   expect(applyGear({ speed: 1, power: 8, work: 1, gain: 1 }, ['watch', 'watch']).speed).toBe(2)
 })
+it('P05.02 后台候选稳定、可放弃且不可重复选择', () => {
+  const g = new Game(undefined, undefined, 41)
+  g.draft = true
+  g.assign(0)
+  g.assign(1, 1)
+  g.tick(350)
+  const first = g.choices(0),
+    second = g.choices(1)
+  expect(g.choose(0, first[0])).toBe(true)
+  const r = Game.restore(g.checkpoint())
+  r.select(1)
+  expect(r.choices(1)).toEqual(second.filter((x) => x !== first[0]))
+  expect(r.decline(1)).toBe(true)
+  expect(r.choose(1, second[0])).toBe(false)
+  expect(r.finished).toBe(true)
+})

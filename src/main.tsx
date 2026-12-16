@@ -290,7 +290,7 @@ async function run() {
           }}
           onChoose={(index, t) => {
             sync()
-            game.choose(index, t)
+            if (t === null ? game.decline(index) : game.choose(index, t)) save()
           }}
           onAssign={(i, id) => {
             sync()

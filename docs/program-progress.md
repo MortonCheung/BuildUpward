@@ -106,3 +106,9 @@ lab=1&queue=1,0&cross=0 限第一队当前实验区，仍需开启接班。空�
 起点 138dfdd，终点见 git log --grep=^program/P05.01。文件 src/core/effects.ts,src/core/game.ts,tests/program.test.ts。
 
 装备修正依次加乘覆盖，天赋仅在命中、失误或交付触发，不递归；重复去重，未知存档 ID 拒绝。沿用旧效果。npm run typecheck、npm test 87 通过。下一 P05.02。
+
+## P05.02 天赋快照及原子放弃
+
+起点 3812d75，终点见 git log --grep=^program/P05.02。文件 src/Hud.tsx,src/core/game.ts,src/main.tsx,tests/program.test.ts。
+
+draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已选项，跨楼可返回，选择和放弃立即保存。双引擎真实交付2通过。npm run typecheck、npm test 88 通过。下一 P05.03。
