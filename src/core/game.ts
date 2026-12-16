@@ -765,7 +765,6 @@ export class Building {
     if (!this.auto || this.phase !== 'idle' || this.delivered) return
     this.operator = this.game.teamAt(this.spec.id)!.id
     this.autoHit = false
-    this.autoRate = this.game.completions >= automation.rate ? automation.advancedRate : rules.crewRate
     this.launch(rules.crewPower, 'auto')
   }
 
@@ -1093,6 +1092,17 @@ export class Building {
     if (gear.includes('plan')) stats.gain++
     return stats
   }
+  get crewPlan() {
+    const done = this.game.completions
+    return {
+      delay: this.game.delay,
+      target: this.autoHeight,
+      work: Math.min(this.topK.length, this.stats.work + Number(done >= automation.work)),
+      rate: done >= automation.rate ? automation.advancedRate : rules.crewRate,
+      growth:
+        this.stats.gain * rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1)),
+    }
+  }
   get autoHeight() {
     const power =
       resolveStats(this.spec, this.game.levels, this.game.tiers, this.autoGrowth).power +
@@ -1189,22 +1199,21 @@ export class Building {
     this.releaseCharge = ratio
     this.charge = 0
     this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
-    if (this.autoFlight) this.flightTarget = this.autoHeight
-    this.work = Math.min(
-      this.topK.length,
-      this.stats.work + Number(this.autoFlight && this.game.completions >= automation.work),
-    )
+    const plan = this.autoFlight ? this.crewPlan : null
+    if (plan) {
+      this.flightTarget = plan.target
+      this.autoRate = plan.rate
+    }
+    this.work = plan?.work ?? this.stats.work
     this.speedLevel = this.stats.speed
     this.profile = createProfile(this.flightTarget, this.speedLevel)
     this.flightId++
     this.v = this.profile.v0
-    this.gain = this.autoFlight
-      ? this.stats.gain
-      : ratio >= rules.growthThreshold && !this.delivered
+    this.gain =
+      plan?.growth ??
+      (ratio >= rules.growthThreshold && !this.delivered
         ? breakthroughs[this.game.breakthrough].step * this.stats.gain
-        : 0
-    if (this.autoFlight)
-      this.gain *= rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1))
+        : 0)
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
     if (!this.delivered) this.unit = this.game.prices.construction[this.region]
     this.multiplier = overflow * (1 + Math.min(economy.comboCap, this.combo) * rules.comboStep)

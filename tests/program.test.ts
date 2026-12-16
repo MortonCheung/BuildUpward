@@ -149,3 +149,20 @@ it('P04.01 双队满载重复撤回保留手动入口', () => {
   expect(g.teams[1].target).toBe(1)
   expect(g.current.flightId).toBe(1)
 })
+it('P04.02 施工队计划在不同步长内独立运行', () => {
+  const run = (hz: number) => {
+    const g = new Game(undefined, undefined, 41, 'world')
+    g.assign(0)
+    for (let i = 0; i < 60 * hz; i++) g.tick(1 / hz)
+    expect(g.current.crewPlan.target).toBeLessThanOrEqual(36)
+    expect(g.current.maxHeight).toBe(8)
+    g.assign(null)
+    g.tick(4)
+    const money = g.coins
+    g.tick(4)
+    expect(g.coins).toBe(money)
+    return [g.current.topK, g.totals()]
+  }
+  expect(run(60)).toEqual(run(144))
+  expect(run(1 / 60)).toEqual(run(60))
+})

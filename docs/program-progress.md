@@ -70,3 +70,9 @@ sh tools/program.sh curves 输出 reports/program/curves.json。lab=1&curve=stee
 起点 feb59ad，终点见 git log --grep=^program/P04.01。文件 tests/program.test.ts。
 
 assign 和 intent 维持一队一楼，撤回不打断旧趟，空闲可立即接管。无招募费用。npm run typecheck、npm test 82 通过。下一 P04.02。
+
+## P04.02 自动生产计划快照
+
+起点 953abfb，终点见 git log --grep=^program/P04.02。文件 src/core/game.ts,tests/program.test.ts。
+
+将已有频率、成长、覆盖、上限、分成归入 crewPlan。60/144Hz 与整分钟推进对照，无幽灵结算。首分钟收入见 reports/program/curves.json。npm run typecheck、npm test 83 通过。下一 P04.03。
