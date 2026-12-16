@@ -1,7 +1,7 @@
 // 实验能力曲线。距离为层，时间为秒；镜头缩放、反馈时长和输入窗口不参与求解。
 export const motionTuning = {
-  naturalHeight: 48,
-  extraSpan: 16,
+  referenceHeight:760,
+  pixelsPerUnit: 32,
   launchBase: 11,
   launchGain: 4,
   brakeBase: 32,
@@ -37,12 +37,12 @@ export type MotionState = {
   direction: -1 | 0 | 1
 }
 
-/** 每趟发射时求解一次。超高楼的等效距离平滑趋近 64 层，避免 48 层以上全都同速同节奏。 */
+/** 每趟发射时求解一次。以标准构图下的屏幕行程求解，再反投影到楼层。 */
 export function createProfile(target: number, speedLevel: number, tune = motionTuning): MotionProfile {
   if (!(target > 0) || !Number.isFinite(target) || !Number.isFinite(speedLevel))
     throw new RangeError('弹射需要有限的正高度和有效速度等级')
-  const excess = Math.max(0, target - tune.naturalHeight)
-  const h = Math.min(target, tune.naturalHeight) + tune.extraSpan * (excess / (excess + tune.extraSpan))
+  const referenceScale=Math.min(78,tune.referenceHeight*.733/(target+1.12))
+  const h=target*referenceScale/tune.pixelsPerUnit
   const scale = target / h
   const bonus = -tune.levelLimit * Math.expm1(-tune.levelRate * Math.max(0, speedLevel - 1))
   const upCap = (tune.launchBase + tune.launchGain * Math.sqrt(h)) * (1 + bonus)
