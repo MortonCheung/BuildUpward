@@ -98,7 +98,7 @@ export class Rewards extends Container {
   private active = 0
   constructor(private mat: Materials) {
     super()
-    this.beam.texture = mat.flash
+    this.beam.texture = mat.sweep
     this.beam.anchor.set(0.5)
     this.beam.visible = false
   }
@@ -262,11 +262,6 @@ export class Rewards extends Container {
     }
     if (e.kind === 'delivery' || (e.kind === 'apex' && e.amount > 0 && !far)) {
       this.complete = e.kind === 'delivery'
-      if (this.complete) {
-        // 收束时让出徽章区域，保留两侧落地与交付尾款。
-        for (const number of this.values) if (number.source === 'sweep') number.visible = false
-        for (const mote of this.pool) if (mote.priority === 3) mote.s.visible = false
-      }
       this.badge.text = this.complete ? '竣工  ·  共 ' + e.amount + ' 金币' : '↑ ' + e.amount + 'F'
       this.badge.visible = true
       this.badgeAge = 0
@@ -332,7 +327,7 @@ export class Rewards extends Container {
         bottom = e.source === 'landing' || e.source === 'combo' || e.source === 'operation'
       const payoutSize = (final ? 29 : far ? 16 : bottom ? 24 : e.source === 'sweep' ? 21 : 19) * readable
       const dx = bottom || final ? 66 : Math.min(v.w * 0.195, v.width * 0.5 + (e.side > 0 && !far ? 94 : 46))
-      const x = e.side * (dx + Math.min(13, t * 19))
+      const x = e.side * ((this.complete&&e.source==='sweep'?Math.max(dx,170):dx) + Math.min(13, t * 19))
       const y = b - e.floor * v.floor - (final ? 91 : bottom ? 40 : 11) - t * (final ? 12 : 34)
       e.position.set(x, Math.max(25, y))
       e.scale.set((payoutSize / 32) * (1 + Math.sin(Math.min(1, t * 4) * Math.PI) * 0.16))
