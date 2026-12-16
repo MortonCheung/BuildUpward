@@ -48,7 +48,7 @@ it('压轴与装置独立追加，饱和后回弹通电，无递归和额外楼�
   const restored = Game.restore(g.checkpoint())
   restored.tick(4)
   expect(restored.current.delivered).toBe(true)
-  expect(restored.coins).toBe(g.coins + 100)
+  expect(restored.coins).toBe(g.coins + 100 + 14)
   expect(restored.rhythm.successes).toBe(0)
 })
 it('待选时暂停运营，恢复顺序稳定且只能选择一次', () => {

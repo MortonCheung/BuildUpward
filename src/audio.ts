@@ -296,7 +296,12 @@ export class Sound {
         if (e.source === 'operation') this.play('operation', 1, level)
         else if (e.source === 'sweep') this.play('deliverySweep', 1 + (++this.notes % 8) * 0.064, level)
         else if (e.source === 'landing' || e.source === 'recovery') this.play('landing', 1, level)
-        else if (e.source === 'floor' || e.source === 'descent')
+        else if (
+          e.source === 'passUp' ||
+          e.source === 'passDown' ||
+          e.source === 'floor' ||
+          e.source === 'descent'
+        )
           this.play('coin', [1, 1.125, 1.25, 1.5, 1.67][++this.notes % 5], level)
       // Combo and final delivery already carry their own musical resolution.
     }

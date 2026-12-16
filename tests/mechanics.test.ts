@@ -54,3 +54,19 @@ it('03.01 对照同楼四趟', () => {
     console.log(route, JSON.stringify(log.slice(0, 4)))
   }
 })
+it('03.02 全饱和双程通行，刷新后不重复保底', () => {
+  const g = new Game(undefined, 36, 41)
+  g.assign(0)
+  g.tick(60)
+  g.current.requestBase()
+  g.tick(6)
+  const k = g.current.topK.slice(),
+    before = g.coins
+  fire(g)
+  g.tick(g.current.profile!.upTime)
+  expect(g.coins - before).toBe(10)
+  const copy = Game.restore(g.checkpoint())
+  copy.tick(copy.current.timeToLand)
+  expect(copy.coins - before).toBe(14)
+  expect(copy.current.topK).toEqual(k)
+})

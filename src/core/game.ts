@@ -13,7 +13,17 @@ const epsilon = 1e-9
 const normalize = (n: number) => Math.max(0, Math.min(1, n))
 
 type LaunchSource = 'manual' | 'qte' | 'auto'
-type Income = 'recovery' | 'descent' | 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
+type Income =
+  | 'passUp'
+  | 'passDown'
+  | 'recovery'
+  | 'descent'
+  | 'sweep'
+  | 'floor'
+  | 'landing'
+  | 'combo'
+  | 'delivery'
+  | 'operation'
 export type GameEvent = {
   id?: number
   flightId?: number
@@ -21,7 +31,7 @@ export type GameEvent = {
   at?: number
   impact?: number
   balanceAfter?: number
-  kind: 'accepted' | 'miss' | 'launch' | 'coin' | 'apex' | 'land' | 'combo' | 'upgrade' | 'delivery'
+  kind: 'cross' | 'accepted' | 'miss' | 'launch' | 'coin' | 'apex' | 'land' | 'combo' | 'upgrade' | 'delivery'
   index: number
   floor: number
   amount: number
@@ -615,6 +625,33 @@ export class Building {
   private baseline: number[]
   private reached = 0
   private cursor = 0
+  // A prefix of saturated floors. Derive both passes from one fixed-point sum.
+  private transit = { carry: 0, start: 0, rate: 0, limit: 0, up: 0, down: 0 }
+  private passage(y: number, down: boolean) {
+    const t = this.transit
+    if (!t.limit) return
+    const bins = Math.min(t.limit, this.spec.floors > 4096 ? 4 : t.limit)
+    const boundary = (i: number) => Math.floor((t.limit * i) / bins)
+    const sum = (i: number) => Math.floor((t.start + t.rate * boundary(i)) / 10000)
+    while (down ? t.down > 0 : t.up < bins) {
+      const i = down ? t.down : t.up + 1
+      if (down ? y > boundary(i - 1) + epsilon : y < boundary(i)) break
+      const total = sum(i) - sum(i - 1)
+      const reserved = Math.floor(sum(i) * this.share) - Math.floor(sum(i - 1) * this.share)
+      const amount = down ? reserved : total - reserved
+      const floor = down ? boundary(i - 1) + 1 : boundary(i)
+      if (down) {
+        if (this.delivering) this.light(floor - 1)
+        t.down--
+      } else {
+        t.up++
+        t.carry = (t.start + t.rate * floor) % 10000
+      }
+      const source = down ? 'passDown' : 'passUp'
+      if (amount) this.credit(source, amount, floor)
+      else this.emit('cross', floor, 0, source)
+    }
+  }
   private reserve: { floor: number; amount: number }[] = []
   private gross = 0
   private share = 0
@@ -680,6 +717,7 @@ export class Building {
       autoRate: this.autoRate,
       work: this.work,
       service: this.service,
+      transit: this.transit,
       reserve: this.reserve,
       window: this.window,
       attempt: this.attempt,
@@ -742,6 +780,19 @@ export class Building {
       typeof d.service.manual !== 'boolean'
     )
       throw Error('非法运营计划')
+    d.transit ??= this.transit
+    const t = d.transit
+    if (
+      !t ||
+      ![t.carry, t.start, t.rate, t.limit, t.up, t.down].every(natural) ||
+      t.carry >= 10000 ||
+      t.start >= 10000 ||
+      t.rate > 1e7 ||
+      t.limit > d.flightTarget ||
+      t.limit > d.baseline[0] ||
+      Math.max(t.up, t.down) > Math.min(t.limit, this.spec.floors > 4096 ? 4 : t.limit)
+    )
+      throw Error('通行账本无效')
     d.reserve ??= []
     if (
       !Array.isArray(d.reserve) ||
@@ -881,8 +932,9 @@ export class Building {
   private emit(kind: GameEvent['kind'], floor = 0, amount = 0, source?: Income) {
     let at = Math.max(this.now, this.game.time)
     if (this.profile) {
-      if (source === 'floor') at = this.launchTime + crossingTime(this.profile, floor, 'up')
-      if (source === 'sweep' || source === 'descent')
+      if (source === 'floor' || source === 'passUp')
+        at = this.launchTime + crossingTime(this.profile, floor, 'up')
+      if (source === 'passDown' || source === 'sweep' || source === 'descent')
         at = this.launchTime + crossingTime(this.profile, floor - 1, 'down')
       if (kind === 'apex') at = this.launchTime + this.profile.upTime
     }
@@ -975,6 +1027,19 @@ export class Building {
       this.gain *= rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1))
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
     this.multiplier = overflow * (1 + this.combo * rules.comboStep)
+    const limit = Math.min(this.topK[0], this.flightTarget),
+      start = this.transit.carry
+    const rate = Math.round(
+      rules.coinsPerFloor * rules.passPercent * 100 * (this.autoFlight ? this.autoRate : 1),
+    )
+    this.transit = {
+      carry: start,
+      start,
+      rate,
+      limit,
+      up: 0,
+      down: Math.min(limit, this.spec.floors > 4096 ? 4 : limit),
+    }
     this.reserve = []
     this.share = normalize(this.game.landingShare)
     this.baseline = this.topK
@@ -1042,6 +1107,7 @@ export class Building {
 
   private cover(covered: number) {
     if (covered <= this.reached) return
+    this.passage(covered, false)
     // 上升中的施工快照总从发射前的 Top-K 推导，不会累计同一趟的预览。
     let below = 0
     while (below < this.baseline.length && this.baseline[below] < covered) below++
@@ -1107,6 +1173,7 @@ export class Building {
       if (this.delivering) this.light(r.floor - 1)
       this.credit('descent', r.amount, r.floor)
     }
+    this.passage(this.y, true)
     if (this.delivering) this.light()
     if (this.timeToLand > 0) return
     this.spring = { held: false, pull: 0 }
@@ -1114,7 +1181,11 @@ export class Building {
     this.landingAge = 0
     this.emit('land')
     if (this.delivered && this.launchSource === 'manual' && this.flightTarget === this.spec.floors)
-      this.credit('recovery', rules.recoveryCoins)
+      this.credit(
+        'recovery',
+        rules.recoveryCoins -
+          Math.floor((this.transit.start + this.transit.rate * this.transit.limit) / 10000),
+      )
     this.v = this.a = 0
     this.credit(
       'landing',

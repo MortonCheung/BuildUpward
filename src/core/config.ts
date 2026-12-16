@@ -48,6 +48,7 @@ export const rules = {
   growthThreshold: 0.8,
   growthPerLevel: 1,
   coinsPerFloor: 4,
+  passPercent: 10,
   extraChance: 0.2,
   landingShare: 0.35,
   overflowCap: 1.2,

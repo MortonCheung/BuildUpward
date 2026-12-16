@@ -42,3 +42,7 @@
 ## 03.01 区分普通积累与回弹突破
 
 起始 HEAD 77e96ace1ce598af801acaf3cd8b9856b5fd776c，工程验证通过。npm run typecheck、npm test 67/67。seed41 同楼四趟对照见 reports/staged/03/growth.txt。满程阈值 .8，普通 .25 层，命中另加 1 层，旧在途 gain 原值继续结算。最大可达取整，目标锁定，施工高度取 Top-K 最大，进度取占比。零购买路径放宽测试趟数覆盖全通。下一 03.02。
+
+## 03.02 饱和通行定点账本与双程反馈
+
+起始 HEAD cb72e952e2a0660c9e99e1e9a8340e759855ea20，工程验证通过。npm run typecheck、npm test 68/68、Chromium 03.02 通过。5192 1440×900 seed41 stress36 final=1，reports/staged/03/pass.png。通行10

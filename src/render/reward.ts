@@ -170,7 +170,7 @@ export class Rewards extends Container {
     if (e.amount <= 0) return
     const source = e.source || 'floor',
       sweep = source === 'sweep',
-      floor = source === 'floor' || source === 'descent'
+      floor = source === 'passUp' || source === 'passDown' || source === 'floor' || source === 'descent'
     const importance =
       source === 'delivery' ? 4 : source === 'combo' || sweep ? 3 : source === 'operation' ? 1 : 2
     const interval = far ? 0.16 : sweep ? 0.075 : cfg.interval
@@ -242,6 +242,10 @@ export class Rewards extends Container {
     }
   }
   private cue(e: Cue, cfg: typeof payout.A, far: boolean) {
+    if (e.kind === 'cross') {
+      this.spray(1, 0.17, e.floor, 0, 0, 0xb7dcea, far)
+      return
+    }
     if (e.kind === 'coin') {
       this.credit(e, cfg, far)
       return

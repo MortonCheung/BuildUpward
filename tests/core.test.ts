@@ -68,7 +68,7 @@ describe('施工', () => {
     const before = g.coins
     launch(g, 0.05)
     g.tick(5)
-    expect(g.coins).toBe(before)
+    expect(g.coins).toBe(before + 1)
     expect(g.current.maxHeight).toBe(8)
   })
 
@@ -287,7 +287,7 @@ describe('共享建设与交付', () => {
     g.tick(6)
     launch(g)
     g.tick(20)
-    expect(g.coins).toBe(before + rules.recoveryCoins + events.filter((e) => e.source === 'operation').length)
+    expect(g.coins).toBe(before + 14 + events.filter((e) => e.source === 'operation').length)
     expect(events.filter((e) => e.kind === 'delivery')).toHaveLength(1)
     const payouts = events.filter((e) => e.source === 'sweep' || e.source === 'delivery')
     expect(payouts.reduce((sum, e) => sum + e.amount, 0)).toBe(b.spec.deliveryReward)

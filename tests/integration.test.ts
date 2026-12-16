@@ -76,7 +76,7 @@ it('B01 全完工零余额可免费接管且不依赖判定或运营', () => {
   expect(copy.canActivelyProgress()).toBe(true)
   fire(copy)
   copy.tick(copy.current.flightSeconds)
-  expect(copy.coins).toBe(1)
+  expect(copy.coins).toBe(14)
 })
 it('B02 债务按节点结转且无时间催收', () => {
   const g = new Game()
