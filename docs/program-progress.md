@@ -100,3 +100,9 @@ lab=1&queue=1,0&cross=0 限第一队当前实验区，仍需开启接班。空�
 起点 00fd898，终点见 git log --grep=^program/P04.06。文件 docs/program-P04-report.md,reports/program/crew.json,tools/crew.cjs。
 
 01 双队撤回，02 自动快照，03 队列，04 投资备选，05 授权及协作，06 模拟通过。sh tools/program.sh crew 见 reports/program/crew.json，seed41 商务区起三策略各含纯自动和第四楼手动连击，60秒与900秒，六组均完工，闲时含完工等待。npm run typecheck、npm test 86、build、5592 生产 campaign.mjs 通过。/?lab=1&stage=4&coop=1，协作及策略偏好待试玩。下一 P05。
+
+## P05.01 稳定效果注册与顺序
+
+起点 138dfdd，终点见 git log --grep=^program/P05.01。文件 src/core/effects.ts,src/core/game.ts,tests/program.test.ts。
+
+装备修正依次加乘覆盖，天赋仅在命中、失误或交付触发，不递归；重复去重，未知存档 ID 拒绝。沿用旧效果。npm run typecheck、npm test 87 通过。下一 P05.02。

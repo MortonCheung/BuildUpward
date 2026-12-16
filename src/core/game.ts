@@ -4,7 +4,7 @@ import { Surprise, pool } from './surprise'
 import { automation, regions, frontier } from './config'
 import { type Relic, validSet } from './relics'
 import { Debt } from './debt'
-import { resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
+import { applyGear, resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
 import { countAt, insertTopK, progress } from './construction'
 import { servicePosition, createProfile, sample, crossingTime, type MotionProfile } from './motion'
@@ -1153,11 +1153,7 @@ export class Building {
     if (this.game.tiers[0] >= (this.spec.minTier ?? 1))
       stats.power +=
         (this.game.levels[0] - 1) * (breakthroughs[this.game.breakthrough].power - rules.powerPerLevel)
-    const gear = this.game.equipped
-    if (gear.includes('helmet')) stats.power++
-    if (gear.includes('watch')) stats.speed++
-    if (gear.includes('plan')) stats.gain++
-    return stats
+    return applyGear(stats, this.game.equipped)
   }
   get crewPlan() {
     const done = this.game.completions
@@ -1171,9 +1167,10 @@ export class Building {
     }
   }
   get autoHeight() {
-    const power =
-      resolveStats(this.spec, this.game.levels, this.game.tiers, this.autoGrowth).power +
-      Number(this.game.equipped.includes('helmet'))
+    const power = applyGear(
+      resolveStats(this.spec, this.game.levels, this.game.tiers, this.autoGrowth),
+      this.game.equipped,
+    ).power
     return Math.max(
       1,
       Math.min(Math.round(power * rules.crewPower), Math.floor(this.spec.floors * automation.cap)),
@@ -1361,9 +1358,9 @@ export class Building {
       !this.delivered &&
       this.flightTarget > 1 &&
       this.combo % talentTuning.chain === 0 &&
-      this.game.rhythm.active.includes('momentum')
+      this.game.rhythm.amount('momentum', 'hit')
     )
-      this.growth += talentTuning.extra
+      this.growth += this.game.rhythm.amount('momentum', 'hit')
     if (!this.delivered && this.flightTarget > 1) this.growth += rules.breakthrough
     // Extra prefixes have neither a coin roll nor recursive triggers. A newly
     // saturated roof receives its sweep on the guaranteed rebound descent.
@@ -1480,9 +1477,9 @@ export class Building {
       this.combo = 0
       this.credit('delivery', this.spec.deliveryReward * this.unit - this.swept)
       this.emit('delivery', 0, this.spec.deliveryReward * this.unit)
-      if (this.game.rhythm.active.includes('relay')) {
+      if (this.game.rhythm.amount('relay', 'delivery')) {
         const next = this.game.buildings.find((b) => b.unlocked && !b.delivered && !b.delivering)
-        if (next) next.growth += talentTuning.handover
+        if (next) next.growth += this.game.rhythm.amount('relay', 'delivery')
       }
       this.game.delivered(this.spec)
     } else if (this.pendingTap) this.rebound()

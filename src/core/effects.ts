@@ -1,3 +1,4 @@
+import type { Relic } from './relics'
 import { rules, type BuildingSpec } from './config'
 
 // Tier values and trigger rates are test fixtures, not a progression table.
@@ -16,29 +17,89 @@ export function resolveStats(
   return {
     power: spec.initialPower + growth + (power - 1) * rules.powerPerLevel,
     speed,
-    gain: rules.growthPerFlight,
+    gain: Number(rules.growthPerFlight),
     work: Math.min(spec.initialTopK.length, work),
   }
+}
+
+type EffectId = Talent | Relic
+type Rule = {
+  scope: 'equipment' | 'talent'
+  trigger: 'launch' | 'hit' | 'miss' | 'delivery'
+  group?: string
+  max: 1
+  op: 'add' | 'multiply' | 'override' | 'extra'
+  stat?: 'power' | 'speed' | 'gain'
+  value: number
+}
+const gear = (stat: Rule['stat']): Rule => ({
+  scope: 'equipment',
+  trigger: 'launch',
+  op: 'add',
+  max: 1,
+  stat,
+  value: 1,
+})
+const talent = (trigger: Rule['trigger'], value = 1): Rule => ({
+  scope: 'talent',
+  trigger,
+  max: 1,
+  op: 'extra',
+  value,
+})
+export const effects: Record<EffectId, Rule> = {
+  helmet: gear('power'),
+  watch: gear('speed'),
+  plan: gear('gain'),
+  momentum: talent('hit', talentTuning.extra),
+  finisher: talent('hit'),
+  device: talent('hit'),
+  insurance: talent('miss'),
+  relay: talent('delivery', talentTuning.handover),
+}
+// Only the selected set is persisted. Registry order resolves ties, never inventory order.
+export function effectSet(ids: readonly EffectId[]) {
+  const groups = new Set<string>()
+  return (Object.keys(effects) as EffectId[]).filter((id) => {
+    const r = effects[id]
+    if (!ids.includes(id) || (r.group && groups.has(r.group))) return false
+    if (r.group) groups.add(r.group)
+    return true
+  })
+}
+export function applyGear(stats: ReturnType<typeof resolveStats>, ids: readonly Relic[]) {
+  const active = effectSet(ids)
+  for (const op of ['add', 'multiply', 'override'] as const)
+    for (const id of active) {
+      const r = effects[id]
+      if (r.stat && r.op === op)
+        stats[r.stat] =
+          op === 'add' ? stats[r.stat] + r.value : op === 'multiply' ? stats[r.stat] * r.value : r.value
+    }
+  return stats
 }
 export class Rhythm {
   active: Talent[] = []
   successes = 0
   insured = true
   stream = 0
+  amount(id: Talent, trigger: Rule['trigger']) {
+    return effects[id].trigger === trigger && effectSet(this.active).includes(id) ? effects[id].value : 0
+  }
   hit() {
     let extra = 0
-    if (this.active.includes('finisher') && ++this.successes >= rhythm.finisherEvery) {
+    if (this.amount('finisher', 'hit') && ++this.successes >= rhythm.finisherEvery) {
       this.successes = 0
       extra++
     }
-    if (this.active.includes('device')) {
+    if (this.amount('device', 'hit')) {
       this.stream = (Math.imul(this.stream, 1664525) + 1013904223) >>> 0
       if (this.stream / 2 ** 32 < rhythm.deviceChance) extra++
     }
     return extra
   }
   protect(combo: number) {
-    if (!combo || !this.insured || !this.active.includes('insurance')) return false
+    if (!combo || !this.insured || !this.amount('insurance', 'miss')) return false
     this.insured = false
     return true
   }

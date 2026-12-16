@@ -216,3 +216,8 @@ it('P04.05 最终站协作只补一次', () => {
   base.tick(30)
   expect(g.coins - base.coins).toBe(1)
 })
+import { applyGear, effectSet } from '../src/core/effects'
+it('P05.01 注册顺序固定，重复无叠加，不认识的效果不执行', () => {
+  expect(effectSet(['watch', 'helmet', 'watch', 'unknown' as never])).toEqual(['helmet', 'watch'])
+  expect(applyGear({ speed: 1, power: 8, work: 1, gain: 1 }, ['watch', 'watch']).speed).toBe(2)
+})
