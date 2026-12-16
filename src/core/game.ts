@@ -1,3 +1,4 @@
+import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
 import { Surprise, pool } from './surprise'
 import { automation, regions, frontier } from './config'
@@ -185,6 +186,7 @@ export class Game {
       this.labCrew,
     )
     next.breakthrough = this.breakthrough
+    next.cooperation = this.cooperation
     next.curve = this.curve
     next.run = this.run + 1
     next.draft = this.draft
@@ -201,28 +203,40 @@ export class Game {
     this.coins -= amount
     return true
   }
+  cooperation = false
+  cooperationPaid = false
+  authorized(key: keyof typeof abilities) {
+    if ((key === 'cooperation' && !this.cooperation) || (key === 'invest' && !automation.investmentEnabled))
+      return false
+    return (
+      (this.labCrew && (key === 'crew' || key === 'dispatch')) || this.completions >= abilities[key].after
+    )
+  }
   notice = ''
   noticeEnd = 0
   plannedStop = 0
   get parallel() {
-    return this.labCrew || this.completions >= automation.second
+    return this.authorized('dispatch')
   }
   plan(id: number) {
     const b = this.buildings[id]
-    if (this.notifying || !b?.unlocked || id !== 6 || b.delivered || b.delivering || !b.auto) return false
+    if (
+      this.notifying ||
+      !b?.unlocked ||
+      id !== 6 ||
+      !this.authorized('stop') ||
+      b.delivered ||
+      b.delivering ||
+      !b.auto
+    )
+      return false
     this.plannedStop = this.plannedStop ? 0 : Math.floor(b.progress * 4) + 1
     return true
   }
   delivered(spec: BuildingSpec) {
-    const unlocked = [
-      '',
-      '施工队 · 可派往下一栋',
-      '二队与跨区接班',
-      '',
-      '珠峰 · 自动突破',
-      '月球 · 可设自动投资',
-      '深空 · 可按进度停工',
-    ][this.completions]
+    const unlocked = Object.values(abilities).find(
+      (item) => item.after === this.completions && (item !== abilities.cooperation || this.cooperation),
+    )?.label
     if (unlocked) {
       this.notice = unlocked
       this.noticeEnd = this.time + 4
@@ -247,10 +261,10 @@ export class Game {
     return this.buildings.filter((b) => b.delivered).length
   }
   get crewUnlocked() {
-    return this.labCrew || this.completions >= automation.first
+    return this.authorized('crew')
   }
   get teamCount() {
-    return this.labCrew || this.completions >= automation.second ? 2 : this.crewUnlocked ? 1 : 0
+    return this.authorized('dispatch') ? 2 : this.crewUnlocked ? 1 : 0
   }
   get delay() {
     return this.completions >= automation.fast ? automation.fastDelay : rules.crewDelay
@@ -454,6 +468,8 @@ export class Game {
       breakthrough: this.breakthrough,
       income: this.income,
       plannedStop: this.plannedStop,
+      cooperation: this.cooperation,
+      cooperationPaid: this.cooperationPaid,
       investment: this.investment,
       surprise: this.surprise,
       collection: this.collection,
@@ -613,6 +629,11 @@ export class Game {
           ['drag', 'land', 'rebound'].includes(g.buildings[crew].phase)))
     )
       throw Error('非法施工队状态')
+    for (const key of ['cooperation', 'cooperationPaid'] as const) {
+      if (data[key] !== undefined && typeof data[key] !== 'boolean') throw Error('协作记录无效')
+      g[key] = data[key] ?? false
+    }
+    if (g.cooperationPaid && !g.authorized('cooperation')) throw Error('协作未解锁')
     g.plannedStop = data.plannedStop ?? 0
     if (!natural(g.plannedStop) || g.plannedStop > 4 || (g.plannedStop && !g.teamAt(6)))
       throw Error('停工计划无效')
@@ -668,7 +689,7 @@ export class Game {
   investment = { skill: -1, keep: 0, backup: -1 }
   lastPurchase?: { skill: number; price: number; at: number }
   get canInvest() {
-    return automation.investmentEnabled && this.completions >= automation.investmentAfter
+    return this.authorized('invest')
   }
   invest(skill: number, keep: number, backup = this.investment.backup) {
     if (
@@ -1414,7 +1435,7 @@ export class Building {
       if (this.autoFlight) this.autoGrowth = Math.min(this.spec.floors, this.autoGrowth + this.gain)
       else this.growth += this.gain
       this.delivering = !this.delivered && this.topK[0] === this.spec.floors
-      if (this.autoFlight && !this.delivering && this.game.completions >= automation.qte) {
+      if (this.autoFlight && !this.delivering && this.game.authorized('autoBreak')) {
         const roll = Math.imul(this.decorationSeed ^ Math.imul(this.flightId, 0x9e3779b9), 0x45d9f3b) >>> 0
         this.autoHit = roll / 2 ** 32 < automation.chance
         if (this.autoHit)
@@ -1510,7 +1531,9 @@ export class Building {
       s.from = s.to
       s.duration = 0
       s.trip++
-      this.credit('operation', 1, s.from)
+      const bonus = this.spec.id === 6 && !this.game.cooperationPaid && this.game.authorized('cooperation')
+      if (bonus) this.game.cooperationPaid = true
+      this.credit('operation', bonus ? 2 : 1, s.from)
     }
   }
 

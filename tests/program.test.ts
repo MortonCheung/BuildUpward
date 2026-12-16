@@ -198,3 +198,21 @@ it('P04.04 主项封顶后仅买一次指定备选', () => {
   expect(r.settleInvestment()).toBe(false)
   expect(r.coins).toBe(r.debt.due + 100)
 })
+it('P04.05 最终站协作只补一次', () => {
+  let g = new Game(undefined, undefined, 41, 'world')
+  expect(g.authorized('autoBreak')).toBe(false)
+  for (let i = 0; i < 7; i++) {
+    g.assign(i)
+    g.tick(300)
+  }
+  expect(g.authorized('cooperation')).toBe(false)
+  g.cooperation = true
+  const base = Game.restore(g.checkpoint())
+  base.cooperation = false
+  g.tick(20)
+  base.tick(20)
+  g = Game.restore(g.checkpoint())
+  g.tick(30)
+  base.tick(30)
+  expect(g.coins - base.coins).toBe(1)
+})

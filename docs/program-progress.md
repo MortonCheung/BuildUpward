@@ -88,3 +88,9 @@ lab=1&queue=1,0&cross=0 限第一队当前实验区，仍需开启接班。空�
 起点 2049324，终点见 git log --grep=^program/P04.04。文件 src/Hud.tsx,src/core/game.ts,src/main.tsx,tests/program.test.ts。
 
 主项不可买时仅检查指定备选，默认关，沿用 buy 与到期债务、额外保留底线。最近一笔为会话显示。npm run typecheck、npm test 85 通过。下一 P04.05。
+
+## P04.05 五区授权表与单次协作实验
+
+起点 1d594a4，终点见 git log --grep=^program/P04.05。文件 src/core/config.ts,src/core/game.ts,src/lab.ts,tests/program.test.ts。
+
+配置 abilities，authorized 按交付数。lab=1&coop=1 七栋交付后深空首次停稳额外1金，同一事件结算一次，默认关。npm run typecheck、npm test 86 通过。下一 P04.06。

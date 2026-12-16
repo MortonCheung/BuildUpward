@@ -150,3 +150,12 @@ export const breakthroughs = {
   B: { step: 0, power: 8 }, // 16 + 9 * 8 reaches the final 88-floor site without timing input.
   C: { step: 1 / 8, power: rules.powerPerLevel },
 }
+
+export const abilities = {
+  crew: { region: 0, after: automation.first, label: '施工队 · 可派往下一栋' },
+  dispatch: { region: 1, after: automation.second, label: '二队与跨区接班' },
+  autoBreak: { region: 2, after: automation.qte, label: '珠峰 · 自动突破' },
+  invest: { region: 3, after: automation.investmentAfter, label: '月球 · 可设自动投资' },
+  stop: { region: 4, after: 6, label: '深空 · 可按进度停工' },
+  cooperation: { region: 4, after: 7, label: '协作 · 下一次停站加 1 金' },
+} as const

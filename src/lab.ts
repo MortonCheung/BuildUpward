@@ -12,6 +12,7 @@ export function labConfig(q: URLSearchParams) {
     breakthrough:
       q.get('growth') === 'B' ? ('B' as const) : q.get('growth') === 'C' ? ('C' as const) : ('A' as const),
     curve: q.get('curve') === 'steep' ? ('steep' as const) : ('base' as const),
+    cooperation: q.get('coop') === '1',
     local: q.get('cross') === '0',
     queue: q.has('queue') ? (q.get('queue') ? q.get('queue')!.split(',').map(Number) : []) : null,
     stage,
@@ -21,6 +22,7 @@ export function labConfig(q: URLSearchParams) {
 }
 export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
   g.breakthrough = c.breakthrough
+  g.cooperation = c.cooperation
   g.curve = c.curve
   if (g.buildings.length !== 7) throw Error('实验跳转仅适用于完整世界')
   for (const b of g.buildings.slice(0, c.site)) {
