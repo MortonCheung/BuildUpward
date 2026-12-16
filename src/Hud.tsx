@@ -489,7 +489,16 @@ function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
             <section key={r.key}>
               <h2>
                 {r.name}
-                {!unlocked && <small>需{regions[i - 1].key}</small>}
+                <small>
+                  {!unlocked
+                    ? '需' + regions[i - 1].key
+                    : g.stageDone(i)
+                      ? '✓ ' + r.key
+                      : '必建 ' +
+                        r.sites.filter((id) => g.buildings[id].delivered).length +
+                        '/' +
+                        r.sites.length}
+                </small>
               </h2>
               {unlocked &&
                 rows.map((b) => {

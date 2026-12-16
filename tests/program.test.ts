@@ -309,3 +309,17 @@ it('P06.01 还款不透支，重复节点不收费，损坏节点拒绝', () => 
   r.debt.checkpoints.push('1/00')
   expect(() => Game.restore(r.checkpoint())).toThrow()
 })
+it('P06.02 五区通行资格独立于当前镜头与未还款', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  for (let i = 0; i < 7; i++) {
+    expect(g.finished).toBe(false)
+    g.assign(i)
+    g.tick(350)
+    const before = g.milestones
+    g.select(0)
+    expect(Game.restore(g.checkpoint()).milestones).toEqual(before)
+  }
+  expect(g.milestones.length).toBe(5)
+  expect(g.debt.due).toBeGreaterThan(0)
+  expect(g.finished).toBe(true)
+})
