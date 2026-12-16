@@ -231,6 +231,8 @@ async function run() {
     for (const [k, value] of Object.entries(data))
       if (ui.main.dataset[k] !== String(value)) ui.main.dataset[k] = String(value)
     const next = [
+      game.noticeEnd > game.time ? game.notice : null,
+      game.plannedStop,
       game.investment.skill,
       game.investment.keep,
       game.surprise.pending,

@@ -119,7 +119,33 @@ export class Game {
     this.coins -= amount
     return true
   }
+  notice = ''
+  noticeEnd = 0
+  plannedStop = 0
+  get parallel() {
+    return this.labCrew || this.completions >= automation.second
+  }
+  plan(id: number) {
+    const b = this.buildings[id]
+    if (this.notifying || !b?.unlocked || id !== 6 || b.delivered || b.delivering || !b.auto) return false
+    this.plannedStop = this.plannedStop ? 0 : Math.floor(b.progress * 4) + 1
+    return true
+  }
   delivered(spec: BuildingSpec) {
+    const unlocked = [
+      '',
+      '施工队 · 可派往下一栋',
+      '二队与跨区接班',
+      '',
+      '珠峰 · 自动突破',
+      '月球 · 可设自动投资',
+      '深空 · 可按进度停工',
+    ][this.completions]
+    if (unlocked) {
+      this.notice = unlocked
+      this.noticeEnd = this.time + 4
+    }
+
     const reward = (['helmet', 'watch', 'plan'] as const)[spec.id]
     if (reward && !this.collection.includes(reward)) this.collection.push(reward)
     const stage = regions.findIndex((r) => r.sites.includes(spec.id))
@@ -181,6 +207,7 @@ export class Game {
       )
         return false
     }
+    if (t.target === 6 && index !== 6) this.plannedStop = 0
     if (index === null) {
       if (t.target !== null) this.buildings[t.target].manualPriority = true
       t.policy = 0
@@ -311,6 +338,7 @@ export class Game {
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
       schemaVersion: 1,
+      plannedStop: this.plannedStop,
       investment: this.investment,
       surprise: this.surprise,
       collection: this.collection,
@@ -450,6 +478,9 @@ export class Game {
           ['drag', 'land', 'rebound'].includes(g.buildings[crew].phase)))
     )
       throw Error('非法施工队状态')
+    g.plannedStop = data.plannedStop ?? 0
+    if (!natural(g.plannedStop) || g.plannedStop > 4 || (g.plannedStop && !g.teamAt(6)))
+      throw Error('停工计划无效')
     if (data.investment && !g.invest(data.investment.skill, data.investment.keep)) throw Error('投资配置无效')
     if (data.preparing && (!g.prepare() || !g.equip(data.preparing))) throw Error('准备状态无效')
     return g
@@ -583,6 +614,8 @@ export class Game {
       this.time += step
       for (const b of active)
         if (!b.autoFlight) {
+          if (b.spec.id === 6 && this.plannedStop && b.progress * 4 >= this.plannedStop)
+            this.assign(null, b.operator)
           this.settleInvestment()
           const t = this.teams[b.operator]
           t.ready = this.time + (b.autoHit && t.target === b.spec.id ? rules.reboundSeconds : this.delay)

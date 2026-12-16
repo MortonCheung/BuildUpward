@@ -62,3 +62,7 @@
 ## 03.06 自动突破、接班估算与自愿投资
 
 起始 HEAD a15ca0d762175f9c2b472b2853a0c87b3d79a72e，工程验证通过。typecheck、npm test 71/71、build、5592 生产 campaign.mjs 通过，reports/staged/03/invest.png 和 automation.md。自动判定加0.5层，仅自动落地时检查投资，默认关，保护已到期金额和自设保留额。下一 03.07。
+
+## 03.07 后期能力入口与深空进度计划
+
+起始 HEAD 52ce2d316d78ce9bc7808575d30d976ce83d0e29，工程验证通过。npm run typecheck、npm test 72/72、build、5592 生产 campaign.mjs 首栋116趟、主线接班、深空停工再派、投资切换、二周目恢复通过。实验每25%落地停工，按阶段提示，解锁模拟秒见 automation.md。下一 03.08。

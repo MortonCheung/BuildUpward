@@ -121,3 +121,29 @@ it('03.06 投资开关、还款预留和恢复', () => {
   a.coins = 99999
   expect(a.settleInvestment()).toBe(false)
 })
+it('03.07 阶段能力、计划落地停工及跨周目重置', () => {
+  const g = new Game(undefined, undefined, 41, 'world', false)
+  for (let i = 0; i < 125 && !g.current.delivered; i++) {
+    fire(g)
+    g.tick(3)
+  }
+  expect(g.parallel).toBe(false)
+  for (let id = 1; id <= 5; id++) {
+    g.assign(id)
+    g.tick(300)
+    expect(g.parallel).toBe(true)
+    expect(g.canInvest).toBe(id >= 4)
+  }
+  g.assign(6)
+  expect(g.plan(6)).toBe(true)
+  const c = Game.restore(g.checkpoint(), false)
+  c.tick(300)
+  expect(c.crew).toBeNull()
+  expect(c.buildings[6].progress).toBeGreaterThanOrEqual(0.25)
+  expect(c.buildings[6].delivered).toBe(false)
+  c.assign(6)
+  c.tick(300)
+  expect(c.prepare()).toBe(true)
+  const next = c.nextRun()!
+  expect(next.canInvest || next.parallel || next.crewUnlocked).toBe(false)
+})

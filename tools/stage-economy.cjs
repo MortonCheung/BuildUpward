@@ -69,3 +69,8 @@ for (const [j, r] of regions.entries()) {
   if (manual <= previous) process.exitCode = 1
   previous = old
 }
+const timeline=new Game(undefined,undefined,41,'world',false)
+console.log('\n种子41，首栋普通满蓄，此后单队主线接班，模拟秒')
+timeline.onEvent=e=>{if(e.kind==='delivery')console.log('- '+e.at.toFixed(2)+'s '+timeline.buildings[e.index].spec.name+' '+(['施工队','并行接班','商务推进','自动突破','投资','停工计划','周目准备'][e.index]))}
+while(!timeline.current.delivered){timeline.begin();timeline.drag(1);timeline.release();timeline.tick(3)}
+timeline.assign(1);timeline.tick(200);timeline.teams[0].policy=1;timeline.tick(900)

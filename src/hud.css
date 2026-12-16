@@ -896,3 +896,15 @@
 #hud .invest small {
   display: block;
 }
+#hud .ability {
+  position: absolute;
+  bottom: var(--bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--caption);
+  color: var(--paper);
+  background: #203235ec;
+  padding: 7px 13px;
+  border-radius: 5px;
+  pointer-events: none;
+}

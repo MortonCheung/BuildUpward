@@ -325,9 +325,16 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
               {team.id + 1} 队 ⇄
             </button>
           )}
-          <button data-testid="policy" onClick={() => (team.policy = (team.policy + 1) % 4)}>
-            接班 · {['关', '主线', '最快竣工', '预估产出'][team.policy]}
-          </button>
+          {g.parallel && (
+            <button data-testid="policy" onClick={() => (team.policy = (team.policy + 1) % 4)}>
+              接班 · {['关', '主线', '最快竣工', '预估产出'][team.policy]}
+            </button>
+          )}
+          {b.spec.id === 6 && owner && (
+            <button data-testid="plan" onClick={() => g.plan(6)}>
+              {g.plannedStop ? '取消 ' + g.plannedStop * 25 + '% 停工' : '下一刻度停工'}
+            </button>
+          )}
           <small>
             {g.intent(team.id) === 'release'
               ? '落地撤回'
@@ -607,6 +614,7 @@ export function Hud({
         </button>
       )}
 
+      {g.noticeEnd > g.time && <output className="ability">{g.notice}</output>}
       <Skills g={g} onBuy={onBuy} />
       <div className={g.buildings.length === 7 ? 'site-rail' : undefined}>
         {g.view === 'L1' && <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />}
