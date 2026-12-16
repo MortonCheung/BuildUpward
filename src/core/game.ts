@@ -1,5 +1,5 @@
 import {Surprise,pool} from './surprise'
-import {regions,frontier} from './config'
+import {automation,regions,frontier} from './config'
 import {type Relic,validSet} from './relics'
 import {Debt} from './debt'
 import { resolveStats, Rhythm, candidates, type Talent } from './effects'
@@ -32,10 +32,6 @@ export class Game {
   time = 0
   private sequence = 0
   private notifying = false
-  private nextAuto = Infinity
-  get untilCrew() {
-    return this.nextAuto - this.time
-  }
   surprise:Surprise
   openPrize(){
     if(this.notifying)return false
@@ -70,7 +66,7 @@ export class Game {
   }
   nextRun(){
     if(!this.finished||!this.preparing||this.confirmed||!this.equip(this.preparing))return
-    const next=new Game(undefined,undefined,undefined,this.buildings.length===7?'world':this.buildings.length>=4,this.crewUnlocked)
+    const next=new Game(undefined,undefined,undefined,this.buildings.length===7?'world':this.buildings.length>=4,this.labCrew)
     next.run=this.run+1;next.draft=this.draft;next.collection=[...this.collection]
     next.equipment=Object.freeze([...this.preparing])
     next.debt=Debt.restore(this.debt)
@@ -95,37 +91,53 @@ export class Game {
       this.notifying = false
     }
   }
-  assign(index: number | null) {
-    if (this.notifying) return false
-    if (index === this.crew) return true
-    if (index !== null) {
-      const b = this.buildings[index]
-      if (
-        !this.crewUnlocked ||
-        !Number.isInteger(index) ||
-        !b?.unlocked ||
-        b.delivered ||
-        b.delivering ||
-        ['drag', 'rebound', 'land'].includes(b.phase)
-      )
-        return false
+  teams=[0,1].map(id=>({id,target:null as number|null,ready:0,policy:0}))
+  get crew(){return this.teams[0].target}
+  get completions(){return this.buildings.filter(b=>b.delivered).length}
+  get crewUnlocked(){return this.labCrew||this.completions>=automation.first}
+  get teamCount(){return this.labCrew||this.completions>=automation.second?2:this.crewUnlocked?1:0}
+  get delay(){return this.completions>=automation.fast?automation.fastDelay:rules.crewDelay}
+  teamAt(index:number){return this.teams.find(t=>t.target===index)}
+  running(id:number){return this.buildings.find(b=>b.autoFlight&&b.operator===id)}
+  intent(id:number){
+    const t=this.teams[id],active=this.running(id)
+    if(t.target===null)return active?'release':'none'
+    return active?active.spec.id===t.target?'none':'move':this.buildings[t.target].phase==='idle'?'none':'move'
+  }
+  assign(index:number|null,id=0){
+    const t=this.teams[id]
+    if(this.notifying||!t||id>=this.teamCount)return false
+    if(index!==null){
+      const b=this.buildings[index]
+      if(!Number.isInteger(index)||!b?.unlocked||b.delivered||b.delivering||['drag','rebound','land'].includes(b.phase)||
+        (b.autoFlight&&b.operator!==id)||(b.auto&&t.target!==index))return false
     }
-    this.crew = index
-    this.nextAuto = index === null ? Infinity : this.time + rules.crewDelay
+    if(index===null){
+      if(t.target!==null)this.buildings[t.target].manualPriority=true
+      t.policy=0
+    }else this.buildings[index].manualPriority=false
+    if(t.target!==index){t.target=index;t.ready=this.time+this.delay}
     return true
   }
-  get pendingCrewSite() {
-    const b = this.crew === null ? undefined : this.buildings[this.crew]
-    return b && !b.autoFlight && (b.phase !== 'idle' || this.buildings.some((t) => t.autoFlight))
-      ? this.crew
-      : null
+  get pendingCrewSite(){return this.intent(0)==='move'?this.crew:null}
+  private dispatch(id:number){
+    const team=this.teams[id]
+    if(!team.policy||team.target!==null||this.running(id))return
+    const score=(b:Building)=>{
+      const seconds=(createProfile(b.autoHeight,this.levels[1]).duration+this.delay)
+      if(team.policy===2)return (1-b.progress)*b.spec.floors*b.topK.length/b.autoHeight*seconds
+      if(team.policy===3)return -b.topK.reduce((s,n)=>s+Math.max(0,b.autoHeight-n),0)/seconds
+      return b.spec.id
+    }
+    const next=this.buildings.filter(b=>b.unlocked&&!b.manualPriority&&!b.delivered&&!b.auto&&!b.autoFlight&&b.phase==='idle').sort((a,b)=>score(a)-score(b)||a.spec.id-b.spec.id)[0]
+    if(next)this.assign(next.spec.id,id)
   }
   levels = [1, 1, 1]
   landingShare: number = rules.landingShare
   readonly buildings: Building[]
   selected = 0
   view: 'L1' | 'L2'|'L3' = 'L1'
-  crew: number | null = null
+
   onEvent: (e: GameEvent) => void = () => {}
 
   // 留给后续一次性天赋选择与主线道具。当前原型直接投入运营。
@@ -180,7 +192,7 @@ export class Game {
     stressFloors?: number,
     seed?: number,
     expansion:boolean|'world' = false,
-    readonly crewUnlocked = true,
+    readonly labCrew = true,
   ) {
     this.externalRandom = !!random
     const base = seed ?? Math.floor(Math.random() * 2 ** 32)
@@ -213,7 +225,7 @@ export class Game {
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
       schemaVersion:1,surprise:this.surprise,collection:this.collection,equipment:this.equipment,preparing:this.preparing,debt:this.debt,run:this.run,
-      crewUnlocked: this.crewUnlocked,
+      crewUnlocked: this.labCrew,teams:this.teams,
       draft: this.draft,
       draftSeed: this.draftSeed,
       rhythm: this.rhythm,
@@ -227,7 +239,7 @@ export class Game {
       crew,
       landingShare,
       streams,
-      nextAuto: crew === null ? null : this.nextAuto,
+      nextAuto: crew === null ? null : this.teams[0].ready,
       sites: this.buildings.map((b) => b.snapshot()),
     })
   }
@@ -272,11 +284,10 @@ export class Game {
       levels,
       selected,
       view,
-      crew,
-      landingShare,
-      streams,
-      nextAuto: crew === null ? Infinity : nextAuto,
+      landingShare,streams,
     })
+    if(data.teams)g.teams=data.teams
+    else Object.assign(g.teams[0],{target:crew,ready:nextAuto??0})
     const { rhythm: r, tiers } = data
     if (
       !Array.isArray(tiers) ||
@@ -305,7 +316,12 @@ export class Game {
       !g.current.unlocked ||
       (crew !== null && !g.buildings[crew].unlocked) ||
       g.buildings.some((b) => !b.unlocked && (b.delivered || b.flightId > 0)) ||
-      g.buildings.filter((b) => b.autoFlight).length > 1 ||
+      !Array.isArray(g.teams)||g.teams.length!==2||g.crew!==crew||
+      g.teams.some((t,i)=>t.id!==i||!natural(t.policy)||t.policy>3||!Number.isFinite(t.ready)||t.ready<0||
+        (i>=g.teamCount&&(t.target!==null||t.policy||g.running(i)))||
+        g.buildings.filter(b=>b.autoFlight&&b.operator===i).length>1||
+        (t.target!==null&&(!natural(t.target)||!g.buildings[t.target]?.unlocked||g.buildings[t.target].delivered||g.teamAt(t.target)!==t||
+        (g.buildings[t.target].autoFlight&&g.buildings[t.target].operator!==i))))||
       (crew !== null &&
         (g.buildings[crew].delivered ||
           !g.crewUnlocked ||
@@ -387,21 +403,27 @@ export class Game {
     if (this.notifying) return
     const end = this.time + dt
     if (!Number.isFinite(end) || end > Number.MAX_SAFE_INTEGER) throw RangeError('时钟越界')
-    // A transferred crew can start only after the previous automatic car lands.
-    while (this.time < end) {
-      const target = this.crew === null ? undefined : this.buildings[this.crew]
-      const running = this.buildings.find((b) => b.autoFlight)
-      if (target?.phase === 'idle' && !running && this.nextAuto <= this.time + epsilon) target.startAuto()
-      const owner = running ?? this.buildings.find((b) => b.autoFlight)
-      let step = end - this.time
-      if (target && !target.autoFlight && target.phase !== 'idle') step = Math.min(step, target.timeToLand)
-      if (owner) step = Math.min(step, owner.timeToLand)
-      else if (target?.phase === 'idle') step = Math.min(step, this.nextAuto - this.time)
-      if (!(step > 0) || this.time + step === this.time) throw Error('施工时钟无法前进')
-      for (const b of this.buildings) b.tick(step)
-      this.time += step
-      if (owner && !owner.autoFlight) this.nextAuto = this.time + rules.crewDelay
-      if (target?.delivering || target?.delivered) this.assign(null)
+    // Split on either team's next release or contact, even off camera.
+    while(this.time<end){
+      let step=end-this.time
+      for(const t of this.teams){
+        this.dispatch(t.id)
+        const b=t.target===null?undefined:this.buildings[t.target]
+        if(!this.running(t.id)&&b?.phase==='idle'){
+          if(t.ready<=this.time+epsilon)b.startAuto()
+          else step=Math.min(step,t.ready-this.time)
+        }
+      }
+      const active=this.buildings.filter(b=>b.autoFlight)
+      for(const b of this.buildings)if((b.auto||b.autoFlight||b.delivering)&&b.timeToLand>0)step=Math.min(step,b.timeToLand)
+      if(!(step>0)||this.time+step===this.time)throw Error('施工时钟无法前进')
+      for(const b of this.buildings)b.tick(step)
+      this.time+=step
+      for(const b of active)if(!b.autoFlight){
+        const t=this.teams[b.operator]
+        t.ready=this.time+(b.autoHit&&t.target===b.spec.id?rules.reboundSeconds:this.delay)
+      }
+      for(const t of this.teams)if(t.target!==null&&this.buildings[t.target].delivered)t.target=null
     }
   }
 }
@@ -421,6 +443,11 @@ export class Building {
   delivered = false
   pendingChoice = false
   launchSource: LaunchSource = 'manual'
+  operator=0
+  manualPriority=false
+  autoHit=false
+  autoGrowth=0
+  autoRate:number=rules.crewRate
   autoFlight = false
   litCount = 0
   private swept = 0
@@ -433,11 +460,14 @@ export class Building {
     return this.reboundAge / rules.reboundSeconds
   }
   get autoCharge() {
-    if (!this.auto || this.phase !== 'idle' || this.game.buildings.some((b) => b.autoFlight)) return 0
-    return normalize(1 - this.game.untilCrew / 0.16)
+    if (!this.auto || this.phase !== 'idle' || this.game.running(this.game.teamAt(this.spec.id)!.id)) return 0
+    return normalize(1 - (this.game.teamAt(this.spec.id)!.ready-this.game.time) / 0.16)
   }
   startAuto() {
     if (!this.auto || this.phase !== 'idle' || this.delivered) return
+    this.operator=this.game.teamAt(this.spec.id)!.id
+    this.autoHit=false
+    this.autoRate=this.game.completions>=automation.rate?automation.advancedRate:rules.crewRate
     this.launch(rules.crewPower, 'auto')
   }
 
@@ -514,7 +544,7 @@ export class Building {
       speedLevel,
     } = this
     return {
-      work: this.work,
+      manualPriority:this.manualPriority,operator:this.operator,autoHit:this.autoHit,autoGrowth:this.autoGrowth,autoRate:this.autoRate,work: this.work,
       service:this.service,reserve:this.reserve,window:this.window,attempt: this.attempt,
       pendingChoice: this.pendingChoice,
       floors: this.spec.floors,
@@ -553,6 +583,8 @@ export class Building {
     }
   }
   restoreState(d: ReturnType<Building['snapshot']>) {
+    d.manualPriority??=false;d.operator??=0;d.autoHit??=false;d.autoGrowth??=0;d.autoRate??=rules.crewRate
+    if(![0,1].includes(d.operator)||d.autoRate>=1)throw Error('非法队伍参数')
     d.work ??= 1
     if (!natural(d.work) || !d.work || d.work > this.topK.length) throw Error('非法施工量')
     if(!d.service){d.service=this.service;d.operationAge=d.operationAge/rules.operationSeconds*3}
@@ -635,7 +667,7 @@ export class Building {
     return this.spec.id === 0 || this.game.buildings[0].height >= rules.secondUnlockHeight
   }
   get auto() {
-    return this.game.crew === this.spec.id
+    return !!this.game.teamAt(this.spec.id)
   }
   get height() {
     return this.topK[this.topK.length - 1]
@@ -654,8 +686,12 @@ export class Building {
     if(gear.includes('plan'))stats.gain++
     return stats
   }
+  get autoHeight(){
+    const power=resolveStats(this.spec,this.game.levels,this.game.tiers,this.autoGrowth).power+Number(this.game.equipped.includes('helmet'))
+    return Math.max(1,Math.min(Math.round(power*rules.crewPower),Math.floor(this.spec.floors*automation.cap)))
+  }
   get maxHeight() {
-    return Math.min(this.spec.floors, this.stats.power)
+    return this.delivered?this.spec.floors:Math.min(this.spec.floors, this.stats.power)
   }
   count(floor: number) {
     return countAt(this.topK, floor)
@@ -737,13 +773,14 @@ export class Building {
     this.releaseCharge = ratio
     this.charge = 0
     this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
-    this.work = this.stats.work
+    if(this.autoFlight)this.flightTarget=this.autoHeight
+    this.work = Math.min(this.topK.length,this.stats.work+Number(this.autoFlight&&this.game.completions>=automation.work))
     this.speedLevel = this.stats.speed
     this.profile = createProfile(this.flightTarget, this.speedLevel)
     this.flightId++
     this.v = this.profile.v0
     this.gain = this.stats.gain
-    if (this.autoFlight) this.gain *= rules.crewGrowth
+    if (this.autoFlight) this.gain *= rules.crewGrowth*(1+.06*(this.game.levels[0]-1))
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
     this.multiplier = overflow * (1 + this.combo * rules.comboStep)
     this.reserve=[]
@@ -812,10 +849,10 @@ export class Building {
       const last = this.spec.floors > 4096 ? Math.min(covered, this.baseline[this.cursor] ?? covered) : first
       for (let pass = 0; pass < Math.min(this.work, this.cursor); pass++) {
         const base = Math.ceil((rules.coinsPerFloor * (this.cursor - pass)) / k)
-        const previous=this.autoFlight?Math.floor(this.gross*rules.crewRate):this.gross
+        const previous=this.autoFlight?Math.floor(this.gross*this.autoRate):this.gross
         this.gross += (last - first + 1) * Math.round(base * this.multiplier)
         for (let f = first; f <= last; f++) this.gross += Number(this.random() < rules.extraChance)
-        const total = this.autoFlight ? Math.floor(this.gross * rules.crewRate) : this.gross
+        const total = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
         const amount=Math.floor(total*this.share)-Math.floor(previous*this.share)
         if(amount&&this.spec.floors<=4096)this.reserve.push({floor:last,amount})
         this.credit('floor', total - Math.floor(total * this.share) - this.earnedCoins, last)
@@ -838,12 +875,17 @@ export class Building {
       this.cover(falling ? this.flightTarget : Math.floor(this.y + epsilon))
       if (!falling) return
       if(this.spec.floors>4096){
-        const amount=(this.autoFlight?Math.floor(this.gross*rules.crewRate):this.gross)-this.earnedCoins
+        const amount=(this.autoFlight?Math.floor(this.gross*this.autoRate):this.gross)-this.earnedCoins
         for(let i=1;i<=4;i++)this.reserve.push({floor:Math.ceil(i*this.flightTarget/4),amount:Math.floor(i*amount/4)-Math.floor((i-1)*amount/4)})
       }
       this.phase = 'down'
-      this.growth += this.gain
+      if(this.autoFlight)this.autoGrowth=Math.min(this.spec.floors,this.autoGrowth+this.gain)
+      else this.growth += this.gain
       this.delivering = !this.delivered && this.topK[0] === this.spec.floors
+      if(this.autoFlight&&!this.delivering&&this.game.completions>=automation.qte){
+        const roll=Math.imul(this.decorationSeed^Math.imul(this.flightId,0x9e3779b9),0x45d9f3b)>>>0
+        this.autoHit=roll/2**32<automation.chance
+      }
       this.game.surprise.earn(progress(this.baseline,this.spec.floors),this.progress)
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)
     }
@@ -862,7 +904,7 @@ export class Building {
     this.v = this.a = 0
     this.credit(
       'landing',
-      (this.autoFlight ? Math.floor(this.gross * rules.crewRate) : this.gross) - this.earnedCoins,
+      (this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross) - this.earnedCoins,
     )
     if (this.autoFlight) {
       this.autoFlight = false

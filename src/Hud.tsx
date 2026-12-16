@@ -65,7 +65,7 @@ type Props = {prize:()=>void;restart:()=>void;
   navigate: (i: number | null) => void
   onReset: () => void
   onChoose: (index: number, talent: Talent) => void
-  onAssign: (i: number | null) => boolean
+  onAssign: (i: number | null,id?:number) => boolean
   onBuy: (i: number) => boolean
 }
 const names = ['弹射力度', '运行速度', '施工效率']
@@ -209,16 +209,19 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
     const timeout = setTimeout(() => setBusy(false), 1100)
     return () => clearTimeout(timeout)
   }, [busy])
+  const owner=g.teamAt(b.spec.id)
+  const [picked,pick]=useState(0)
+  const team=owner??g.teams[picked]
   function assign() {
-    setBusy(!onAssign(b.auto ? null : b.spec.id))
+    setBusy(!onAssign(b.auto ? null : b.spec.id,team.id))
   }
   const crew = !g.crewUnlocked
-    ? '施工队未解锁'
-    : g.pendingCrewSite === b.spec.id
+    ? '首栋交付解锁施工队'
+    : owner&&g.intent(owner.id)==="move"
       ? '取消预约'
       : b.auto
         ? '收回施工队'
-        : g.crew === null
+        : team.target === null
           ? '派施工队'
           : '调施工队来'
   return (
@@ -269,6 +272,11 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
           </span>
         </button>
       )}
+    {g.crewUnlocked&&!b.delivered&&<div className="dispatch">
+    {g.teamCount>1&&<button data-testid="team" disabled={!!owner} onClick={()=>pick(1-picked)}>{team.id+1} 队 ⇄</button>}
+    <button data-testid="policy" onClick={()=>team.policy=(team.policy+1)%4}>接班 · {['关','主线','最快竣工','预估产出'][team.policy]}</button>
+    <small>{g.intent(team.id)==='release'?'落地撤回':team.target===null?'待命':(g.intent(team.id)==='move'?'预约 ':'')+g.buildings[team.target].spec.name}</small>
+    </div>}
     </aside>
   )
 }
@@ -382,8 +390,8 @@ function Directory({g,navigate}:Pick<Props,'g'|'navigate'>){
  return <section key={i}>
  <button disabled={!unlocked} aria-expanded={show} onClick={()=>expand(show?-1:i)}>{r.name} {unlocked?(show?'−':'+'):'· 需'+regions[i-1].key}</button>
  {show&&rows.map(b=><button key={b.spec.id} data-testid={'focus-'+b.spec.id} aria-current={g.selected===b.spec.id} onClick={()=>{navigate(b.spec.id);toggle(false);expand(null)}}>
- {b.spec.name} · {g.pendingCrewSite===b.spec.id?'预约':b.auto?'自动':b.autoFlight?'收尾':b.delivered?'运营':b.height?'施工':'免费开工'}
- <small>{b.height}/{b.spec.floors} 层　{Math.floor(b.progress*100)}% {b.auto?'· 一队':''}</small></button>)}
+ {b.spec.name} · {b.auto&&g.intent(g.teamAt(b.spec.id)!.id)==='move'?'预约':b.auto?'自动':b.autoFlight?'收尾':b.delivered?'运营':b.height?'施工':'免费开工'}
+ <small>{b.height}/{b.spec.floors} 层　{Math.floor(b.progress*100)}% {b.auto?'· '+(g.teamAt(b.spec.id)!.id+1)+' 队':''}</small></button>)}
  </section>})}</div>}
  <button data-testid="directory" aria-expanded={open} onClick={()=>toggle(!open)}>{open?'收起':'楼房表'} {open?'⌄':'⌃'}</button>
  </nav>

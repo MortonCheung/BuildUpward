@@ -79,3 +79,34 @@ it('B07 承诺和领取均可恢复',()=>{
  const paid=Game.restore(locked.checkpoint());paid.openPrize()
  expect(paid.coins).toBeGreaterThan(0);expect(paid.coins).toBe(locked.coins);expect(paid.surprise.pending).toBe(3)
 })
+it('B08 在途双队调度互斥和恢复',()=>{
+ const g=new Game(undefined,undefined,41,'world')
+ expect(g.assign(0)).toBe(true)
+ expect(g.assign(0,1)).toBe(false)
+ expect(g.assign(1,1)).toBe(true)
+ g.tick(.7)
+ expect(g.buildings.filter(b=>b.autoFlight)).toHaveLength(2)
+ g.assign(null,1);expect(g.intent(1)).toBe('release')
+ const c=Game.restore(g.checkpoint())
+ g.tick(3);c.tick(3);expect(c.checkpoint()).toBe(g.checkpoint())
+ expect(c.buildings[1].begin()).toBe(true)
+})
+it('B08 自动接班和独立判定跨刷新率稳定',()=>{
+ const run=(hz:number)=>{
+ const g=new Game(undefined,undefined,41,'world')
+ g.teams.forEach(t=>t.policy=1)
+ const hits:string[]=[]
+ g.onEvent=e=>{if(e.kind==='apex'&&g.buildings[e.index].autoHit)hits.push(e.index+'-'+g.buildings[e.index].flightId)}
+ if(hz===30)g.overview()
+ for(let i=0;i<1200*hz&&!g.finished;i++)g.tick(1/hz)
+ expect(g.finished,JSON.stringify(g.buildings.map(b=>[b.height,b.autoGrowth,b.phase,b.flightId,b.spec.floors]))).toBe(true);expect(hits.length).toBeGreaterThan(0)
+ return hits
+ }
+ for(const hz of [60,120,144])expect(run(hz)).toEqual(run(30))
+})
+it('B08 撤回后另一队不会抢占，手动重新派遣解除保留',()=>{
+ const g=new Game(undefined,undefined,41,'world')
+ g.assign(0);g.tick(.6);g.assign(null);g.teams[1].policy=1
+ g.tick(200);expect(g.current.auto).toBe(false)
+ expect(g.assign(0)).toBe(true);expect(g.current.manualPriority).toBe(false)
+})

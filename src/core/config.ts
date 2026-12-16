@@ -98,3 +98,5 @@ export const regions=[
  {name:'深空',sites:[6],key:'信标回执'}
 ]
 export const elevations=[0,0,0,0,26,76,126]
+// Experimental unlocks by number of completed sites.
+export const automation={first:1,second:2,fast:2,rate:3,work:4,qte:4,chance:.52,cap:1,advancedRate:.86,fastDelay:.23}

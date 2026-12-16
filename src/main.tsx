@@ -202,7 +202,7 @@ async function run() {
       game.selected,
       camera.moving,
       coins,
-      game.crew,
+      ...game.teams.flatMap(t=>[t.target,t.policy,game.intent(t.id)]),
       game.pendingCrewSite,
       ...game.levels,
       ...game.buildings.flatMap((t) => [
@@ -232,9 +232,9 @@ async function run() {
             sync()
             game.choose(index, t)
           }}
-          onAssign={(i) => {
+          onAssign={(i,id) => {
             sync()
-            return game.assign(i)
+            return game.assign(i,id)
           }}
           onReset={() => camera.reset()}
         />,

@@ -614,3 +614,6 @@
 @keyframes flipPrize{from{transform:rotateY(90deg)}}
 }
 @media(prefers-reduced-motion:reduce){#hud .goldfall{display:none}}
+#hud .dispatch{font-size:var(--caption);margin-top:6px}
+#hud .dispatch button{padding:6px;background:var(--paper);border-radius:4px;margin-right:3px}
+#hud .dispatch small{display:block}

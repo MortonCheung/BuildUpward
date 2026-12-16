@@ -54,3 +54,13 @@ test('B07 翻牌刷新',async({page:p})=>{
  await p.reload();await expect(btn).toHaveText(value)
  await btn.click();await expect(btn).toContainText('已领取')
 })
+test('B08 双队',async({page:p})=>{
+ await p.getByTestId('crew').click()
+ await p.getByTestId('directory').click()
+ await p.getByTestId('focus-1').click()
+ await p.getByTestId('team').click()
+ await p.getByTestId('crew').click()
+ await p.waitForSelector('main[data-auto=true][data-phase=up]')
+ await p.getByTestId('crew').click()
+ await expect(p.locator('main')).toHaveAttribute('data-auto','false')
+})
