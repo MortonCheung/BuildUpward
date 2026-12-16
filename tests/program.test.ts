@@ -183,3 +183,18 @@ it('P04.03 白名单不按镜头改线，空队列待命', () => {
   expect(g.buildings[2].flightId).toBe(0)
   expect(g.route(0, [2, 2], null)).toBe(false)
 })
+it('P04.04 主项封顶后仅买一次指定备选', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  for (let i = 0; i < 5; i++) {
+    g.assign(i)
+    g.tick(300)
+  }
+  g.levels[0] = g.cap(0)
+  g.invest(0, 100, 1)
+  const r = Game.restore(g.checkpoint())
+  r.coins = r.debt.due + 120
+  expect(r.settleInvestment()).toBe(true)
+  expect(r.lastPurchase?.skill).toBe(1)
+  expect(r.settleInvestment()).toBe(false)
+  expect(r.coins).toBe(r.debt.due + 100)
+})

@@ -616,7 +616,8 @@ export class Game {
     g.plannedStop = data.plannedStop ?? 0
     if (!natural(g.plannedStop) || g.plannedStop > 4 || (g.plannedStop && !g.teamAt(6)))
       throw Error('停工计划无效')
-    if (data.investment && !g.invest(data.investment.skill, data.investment.keep)) throw Error('投资配置无效')
+    if (data.investment && !g.invest(data.investment.skill, data.investment.keep, data.investment.backup))
+      throw Error('投资配置无效')
     if (data.preparing && (!g.prepare() || !g.equip(data.preparing))) throw Error('准备状态无效')
     return g
   }
@@ -664,28 +665,39 @@ export class Game {
     this.cancel()
     this.view = 'L2'
   }
-  investment = { skill: -1, keep: 0 }
+  investment = { skill: -1, keep: 0, backup: -1 }
+  lastPurchase?: { skill: number; price: number; at: number }
   get canInvest() {
     return automation.investmentEnabled && this.completions >= automation.investmentAfter
   }
-  invest(skill: number, keep: number) {
+  invest(skill: number, keep: number, backup = this.investment.backup) {
     if (
       this.notifying ||
       !natural(keep) ||
+      !Number.isInteger(backup) ||
+      backup < -1 ||
+      backup >= this.levels.length ||
       !Number.isInteger(skill) ||
       skill < -1 ||
       skill >= this.levels.length ||
       (skill !== -1 && !this.canInvest)
     )
       return false
-    this.investment = { skill, keep }
+    this.investment = { skill, keep, backup: skill < 0 || backup === skill ? -1 : backup }
     return true
   }
   settleInvestment() {
-    const { skill, keep } = this.investment
-    return (
-      skill >= 0 && this.canInvest && this.coins - this.debt.due - keep >= this.cost(skill) && this.buy(skill)
-    )
+    const { skill, keep, backup } = this.investment
+    if (skill < 0 || !this.canInvest) return false
+    for (const i of [skill, backup]) {
+      if (i < 0) continue
+      const price = this.cost(i)
+      if (this.coins - this.debt.due - keep >= price && this.buy(i)) {
+        this.lastPurchase = { skill: i, price, at: this.time }
+        return true
+      }
+    }
+    return false
   }
   cost(i: number) {
     return Math.ceil(

@@ -244,6 +244,7 @@ async function run() {
       game.plannedStop,
       game.investment.skill,
       game.investment.keep,
+      game.investment.backup,
       game.surprise.pending,
       game.surprise.award?.state,
       game.preparing?.join() ?? '-',

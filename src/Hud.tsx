@@ -211,6 +211,33 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
               </option>
             ))}
           </select>
+          {g.investment.skill >= 0 && (
+            <label>
+              备选{' '}
+              <select
+                aria-label="备选投资"
+                value={g.investment.backup}
+                onChange={(e) =>
+                  g.invest(g.investment.skill, g.investment.keep, Number(e.currentTarget.value))
+                }
+              >
+                <option value={-1}>无</option>
+                {names.map(
+                  (n, i) =>
+                    i !== g.investment.skill && (
+                      <option key={i} value={i}>
+                        {n}
+                      </option>
+                    ),
+                )}
+              </select>
+            </label>
+          )}
+          {g.lastPurchase && (
+            <small>
+              上次 {names[g.lastPurchase.skill]} −{g.lastPurchase.price}
+            </small>
+          )}
           <small>施工队落地时最多买一级，另保留到期债务。</small>
         </details>
       )}

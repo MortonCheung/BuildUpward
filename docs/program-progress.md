@@ -82,3 +82,9 @@ assign 和 intent 维持一队一楼，撤回不打断旧趟，空闲可立即�
 起点 a38151d，终点见 git log --grep=^program/P04.03。文件 src/core/game.ts,src/lab.ts,tests/program.test.ts。
 
 lab=1&queue=1,0&cross=0 限第一队当前实验区，仍需开启接班。空白名单待命，手动可覆盖。只选已开放楼，跨刷新保留。npm run typecheck、npm test 84 通过。下一 P04.04。
+
+## P04.04 自动投资显式备选和最近交易
+
+起点 2049324，终点见 git log --grep=^program/P04.04。文件 src/Hud.tsx,src/core/game.ts,src/main.tsx,tests/program.test.ts。
+
+主项不可买时仅检查指定备选，默认关，沿用 buy 与到期债务、额外保留底线。最近一笔为会话显示。npm run typecheck、npm test 85 通过。下一 P04.05。
