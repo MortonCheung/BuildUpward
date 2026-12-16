@@ -44,3 +44,13 @@ test('B06 筛选不切换操作对象',async({page:p})=>{
  await p.getByTestId('focus-1').click()
  await expect(p.locator('main')).toHaveAttribute('data-selected','1')
 })
+test('B07 翻牌刷新',async({page:p})=>{
+ await p.goto('/?campaign=1&seed=41')
+ await p.getByTestId('crew').click()
+ const btn=p.getByTestId('prize')
+ await btn.click({timeout:20000});await btn.click()
+ await expect(btn).toContainText('领取')
+ const value=await btn.innerText()
+ await p.reload();await expect(btn).toHaveText(value)
+ await btn.click();await expect(btn).toContainText('已领取')
+})

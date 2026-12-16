@@ -69,3 +69,13 @@ it('B04 正常零余额五阶段无队伍不升级，返回并结转',()=>{
  const c=Game.restore(g.checkpoint());expect(c.select(0)).toBe(true);expect(c.prepare()).toBe(true)
  expect(c.nextRun()?.buildings.length).toBe(7)
 })
+it('B07 承诺和领取均可恢复',()=>{
+ const g=new Game(undefined,undefined,41)
+ expect(g.openPrize()).toBe(false)
+ g.surprise.earn(0,1)
+ const c=Game.restore(g.checkpoint())
+ g.openPrize();c.openPrize();expect(c.surprise).toEqual(g.surprise)
+ const locked=Game.restore(c.checkpoint());locked.openPrize()
+ const paid=Game.restore(locked.checkpoint());paid.openPrize()
+ expect(paid.coins).toBeGreaterThan(0);expect(paid.coins).toBe(locked.coins);expect(paid.surprise.pending).toBe(3)
+})

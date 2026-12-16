@@ -1,3 +1,4 @@
+import {Surprise,pool} from './surprise'
 import {regions,frontier} from './config'
 import {type Relic,validSet} from './relics'
 import {Debt} from './debt'
@@ -34,6 +35,15 @@ export class Game {
   private nextAuto = Infinity
   get untilCrew() {
     return this.nextAuto - this.time
+  }
+  surprise:Surprise
+  openPrize(){
+    if(this.notifying)return false
+    const s=this.surprise,a=s.award
+    if(!a)return s.commit(this.run)
+    if(a.state==='committed'){this.coins+=pool[a.index].coins;a.state='claimed'}
+    else s.award=null
+    return true
   }
   coins = 0
   notify(event: GameEvent) {
@@ -190,6 +200,7 @@ export class Game {
         : expansion==="world"?[...residences,...business,...frontier]: expansion
           ? [...residences, ...business]
           : residences
+    this.surprise=new Surprise((base^0x72ad1)>>>0)
     this.draftSeed = (base ^ 0xbe53c7) >>> 0
     this.rhythm.stream = (base ^ 0xa31c22) >>> 0
     this.streams = specs.map((s) => (base + s.id + 1) >>> 0)
@@ -201,7 +212,7 @@ export class Game {
     if (this.externalRandom || this.notifying) throw Error('不可在外部随机源或结算回调中保存')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
-      schemaVersion:1,collection:this.collection,equipment:this.equipment,preparing:this.preparing,debt:this.debt,run:this.run,
+      schemaVersion:1,surprise:this.surprise,collection:this.collection,equipment:this.equipment,preparing:this.preparing,debt:this.debt,run:this.run,
       crewUnlocked: this.crewUnlocked,
       draft: this.draft,
       draftSeed: this.draftSeed,
@@ -232,6 +243,7 @@ export class Game {
     g.collection=owned;g.equipment=Object.freeze(items)
     if(data.debt)g.debt=Debt.restore(data.debt)
     g.run=data.run??1
+    if(data.surprise)g.surprise.restore(data.surprise,g.run)
     if(!natural(g.run)||!g.run)throw Error('周目无效')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams, nextAuto } = data
     if (
@@ -832,6 +844,7 @@ export class Building {
       this.phase = 'down'
       this.growth += this.gain
       this.delivering = !this.delivered && this.topK[0] === this.spec.floors
+      this.game.surprise.earn(progress(this.baseline,this.spec.floors),this.progress)
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)
     }
     while(this.reserve.length&&this.reserve.at(-1)!.floor-1>=this.y-epsilon){

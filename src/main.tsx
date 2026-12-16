@@ -198,7 +198,7 @@ async function run() {
     for (const [k, value] of Object.entries(data))
       if (ui.main.dataset[k] !== String(value)) ui.main.dataset[k] = String(value)
     const next = [
-      game.preparing?.join()??"-",game.view,
+      game.surprise.pending,game.surprise.award?.state,game.preparing?.join()??"-",game.view,
       game.selected,
       camera.moving,
       coins,
@@ -220,7 +220,7 @@ async function run() {
       hud++
       root.render(
         <Hud
-          restart={restart} g={game}
+          prize={()=>{sync();if(game.openPrize())save()}} restart={restart} g={game}
           sound={sound}
           moving={camera.moving}
           navigate={navigate}

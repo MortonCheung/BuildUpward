@@ -603,3 +603,14 @@
 #hud .ledger section button{display:block;width:100%}
 #hud .ledger small{display:block;color:var(--sub)}
 #hud .ledger :is([aria-current=true],[aria-pressed=true]){background:#bfe3ce}
+#hud .parcel{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);text-align:center;font-size:var(--caption);z-index:4}
+#hud .parcel :is(button,small){display:block;background:var(--paper);padding:7px;border-radius:6px;margin:auto}
+#hud .parcel button{background:var(--gold)}
+#hud .goldfall{position:fixed;width:100vw;left:50%;transform:translateX(-50%);top:-15vh;pointer-events:none}
+#hud .goldfall i{position:absolute;width:11px;height:14px;background:var(--gold);border:2px solid var(--gold-edge);border-radius:50%;animation:fall 1.3s ease-in both}
+@keyframes fall{to{transform:translateY(120vh) rotate(480deg)}}
+@media(prefers-reduced-motion:no-preference){
+#hud .reveal{display:block;animation:flipPrize .24s ease-out}
+@keyframes flipPrize{from{transform:rotateY(90deg)}}
+}
+@media(prefers-reduced-motion:reduce){#hud .goldfall{display:none}}

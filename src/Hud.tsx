@@ -1,3 +1,4 @@
+import {pool} from './core/surprise'
 import {relics} from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
@@ -57,7 +58,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
     </svg>
   )
 }
-type Props = {restart:()=>void;
+type Props = {prize:()=>void;restart:()=>void;
   g: Game
   sound: Sound
   moving: boolean
@@ -387,7 +388,9 @@ function Directory({g,navigate}:Pick<Props,'g'|'navigate'>){
  <button data-testid="directory" aria-expanded={open} onClick={()=>toggle(!open)}>{open?'收起':'楼房表'} {open?'⌄':'⌃'}</button>
  </nav>
 }
-export function Hud({ restart,g, sound, moving, navigate, onReset, onAssign, onChoose, onBuy }: Props) {
+export function Hud({ prize,restart,g, sound, moving, navigate, onReset, onAssign, onChoose, onBuy }: Props) {
+  const {pending,award}=g.surprise
+  const [preview,show]=useState(false)
   return (
     <div
       className="interface"
@@ -406,7 +409,12 @@ export function Hud({ restart,g, sound, moving, navigate, onReset, onAssign, onC
         if (e.target instanceof HTMLInputElement) e.target.blur()
       }}
     >
-      {g.preparing&&<aside className="prep" role="dialog"><b>第 {g.run+1} 周目 · 选择至多两件</b>
+      {(pending>0||award)&&!g.preparing&&<div className="parcel">
+ {preview&&!award&&<small>每完成 25% 施工可免费开启一次<br/>{pool.map((p,i)=>p.coins+' 金 '+(p.end-(pool[i-1]?.end??0))+'%').join(' · ')}</small>}
+ {award?.state==='claimed'&&award.index===2&&<div className="goldfall">{Array.from({length:42},(_,i)=><i key={i} style={{left:i*37%100+'%',animationDelay:i%9*.06+'s'}}/> )}</div>}
+ <button data-testid="prize" key={award?.state??'preview'} onClick={()=>{if(!award&&!preview)show(true);else{show(false);prize()}}}>{award?<b className="reveal">+{pool[award.index].coins} 金 · {award.state==='claimed'?'已领取 ×':'领取'}</b>:preview?'免费翻牌':'惊喜 × '+pending}</button>
+ {preview&&!award&&<button onClick={()=>show(false)}>收起</button>}</div>}
+ {g.preparing&&<aside className="prep" role="dialog"><b>第 {g.run+1} 周目 · 选择至多两件</b>
        {g.collection.map(k=><button key={k} onClick={()=>g.equip(g.preparing!.includes(k)?g.preparing!.filter(t=>t!==k):[...g.preparing!,k])}>{g.preparing!.includes(k)?'✓ ':''}{relics[k]}</button>)}
        <button onClick={()=>{g.preparing=null}}>返回</button><button onClick={restart}>确认开启</button></aside>}
       {g.finished&&<button className="next-run" onClick={()=>g.prepare()}>{g.ending} · 准备下一周目</button>}
