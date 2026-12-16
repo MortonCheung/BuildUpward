@@ -387,3 +387,20 @@ it('P07.01 参数边界与固定实验', () => {
   expect(start().checkpoint()).toBe(start().checkpoint())
   expect(start().equipped).toEqual(['plan'])
 })
+import { analyze } from '../src/analysis'
+it('P07.02 有界汇总跨切楼守恒', () => {
+  const g = new Game(undefined, undefined, 41),
+    m = analyze(g)
+  g.onEvent = m.observe
+  expect(m.snapshot().perMinute).toBeNull()
+  g.assign(0)
+  g.tick(15)
+  g.buy(0)
+  g.select(1)
+  g.tick(9000)
+  const s = m.snapshot()
+  expect(s.earned - s.spent).toBe(s.balance)
+  expect(Object.values(s.channels).reduce((a, b) => a + b)).toBe(s.earned)
+  expect(Object.keys(s.channels).length).toBeLessThan(20)
+  expect(s.utilization[0]).toBeGreaterThan(0)
+})

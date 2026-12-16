@@ -179,3 +179,9 @@ schema1 兼容旧站点，新增 siteId、channel 和 revision2。混音设置�
 起点 70cd2f8，终点见 git log --grep=^program/P07.01。文件 src/lab.ts,src/labPanel.ts,src/main.tsx,tests/program.spec.ts,tests/program.test.ts。
 
 /?lab=1 左上实验，v1 配置校验导入、导出、默认值，应用新局；遗物为模拟次周目，正式构建不含入口。build 与双引擎面板 2/2。npm run typecheck、npm test 97 通过。下一 P07.02。
+
+## P07.02 有界收益分析和导出
+
+起点 3bef722，终点见 git log --grep=^program/P07.02。文件 src/analysis.ts,src/labPanel.ts,src/main.tsx,tests/program.test.ts。
+
+实验面板本页统计，刷新清零。按模拟时间事件计数，少于10秒不推算分钟收益；支出以收支差反算。9000秒跨楼汇总验证。npm run typecheck、npm test 98 通过。下一 P07.03。

@@ -38,7 +38,10 @@ export function configQuery(data: unknown) {
   }
   return q
 }
-export function panel(q: URLSearchParams) {
+export function panel(
+  q: URLSearchParams,
+  snapshot: ReturnType<typeof import('./analysis').analyze>['snapshot'],
+) {
   const cfg = labConfig(q)
   const box = document.createElement('dialog'),
     btn = document.createElement('button')
@@ -115,8 +118,30 @@ export function panel(q: URLSearchParams) {
       file.value = ''
     }
   }
+  const info = document.createElement('details')
+  info.innerHTML =
+    '<summary>本页收益分析 · 刷新清零</summary><button>导出统计 JSON</button><pre style="font-size:12px"></pre>'
+  info.querySelector('button')!.onclick = () => download(JSON.stringify(snapshot(), null, 2))
+  const update = () => {
+    if (!box.open || !info.open) return
+    const s = snapshot(),
+      num = (v: number | null) => (v === null ? '—' : v.toFixed(1))
+    info.querySelector('pre')!.textContent = [
+      '模拟秒 ' + num(s.seconds) + '  收入 ' + s.earned + '  支出 ' + s.spent + '  余额 ' + s.balance,
+      '金币/分 ' + num(s.perMinute) + '  覆盖/分 ' + num(s.workPerMinute),
+      '突破 ' + s.records + '  QTE ' + s.hits + '/' + (s.hits + s.miss),
+      '队伍利用率 % ' + s.utilization.map((x) => num(x === null ? null : 100 * x)).join(' / '),
+      '攒够升级估计秒 ' + s.waitSeconds.map(num).join(' / '),
+      '楼/区/操作/方向/渠道',
+      ...Object.entries(s.channels).map(([k, v]) => k + '  ' + v),
+    ].join('\n')
+  }
+  info.ontoggle = update
+  box.append(info)
+  const timer = setInterval(update, 500)
   document.body.append(btn, box)
   return () => {
+    clearInterval(timer)
     box.remove()
     btn.remove()
   }

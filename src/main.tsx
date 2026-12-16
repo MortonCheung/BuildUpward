@@ -1,3 +1,4 @@
+import { analyze } from './analysis'
 import { panel } from './labPanel'
 import { serialize, decode, writeSave, download } from './storage'
 import { labConfig, prepareLab } from './lab'
@@ -124,7 +125,11 @@ const camera = new DistrictCamera(params.get('zoom') !== 'direct'),
   root = createRoot(ui.hud)
 const feedback = new Feedback(),
   events = feedback.events
-game.onEvent = (e) => feedback.push(e)
+const metrics = import.meta.env.DEV && lab ? analyze(game) : undefined
+game.onEvent = (e) => {
+  feedback.push(e)
+  metrics?.observe(e)
+}
 let disposed = false,
   cleanup = () => {}
 async function run() {
@@ -370,7 +375,7 @@ async function run() {
         stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }),
       },
     })
-  const removePanel = import.meta.env.DEV && lab ? panel(params) : undefined
+  const removePanel = import.meta.env.DEV && lab && metrics ? panel(params, metrics.snapshot) : undefined
   cleanup = () => {
     removePanel?.()
     clearInterval(timer)
