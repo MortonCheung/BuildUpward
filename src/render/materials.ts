@@ -156,21 +156,49 @@ export function materials() {
   const car = visual('elevator.car', machine()),
     stripe = warning()
   return {
-    homes:[0,1,2,3].map(i=>paint(48,64,c=>{
-      if(i===0){rect(c,'#efede2',1,36,46,24);rect(c,ink,6,40,17,16);rect(c,dark,30,43,13,4)}
-      if(i===1){rect(c,'#ae7254',0,0,14,62);rect(c,'#ce926d',34,0,14,62)}
-      if(i===2){for(let x=3;x<48;x+=10)rect(c,ink,x,18,3,44);rect(c,ink,0,34,48,3)}
-      if(i===3){rect(c,'#558956',9,28,30,19);rect(c,'#39694d',18,17,12,22);rect(c,'#be7143',12,46,24,16)}
-    })),
+    homes: [0, 1, 2, 3].map((i) =>
+      paint(48, 64, (c) => {
+        if (i === 0) {
+          rect(c, '#efede2', 1, 36, 46, 24)
+          rect(c, ink, 6, 40, 17, 16)
+          rect(c, dark, 30, 43, 13, 4)
+        }
+        if (i === 1) {
+          rect(c, '#ae7254', 0, 0, 14, 62)
+          rect(c, '#ce926d', 34, 0, 14, 62)
+        }
+        if (i === 2) {
+          for (let x = 3; x < 48; x += 10) rect(c, ink, x, 18, 3, 44)
+          rect(c, ink, 0, 34, 48, 3)
+        }
+        if (i === 3) {
+          rect(c, '#558956', 9, 28, 30, 19)
+          rect(c, '#39694d', 18, 17, 12, 22)
+          rect(c, '#be7143', 12, 46, 24, 16)
+        }
+      }),
+    ),
     tiles,
     symbols,
     digits,
-    ring:visual('qte.ring',ring),
-    glow:visual('delivery.glow',paint(8,128,c=>rect(c,'white',0,0,8,128))),
-    sweep:visual('delivery.sweep',paint(128,128,c=>c.drawImage(flash.source.resource as HTMLCanvasElement,0,0))),
-    star:visual('delivery.celebration',paint(64,64,c=>{rect(c,'#ffd040',18,0,28,64);rect(c,'#fffad8',22,6,8,40)})),
-    trail:visual('qte.trail',trail),
-    flash:visual('qte.burst',flash),
+    ring: visual('qte.ring', ring),
+    glow: visual(
+      'delivery.glow',
+      paint(8, 128, (c) => rect(c, 'white', 0, 0, 8, 128)),
+    ),
+    sweep: visual(
+      'delivery.sweep',
+      paint(128, 128, (c) => c.drawImage(flash.source.resource as HTMLCanvasElement, 0, 0)),
+    ),
+    star: visual(
+      'delivery.celebration',
+      paint(64, 64, (c) => {
+        rect(c, '#ffd040', 18, 0, 28, 64)
+        rect(c, '#fffad8', 22, 6, 8, 40)
+      }),
+    ),
+    trail: visual('qte.trail', trail),
+    flash: visual('qte.burst', flash),
     coarse,
     coarseRail,
     rail,

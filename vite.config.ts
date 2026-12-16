@@ -1,4 +1,4 @@
-import {execSync} from "node:child_process"
+import { execSync } from 'node:child_process'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
@@ -8,7 +8,13 @@ export default defineConfig({
     {
       name: 'official-build-id',
       transformIndexHtml() {
-        return [{tag:'meta',attrs:{name:'bu-head',content:execSync('git rev-parse HEAD').toString().trim()}},{ tag: 'meta', attrs: { name: 'build-upward', content: 'BU-night-02:' + process.cwd() } }]
+        return [
+          {
+            tag: 'meta',
+            attrs: { name: 'bu-head', content: execSync('git rev-parse HEAD').toString().trim() },
+          },
+          { tag: 'meta', attrs: { name: 'build-upward', content: 'BU-night-02:' + process.cwd() } },
+        ]
       },
     },
   ],

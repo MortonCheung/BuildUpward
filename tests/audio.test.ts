@@ -22,8 +22,12 @@ class Context {
   currentTime = 0
   destination = {}
   tones: Tone[] = []
-  createWaveShaper(){return new GraphNode()}
-  createDynamicsCompressor(){return Object.assign(new GraphNode(),{threshold:{},knee:{},ratio:{},attack:{},release:{}})}
+  createWaveShaper() {
+    return new GraphNode()
+  }
+  createDynamicsCompressor() {
+    return Object.assign(new GraphNode(), { threshold: {}, knee: {}, ratio: {}, attack: {}, release: {} })
+  }
   createGain() {
     return Object.assign(new GraphNode(), {
       gain: {

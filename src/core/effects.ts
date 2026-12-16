@@ -14,7 +14,8 @@ export function resolveStats(
   return {
     power: spec.initialPower + growth + (power - 1) * rules.powerPerLevel,
     speed,
-    gain: rules.growthPerFlight,work:Math.min(spec.initialTopK.length,work),
+    gain: rules.growthPerFlight,
+    work: Math.min(spec.initialTopK.length, work),
   }
 }
 export class Rhythm {

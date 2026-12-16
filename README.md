@@ -14,9 +14,17 @@ npm run dev
 - 滚轮或加减键缩放，R 复位。点邻楼或通过「工地」切换。给一栋楼派施工队，再到另一栋手动施工。收回或调动时旧趟会先完成。
 - 左侧三项技能两楼共用，下一趟生效。每楼独立成长。所有楼层饱和后下行通电，交付一次并开放对应升级上限，之后每 5 秒有小额运营收入。
 
+## 本轮体验修复
+
+- 每趟下降只有一次回弹机会。「准备回弹」是预告，等「点击回弹」再按。提前失败后仍保留普通收益。
+- 开发环境可在飞行时预约施工队，已确认的命中保留奖励并在触底后交接。生产构建未解锁施工队，也不开放调试参数。
+- [多楼操作实验](http://127.0.0.1:5191/?multi=1) 中直接拖动可见轿厢，空格跟随最近操作楼，K 锁定或解锁。目标离开视野会解绑。
+- [每层三次施工](http://127.0.0.1:5191/?work=3) 便于比较局部金币喷发。交付完成后运营电梯自动往返，可在底座停站时手动操作。
+- [修复记录](docs/fix-progress.md) 与 [本轮录像](reports/fix/)。
+
 ## 调试和验证
 
-Shift+F 切换克制 A 与强化 B。默认 B 保留更明显的压缩、突破和金币节拍。可对照 [A](http://127.0.0.1:5191/?feel=A&seed=41) 与 [B](http://127.0.0.1:5191/?feel=B&seed=41)。[高速交付](http://127.0.0.1:5191/?stress=36&final=1&speed=10)、[替换皮肤](http://127.0.0.1:5191/?skin=graphite)、[百万层](http://127.0.0.1:5191/?stress=1000000) 为测试入口。可加 zoom=smooth、quality=low 或 high、share=0。测试入口不代表正式成长限制。
+开发服务中 Shift+F 切换克制 A 与强化 B。默认 B 保留更明显的压缩、突破和金币节拍。可对照 [A](http://127.0.0.1:5191/?feel=A&seed=41) 与 [B](http://127.0.0.1:5191/?feel=B&seed=41)。[高速交付](http://127.0.0.1:5191/?stress=36&final=1&speed=10)、[替换皮肤](http://127.0.0.1:5191/?skin=graphite)、[百万层](http://127.0.0.1:5191/?stress=1000000) 为测试入口。可加 zoom=direct、quality=low 或 high、share=0。测试入口不代表正式成长限制。
 
 | 位置 | 调整内容 |
 |---|---|
@@ -33,8 +41,8 @@ npm test
 npm run test:e2e
 npm run build
 npm run preview -- --host 127.0.0.1 --port 5193 --strictPort
-# 在第二个终端录制
-node tools/record-night.mjs
+# 独立执行本轮实录，Playwright 自动启动开发服务
+BU_RECORD=1 npm run test:e2e -- --project chromium tests/fix.spec.ts
 ```
 
 若浏览器未安装先运行 `npm run test:e2e:install`。参阅 [施工记录](docs/night-progress.md)、[决策](docs/night-decisions.md)、[替换资源](docs/site-review.md)、[性能实测](reports/night-performance.md) 和 [无声录像](reports/clips/)。

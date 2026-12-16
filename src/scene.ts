@@ -24,14 +24,14 @@ export type Frame = {
     litCount?: number
     delivering?: boolean
     delivered?: boolean
-    decorationSeed?:number
+    decorationSeed?: number
     auto?: boolean
     autoFlight?: boolean
   }
   view: View
 }
 export type Cue = {
-  hits?:number
+  hits?: number
   kind: string
   index: number
   floor: number

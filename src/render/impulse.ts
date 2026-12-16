@@ -15,11 +15,11 @@ const variation = [0.8, 0.52, 1, 0.67, 0.41, 0.95]
 // Motion relative to the world, never the camera. The sprite's lower edge stays
 // on the projected car contact even at maximum tension and on the first bounce.
 export class Impulse extends Container {
-  private beams:Sprite[]=[]
-  private confetti:Sprite[]=[]
-  private confirm=1
-  private burst=1
-  private celebration=2
+  private beams: Sprite[] = []
+  private confetti: Sprite[] = []
+  private confirm = 1
+  private burst = 1
+  private celebration = 2
   private lines: Sprite[] = []
   private wave: Sprite
   private arc: Sprite
@@ -37,12 +37,16 @@ export class Impulse extends Container {
   constructor(mat: Materials) {
     super()
     for (let i = 0; i < 6; i++) this.lines.push(this.addChild(new Sprite(mat.trail)))
-    for(let i=0;i<4;i++){
-      const beam=this.addChild(new Sprite(i<2?mat.trail:mat.glow))
-      beam.anchor.set(.5,1);beam.blendMode='add';this.beams.push(beam)
+    for (let i = 0; i < 4; i++) {
+      const beam = this.addChild(new Sprite(i < 2 ? mat.trail : mat.glow))
+      beam.anchor.set(0.5, 1)
+      beam.blendMode = 'add'
+      this.beams.push(beam)
     }
-    for(let i=0;i<32;i++){
-      const star=this.addChild(new Sprite(mat.star));star.anchor.set(.5);this.confetti.push(star)
+    for (let i = 0; i < 32; i++) {
+      const star = this.addChild(new Sprite(mat.star))
+      star.anchor.set(0.5)
+      this.confetti.push(star)
     }
     this.wave = this.addChild(new Sprite(mat.ring))
     this.arc = this.addChild(new Sprite(mat.ring))
@@ -55,8 +59,10 @@ export class Impulse extends Container {
     const intense = v.selected && !v.overview && mode === 'B'
     const full = g.phase === 'drag' && g.charge >= 1
     const old = this.age < 0.29 || this.fullAge < 0.15
-    const wasActive=this.confirm<.14||this.burst<.28||this.celebration<1.25
-    this.confirm+=dt;this.burst+=dt;this.celebration+=dt
+    const wasActive = this.confirm < 0.14 || this.burst < 0.28 || this.celebration < 1.25
+    this.confirm += dt
+    this.burst += dt
+    this.celebration += dt
     this.age += dt
     this.fullAge += dt
     if (full && !this.wasFull) this.fullAge = 0
@@ -64,9 +70,9 @@ export class Impulse extends Container {
     this.wasFull = full
     for (const e of events) {
       if (e.index !== frame.id) continue
-      if(e.kind==='accepted')this.confirm=0
-      if(e.kind==='combo')this.burst=0
-      if(e.kind==='delivery')this.celebration=0
+      if (e.kind === 'accepted') this.confirm = 0
+      if (e.kind === 'combo') this.burst = 0
+      if (e.kind === 'delivery') this.celebration = 0
       if (e.kind === 'land') {
         this.age = 0
         this.impact = 0.36 + 0.64 * clamp01(Math.abs(e.impact ?? g.profile?.impactSpeed ?? 20) / 38)
@@ -84,26 +90,44 @@ export class Impulse extends Container {
         }
       }
     }
-    const celebrating=this.celebration<1.25
-    for(let i=0;i<4;i++){
-      const beam=this.beams[i],side=i%2?1:-1
-      const t=i<2?this.burst/.28:this.celebration/.68
-      beam.visible=t<1
-      if(!beam.visible)continue
-      beam.tint=i<2?0x69ffdc:0xffdc64
-      beam.position.set(side*(i<2?v.cab*.52:v.width*.5),v.ground)
-      beam.setSize(i<2?9:5,i<2?Math.min(245,v.h*.34)*(1-(1-t)**3):v.floor*g.height)
-      beam.alpha=(1-t)*cfg.kick
+    const celebrating = this.celebration < 1.25
+    for (let i = 0; i < 4; i++) {
+      const beam = this.beams[i],
+        side = i % 2 ? 1 : -1
+      const t = i < 2 ? this.burst / 0.28 : this.celebration / 0.68
+      beam.visible = t < 1
+      if (!beam.visible) continue
+      beam.tint = i < 2 ? 0x69ffdc : 0xffdc64
+      beam.position.set(side * (i < 2 ? v.cab * 0.52 : v.width * 0.5), v.ground)
+      beam.setSize(i < 2 ? 9 : 5, i < 2 ? Math.min(245, v.h * 0.34) * (1 - (1 - t) ** 3) : v.floor * g.height)
+      beam.alpha = (1 - t) * cfg.kick
     }
-    for(let i=0;i<this.confetti.length;i++){
-      const s=this.confetti[i],t=this.celebration/1.25
-      s.visible=celebrating&&i<(intense?32:8)
-      if(!s.visible)continue
-      const f=i*.618%1,side=i%2?1:-1
-      s.position.set(side*(v.width*.35+(80+f*215)*t),v.ground-v.floor*g.height*(.24+f*.7)+t*(395*t-140))
-      s.rotation=t*(6+i%5);s.setSize(11,12);s.alpha=Math.min(1,(1-t)*4)
+    for (let i = 0; i < this.confetti.length; i++) {
+      const s = this.confetti[i],
+        t = this.celebration / 1.25
+      s.visible = celebrating && i < (intense ? 32 : 8)
+      if (!s.visible) continue
+      const f = (i * 0.618) % 1,
+        side = i % 2 ? 1 : -1
+      s.position.set(
+        side * (v.width * 0.35 + (80 + f * 215) * t),
+        v.ground - v.floor * g.height * (0.24 + f * 0.7) + t * (395 * t - 140),
+      )
+      s.rotation = t * (6 + (i % 5))
+      s.setSize(11, 12)
+      s.alpha = Math.min(1, (1 - t) * 4)
     }
-    if (!wasActive&&!celebrating&&this.confirm>=.14&&this.burst>=.28&&!changed && !old && this.age > 0.29 && this.fullAge > 0.15) return false
+    if (
+      !wasActive &&
+      !celebrating &&
+      this.confirm >= 0.14 &&
+      this.burst >= 0.28 &&
+      !changed &&
+      !old &&
+      this.age > 0.29 &&
+      this.fullAge > 0.15
+    )
+      return false
     const contact = this.event === 'land' || this.event === 'combo'
     const delivery = this.event === 'delivery'
     const special = this.event === 'combo' || delivery
@@ -134,10 +158,12 @@ export class Impulse extends Container {
       this.spark.setSize(diameter * (1.52 + ease * 0.32), diameter * (fullGlow > 0 ? 1.35 : 0.68))
       this.spark.alpha = Math.max(0.44 * fullGlow, (special ? 0.73 : 0.36) * (1 - t) ** 2) * cfg.kick
     }
-    if(this.confirm<.14){
-      this.arc.visible=true;this.arc.tint=0x70ffda;this.arc.alpha=.9
-      this.arc.position.set(0,v.ground-v.ch*.5)
-      this.arc.setSize(Math.max(40,v.cab)*(1.55-this.confirm*4))
+    if (this.confirm < 0.14) {
+      this.arc.visible = true
+      this.arc.tint = 0x70ffda
+      this.arc.alpha = 0.9
+      this.arc.position.set(0, v.ground - v.ch * 0.5)
+      this.arc.setSize(Math.max(40, v.cab) * (1.55 - this.confirm * 4))
     }
     const speed = g.v ?? 0
     const px = Math.abs(speed) * v.floor

@@ -12,19 +12,21 @@ import { bindInput } from './input'
 import { scene, type Frame } from './scene'
 import './style.css'
 
-const params = new URLSearchParams(location.search)
-const multi=import.meta.env.DEV&&params.get('multi')==='1'
+const params = new URLSearchParams(import.meta.env.DEV ? location.search : '')
+const multi = import.meta.env.DEV && params.get('multi') === '1'
 const stress = Number(params.get('stress'))
 const game = new Game(
   undefined,
   [6, 9, 18, 32, 36, 48, 1000, 1000000].includes(stress) ? stress : undefined,
   params.has('seed') ? Number(params.get('seed')) : undefined,
-  params.get('districts') === '2',import.meta.env.DEV&&params.get('crew')!=='locked',
+  params.get('districts') === '2',
+  import.meta.env.DEV && params.get('crew') !== 'locked',
 )
 game.draft = params.get('draft') === '1'
 game.rhythm.active = candidates.filter((t) => params.getAll('talent').includes(t))
 if (params.get('share') === '0') game.landingShare = 0
-if(import.meta.env.DEV&&params.has('work'))game.levels[2]=Math.min(4,Math.max(1,Number(params.get('work'))|0))
+if (import.meta.env.DEV && params.has('work'))
+  game.levels[2] = Math.min(4, Math.max(1, Number(params.get('work')) | 0))
 if (params.has('speed'))
   game.levels[1] = Math.max(1, Math.min(10, Math.floor(Number(params.get('speed'))) || 1))
 if (params.has('final')) {
@@ -69,12 +71,12 @@ async function run() {
       mode = mode === 'A' ? 'B' : 'A'
     }
   }
-  window.addEventListener('keydown', toggle)
+  if (import.meta.env.DEV) window.addEventListener('keydown', toggle)
   function navigate(i: number | null) {
     sync()
     input.cancel()
     if (i === null) game.overview()
-    else if(game.select(i))input.select(i)
+    else if (game.select(i)) input.select(i)
     camera.reset()
   }
   function focus(x: number, y: number) {
@@ -94,7 +96,8 @@ async function run() {
     sync,
     (x, y, d) => camera.wheel(x, y, d, v.w, v.h, game.selected),
     focus,
-    () => camera.reset(),multi,
+    () => camera.reset(),
+    multi,
   )
   function frame() {
     raf = requestAnimationFrame(frame)
@@ -127,7 +130,7 @@ async function run() {
         e.kind === 'upgrade' ||
         e.kind === 'delivery'
       )
-        sound.cue(e,overview?.72:e.index===game.selected?1:.62)
+        sound.cue(e, overview ? 0.72 : e.index === game.selected ? 1 : 0.62)
     render.draw(frames, dt, mode, events, v, quality === 'high' || quality === 'low' ? quality : 'auto')
     feedback.clear()
     const { phase, charge, qteOpen, height, combo, y } = b
@@ -135,12 +138,19 @@ async function run() {
     input.track(frames)
     ui.position(
       v,
-      !b.pendingChoice&&!b.serviceY&&!multi&&!overview && !b.auto && !b.autoFlight && (phase === 'idle' || phase === 'drag'),
-      !multi&&!overview&&(phase==='down'||qteOpen),
+      !b.pendingChoice &&
+        !b.serviceY &&
+        !multi &&
+        !overview &&
+        !b.auto &&
+        !b.autoFlight &&
+        (phase === 'idle' || phase === 'drag'),
+      !multi && !overview && (phase === 'down' || qteOpen),
     )
-    prompt(b, v,!b.pendingChoice&&!b.serviceY&&!multi&& !overview, mode)
+    prompt(b, v, !b.pendingChoice && !b.serviceY && !multi && !overview, mode)
     const data = {
-      service:b.serviceY>0,phase,
+      service: b.serviceY > 0,
+      phase,
       charge,
       qte: qteOpen,
       height,
@@ -165,7 +175,8 @@ async function run() {
       game.selected,
       camera.moving,
       coins,
-      game.crew,game.pendingCrewSite,
+      game.crew,
+      game.pendingCrewSite,
       ...game.levels,
       ...game.buildings.flatMap((t) => [
         t.progress,
@@ -211,9 +222,10 @@ async function run() {
   }
   document.addEventListener('visibilitychange', resume)
   frame()
-  Object.assign(window, {
-    __bu: { stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }) },
-  })
+  if (import.meta.env.DEV)
+    Object.assign(window, {
+      __bu: { stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }) },
+    })
   cleanup = () => {
     document.removeEventListener('visibilitychange', resume)
     ui.host.removeEventListener('pointerdown', sound.unlock, true)

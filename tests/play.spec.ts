@@ -114,13 +114,19 @@ test('离楼后完成在途结算，二楼独立，技能与余额全局共用',
     stats.pose.originX + (12.8 - 4.2 * 0.85) * stats.pose.floor <= page.viewportSize()!.width ? 2 : 1,
   )
 })
-test('下降早按后键鼠交替不能重试',async({page})=>{
- await page.goto('/')
- await expect(page.locator('meta[name=bu-head]')).toHaveAttribute('content',(await import('node:child_process')).execSync('git rev-parse HEAD').toString().trim())
- await wait(page,'phase','idle');await pull(page);await wait(page,'phase','down')
- await page.keyboard.press('Space')
- await expect(page.locator('#prompt')).toHaveText('过早')
- await page.getByTestId('base').click()
- await page.keyboard.press('Space')
- await wait(page,'phase','idle');await wait(page,'flight','1')
+test('下降早按后键鼠交替不能重试', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('meta[name=bu-head]')).toHaveAttribute(
+    'content',
+    (await import('node:child_process')).execSync('git rev-parse HEAD').toString().trim(),
+  )
+  await wait(page, 'phase', 'idle')
+  await pull(page)
+  await wait(page, 'phase', 'down')
+  await page.keyboard.press('Space')
+  await expect(page.locator('#prompt')).toHaveText('过早')
+  await page.getByTestId('base').click()
+  await page.keyboard.press('Space')
+  await wait(page, 'phase', 'idle')
+  await wait(page, 'flight', '1')
 })

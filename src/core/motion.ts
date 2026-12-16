@@ -1,6 +1,6 @@
 // 实验能力曲线。距离为层，时间为秒；镜头缩放、反馈时长和输入窗口不参与求解。
 export const motionTuning = {
-  referenceHeight:760,
+  referenceHeight: 760,
   pixelsPerUnit: 32,
   launchBase: 11,
   launchGain: 4,
@@ -41,8 +41,8 @@ export type MotionState = {
 export function createProfile(target: number, speedLevel: number, tune = motionTuning): MotionProfile {
   if (!(target > 0) || !Number.isFinite(target) || !Number.isFinite(speedLevel))
     throw new RangeError('弹射需要有限的正高度和有效速度等级')
-  const referenceScale=Math.min(78,tune.referenceHeight*.733/(target+1.12))
-  const h=target*referenceScale/tune.pixelsPerUnit
+  const referenceScale = Math.min(78, (tune.referenceHeight * 0.733) / (target + 1.12))
+  const h = (target * referenceScale) / tune.pixelsPerUnit
   const scale = target / h
   const bonus = -tune.levelLimit * Math.expm1(-tune.levelRate * Math.max(0, speedLevel - 1))
   const upCap = (tune.launchBase + tune.launchGain * Math.sqrt(h)) * (1 + bonus)

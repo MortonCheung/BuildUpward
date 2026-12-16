@@ -64,11 +64,11 @@ it('自动趟低于同种子手动趟，调离后不双开，施工和收益独�
   expect(run(true)).toEqual(run(false))
 })
 it('精确时间窗、按下消耗与独立的短接触', () => {
-  for (const offset of [-0.100001, -0.10, 0.1, 0.100001]) {
+  for (const offset of [-0.100001, -0.1, 0.1, 0.100001]) {
     const g = new Game()
     launch(g)
     g.tick(g.current.timeToLand + offset)
-    const valid = offset >= -0.10 && offset <= 0.1
+    const valid = offset >= -0.1 && offset <= 0.1
     expect(g.tap()).toBe(valid)
     expect(g.tap()).toBe(false)
     if (valid) {
@@ -100,50 +100,86 @@ it('不让事件观察者二次购买或重入，表现汇总不污染账本', (
   expect(f.events.reduce((sum, e) => sum + e.amount, 0)).toBe(g.coins)
   expect(g.time).toBe(3)
 })
-it('早按不可重试，恢复后仍失败且只发一次',()=>{
- for(const fps of [30,60,120,144]){
- const g=new Game();launch(g);let misses=0
- g.onEvent=e=>{if(e.kind==='miss')misses++}
- while(g.current.phase==='up')g.tick(1/fps)
- expect(g.tap()).toBe(false)
- const copy=Game.restore(g.checkpoint());copy.onEvent=g.onEvent
- copy.tick(copy.current.timeToLand-.05)
- expect(copy.tap()).toBe(false)
- copy.tick(1);expect(misses).toBe(1);expect(copy.begin()).toBe(true)
- }
+it('早按不可重试，恢复后仍失败且只发一次', () => {
+  for (const fps of [30, 60, 120, 144]) {
+    const g = new Game()
+    launch(g)
+    let misses = 0
+    g.onEvent = (e) => {
+      if (e.kind === 'miss') misses++
+    }
+    while (g.current.phase === 'up') g.tick(1 / fps)
+    expect(g.tap()).toBe(false)
+    const copy = Game.restore(g.checkpoint())
+    copy.onEvent = g.onEvent
+    copy.tick(copy.current.timeToLand - 0.05)
+    expect(copy.tap()).toBe(false)
+    copy.tick(1)
+    expect(misses).toBe(1)
+    expect(copy.begin()).toBe(true)
+  }
 })
-it('预约取消与已确认命中，落地结算后交接',()=>{
- const g=new Game()
- launch(g);expect(g.assign(0)).toBe(true);expect(g.pendingCrewSite).toBe(0)
- g.tick(g.current.timeToLand-.05);expect(g.tap()).toBe(false)
- g.assign(null);expect(g.tap()).toBe(true);g.assign(0)
- const b=Game.restore(g.checkpoint());let bonus=0
- b.onEvent=e=>{if(e.source==='combo')bonus+=e.amount}
- b.tick(.6);expect(b.current.autoFlight).toBe(true);expect(bonus).toBe(5)
- expect(new Game(undefined,undefined,1,false,false).assign(0)).toBe(false)
+it('预约取消与已确认命中，落地结算后交接', () => {
+  const g = new Game()
+  launch(g)
+  expect(g.assign(0)).toBe(true)
+  expect(g.pendingCrewSite).toBe(0)
+  g.tick(g.current.timeToLand - 0.05)
+  expect(g.tap()).toBe(false)
+  g.assign(null)
+  expect(g.tap()).toBe(true)
+  g.assign(0)
+  const b = Game.restore(g.checkpoint())
+  let bonus = 0
+  b.onEvent = (e) => {
+    if (e.source === 'combo') bonus += e.amount
+  }
+  b.tick(0.6)
+  expect(b.current.autoFlight).toBe(true)
+  expect(bonus).toBe(5)
+  expect(new Game(undefined, undefined, 1, false, false).assign(0)).toBe(false)
 })
-it('多次施工按逐层基准衰减，成长独立，快照保留趟次',()=>{
- for(let i=1;i<=80;i++){
- const g=new Game(undefined,undefined,i),m=i%4+1
- const baseline=Array.from({length:4},(_,j)=>(i*73+j*17)%9).sort((a,b)=>a-b)
- g.current.topK=baseline;g.levels[2]=m
- const ratio=(i%8+1)/8
- g.begin();g.drag(ratio);g.release()
- g.levels[2]=1;g.tick(.17)
- const h=Game.restore(g.checkpoint());h.tick(3);g.tick(3)
- expect(h.coins).toBe(g.coins)
- expect(g.current.maxHeight).toBe(9)
- for(let f=1;f<=9;f++)expect(h.current.count(f)).toBe(Math.min(4,baseline.filter(x=>x>=f).length+(f<=ratio*8?m:0)))
- }
+it('多次施工按逐层基准衰减，成长独立，快照保留趟次', () => {
+  for (let i = 1; i <= 80; i++) {
+    const g = new Game(undefined, undefined, i),
+      m = (i % 4) + 1
+    const baseline = Array.from({ length: 4 }, (_, j) => (i * 73 + j * 17) % 9).sort((a, b) => a - b)
+    g.current.topK = baseline
+    g.levels[2] = m
+    const ratio = ((i % 8) + 1) / 8
+    g.begin()
+    g.drag(ratio)
+    g.release()
+    g.levels[2] = 1
+    g.tick(0.17)
+    const h = Game.restore(g.checkpoint())
+    h.tick(3)
+    g.tick(3)
+    expect(h.coins).toBe(g.coins)
+    expect(g.current.maxHeight).toBe(9)
+    for (let f = 1; f <= 9; f++)
+      expect(h.current.count(f)).toBe(
+        Math.min(4, baseline.filter((x) => x >= f).length + (f <= ratio * 8 ? m : 0)),
+      )
+  }
 })
-it('运营仅影响姿态，停站手动，恢复保留外观与收益',()=>{
- const g=new Game(undefined,36,22);g.assign(0);g.tick(30)
- const b=g.current;expect(b.delivered).toBe(true)
- const money=g.coins,k=b.topK.slice();g.tick(10)
- expect(g.coins-money).toBe(2);expect(b.topK).toEqual(k)
- g.tick(5.6-b.landingAge%5.6+2)
- expect(b.serviceY).toBeGreaterThan(0);expect(g.begin()).toBe(false)
- const c=Game.restore(g.checkpoint()).current
- expect(c.serviceY).toBe(b.serviceY);expect(c.decorationSeed).toBe(b.decorationSeed)
- g.tick(4);expect(g.begin()).toBe(true)
+it('运营仅影响姿态，停站手动，恢复保留外观与收益', () => {
+  const g = new Game(undefined, 36, 22)
+  g.assign(0)
+  g.tick(30)
+  const b = g.current
+  expect(b.delivered).toBe(true)
+  const money = g.coins,
+    k = b.topK.slice()
+  g.tick(10)
+  expect(g.coins - money).toBe(2)
+  expect(b.topK).toEqual(k)
+  g.tick(5.6 - (b.landingAge % 5.6) + 2)
+  expect(b.serviceY).toBeGreaterThan(0)
+  expect(g.begin()).toBe(false)
+  const c = Game.restore(g.checkpoint()).current
+  expect(c.serviceY).toBe(b.serviceY)
+  expect(c.decorationSeed).toBe(b.decorationSeed)
+  g.tick(4)
+  expect(g.begin()).toBe(true)
 })

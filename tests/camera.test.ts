@@ -36,3 +36,14 @@ it('滚轮反转保留光标世界锚点、邻楼可见、复位无尾巴', () =
   expect(c.pose).toEqual(start)
   expect(c.moving).toBe(false)
 })
+it('滚轮中途反向从当前投影起算', () => {
+  const camera = new DistrictCamera()
+  const game = new Game()
+  camera.tick(0, 1280, 760, game)
+  camera.wheel(640, 400, 320, 1280, 760, 0)
+  camera.tick(0.016, 1280, 760, game)
+  const small = camera.pose.floor
+  camera.wheel(640, 400, -50, 1280, 760, 0)
+  camera.tick(0.016, 1280, 760, game)
+  expect(camera.pose.floor).toBeGreaterThan(small)
+})

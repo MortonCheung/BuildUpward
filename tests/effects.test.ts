@@ -4,7 +4,7 @@ import { resolveStats } from '../src/core/effects'
 import { residences, rules } from '../src/core/config'
 it('技术适配只筛全局等级，升级不改变在途目标', () => {
   const later = { ...residences[0], minTier: 2 }
-  expect(resolveStats(later, [3, 3, 3], [1, 2, 1], 0)).toEqual({ power: 8, speed: 3, gain: 1,work:1 })
+  expect(resolveStats(later, [3, 3, 3], [1, 2, 1], 0)).toEqual({ power: 8, speed: 3, gain: 1, work: 1 })
   const g = new Game()
   g.begin()
   g.drag(1)

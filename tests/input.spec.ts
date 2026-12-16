@@ -66,9 +66,18 @@ test('空格与指针互斥，重复键和失焦安全，滚轮反向与复位',
   await page.mouse.move(630, 380)
   await page.mouse.wheel(0, 320)
   await expect.poll(scale).toBeLessThan(base)
-  const small = await scale()
+  // Wheel dispatch can arrive several animation frames after Playwright requests it.
+  // Compare against the pose at actual dispatch, not the earlier polling sample.
+  await page.evaluate(() => {
+    window.addEventListener('wheel', () => {
+      const node=document.querySelector('main')!
+      node.dataset.turnScale=node.dataset.scale
+    },{once:true,capture:true})
+  })
   await page.mouse.wheel(0, -100)
-  await expect.poll(scale).toBeGreaterThan(small)
+  await expect(game).toHaveAttribute('data-turn-scale', /.+/)
+  const atTurn=Number(await game.getAttribute('data-turn-scale'))
+  await expect.poll(scale).toBeGreaterThan(atTurn)
   await page.keyboard.press('r')
   await expect.poll(async () => Math.abs((await scale()) - base)).toBeLessThan(0.1)
   await page.keyboard.down('Space')
@@ -83,7 +92,7 @@ test('空格与指针互斥，重复键和失焦安全，滚轮反向与复位',
   await page.keyboard.down('Space')
   await expect(game).toHaveAttribute('data-charge', '1')
   await page.keyboard.up('Space')
-  await expect(game).toHaveAttribute('data-qte', 'true')
+  await page.waitForFunction(() => document.querySelector('main')?.dataset.qte === 'true')
   await page.keyboard.press('Space')
   await expect(game).toHaveAttribute('data-flight', '2')
   await expect(game).toHaveAttribute('data-combo', '1')

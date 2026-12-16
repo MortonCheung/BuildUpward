@@ -142,7 +142,8 @@ export class Rewards extends Container {
     dy: number,
     priority: number,
     tint: number,
-    far: boolean,delay=0,
+    far: boolean,
+    delay = 0,
   ) {
     for (let i = 0; i < n; i++) {
       const e = this.slot(priority, far ? payout.caps.distant : payout.caps.motes)
@@ -173,12 +174,12 @@ export class Rewards extends Container {
     const importance =
       source === 'delivery' ? 4 : source === 'combo' || sweep ? 3 : source === 'operation' ? 1 : 2
     const interval = far ? 0.16 : sweep ? 0.075 : cfg.interval
-    if(floor||sweep){
-      const hits=Math.min(4,e.hits??1)
-      const count=far?2:cfg.count+(sweep?2:0)
-      for(let pass=0;pass<hits;pass++){
-        for(const sign of [-1,1]){
-          this.spray(Math.ceil(count/2),sign*.14,e.floor,0,importance,0xffffff,far,pass*.032)
+    if (floor || sweep) {
+      const hits = Math.min(4, e.hits ?? 1)
+      const count = far ? 2 : cfg.count + (sweep ? 2 : 0)
+      for (let pass = 0; pass < hits; pass++) {
+        for (const sign of [-1, 1]) {
+          this.spray(Math.ceil(count / 2), sign * 0.14, e.floor, 0, importance, 0xffffff, far, pass * 0.032)
         }
       }
     }
@@ -232,7 +233,7 @@ export class Rewards extends Container {
     effect.flight = e.flightId ?? 0
     effect.show(e.amount)
     this.last = effect
-    if (source === 'operation'||floor||sweep) return
+    if (source === 'operation' || floor || sweep) return
     if (source === 'delivery') {
       for (const sign of [-1, 1]) this.spray(far ? 2 : cfg.count * 3, sign * 0.186, 0, -8, 4, 0xffffff, far)
     } else {
@@ -307,7 +308,10 @@ export class Rewards extends Container {
     this.active = 0
     for (const e of this.pool) {
       if (!e.s.visible) continue
-      if(e.age<0){e.s.alpha=0;continue}
+      if (e.age < 0) {
+        e.s.alpha = 0
+        continue
+      }
       this.active++
       const t = e.age,
         life = t / e.life,
@@ -327,7 +331,8 @@ export class Rewards extends Container {
         bottom = e.source === 'landing' || e.source === 'combo' || e.source === 'operation'
       const payoutSize = (final ? 29 : far ? 16 : bottom ? 24 : e.source === 'sweep' ? 21 : 19) * readable
       const dx = bottom || final ? 66 : Math.min(v.w * 0.195, v.width * 0.5 + (e.side > 0 && !far ? 94 : 46))
-      const x = e.side * ((this.complete&&e.source==='sweep'?Math.max(dx,170):dx) + Math.min(13, t * 19))
+      const x =
+        e.side * ((this.complete && e.source === 'sweep' ? Math.max(dx, 170) : dx) + Math.min(13, t * 19))
       const y = b - e.floor * v.floor - (final ? 91 : bottom ? 40 : 11) - t * (final ? 12 : 34)
       e.position.set(x, Math.max(25, y))
       e.scale.set((payoutSize / 32) * (1 + Math.sin(Math.min(1, t * 4) * Math.PI) * 0.16))

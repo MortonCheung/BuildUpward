@@ -65,16 +65,19 @@ const graphite = {
 const clamp = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.min(n, 1)) : 0)
 type Voice = { source: AudioScheduledSourceNode; amp: GainNode; key: Key }
 // Soft saturation bounds sample peaks even during compressor attack.
-export function outputChain(ctx:BaseAudioContext,master:GainNode){
- const comp=ctx.createDynamicsCompressor()
- comp.threshold.value=-9;comp.knee.value=5;comp.ratio.value=3
- comp.attack.value=.004;comp.release.value=.12
- const guard=ctx.createWaveShaper()
- guard.curve=Float32Array.from({length:4097},(_,i)=>.84*Math.tanh((i/2048-1)*1.25))
- const input=ctx.createGain()
- input.gain.value=3.8
- input.connect(comp).connect(guard).connect(master)
- return input
+export function outputChain(ctx: BaseAudioContext, master: GainNode) {
+  const comp = ctx.createDynamicsCompressor()
+  comp.threshold.value = -9
+  comp.knee.value = 5
+  comp.ratio.value = 3
+  comp.attack.value = 0.004
+  comp.release.value = 0.12
+  const guard = ctx.createWaveShaper()
+  guard.curve = Float32Array.from({ length: 4097 }, (_, i) => 0.84 * Math.tanh((i / 2048 - 1) * 1.25))
+  const input = ctx.createGain()
+  input.gain.value = 3.8
+  input.connect(comp).connect(guard).connect(master)
+  return input
 }
 export class Sound {
   private context?: AudioContext
@@ -108,7 +111,7 @@ export class Sound {
       const master = ctx.createGain()
       master.gain.value = this.muted ? 0 : this.volume
       master.connect(ctx.destination)
-      const sum=outputChain(ctx,master)
+      const sum = outputChain(ctx, master)
       for (const key of Object.keys(this.buses) as Bus[]) {
         const bus = ctx.createGain()
         bus.gain.value = this.buses[key]
@@ -259,8 +262,8 @@ export class Sound {
   ui() {
     this.play('ui')
   }
-  cue(e: GameEvent,distance=1) {
-    const level = distance*(e.launchSource === 'auto' ? 0.58 : 1)
+  cue(e: GameEvent, distance = 1) {
+    const level = distance * (e.launchSource === 'auto' ? 0.58 : 1)
     switch (e.kind) {
       case 'launch':
         if (e.launchSource !== 'qte') this.play('release', 1, level)
@@ -286,12 +289,12 @@ export class Sound {
         this.play('upgrade')
         break
       case 'delivery':
-        this.play('deliveryEnd',1,level)
+        this.play('deliveryEnd', 1, level)
         break
       case 'coin':
         if (e.amount <= 0) return
-        if (e.source === 'operation') this.play('operation',1,level)
-        else if (e.source === 'sweep') this.play('deliverySweep', 1 + (++this.notes % 8) * 0.064,level)
+        if (e.source === 'operation') this.play('operation', 1, level)
+        else if (e.source === 'sweep') this.play('deliverySweep', 1 + (++this.notes % 8) * 0.064, level)
         else if (e.source === 'landing') this.play('landing', 1, level)
         else if (e.source === 'floor') this.play('coin', [1, 1.125, 1.25, 1.5, 1.67][++this.notes % 5], level)
       // Combo and final delivery already carry their own musical resolution.

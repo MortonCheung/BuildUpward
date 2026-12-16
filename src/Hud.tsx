@@ -100,7 +100,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
   const details = [
     `高度 +${rules.powerPerLevel} 层`,
     `往返 → ${seconds(g.levels[1] + 1)} 秒`,
-    `每层施工 → ${g.levels[2]+1} 次`,
+    `每层施工 → ${g.levels[2] + 1} 次`,
   ]
   return (
     <aside className="global">
@@ -177,19 +177,21 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
 }
 
 function status(b: Building) {
-  return b.auto&&!b.autoFlight&&b.phase!=='idle'?'已预约·落地接管':b.pendingChoice
-    ? '选择天赋后运营'
-    : b.delivered
-      ? '运营中'
-      : b.delivering
-        ? '通电交付'
-        : b.auto
-          ? '自动施工'
-          : b.autoFlight
-            ? '回程后交接'
-            : b.height
-              ? '手动施工'
-              : '待开工'
+  return b.auto && !b.autoFlight && b.phase !== 'idle'
+    ? '已预约·落地接管'
+    : b.pendingChoice
+      ? '选择天赋后运营'
+      : b.delivered
+        ? '运营中'
+        : b.delivering
+          ? '通电交付'
+          : b.auto
+            ? '自动施工'
+            : b.autoFlight
+              ? '回程后交接'
+              : b.height
+                ? '手动施工'
+                : '待开工'
 }
 const talentLabels = {
   insurance: ['节奏保险', '失误保留一次连击'],
@@ -207,7 +209,15 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
   function assign() {
     setBusy(!onAssign(b.auto ? null : b.spec.id))
   }
-  const crew = !g.crewUnlocked?'施工队未解锁':g.pendingCrewSite===b.spec.id?'取消预约':b.auto ? '收回施工队' : g.crew === null ? '派施工队' : '调施工队来'
+  const crew = !g.crewUnlocked
+    ? '施工队未解锁'
+    : g.pendingCrewSite === b.spec.id
+      ? '取消预约'
+      : b.auto
+        ? '收回施工队'
+        : g.crew === null
+          ? '派施工队'
+          : '调施工队来'
   return (
     <aside className="local">
       <h1>
@@ -243,7 +253,12 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
             : '已投入运营'}
         </div>
       ) : (
-        <button data-testid="crew" disabled={b.delivering||!g.crewUnlocked} className="crew" onClick={assign}>
+        <button
+          data-testid="crew"
+          disabled={b.delivering || !g.crewUnlocked}
+          className="crew"
+          onClick={assign}
+        >
           <span>
             <Icon name="team" />
             {busy ? '落地后再派' : crew}

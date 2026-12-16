@@ -10,7 +10,7 @@ export function bindInput(
   zoom: (x: number, y: number, delta: number) => void,
   focus: (x: number, y: number) => void,
   reset: () => void,
-  multi=false,
+  multi = false,
 ) {
   const handlers = new AbortController()
   const opt = { signal: handlers.signal, passive: false }
@@ -30,48 +30,113 @@ export function bindInput(
     game.buildings[old.site].cancel()
     if (typeof old.id === 'number' && lift.hasPointerCapture(old.id)) lift.releasePointerCapture(old.id)
   }
-  let target=game.selected,locked=false,lastTarget=target
-  const zones=new Map<number,HTMLElement>()
-  function track(frames:{id:number,view:View}[]){
-    const seen=new Set<number>()
-    for(const {id,view:v} of frames){
-      const b=game.buildings[id]
-      if(b.serviceY>0||b.pendingChoice||!b.unlocked||b.auto||b.autoFlight||b.delivering||v.x<0||v.x>v.w||v.ground<0||v.ground>v.h)continue
-      if(!multi&&(id!==game.selected||game.view!=='L1'))continue
-      let z=zones.get(id)
-      if(!z){
-        z=document.createElement('div');zones.set(id,z);host.append(z)
-        z.className='control-site';z.dataset.site=String(id)
-        z.addEventListener('pointerdown',e=>{
-          if(!multi||owner||!e.isPrimary||e.button!==0)return
-          e.preventDefault();press(e.pointerId,e.clientY,true,e.timeStamp,id)
-        },opt)
+  let target = game.selected,
+    locked = false,
+    lastTarget = target
+  const zones = new Map<number, HTMLElement>()
+  function track(frames: { id: number; view: View }[]) {
+    const seen = new Set<number>()
+    for (const { id, view: v } of frames) {
+      const b = game.buildings[id]
+      if (
+        b.serviceY > 0 ||
+        b.pendingChoice ||
+        !b.unlocked ||
+        b.auto ||
+        b.autoFlight ||
+        b.delivering ||
+        v.x < 0 ||
+        v.x > v.w ||
+        v.ground < 0 ||
+        v.ground > v.h
+      )
+        continue
+      if (!multi && (id !== game.selected || game.view !== 'L1')) continue
+      let z = zones.get(id)
+      if (!z) {
+        z = document.createElement('div')
+        zones.set(id, z)
+        host.append(z)
+        z.className = 'control-site'
+        z.dataset.site = String(id)
+        z.addEventListener(
+          'pointerdown',
+          (e) => {
+            if (!multi || owner || !e.isPrimary || e.button !== 0) return
+            e.preventDefault()
+            press(e.pointerId, e.clientY, true, e.timeStamp, id)
+          },
+          opt,
+        )
       }
-      seen.add(id);if(z.hidden)z.hidden=false
-      const active=multi?target===id:true
-      const clickable=multi&&['idle','down','land','drag'].includes(b.phase)
-      const y=(b.phase==='drag'?v.bottom:v.ground)-v.ch/2
-      const name=active?(multi?(locked?'锁定 · K':'空格 · K 锁定'):frames.length>1?'空格':''):''
-      const label=b.qteOpen?'回弹':b.qteSoon?'准备':b.phase==='drag'?Math.round(b.charge*100)+'%':b.attempt==='early'&&b.phase==='down'?'过早':''
-      z.dataset.phase=b.phase
-      const text=multi?[name,label].filter(Boolean).join(' · '):name
-      if(z.dataset.label!==text)z.dataset.label=text
-      const css='left:'+v.x+'px;top:'+y+'px;width:'+Math.max(48,v.cab+8)+'px;height:'+Math.max(48,v.ch+8)+'px;pointer-events:'+(clickable?'auto':'none')
-      if(z.dataset.geometry!==css){z.dataset.geometry=css;z.style.cssText=css}
+      seen.add(id)
+      if (z.hidden) z.hidden = false
+      const active = multi ? target === id : true
+      const clickable = multi && ['idle', 'down', 'land', 'drag'].includes(b.phase)
+      const y = (b.phase === 'drag' ? v.bottom : v.ground) - v.ch / 2
+      const name = active
+        ? multi
+          ? locked
+            ? '锁定 · K'
+            : '空格 · K 锁定'
+          : frames.some(t => t.id !== id && t.view.x > 0 && t.view.x < v.w)
+            ? '空格'
+            : ''
+        : ''
+      const label = b.qteOpen
+        ? '回弹'
+        : b.qteSoon
+          ? '准备'
+          : b.phase === 'drag'
+            ? Math.round(b.charge * 100) + '%'
+            : b.attempt === 'early' && b.phase === 'down'
+              ? '过早'
+              : ''
+      if (z.dataset.phase !== b.phase) z.dataset.phase = b.phase
+      const text = multi ? [name, label].filter(Boolean).join(' · ') : name
+      if (z.dataset.label !== text) z.dataset.label = text
+      const css =
+        'left:' +
+        v.x +
+        'px;top:' +
+        y +
+        'px;width:' +
+        Math.max(48, v.cab + 8) +
+        'px;height:' +
+        Math.max(48, v.ch + 8) +
+        'px;pointer-events:' +
+        (clickable ? 'auto' : 'none')
+      if (z.dataset.geometry !== css) {
+        z.dataset.geometry = css
+        z.style.cssText = css
+      }
     }
-    for(const [id,z] of zones)if(!seen.has(id)&&!z.hidden)z.hidden=true
-    if(multi&&(!zones.has(target)||zones.get(target)?.hidden)){locked=false;target=-1}
-    host.dataset.keyboard=String(multi?target:game.selected)
+    for (const [id, z] of zones) if (!seen.has(id) && !z.hidden) z.hidden = true
+    if (multi && (!zones.has(target) || zones.get(target)?.hidden)) {
+      locked = false
+      target = -1
+    }
+    const key = String(multi ? target : game.selected)
+    if (host.dataset.keyboard !== key) host.dataset.keyboard = key
   }
-  function press(id: Owner['id'], origin: number, canGrab: boolean, time: number,site=multi?target:game.selected) {
-    if (owner || document.hidden||site<0||(!multi&&game.view!=='L1')) return
-    const b=game.buildings[site]
-    const judging=b.phase==='land'||b.phase==='down'
+  function press(
+    id: Owner['id'],
+    origin: number,
+    canGrab: boolean,
+    time: number,
+    site = multi ? target : game.selected,
+  ) {
+    if (owner || document.hidden || site < 0 || (!multi && game.view !== 'L1')) return
+    const b = game.buildings[site]
+    const judging = b.phase === 'land' || b.phase === 'down'
     sync(time)
-    const hit=b.tap()
-    const grabbed=!hit&&!judging&&canGrab&&b.begin()
-    if(id!=='key'&&(hit||grabbed)){lastTarget=site;if(!locked)target=site}
-    if(!grabbed)return
+    const hit = b.tap()
+    const grabbed = !hit && !judging && canGrab && b.begin()
+    if (id !== 'key' && (hit || grabbed)) {
+      lastTarget = site
+      if (!locked) target = site
+    }
+    if (!grabbed) return
     owner = { id, site, start: game.time, origin, travel: view().drag }
     if (id !== 'key')
       try {
@@ -123,7 +188,10 @@ export function bindInput(
         space = true
         press('key', 0, true, e.timeStamp)
       }
-      if(multi&&e.code==='KeyK'&&!e.repeat&&target>=0){locked=!locked;if(!locked)target=lastTarget}
+      if (multi && e.code === 'KeyK' && !e.repeat && target >= 0) {
+        locked = !locked
+        if (!locked) target = lastTarget
+      }
       if (e.code === 'KeyR' && !e.repeat) reset()
       if (e.code === 'Equal' || e.code === 'Minus')
         zoom(view().x, view().ground, e.code === 'Equal' ? -180 : 180)
@@ -190,7 +258,11 @@ export function bindInput(
       opt,
     )
   return {
-    track,select:(id:number)=>{if(!locked)target=lastTarget=id},cancel,
+    track,
+    select: (id: number) => {
+      if (!locked) target = lastTarget = id
+    },
+    cancel,
     update,
     destroy() {
       cancel()

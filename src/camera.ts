@@ -93,14 +93,18 @@ export class DistrictCamera {
   private to(p: Projection, time: number) {
     this.start = copy(this.pose)
     this.goal = p
-    const distance=Math.min(1,Math.abs(Math.log(p.floor/this.pose.floor))+Math.abs(p.originX-this.pose.originX)/1280)
-    this.duration = time===L.wheelTime?time:time*(.8+.2*distance)
+    const distance = Math.min(
+      1,
+      Math.abs(Math.log(p.floor / this.pose.floor)) + Math.abs(p.originX - this.pose.originX) / 1280,
+    )
+    this.duration = time === L.wheelTime ? time : time * (0.8 + 0.2 * distance)
     this.elapsed = 0
     if (!time) this.pose = copy(p)
   }
   wheel(x: number, y: number, delta: number, w: number, h: number, index: number) {
     const anchor = inverse(this.pose, x, y)
-    const base = this.manual ? this.goal.floor : this.pose.floor
+    const reverse = (this.goal.floor - this.pose.floor) * delta > 0
+    const base = this.manual && !reverse ? this.goal.floor : this.pose.floor
     const floor = Math.max(
       Math.min(this.pose.floor, h / 84),
       Math.min(h * 0.26, base * Math.exp(-0.00183 * delta)),
@@ -136,8 +140,8 @@ export class DistrictCamera {
     }
     if (this.moving) {
       this.elapsed = Math.min(this.duration, this.elapsed + dt)
-      const u=this.elapsed/this.duration
-      const t=this.manual?1-(1-u)**2:u*u*(3-2*u)
+      const u = this.elapsed / this.duration
+      const t = this.manual ? 1 - (1 - u) ** 2 : u * u * (3 - 2 * u)
       for (const k of ['originX', 'floor', 'ground'] as const)
         this.pose[k] = this.start[k] + (this.goal[k] - this.start[k]) * t
       if (!this.moving) this.pose = copy(this.goal)
@@ -169,7 +173,7 @@ export class DistrictCamera {
       ch: s * L.ch,
       pit: s * L.pit,
       drag: Math.min(L.maxDrag, h * L.drag),
-      bottom: p.ground + (pull * L.travel - b.y-b.serviceY) * s,
+      bottom: p.ground + (pull * L.travel - b.y - b.serviceY) * s,
       selected: selected === b.spec.id,
       overview,
     }

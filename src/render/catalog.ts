@@ -4,12 +4,12 @@ import { paint } from './brush'
 // File keys are semantic. Providers render into renderer-owned canvases, never
 // replacing a running Sprite's texture or changing its world hit rectangle.
 export const assets = {
- 'qte.ring':{pivot:[.5,.5],width:224,height:224},
- 'qte.burst':{pivot:[.5,.5],width:128,height:128},
- 'qte.trail':{pivot:[.5,1],width:8,height:128},
- 'delivery.sweep':{pivot:[.5,.5],width:128,height:128},
- 'delivery.glow':{pivot:[.5,1],width:8,height:128},
- 'delivery.celebration':{pivot:[.5,.5],width:64,height:64},
+  'qte.ring': { pivot: [0.5, 0.5], width: 224, height: 224 },
+  'qte.burst': { pivot: [0.5, 0.5], width: 128, height: 128 },
+  'qte.trail': { pivot: [0.5, 1], width: 8, height: 128 },
+  'delivery.sweep': { pivot: [0.5, 0.5], width: 128, height: 128 },
+  'delivery.glow': { pivot: [0.5, 1], width: 8, height: 128 },
+  'delivery.celebration': { pivot: [0.5, 0.5], width: 64, height: 64 },
   'elevator.car': { pivot: [0.5, 1], width: 128, height: 96 },
   'worker.walk': { pivot: [0.5, 1], width: 64, height: 96 },
   'fx.coin': { pivot: [0.5, 0.5], width: 64, height: 64 },
