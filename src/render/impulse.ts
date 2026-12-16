@@ -1,3 +1,4 @@
+import { sweepPose } from './sweep'
 import { Container, Sprite } from 'pixi.js'
 import type { Cue, Frame } from '../scene'
 import type { Materials } from './materials'
@@ -38,7 +39,7 @@ export class Impulse extends Container {
     super()
     for (let i = 0; i < 6; i++) this.lines.push(this.addChild(new Sprite(mat.trail)))
     for (let i = 0; i < 4; i++) {
-      const beam = this.addChild(new Sprite(i < 2 ? mat.trail : mat.glow))
+      const beam = this.addChild(new Sprite(i < 2 ? mat.path : mat.glow))
       beam.anchor.set(0.5, 1)
       beam.blendMode = 'add'
       this.beams.push(beam)
@@ -90,25 +91,22 @@ export class Impulse extends Container {
         }
       }
     }
+    const sweep =
+      g.launchSource === 'qte' && g.profile && ['up', 'down'].includes(g.phase)
+        ? sweepPose(g.flightAge ?? 0, g.profile)
+        : { height: 0, opacity: 0 }
     const celebrating = this.celebration < 1.25
     for (let i = 0; i < 4; i++) {
       const beam = this.beams[i],
         side = i % 2 ? 1 : -1
-      const t =
-        i < 2
-          ? g.launchSource === 'qte' && g.profile && ['up', 'down'].includes(g.phase)
-            ? clamp01(((g.flightAge ?? 0) - g.profile.upTime) / 0.22)
-            : 1
-          : this.celebration / 0.68
+      const t = i < 2 ? 1 - sweep.opacity : this.celebration / 0.68
       beam.visible = t < 1
       if (!beam.visible) continue
       beam.tint = i < 2 ? 0x69ffdc : 0xffdc64
       beam.position.set(side * (i < 2 ? v.cab * 0.52 : v.width * 0.5), v.ground)
       beam.setSize(
         i < 2 ? Math.min(9, Math.max(2, v.cab * 0.13)) : 5,
-        i < 2
-          ? v.floor * Math.min(g.profile!.target, g.phase === 'up' ? g.y : g.profile!.target)
-          : v.floor * g.height,
+        i < 2 ? v.floor * sweep.height : v.floor * g.height,
       )
       beam.alpha = (1 - t) * cfg.kick
     }

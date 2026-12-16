@@ -200,6 +200,23 @@ export function materials() {
         rect(c, '#fffad8', 22, 6, 8, 40)
       }),
     ),
+    path: visual(
+      'qte.path',
+      paint(16, 128, (c) => {
+        const g = c.createLinearGradient(0, 0, 16, 0)
+        for (const [x, a] of [
+          [0, 0],
+          [0.4, 0.55],
+          [0.5, 1],
+          [0.6, 0.55],
+          [1, 0],
+        ])
+          g.addColorStop(x, 'rgba(255,255,255,' + a + ')')
+        c.fillStyle = g
+        c.fillRect(0, 0, 16, 128)
+        rect(c, 'white', 1, 0, 14, 3)
+      }),
+    ),
     trail: visual('qte.trail', trail),
     flash: visual('qte.burst', flash),
     coarse,

@@ -50,3 +50,7 @@
 ## 03.03 阶段购买力与旧楼主动策略对照
 
 起始 HEAD fa219a7f34e6e63b97e6c9faa5458a8ffe242831，工程验证通过。npm run typecheck、npm test 69/69、sh tools/stage-economy.sh，固定 seed41 120Hz 实测见 reports/staged/03/economy.md。施工与交付逐阶段×4，通行×2，连击经济上限6，不改显示计数，旧运营/债务和免费保障保留，旧在途 unit=1。首分钟增量回本过快待调，未做最终平衡。下一 03.04。
+
+## 03.04 独立井道扫光领先回弹轿厢
+
+起始 HEAD 716886575f78846103c271a4e49866e87649f3e4，工程验证通过。复用带楼号、趟号、时间、目标的 launch 事件和 flightAge。160ms 内到顶再淡出240ms，短程按上行55%缩短。npm run typecheck、npm test 70/70，Chromium A05 9层低品质与48层自动品质、移动镜头见 reports/staged/03/sweep.webm。下一 03.05。

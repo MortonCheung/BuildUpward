@@ -87,3 +87,15 @@ it('03.03 新阶段产出高，已解锁旧楼不减值', () => {
   g.tick(3)
   expect(logs[2]).toBeGreaterThan(89)
 })
+import { sweepPose } from '../src/render/sweep'
+import { createProfile, sample } from '../src/core/motion'
+it('03.04 前缘领先轿厢，独立消失', () => {
+  for (const h of [1, 9, 48, 1000000])
+    for (const speed of [1, 10]) {
+      const p = createProfile(h, speed)
+      for (let t = 0.001; t < Math.min(p.upTime, 0.16); t += 0.002)
+        expect(sweepPose(t, p).height).toBeGreaterThan(sample(p, t).y)
+      expect(sweepPose(0.17, p).height).toBe(h)
+      expect(sweepPose(0.44, p).opacity).toBe(0)
+    }
+})

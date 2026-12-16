@@ -27,7 +27,7 @@ test('A05 双高度回弹', async ({ browser, browserName }) => {
   const c = await browser.newContext({ recordVideo: { dir: 'test-results/movie' } })
   const p = await c.newPage()
   for (const n of [9, 48]) {
-    await p.goto('/?stress=' + n)
+    await p.goto('/?stress=' + n + (n === 9 ? '&quality=low' : ''))
     await p.waitForSelector('main[data-phase=idle]')
     await p.keyboard.down('Space')
     await p.waitForTimeout(n === 9 ? 250 : 600)
@@ -35,11 +35,16 @@ test('A05 双高度回弹', async ({ browser, browserName }) => {
     await p.waitForFunction(() => document.querySelector('main')?.dataset.qte === 'true')
     await p.keyboard.press('Space')
     await p.waitForSelector('main[data-flight="2"]')
-    await p.waitForTimeout(1150)
+    await p.keyboard.down('d')
+    await p.waitForTimeout(160)
+    await p.keyboard.up('d')
+    await p.waitForTimeout(990)
   }
   await c.close()
   if (browserName === 'chromium' && process.env.BU_RECORD)
     await p.video()!.saveAs('reports/integration/beam.webm')
+  if (browserName === 'chromium' && process.env.EVIDENCE)
+    await p.video()!.saveAs('reports/staged/03/sweep.webm')
 })
 test('B04 世界视角', async ({ page: p, browserName }) => {
   await p.getByTestId('world').click()
