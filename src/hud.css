@@ -590,3 +590,4 @@
 #hud .choices button:hover {
   background: var(--gold-light);
 }
+#hud .ledger{font-size:.84em;margin:.6em 0;color:var(--sub)}#hud .ledger:hover{color:var(--accent)}

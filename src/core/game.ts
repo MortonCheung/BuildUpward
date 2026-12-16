@@ -1,3 +1,4 @@
+import {Debt} from './debt'
 import { resolveStats, Rhythm, candidates, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
 import { countAt, insertTopK, progress } from './construction'
@@ -43,7 +44,14 @@ export class Game {
       this.notifying = false
     }
   }
+  run=1
+  debt=new Debt()
+  repay(amount=Math.min(this.coins,this.debt.due||this.debt.outstanding)){
+    if(this.notifying||amount>this.coins||!this.debt.pay(amount))return false
+    this.coins-=amount;return true
+  }
   delivered(spec: BuildingSpec) {
+    if(this.buildings[spec.id^1]?.delivered&&this.buildings[spec.id].delivered)this.debt.mark(this.run,Math.floor(spec.id/2))
     this.notifying = true
     try {
       this.onDelivery?.(spec)
@@ -167,7 +175,7 @@ export class Game {
     if (this.externalRandom || this.notifying) throw Error('不可在外部随机源或结算回调中保存')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
-      schemaVersion: 1,
+      schemaVersion:1,debt:this.debt,run:this.run,
       crewUnlocked: this.crewUnlocked,
       draft: this.draft,
       draftSeed: this.draftSeed,
@@ -193,6 +201,9 @@ export class Game {
     const n = data.sites.length === 1 ? data.sites[0].floors : undefined
     if (n !== undefined && (!natural(n) || !n || n > 1000000)) throw Error('非法压力场景')
     const g = new Game(undefined, n, 0, data.sites.length === 4, allowCrew && (data.crewUnlocked ?? true))
+    if(data.debt)g.debt=Debt.restore(data.debt)
+    g.run=data.run??1
+    if(!natural(g.run)||!g.run)throw Error('周目无效')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams, nextAuto } = data
     if (
       !natural(coins) ||

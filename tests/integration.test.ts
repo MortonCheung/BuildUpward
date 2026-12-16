@@ -42,3 +42,10 @@ it('B01 全完工零余额可免费接管且不依赖判定或运营',()=>{
  fire(copy);copy.tick(copy.current.flightSeconds)
  expect(copy.coins).toBe(1)
 })
+it('B02 债务按节点结转且无时间催收',()=>{
+ const g=new Game();g.coins=600;g.debt.mark(1,0);g.debt.mark(1,0)
+ expect(g.repay()).toBe(true);expect(g.coins).toBe(0)
+ const b=Game.restore(g.checkpoint());b.tick(500);b.debt.mark(1,0)
+ expect(b.debt.due).toBe(400);fire(b);b.tick(3);expect(b.coins).toBeGreaterThan(0)
+ b.coins=9400;expect(b.repay(9400)).toBe(true);b.debt.mark(2,1);expect(b.debt.outstanding).toBe(0)
+})

@@ -105,6 +105,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
   return (
     <aside className="global">
       <ResourceReadout coins={g.coins} />
+      <button className="ledger" disabled={!g.coins||!g.debt.outstanding} onClick={()=>g.repay()}>债务 {g.debt.outstanding} · {g.debt.due?"偿到期 "+Math.min(g.coins,g.debt.due):"提前还 "+Math.min(g.coins,g.debt.outstanding)}</button>
       {g.view === 'L1' && (
         <>
           <button
