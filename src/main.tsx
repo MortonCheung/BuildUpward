@@ -1,3 +1,4 @@
+import { labConfig, prepareLab } from './lab'
 import { candidates } from './core/effects'
 import { Hud } from './Hud'
 import { Sound } from './audio'
@@ -13,12 +14,13 @@ import { scene, type Frame } from './scene'
 import './style.css'
 
 const params = new URLSearchParams(import.meta.env.DEV ? location.search : '')
+const lab = import.meta.env.DEV && params.get('lab') === '1' ? labConfig(params) : null
 const multi = import.meta.env.DEV && params.get('multi') === '1'
 const stress = Number(params.get('stress'))
 let game = new Game(
   undefined,
   [6, 9, 18, 32, 36, 48, 1000, 1000000].includes(stress) ? stress : undefined,
-  params.has('seed') ? Number(params.get('seed')) : undefined,
+  lab?.seed ?? (params.has('seed') ? Number(params.get('seed')) : undefined),
   params.get('districts') === '2' ? true : 'world',
   import.meta.env.DEV && params.get('crew') !== 'locked',
 )
@@ -60,8 +62,10 @@ if (saved !== null) {
   }
   if (!persistent) storage.removeItem(saveKey)
 }
+if (import.meta.env.DEV && lab && saved === null) game = prepareLab(game, lab)
+let resetting = false
 function save() {
-  if (!persistent) return
+  if (!persistent || resetting) return
   const data = game.checkpoint()
   const old = storage.getItem(saveKey)
   if (old) storage.setItem(saveKey + '.backup', old)
@@ -308,7 +312,20 @@ async function run() {
   frame()
   if (import.meta.env.DEV)
     Object.assign(window, {
-      __bu: { stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }) },
+      __bu: {
+        ...(lab
+          ? {
+              config: { ...lab, speed: game.levels[1], saveKey },
+              reset: () => {
+                resetting = true
+                storage.removeItem(saveKey)
+                storage.removeItem(saveKey + '.backup')
+                location.reload()
+              },
+            }
+          : {}),
+        stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }),
+      },
     })
   cleanup = () => {
     clearInterval(timer)
