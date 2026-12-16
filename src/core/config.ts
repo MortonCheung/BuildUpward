@@ -45,7 +45,7 @@ export const rules = {
   growthPerLevel: 1,
   coinsPerFloor: 4,
   extraChance: 0.2,
-  landingShare: 0.15,
+  landingShare: 0.35,
   overflowCap: 1.2,
   armBefore:.30,armAfter:.18,
   previewSeconds: 0.65,

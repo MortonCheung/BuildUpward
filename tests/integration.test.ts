@@ -9,3 +9,17 @@ it('A01 双窗口端点',()=>{
  if(ms>180)expect(b.begin()).toBe(true)
  }
 })
+it('A03 逆序发放及在途恢复守恒',()=>{
+ for(const work of [1,2,3,4]){
+ const sums=[0,.35,1].map(share=>{
+ const g=new Game(undefined,undefined,23);g.levels[2]=work;g.landingShare=share;fire(g)
+ g.tick(g.current.profile!.upTime+.35)
+ const copy=Game.restore(g.checkpoint());const floors:number[]=[]
+ copy.onEvent=e=>{if(e.source==='descent')floors.push(e.floor)}
+ copy.tick(2);g.tick(2)
+ expect(copy.coins).toBe(g.coins)
+ expect(floors).toEqual([...floors].sort((a,b)=>b-a))
+ return g.coins
+ });expect(new Set(sums).size).toBe(1)
+ }
+})

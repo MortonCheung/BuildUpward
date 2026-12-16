@@ -9,7 +9,7 @@ const epsilon = 1e-9
 const normalize = (n: number) => Math.max(0, Math.min(1, n))
 
 type LaunchSource = 'manual' | 'qte' | 'auto'
-type Income = 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
+type Income = 'descent'| 'sweep' | 'floor' | 'landing' | 'combo' | 'delivery' | 'operation'
 export type GameEvent = {
   id?: number
   flightId?: number
@@ -398,6 +398,7 @@ export class Building {
   private baseline: number[]
   private reached = 0
   private cursor = 0
+  private reserve:{floor:number,amount:number}[]=[]
   private gross = 0
   private share = 0
   window:number[]=[rules.previewSeconds,rules.armBefore,rules.earlyWindow,rules.lateWindow,rules.armAfter]
@@ -450,7 +451,7 @@ export class Building {
     } = this
     return {
       work: this.work,
-      window:this.window,attempt: this.attempt,
+      reserve:this.reserve,window:this.window,attempt: this.attempt,
       pendingChoice: this.pendingChoice,
       floors: this.spec.floors,
       phase: this.phase === 'drag' ? 'idle' : this.phase,
@@ -490,6 +491,8 @@ export class Building {
   restoreState(d: ReturnType<Building['snapshot']>) {
     d.work ??= 1
     if (!natural(d.work) || !d.work || d.work > this.topK.length) throw Error('非法施工量')
+    d.reserve??=[]
+    if(!Array.isArray(d.reserve)||d.reserve.length>16384||d.reserve.some((r,i)=>!natural(r.amount)||!natural(r.floor)||!r.floor||r.floor>d.flightTarget||i&&r.floor<d.reserve[i-1].floor))throw Error('非法下降预留')
     d.window??=this.window
     const [p,a,h,l,e]=d.window
     if(d.window.length!==5||!d.window.every(Number.isFinite)||!(p>=a&&a>h&&h>=0&&l>=0&&l<e))throw Error('判定时间非法')
@@ -590,7 +593,7 @@ export class Building {
     let at = Math.max(this.now, this.game.time)
     if (this.profile) {
       if (source === 'floor') at = this.launchTime + crossingTime(this.profile, floor, 'up')
-      if (source === 'sweep') at = this.launchTime + crossingTime(this.profile, floor - 1, 'down')
+      if (source === 'sweep'||source==='descent') at = this.launchTime + crossingTime(this.profile, floor - 1, 'down')
       if (kind === 'apex') at = this.launchTime + this.profile.upTime
     }
     this.game.notify({
@@ -610,7 +613,7 @@ export class Building {
     if (!Number.isSafeInteger(amount) || !Number.isSafeInteger(this.game.coins + amount))
       throw RangeError('金币超过安全范围')
     this.game.coins += amount
-    if (source === 'floor' || source === 'landing') this.earnedCoins += amount
+    if (source === 'floor'||source==='descent' || source === 'landing') this.earnedCoins += amount
     this.emit('coin', floor, amount, source)
   }
 
@@ -670,6 +673,7 @@ export class Building {
     if (this.autoFlight) this.gain *= rules.crewGrowth
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
     this.multiplier = overflow * (1 + this.combo * rules.comboStep)
+    this.reserve=[]
     this.share = normalize(this.game.landingShare)
     this.baseline = this.topK
     this.gross = this.earnedCoins = this.reached = this.cursor = this.flightAge = 0
@@ -735,9 +739,12 @@ export class Building {
       const last = this.spec.floors > 4096 ? Math.min(covered, this.baseline[this.cursor] ?? covered) : first
       for (let pass = 0; pass < Math.min(this.work, this.cursor); pass++) {
         const base = Math.ceil((rules.coinsPerFloor * (this.cursor - pass)) / k)
+        const previous=this.autoFlight?Math.floor(this.gross*rules.crewRate):this.gross
         this.gross += (last - first + 1) * Math.round(base * this.multiplier)
         for (let f = first; f <= last; f++) this.gross += Number(this.random() < rules.extraChance)
         const total = this.autoFlight ? Math.floor(this.gross * rules.crewRate) : this.gross
+        const amount=Math.floor(total*this.share)-Math.floor(previous*this.share)
+        if(amount&&this.spec.floors<=4096)this.reserve.push({floor:last,amount})
         this.credit('floor', total - Math.floor(total * this.share) - this.earnedCoins, last)
       }
       first = last + 1
@@ -757,10 +764,19 @@ export class Building {
       const falling = this.flightAge + epsilon >= this.profile!.upTime
       this.cover(falling ? this.flightTarget : Math.floor(this.y + epsilon))
       if (!falling) return
+      if(this.spec.floors>4096){
+        const amount=(this.autoFlight?Math.floor(this.gross*rules.crewRate):this.gross)-this.earnedCoins
+        for(let i=1;i<=4;i++)this.reserve.push({floor:Math.ceil(i*this.flightTarget/4),amount:Math.floor(i*amount/4)-Math.floor((i-1)*amount/4)})
+      }
       this.phase = 'down'
       this.growth += this.gain
       this.delivering = !this.delivered && this.topK[0] === this.spec.floors
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)
+    }
+    while(this.reserve.length&&this.reserve.at(-1)!.floor-1>=this.y-epsilon){
+      const r=this.reserve.pop()!
+      if(this.delivering)this.light(r.floor-1)
+      this.credit('descent',r.amount,r.floor)
     }
     if (this.delivering) this.light()
     if (this.timeToLand > 0) return
@@ -795,10 +811,10 @@ export class Building {
     }
   }
 
-  private light() {
+  private light(y=this.y) {
     const n = this.spec.floors,
       budget = Math.floor(this.spec.deliveryReward * rules.sweepShare)
-    const count = Math.min(n, Math.floor(n - this.y + epsilon))
+    const count = Math.min(n, Math.floor(n - y + epsilon))
     // Skip zero-value groups on virtual towers, without allocating a per-floor ledger.
     while (this.litCount < count) {
       const end = budget ? Math.min(count, Math.ceil(((this.swept + 1) * n) / budget)) : count
