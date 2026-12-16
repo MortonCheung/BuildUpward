@@ -1,3 +1,4 @@
+import { panel } from './labPanel'
 import { serialize, decode, writeSave, download } from './storage'
 import { labConfig, prepareLab } from './lab'
 import { candidates } from './core/effects'
@@ -53,7 +54,8 @@ if (params.has('final')) {
 const saveKey = import.meta.env.DEV ? 'bu-lab:' + location.search : 'bu-main'
 const persistent = !import.meta.env.DEV || params.has('campaign')
 const dev = import.meta.env.DEV
-let storage: Storage, saved: string | null = null
+let storage: Storage,
+  saved: string | null = null
 try {
   storage = persistent ? localStorage : sessionStorage
   saved = storage.getItem(saveKey)
@@ -368,7 +370,9 @@ async function run() {
         stats: () => ({ ...render.stats(), hud, visible: frames.length, pose: camera.pose }),
       },
     })
+  const removePanel = import.meta.env.DEV && lab ? panel(params) : undefined
   cleanup = () => {
+    removePanel?.()
     clearInterval(timer)
     window.removeEventListener('pagehide', save)
     document.removeEventListener('visibilitychange', resume)

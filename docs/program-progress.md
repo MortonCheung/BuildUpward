@@ -173,3 +173,9 @@ schema1 兼容旧站点，新增 siteId、channel 和 revision2。混音设置�
 起点 9eefe22，终点见 git log --grep=^program/P06.05。文件 docs/program-P06-report.md,reports/program/production.txt,tests/campaign.mjs。
 
 01 债务，02 凭证，03 继承，04 存档，05 主线均通过。npm run typecheck、npm test 96、build、BU_PREVIEW=http://127.0.0.1:5592/ node tests/campaign.mjs，生产浏览器时间加速，以真实控件首楼手动116趟，不做判定，接班完成七栋，还清10000、刷新、预装备安全帽开启次周目再刷新。见 reports/program/production.txt。实验仅核心模拟，0 和 4294967295 边界另测、seed41 三方案。旧楼满载时可主动撤队。试玩从 / 开始，债务结局和局内未领取机会是否继承待定。下一 P07。
+
+## P07.01 开发实验面板与配置校验
+
+起点 70cd2f8，终点见 git log --grep=^program/P07.01。文件 src/lab.ts,src/labPanel.ts,src/main.tsx,tests/program.spec.ts,tests/program.test.ts。
+
+/?lab=1 左上实验，v1 配置校验导入、导出、默认值，应用新局；遗物为模拟次周目，正式构建不含入口。build 与双引擎面板 2/2。npm run typecheck、npm test 97 通过。下一 P07.02。

@@ -15,6 +15,9 @@ export function labConfig(q: URLSearchParams) {
     cooperation: q.get('coop') === '1',
     local: q.get('cross') === '0',
     queue: q.has('queue') ? (q.get('queue') ? q.get('queue')!.split(',').map(Number) : []) : null,
+    prize: bounded('prize', 0, 28),
+    policy: bounded('policy', 0, 3),
+    relic: q.get('relic'),
     stage,
     site,
     coins: q.has('coins') ? bounded('coins', 0, 1e9) : null,
@@ -41,5 +44,13 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
   if ((c.local || c.queue) && !g.route(0, c.queue, c.local ? g.current.region : null))
     throw Error('实验队列无效')
   if (c.coins !== null) g.coins = c.coins
-  return Game.restore(g.checkpoint(), g.labCrew)
+  if (c.prize) g.surprise.earn(0, c.prize / 4, c.site)
+  if (c.policy && g.teamCount) g.teams[0].policy = c.policy
+  const data = JSON.parse(g.checkpoint())
+  if (c.relic) {
+    data.run = 2
+    data.collection = Array.from(new Set([...data.collection, c.relic]))
+    data.equipment = [c.relic]
+  }
+  return Game.restore(JSON.stringify(data), g.labCrew)
 }

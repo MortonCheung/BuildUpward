@@ -44,3 +44,13 @@ test('P06.04 导出导入及确认重置', async ({ page: p }) => {
     await p.evaluate(() => localStorage.getItem('bu-lab:' + location.search + '.beforeReplace')),
   ).toBeTruthy()
 })
+test('P07.01 面板拒绝非法配置并应用新局', async ({ page: p }) => {
+  await start(p, '&lab=1')
+  await p.getByText('实验', { exact: true }).click()
+  await p.getByLabel('金币', { exact: true }).fill('-3')
+  await p.getByText('应用', { exact: true }).click()
+  await expect(p.locator('dialog output').first()).toContainText('超出范围')
+  await p.getByLabel('金币', { exact: true }).fill('1234')
+  await p.getByText('应用', { exact: true }).click()
+  await expect(p.locator('main')).toHaveAttribute('data-coins', '1234')
+})

@@ -370,3 +370,20 @@ it('P06.04 导入隔离与原始备份不随轮转丢失', () => {
   expect(() => writeSave(st, 's', 'lost')).toThrow()
   expect(m.get('s')).toBe('latest')
 })
+import { configQuery } from '../src/labPanel'
+import { labConfig, prepareLab } from '../src/lab'
+it('P07.01 参数边界与固定实验', () => {
+  for (const d of [
+    { coins: -1 },
+    { version: 2 },
+    { policy: 9 },
+    { curve: 'unknown' },
+    { coins: '9' },
+    { site: 7 },
+  ])
+    expect(() => configQuery({ version: 1, ...d })).toThrow()
+  const c = labConfig(configQuery({ version: 1, relic: 'plan', site: 1, prize: 2 }))
+  const start = () => prepareLab(new Game(undefined, undefined, c.seed, 'world'), c)
+  expect(start().checkpoint()).toBe(start().checkpoint())
+  expect(start().equipped).toEqual(['plan'])
+})
