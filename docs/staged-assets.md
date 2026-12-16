@@ -13,3 +13,10 @@ src/render/catalog.ts 定义画布像素及规范锚点。按 skins/quarry/语�
 |home.sky/cloud/city/earth|天空覆盖视口，云底中心，城市横向循环，地表每 12.8 层横向重复；其余区域图形由 environment 分区生成|
 |qte.*、delivery.*、fx.coin|单帧池化，光束底中心拉伸，爆发中心缩放|
 |ui.team|24×24 语义槽，当前 HUD 使用 Hud.tsx 的内联 SVG 路径，独立于 Pixi|
+
+## 居民区切片
+
+- 天光 home.sun 96×96 居中，树 home.tree 40×64 底部居中。远景 home.city、中景 home.mid 各 1536×512，按不同深度横向重复。道路在 home.earth 上沿，纹理底部接 #223046。设备新增 equipment.hook 与 equipment.stripe。详见 src/render/catalog.ts 的尺寸与覆盖路径。
+- 远处蓝灰、近处深蓝描边，机械暖橙，薄荷色用于判定。居民楼共用施工纹理，二号楼冷色，交付后按楼号、层与侧面取稳定窗饰。其他区域仅保留共用基础件和占位环境。
+- 惊喜只取 9a56e77 卡面比例、反光分层与开壳时序思路，Hud.tsx 的 PrizeCard 接收 rewardId 并允许同 ID 注入 model 渲染函数。当前为 CSS 透视卡片，没有三维模型、独立抽奖机或收藏逻辑。点卡跳过，直接点领取也可跳过。刷新会重播未领取卡面，账本由 Game 负责。
+- reports/staged/04/home.webm 从生产新局开始，浏览器时间加速中间重复趟，开头连击、末段交付与停站保留正常播放。action.webm 和 service.webm 是专项测试。Playwright 视频无声。

@@ -3,7 +3,11 @@ import { chromium } from '@playwright/test'
 import { execSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 const browser = await chromium.launch({ channel: 'chromium' })
-const p = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+const film = process.env.HOME_FILM
+const p = await browser.newPage({
+  recordVideo: film ? { dir: 'test-results/film', size: { width: 1152, height: 720 } } : undefined,
+  viewport: { width: 1440, height: 900 },
+})
 const errors = []
 p.on('pageerror', (e) => errors.push(e.message))
 p.setDefaultTimeout(6500)
@@ -28,6 +32,14 @@ try {
   assert.equal(await by('crew').isDisabled(), true)
   assert.equal(await p.evaluate(() => !!window.__bu), false)
   const main = p.locator('main')
+  if (film) {
+    await p.keyboard.down('Space')
+    await p.waitForSelector('main[data-charge="1"]')
+    await p.keyboard.up('Space')
+    await p.waitForFunction(() => document.querySelector('main').dataset.qte === 'true')
+    await p.keyboard.press('Space')
+    await p.waitForSelector('main[data-phase=idle]')
+  }
   for (let i = 0; i < 150 && (await main.getAttribute('data-delivered')) === 'false'; i++) {
     const box = await by('lift').boundingBox()
     if (!box) throw Error('lift missing at ' + i)
@@ -35,79 +47,91 @@ try {
     await p.mouse.down()
     await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 150)
     await p.mouse.up()
-    await advance(3500)
+    if (film && Number(await main.getAttribute('data-height')) >= 36) await p.waitForTimeout(3000)
+    else await advance(3500)
   }
   assert.equal(await main.getAttribute('data-delivered'), 'true')
   console.log('first', await main.getAttribute('data-flight'))
   await by('prize').click()
+  if (film) {
+    await p.waitForTimeout(720)
+    await p.screenshot({ path: film + '/card.png' })
+  }
   await by('prize').click()
   await by('prize').click()
-  await by('focus-1').click()
-  await by('crew').click()
-  for (let i = 0; i < 32 && !(await by('focus-2').isVisible()); i++) await advance(6000)
-  await by('focus-2').click()
-  await by('policy').click()
-  for (let i = 0; i < 100 && !(await by('focus-6').isVisible()); i++) await advance(5000)
-  await by('focus-6').click()
-  await advance(800)
-  await by('plan').click()
-  for (let i = 0; i < 40 && (await main.getAttribute('data-auto')) === 'true'; i++) await advance(3000)
-  assert.equal(await main.getAttribute('data-auto'), 'false')
-  assert.equal(await main.getAttribute('data-delivered'), 'false')
-  await by('crew').click()
-  for (let i = 0; i < 100 && !(await p.locator('.next-run').isVisible()); i++) await advance(15000)
-  await p.locator('.invest summary').click()
-  await p.getByLabel('保留金币').fill('500')
-  await p.getByLabel('自动投资', { exact: true }).selectOption('0')
-  await advance(100)
-  assert.equal(await p.getByLabel('保留金币').inputValue(), '500')
-  if (process.env.MECH_RECORD) await p.screenshot({ path: 'reports/staged/03/invest.png' })
-  await p.getByLabel('自动投资', { exact: true }).selectOption('-1')
-  await p.locator('.invest summary').click()
-  for (const [width, height] of [
-    [1280, 720],
-    [1440, 900],
-  ]) {
-    await p.setViewportSize({ width, height })
-    await advance(800)
-    const rail = p.locator('.ledger')
-    assert.equal(await rail.locator('section button').count(), 7)
-    const overflow = await rail.evaluate((el) => el.scrollHeight - el.clientHeight)
-    console.log(width, 'overflow', overflow)
-    if (process.env.STAGE_RECORD) await p.screenshot({ path: 'reports/staged/01/all-' + width + '.png' })
-    assert.equal(overflow, 0)
+  if (film) {
+    await p.waitForTimeout(4300)
+    await p.close()
+    await p.video().saveAs(film + '/home.webm')
+    console.log('home filmed')
+  } else {
+    await by('focus-1').click()
+    await by('crew').click()
+    for (let i = 0; i < 32 && !(await by('focus-2').isVisible()); i++) await advance(6000)
+    await by('focus-2').click()
+    await by('policy').click()
+    for (let i = 0; i < 100 && !(await by('focus-6').isVisible()); i++) await advance(5000)
     await by('focus-6').click()
     await advance(800)
-    assert.equal(await main.getAttribute('data-selected'), '6')
-    assert.equal(await by('focus-0').isVisible(), true)
-  }
-  const shot = async (name) => {
-    if (process.env.WORLD_RECORD) await p.screenshot({ path: 'reports/staged/02/' + name + '.png' })
-    if (process.env.BU_RECORD) await p.screenshot({ path: 'reports/integration/' + name + '.png' })
-  }
-  await by('world').click()
-  await advance(1000)
-  await shot('completed')
-  for (const i of [2, 4, 5, 6, 0]) {
-    await p.locator('.map-site').nth(i).click()
-    await advance(1000)
-    await shot('region-' + i)
-    assert.equal(await main.getAttribute('data-selected'), String(i))
+    await by('plan').click()
+    for (let i = 0; i < 40 && (await main.getAttribute('data-auto')) === 'true'; i++) await advance(3000)
+    assert.equal(await main.getAttribute('data-auto'), 'false')
+    assert.equal(await main.getAttribute('data-delivered'), 'false')
+    await by('crew').click()
+    for (let i = 0; i < 100 && !(await p.locator('.next-run').isVisible()); i++) await advance(15000)
+    await p.locator('.invest summary').click()
+    await p.getByLabel('保留金币').fill('500')
+    await p.getByLabel('自动投资', { exact: true }).selectOption('0')
+    await advance(100)
+    assert.equal(await p.getByLabel('保留金币').inputValue(), '500')
+    if (process.env.MECH_RECORD) await p.screenshot({ path: 'reports/staged/03/invest.png' })
+    await p.getByLabel('自动投资', { exact: true }).selectOption('-1')
+    await p.locator('.invest summary').click()
+    for (const [width, height] of [
+      [1280, 720],
+      [1440, 900],
+    ]) {
+      await p.setViewportSize({ width, height })
+      await advance(800)
+      const rail = p.locator('.ledger')
+      assert.equal(await rail.locator('section button').count(), 7)
+      const overflow = await rail.evaluate((el) => el.scrollHeight - el.clientHeight)
+      console.log(width, 'overflow', overflow)
+      if (process.env.STAGE_RECORD) await p.screenshot({ path: 'reports/staged/01/all-' + width + '.png' })
+      assert.equal(overflow, 0)
+      await by('focus-6').click()
+      await advance(800)
+      assert.equal(await main.getAttribute('data-selected'), '6')
+      assert.equal(await by('focus-0').isVisible(), true)
+    }
+    const shot = async (name) => {
+      if (process.env.WORLD_RECORD) await p.screenshot({ path: 'reports/staged/02/' + name + '.png' })
+      if (process.env.BU_RECORD) await p.screenshot({ path: 'reports/integration/' + name + '.png' })
+    }
     await by('world').click()
     await advance(1000)
+    await shot('completed')
+    for (const i of [2, 4, 5, 6, 0]) {
+      await p.locator('.map-site').nth(i).click()
+      await advance(1000)
+      await shot('region-' + i)
+      assert.equal(await main.getAttribute('data-selected'), String(i))
+      await by('world').click()
+      await advance(1000)
+    }
+    await p.locator('.next-run').click()
+    await p.locator('.prep button').first().click()
+    await p.getByText('确认开启').click()
+    await p.waitForFunction(() => JSON.parse(localStorage.getItem('bu-main'))?.run === 2)
+    await p.reload()
+    await p.waitForSelector('main[data-phase=idle]')
+    const save = await p.evaluate(() => JSON.parse(localStorage.getItem('bu-main')))
+    assert.equal(save.run, 2)
+    assert.equal(save.equipment.length, 1)
+    assert.equal(save.debt.checkpoints.length, 5)
+    assert.deepEqual(errors, [])
+    console.log('production ok', save.run, save.equipment, save.debt)
   }
-  await p.locator('.next-run').click()
-  await p.locator('.prep button').first().click()
-  await p.getByText('确认开启').click()
-  await p.waitForFunction(() => JSON.parse(localStorage.getItem('bu-main'))?.run === 2)
-  await p.reload()
-  await p.waitForSelector('main[data-phase=idle]')
-  const save = await p.evaluate(() => JSON.parse(localStorage.getItem('bu-main')))
-  assert.equal(save.run, 2)
-  assert.equal(save.equipment.length, 1)
-  assert.equal(save.debt.checkpoints.length, 5)
-  assert.deepEqual(errors, [])
-  console.log('production ok', save.run, save.equipment, save.debt)
 } catch (e) {
   console.error(e.message, errors, await p.locator('body').innerText())
   process.exitCode = 1

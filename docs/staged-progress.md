@@ -94,3 +94,7 @@
 ## 04.05 蓝墨与暖金 HUD 和停站双音
 
 起始 HEAD 52723b10e2d36396d7bb1fdeb5baf40111f5d4a9，工程验证通过。hud1440/960/390，修复运营中错误下拉提示，通行音量 55%，停站双音。音量静音与离线混音一并 3/3，audio.json。未主观试听。npm run typecheck、npm test 74/74、EVIDENCE=1 npm run test:e2e -- --project chromium -g 04.05 通过。5192 开发版 1440×900 seed41 自动品质 B，证据 reports/staged/04/。下一项 04.06。
+
+## 04.06 惊喜开壳与可跳过的奖励卡面
+
+起始 HEAD fb0c34d081be989f596e18eb018647b4c4cbde7e，工程验证通过。复用范围见 docs/staged-assets.md。typecheck、npm test 74/74、build 通过，5192 双引擎 -g "B07|04.0|01.01" 14/14，避开井道后 B07 复跑 2/2。HOME_FILM=reports/staged/04 BU_PREVIEW=http://127.0.0.1:5592/ node tests/campaign.mjs 生产无种子 1440×900 自动品质，home.webm 和 card.png。主包超 500kB 警告。第四阶段工程通过，视觉与听感待人工验收。按最新指令继续 05。

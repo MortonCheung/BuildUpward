@@ -531,6 +531,7 @@ export function Hud({
   const reward = g.rewardView(),
     award = reward?.state === 'available' ? null : reward
   const [preview, show] = useState(false)
+  const [skipped, skip] = useState('')
   return (
     <div
       className="interface"
@@ -551,6 +552,14 @@ export function Hud({
     >
       {reward && !g.preparing && (
         <div className="parcel">
+          {award?.state === 'committed' && skipped !== award.rewardId && (
+            <PrizeCard
+              key={award.rewardId}
+              id={award.rewardId}
+              rarity={award.rarity}
+              onSkip={() => skip(award.rewardId)}
+            />
+          )}
           {preview && !award && (
             <small>
               每完成 25% 施工可免费开启一次
@@ -683,5 +692,16 @@ export function Hud({
         )}
       </div>
     </div>
+  )
+}
+
+type PrizeVisual = { id: string; rarity: number; onSkip: () => void }
+function PrizeCard({ id, rarity, onSkip, model }: PrizeVisual & { model?: (id: string) => React.ReactNode }) {
+  return (
+    <button className="capsule" data-reward={id} data-tier={rarity} aria-label="跳过演出" onClick={onSkip}>
+      <i aria-hidden="true" />
+      <i aria-hidden="true" />
+      <b>{model?.(id) ?? <Icon name="coin" />}</b>
+    </button>
   )
 }

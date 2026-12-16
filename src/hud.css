@@ -916,11 +916,134 @@
   min-width: 28px;
 }
 
-#hud .skill .icon:not(.coin), #hud .icon.building {
-  color:var(--edge);
-  filter:drop-shadow(1px 2px 0 #ffbc45);
+#hud .skill .icon:not(.coin),
+#hud .icon.building {
+  color: var(--edge);
+  filter: drop-shadow(1px 2px 0 #ffbc45);
 }
-#hud .track {box-shadow:0 0 0 1px var(--edge);border-radius:2px}
-#hud .track i {background:linear-gradient(#30af93 35%, var(--accent) 36%)}
-#hud .ledger {box-shadow:0 3px 0 #192b4044}
-#hud .ledger [aria-current='true'] {box-shadow:inset 4px 0 var(--gold-edge)}
+#hud .track {
+  box-shadow: 0 0 0 1px var(--edge);
+  border-radius: 2px;
+}
+#hud .track i {
+  background: linear-gradient(#30af93 35%, var(--accent) 36%);
+}
+#hud .ledger {
+  box-shadow: 0 3px 0 #192b4044;
+}
+#hud .ledger [aria-current='true'] {
+  box-shadow: inset 4px 0 var(--gold-edge);
+}
+
+/* Lab card proportions and foil, independent of the claim transaction. */
+#hud .parcel .capsule {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 96px;
+  background: none;
+  perspective: 600px;
+}
+#hud .capsule b {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(140deg, #fff4ce 42%, #ffbd33);
+  border: 4px solid #1e2d41;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 3px #fff4ce,
+    inset 0 0 0 5px #cd8433,
+    0 4px #1e2d41;
+}
+#hud .capsule[data-tier='1'] b {
+  background: #88e3d4;
+}
+#hud .capsule[data-tier='2'] b {
+  background: #e3aeff;
+}
+#hud .capsule .coin {
+  width: 34px;
+  height: 34px;
+}
+#hud .capsule i {
+  position: absolute;
+  inset: 20px 5px 50%;
+  border-radius: 32px 32px 0 0;
+  background: #ed7240;
+  border: 3px solid var(--edge);
+  opacity: 0;
+}
+#hud .capsule i + i {
+  inset: 50% 5px 20px;
+  border-radius: 0 0 32px 32px;
+  background: var(--paper);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hud .capsule i {
+    animation: splitCap 350ms ease-out;
+  }
+  #hud .capsule i + i {
+    --dy: 22px;
+  }
+  #hud .capsule b {
+    animation: popCard 470ms 90ms both cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  #hud .capsule b::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 34%, #ffffffb3 50%, transparent 66%);
+    animation: foil 550ms 320ms both;
+  }
+}
+@keyframes splitCap {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--dy, -22px));
+    opacity: 0;
+  }
+}
+@keyframes popCard {
+  from {
+    transform: translateY(22px) scale(0.1) rotateY(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes foil {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+/* Keep the shaft and its apex clear when a prize is ready. */
+#hud .parcel {
+  --slot: 32vw;
+  left: var(--slot);
+}
+#hud .goldfall {
+  left: calc(50% + 50vw - var(--slot));
+}
+@media (max-width: 799px) {
+  #hud .parcel {
+    top: 21vh;
+    --slot: 18vw;
+  }
+  #hud .parcel small {
+    max-width: 34vw;
+    white-space: normal;
+  }
+}
