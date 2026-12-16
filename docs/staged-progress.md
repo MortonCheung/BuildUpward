@@ -78,3 +78,7 @@
 ## 04.01 居民区日光和分层街景
 
 起始 HEAD 5dbea086f82cb500ee8f9bba053eb4f33ee6dad0，工程验证通过。home.sun/tree/mid 独立缓存，远中近 0.15/0.45/1，树冠 40×64 亮面朝左，街道按地表循环。day/far/near，主动放大后可观察楼顶局部。npm run typecheck、npm test 74/74、EVIDENCE=1 npm run test:e2e -- --project chromium -g 04.01 通过。5192 开发版 1440×900 seed41 自动品质 B，证据 reports/staged/04/。下一项 04.02。
+
+## 04.02 钢架砖墙玻璃与施工设备
+
+起始 HEAD 25556be3c1e00484b8eeaf00850014d1153f4437，工程验证通过。保留工人动作及区间 LOD，增加可换吊钩和警示纹，基础组件共享。empty 开发空场、start 新开、half 18层半施工、roof 36层末趟前。npm run typecheck、npm test 74/74、EVIDENCE=1 npm run test:e2e -- --project chromium -g 04.02 通过。5192 开发版 1440×900 seed41 自动品质 B，证据 reports/staged/04/。下一项 04.03。

@@ -20,6 +20,8 @@ export const assets = {
   'home.cloud': slot(256, 64, 0.5, 1),
   'home.city': slot(1536, 512),
   'home.earth': slot(1024, 256),
+  'equipment.hook': slot(32, 32),
+  'equipment.stripe': slot(128, 32),
   'equipment.crane': slot(320, 160),
   'equipment.cone': slot(48, 56),
   'equipment.pallet': slot(128, 64),

@@ -31,3 +31,16 @@ test('04.01 居民区三个构图', async ({ page: p }) => {
     await shot(p, delta > 0 ? 'far' : 'near')
   }
 })
+test('04.02 空场到封顶', async ({ page: p }) => {
+  for (const [q, n] of [
+    ['&empty', 'empty'],
+    ['', 'start'],
+    ['&stress=18', 'half'],
+    ['&stress=36&final=1', 'roof'],
+  ]) {
+    await start(p, q)
+    await p.waitForTimeout(240)
+    await shot(p, n)
+    expect((await stats(p)).pose.floor).toBeGreaterThan(0)
+  }
+})

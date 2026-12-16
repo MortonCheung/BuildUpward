@@ -22,6 +22,11 @@ let game = new Game(
   params.get('districts') === '2' ? true : 'world',
   import.meta.env.DEV && params.get('crew') !== 'locked',
 )
+if (import.meta.env.DEV && params.has('empty')) {
+  const b = game.current,
+    topK = b.topK.map(() => 0)
+  b.restoreState({ ...b.snapshot(), topK, baseline: topK })
+}
 game.draft = params.get('draft') === '1'
 game.rhythm.active = candidates.filter((t) => params.getAll('talent').includes(t))
 if (params.get('share') === '0') game.landingShare = 0

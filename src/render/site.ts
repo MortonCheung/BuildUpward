@@ -87,8 +87,8 @@ export function earth() {
 }
 export function equipment() {
   const crane = paint(320, 160, (c) => {
-    const steel = '#745631',
-      fill = '#d88922'
+    const steel = '#61433b',
+      fill = '#e57722'
     // Portable jib, counterweight and occupied cabin.
     line(c, steel, 4, 6, 64, 105, 4, 293, 63)
     rect(c, ink, 81, 140, 52, 20)
@@ -103,7 +103,7 @@ export function equipment() {
     rect(c, amber, 96, 0, 16, 46)
     rect(c, fill, 118, 75, 42, 34)
     rect(c, ink, 122, 79, 32, 18)
-    rect(c, '#788888', 126, 82, 17, 13)
+    rect(c, '#71b3c0', 126, 82, 17, 13)
   })
   const hook = paint(32, 32, (c) => {
     rect(c, ink, 8, 0, 16, 10)
@@ -111,13 +111,21 @@ export function equipment() {
   })
   const worker = workerTexture()
   const pallet = paint(128, 64, (c) => {
+    for (const x of [0, 82]) {
+      rect(c, ink, x, 18, 46, 46)
+      rect(c, '#f59937', x + 4, 22, 38, 38)
+      line(c, '#974426', 5, x + 6, 25, x + 38, 55)
+    }
     rect(c, ink, 0, 56, 128, 8)
     for (let i = 0; i < 3; i++) {
       rect(c, '#694831', 6 + i * 5, 37 - i * 17, 113 - i * 8, 15)
       rect(c, '#c3894f', 6 + i * 5, 37 - i * 17, 113 - i * 8, 11)
       rect(c, '#ffcf84', 6 + i * 5, 37 - i * 17, 21, 11)
     }
-    for (const x of [36, 90]) rect(c, '#504c44', x, 3, 7, 52)
+    rect(c, ink, 10, 4, 51, 49)
+    rect(c, '#ec9038', 14, 8, 43, 41)
+    line(c, '#ffcb72', 6, 17, 12, 52, 45)
+    for (const x of [90]) rect(c, '#504c44', x, 3, 7, 52)
   })
   const cone = paint(48, 56, (c) => {
     c.fillStyle = '#e57a27'
@@ -146,7 +154,7 @@ export function equipment() {
   })
   return {
     crane: visual('equipment.crane', crane),
-    hook,
+    hook: visual('equipment.hook', hook),
     worker: visual('worker.walk', worker),
     pallet: visual('equipment.pallet', pallet),
     cone: visual('equipment.cone', cone),
