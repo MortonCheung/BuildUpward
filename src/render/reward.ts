@@ -7,8 +7,8 @@ import { clamp01 } from './impulse'
 // in world units and reprojects every frame, including during focus changes.
 export const payout = {
   A: { count: 1, dust: 2, pop: 0.44, interval: 0.1, speed: 0.72 },
-  B: { count: 3, dust: 5, pop: 0.59, interval: 0.086, speed: 1 },
-  caps: { motes: 52, numbers: 11, distant: 10 },
+  B: { count: 8, dust: 5, pop: 0.59, interval: 0.086, speed: 1 },
+  caps: { motes: 144, numbers: 11, distant: 32 },
 }
 
 class NumberBurst extends Container {
@@ -142,7 +142,7 @@ export class Rewards extends Container {
     dy: number,
     priority: number,
     tint: number,
-    far: boolean,
+    far: boolean,delay=0,
   ) {
     for (let i = 0; i < n; i++) {
       const e = this.slot(priority, far ? payout.caps.distant : payout.caps.motes)
@@ -153,10 +153,10 @@ export class Rewards extends Container {
       e.s.texture = coin ? this.mat.coin : Texture.WHITE
       e.s.tint = tint
       e.s.visible = true
-      e.age = 0
+      e.age = -delay
       e.life = (coin ? 0.4 : 0.2) + seed * 0.13
-      e.speedX = dir * (coin ? 40 + seed * 115 : 120 + 115 * seed)
-      e.speedY = -(coin ? 130 + seed * 58 + (i % 3) * 23 : 45 + seed * 75)
+      e.speedX = dir * (coin ? 52 + seed * 166 : 120 + 115 * seed)
+      e.speedY = -(coin ? 97 + seed * 105 + (i % 3) * 23 : 45 + seed * 75)
       e.origin = origin
       e.floor = floor
       e.dy = dy
@@ -173,6 +173,15 @@ export class Rewards extends Container {
     const importance =
       source === 'delivery' ? 4 : source === 'combo' || sweep ? 3 : source === 'operation' ? 1 : 2
     const interval = far ? 0.16 : sweep ? 0.075 : cfg.interval
+    if(floor||sweep){
+      const hits=Math.min(4,e.hits??1)
+      const count=far?2:cfg.count+(sweep?2:0)
+      for(let pass=0;pass<hits;pass++){
+        for(const sign of [-1,1]){
+          this.spray(Math.ceil(count/2),sign*.14,e.floor,0,importance,0xffffff,far,pass*.032)
+        }
+      }
+    }
     const last = this.last
     if (
       last &&
@@ -223,7 +232,7 @@ export class Rewards extends Container {
     effect.flight = e.flightId ?? 0
     effect.show(e.amount)
     this.last = effect
-    if (source === 'operation') return
+    if (source === 'operation'||floor||sweep) return
     if (source === 'delivery') {
       for (const sign of [-1, 1]) this.spray(far ? 2 : cfg.count * 3, sign * 0.186, 0, -8, 4, 0xffffff, far)
     } else {
@@ -303,6 +312,7 @@ export class Rewards extends Container {
     this.active = 0
     for (const e of this.pool) {
       if (!e.s.visible) continue
+      if(e.age<0){e.s.alpha=0;continue}
       this.active++
       const t = e.age,
         life = t / e.life,

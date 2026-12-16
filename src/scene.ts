@@ -30,6 +30,7 @@ export type Frame = {
   view: View
 }
 export type Cue = {
+  hits?:number
   kind: string
   index: number
   floor: number

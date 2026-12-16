@@ -24,6 +24,7 @@ const game = new Game(
 game.draft = params.get('draft') === '1'
 game.rhythm.active = candidates.filter((t) => params.getAll('talent').includes(t))
 if (params.get('share') === '0') game.landingShare = 0
+if(import.meta.env.DEV&&params.has('work'))game.levels[2]=Math.min(4,Math.max(1,Number(params.get('work'))|0))
 if (params.has('speed'))
   game.levels[1] = Math.max(1, Math.min(10, Math.floor(Number(params.get('speed'))) || 1))
 if (params.has('final')) {

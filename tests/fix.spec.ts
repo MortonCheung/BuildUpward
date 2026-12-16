@@ -56,3 +56,17 @@ test('双楼按下捕获与键盘锁',async({page:p})=>{
  await launch(p);await p.keyboard.press('k')
  await expect(p.locator('#root')).toHaveAttribute('data-keyboard','1')
 })
+test('局部喷发实录',async({browser,browserName})=>{
+ const c=await browser.newContext({recordVideo:{dir:'test-results/movie',size:{width:1280,height:720}}})
+ const p=await c.newPage()
+ const peaks=[]
+ for(const work of [1,2,3]){
+ await openGame(p,'work='+work);await launch(p)
+ await p.waitForSelector('main[data-phase=idle]')
+ peaks.push(await p.evaluate(()=>(window as any).__bu.stats().peakParticles))
+ }
+ expect(peaks[1]).toBeGreaterThan(peaks[0]);expect(peaks[2]).toBeGreaterThan(peaks[1])
+ await openGame(p,'stress=36&final=1');await launch(p);await p.waitForSelector('main[data-delivered=true]');await p.waitForTimeout(850)
+ await c.close()
+ if(browserName==='chromium')await p.video()!.saveAs('reports/fix/coins.webm')
+})
