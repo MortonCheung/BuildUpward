@@ -171,11 +171,14 @@ export function materials() {
           if (i === 0) {
             rect(c, '#efede2', 1, 36, 46, 24)
             rect(c, ink, 6, 40, 17, 16)
-            rect(c, dark, 30, 43, 13, 4)
+            for (let j = 0; j < 4; j++) rect(c, '#617588', 28, 40 + j * 4, 15, 2)
+            rect(c, '#899dab', 11, 43, 7, 9)
           }
           if (i === 1) {
             rect(c, '#ae7254', 0, 0, 14, 62)
             rect(c, '#ce926d', 34, 0, 14, 62)
+            rect(c, '#ef9258', 0, 0, 48, 9)
+            for (const x of [8, 39]) rect(c, '#ffbd79', x, 0, 4, 60)
           }
           if (i === 2) {
             for (let x = 3; x < 48; x += 10) rect(c, ink, x, 18, 3, 44)
@@ -185,6 +188,9 @@ export function materials() {
             rect(c, '#558956', 9, 28, 30, 19)
             rect(c, '#39694d', 18, 17, 12, 22)
             rect(c, '#be7143', 12, 46, 24, 16)
+            rect(c, '#9fc153', 6, 22, 13, 15)
+            rect(c, '#78a054', 30, 19, 11, 11)
+            rect(c, '#f5b863', 9, 46, 30, 4)
           }
         }),
       ),

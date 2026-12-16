@@ -86,3 +86,7 @@
 ## 04.03 分层金币及回弹窗口结束反馈
 
 起始 HEAD c0f69e516cabe4c41b4bfc5a92cba7fa8de32dc4，工程验证通过。action.webm、coil/sweep/pass。通行粒子约四成，晚按区珊瑚描边，不改判定。修复 Pixi Graphics 加子项警告。初测定位器轮询错过短窗口，改按动画帧读取。npm run typecheck、npm test 74/74、EVIDENCE=1 npm run test:e2e -- --project chromium -g 04.03 通过。5192 开发版 1440×900 seed41 自动品质 B，证据 reports/staged/04/。下一项 04.04。
+
+## 04.04 居民窗饰缓存与通电运营
+
+起始 HEAD b3abdf9567bbabe378aad3ea673bbe096bf85cc1，工程验证通过。service.webm、lights/finish/stop。18层末趟、入账、召回、手动再运营。第二栋冷色，稳定窗饰只在构图变化时排布。npm run typecheck、npm test 74/74、EVIDENCE=1 npm run test:e2e -- --project chromium -g 04.04 通过。5192 开发版 1440×900 seed41 自动品质 B，证据 reports/staged/04/。下一项 04.05。

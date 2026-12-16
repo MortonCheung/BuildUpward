@@ -44,6 +44,7 @@ export class Tower extends Container {
   private beams = [-1, 1].map(() => this.structure.addChild(new Sprite(Texture.WHITE)))
   private stripes = [-1, 1].map(() => this.structure.addChild(new Sprite()))
   private fences = [-1, 1].map(() => this.structure.addChild(new Sprite()))
+  private decorated = ''
   private homes: Sprite[] = []
   private labels: Text[] = []
   readonly impulse: Impulse
@@ -98,7 +99,7 @@ export class Tower extends Container {
     const facing = w / 450
     const scale = w / 420
     this.coarse = f < (this.coarse ? 10 : 7)
-    const signature = [w, g.topK.join(), g.delivered, this.coarse].join('/')
+    const signature = [frame.id, w, g.topK.join(), g.delivered, this.coarse].join('/')
     const key = [
       signature,
       v.spring,
@@ -115,6 +116,8 @@ export class Tower extends Container {
       g.charge,
       g.phase,
       g.delivering,
+      g.litCount,
+      g.decorationSeed,
       g.auto,
       g.autoFlight,
       mode,
@@ -137,6 +140,7 @@ export class Tower extends Container {
           (this.body.children[i] as TilingSprite | undefined) ?? this.body.addChild(new TilingSprite())
         const height = (hi - lo) * U
         s.texture = (this.coarse ? this.mat.coarse : this.mat.tiles)[g.delivered ? 4 : stage]
+        s.tint = frame.id === 1 ? 0xcbedff : 0xffffff
         repeat(s, -w / 2, -hi * U, w, height, this.coarse ? height : U)
       })
     }
@@ -193,25 +197,30 @@ export class Tower extends Container {
       height = h * (1 + this.impulse.stretch)
     this.lintel.tint = g.auto || g.autoFlight ? 0x329f8a : 0x343739
     this.car.tint = g.charge === 1 ? 0xfff6bf : 0xffffff
-    let used = 0
-    if (g.delivered && f >= 12) {
-      const low = Math.max(1, Math.floor((v.ground - v.h) / f) + 1)
-      const high = Math.min(g.height, Math.ceil(v.ground / f))
-      for (let floor = low; floor <= high && used < 160; floor++) {
-        for (const side of [-1, 1]) {
-          let seed = (g.decorationSeed ?? 0) ^ Math.imul(floor, 0x9e3779b1) ^ side
-          seed = Math.imul(seed ^ (seed >>> 16), 0x7feb352d)
-          const index = (seed ^ (seed >>> 15)) >>> 0
-          if (index % 5 === 4) continue
-          const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
-          s.visible = true
-          s.texture = this.mat.homes[index % 4]
-          place(s, side * w * 0.335 - 27, -floor * U + 20, 54, 61)
-          used++
+    const decorationKey = [g.delivered, g.decorationSeed, w, f, v.ground, v.h, g.height].join('/')
+    if (this.decorated !== decorationKey) {
+      this.decorated = decorationKey
+      let used = 0
+      if (g.delivered && f >= 12) {
+        const low = Math.max(1, Math.floor((v.ground - v.h) / f) + 1)
+        const high = Math.min(g.height, Math.ceil(v.ground / f))
+        for (let floor = low; floor <= high && used < 160; floor++) {
+          for (const side of [-1, 1]) {
+            let seed = (g.decorationSeed ?? 0) ^ Math.imul(floor, 0x9e3779b1) ^ side
+            seed = Math.imul(seed ^ (seed >>> 16), 0x7feb352d)
+            const index = (seed ^ (seed >>> 15)) >>> 0
+            if (index % 5 === 4) continue
+            const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
+            s.visible = true
+            s.texture = this.mat.homes[index % 4]
+            s.tint = [0xfff3d6, 0xffceae, 0xc6eeff, 0xffffff][(index >>> 8) % 4]
+            place(s, side * w * (0.3 + ((index >>> 6) % 3) * 0.03) - 26, -floor * U + 20, 52, 61)
+            used++
+          }
         }
       }
+      for (; used < this.homes.length; used++) this.homes[used].visible = false
     }
-    for (; used < this.homes.length; used++) this.homes[used].visible = false
     place(this.car, -width / 2, y - height, width, height)
     return true
   }
