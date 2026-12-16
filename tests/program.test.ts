@@ -132,3 +132,20 @@ it('P03.06 六种组合短拉、连击、切后台及旧楼回收无软锁', () 
       expect(income).toBe(g.coins)
     }
 })
+it('P04.01 双队满载重复撤回保留手动入口', () => {
+  let g = new Game(undefined, undefined, 41)
+  for (const i of [0, 1]) {
+    expect(g.assign(i, i)).toBe(true)
+    expect(g.assign(i, i)).toBe(true)
+  }
+  g.tick(0.6)
+  expect(g.assign(null)).toBe(true)
+  expect(g.assign(null)).toBe(true)
+  expect(g.intent(0)).toBe('release')
+  expect(g.assign(0, 1)).toBe(false)
+  g = Game.restore(g.checkpoint())
+  g.tick(4)
+  expect(g.begin()).toBe(true)
+  expect(g.teams[1].target).toBe(1)
+  expect(g.current.flightId).toBe(1)
+})
