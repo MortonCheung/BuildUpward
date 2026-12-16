@@ -9,6 +9,8 @@ export function labConfig(q: URLSearchParams) {
   const site = bounded('site', regions[stage - 1].sites[0], 6)
   return {
     seed: bounded('seed', 41, 0xffffffff),
+    breakthrough:
+      q.get('growth') === 'B' ? ('B' as const) : q.get('growth') === 'C' ? ('C' as const) : ('A' as const),
     curve: q.get('curve') === 'steep' ? ('steep' as const) : ('base' as const),
     stage,
     site,
@@ -16,11 +18,13 @@ export function labConfig(q: URLSearchParams) {
   }
 }
 export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
+  g.breakthrough = c.breakthrough
   g.curve = c.curve
   if (g.buildings.length !== 7) throw Error('实验跳转仅适用于完整世界')
   for (const b of g.buildings.slice(0, c.site)) {
     if (!g.select(b.spec.id)) throw Error('前置楼未开放')
-    for (let i = 0; i < 500 && !b.delivered; i++) {
+    for (let i = 0; i < 3000 && !b.delivered; i++) {
+      if (g.breakthrough === 'B' && b.maxHeight < b.spec.floors) g.buy(0)
       if (!g.begin()) throw Error('前置楼无法启动')
       g.drag(1)
       g.release()

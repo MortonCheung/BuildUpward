@@ -1,3 +1,4 @@
+import { breakthroughs } from './core/config'
 import { pool } from './core/surprise'
 import { relics } from './core/relics'
 import type { Talent } from './core/effects'
@@ -102,7 +103,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
   }, [])
   const seconds = (level: number) => createProfile(g.current.maxHeight, level).duration.toFixed(2)
   const details = [
-    `高度 +${rules.powerPerLevel} 层`,
+    `高度 +${breakthroughs[g.breakthrough].power} 层`,
     `往返 → ${seconds(g.levels[1] + 1)} 秒`,
     `每层施工 → ${g.levels[2] + 1} 次`,
   ]

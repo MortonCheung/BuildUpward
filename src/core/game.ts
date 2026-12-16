@@ -1,4 +1,4 @@
-import { economy, steep } from './config'
+import { economy, steep, breakthroughs } from './config'
 import { Surprise, pool } from './surprise'
 import { automation, regions, frontier } from './config'
 import { type Relic, validSet } from './relics'
@@ -48,6 +48,7 @@ export type GameEvent = {
 }
 
 export class Game {
+  breakthrough: keyof typeof breakthroughs = 'A'
   curve: 'base' | 'steep' = 'base'
   get prices() {
     return this.curve === 'steep' ? steep : economy
@@ -183,6 +184,7 @@ export class Game {
       this.buildings.length === 7 ? 'world' : this.buildings.length >= 4,
       this.labCrew,
     )
+    next.breakthrough = this.breakthrough
     next.curve = this.curve
     next.run = this.run + 1
     next.draft = this.draft
@@ -423,6 +425,7 @@ export class Game {
     return JSON.stringify({
       schemaVersion: 1,
       curve: this.curve,
+      breakthrough: this.breakthrough,
       income: this.income,
       plannedStop: this.plannedStop,
       investment: this.investment,
@@ -466,6 +469,9 @@ export class Game {
     )
     if (data.curve !== undefined && data.curve !== 'base' && data.curve !== 'steep')
       throw Error('非法经济方案')
+    if (data.breakthrough !== undefined && !['A', 'B', 'C'].includes(data.breakthrough))
+      throw Error('非法突破方案')
+    g.breakthrough = data.breakthrough ?? 'A'
     g.curve = data.curve ?? 'base'
     if (data.income !== undefined) {
       for (const key of channels) {
@@ -1078,6 +1084,9 @@ export class Building {
   }
   private get stats() {
     const stats = resolveStats(this.spec, this.game.levels, this.game.tiers, Math.floor(this.growth))
+    if (this.game.tiers[0] >= (this.spec.minTier ?? 1))
+      stats.power +=
+        (this.game.levels[0] - 1) * (breakthroughs[this.game.breakthrough].power - rules.powerPerLevel)
     const gear = this.game.equipped
     if (gear.includes('helmet')) stats.power++
     if (gear.includes('watch')) stats.speed++
@@ -1192,7 +1201,7 @@ export class Building {
     this.gain = this.autoFlight
       ? this.stats.gain
       : ratio >= rules.growthThreshold && !this.delivered
-        ? rules.manualStep * this.stats.gain
+        ? breakthroughs[this.game.breakthrough].step * this.stats.gain
         : 0
     if (this.autoFlight)
       this.gain *= rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1))

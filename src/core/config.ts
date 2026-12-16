@@ -144,3 +144,9 @@ export const economy = {
 
 // Alternative curve for lab comparisons only. Leave historic floors untouched.
 export const steep = { ...economy, construction: [1, 5, 25, 125, 625], advancedPrice: 2.5 }
+
+export const breakthroughs = {
+  A: { step: rules.manualStep, power: rules.powerPerLevel },
+  B: { step: 0, power: 8 }, // 16 + 9 * 8 reaches the final 88-floor site without timing input.
+  C: { step: 1 / 8, power: rules.powerPerLevel },
+}

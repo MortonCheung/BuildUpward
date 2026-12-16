@@ -72,3 +72,24 @@ it('P03.03 曲线独立恢复', () => {
   g.curve = 'steep'
   expect(Game.restore(g.checkpoint()).cost(0)).toBeGreaterThan(n)
 })
+it('P03.04 三种突破均可从零不判定通关', () => {
+  for (const mode of ['A', 'B', 'C'] as const) {
+    let g = new Game(undefined, undefined, 41, 'world', false)
+    g.breakthrough = mode
+    for (let i = 0; i < 7; i++) {
+      g.select(i)
+      for (let n = 0; n < 3000 && !g.current.delivered; n++) {
+        if (n >= 8 && mode === 'B' && g.current.maxHeight < g.current.spec.floors) g.buy(0)
+        expect(g.begin()).toBe(true)
+        g.drag(1)
+        g.release()
+        g.tick(4)
+        if (!i && n === 7) {
+          g = Game.restore(g.checkpoint(), false)
+          expect(g.current.maxHeight).toBe({ A: 10, B: 8, C: 9 }[mode])
+        }
+      }
+      expect(g.current.delivered, mode + '/' + i).toBe(true)
+    }
+  }
+})
