@@ -167,3 +167,9 @@ draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已
 起点 02dde79，终点见 git log --grep=^program/P06.04。文件 src/Hud.tsx,src/core/game.ts,src/main.tsx,src/storage.ts,tests/program.spec.ts,tests/program.test.ts。
 
 schema1 兼容旧站点，新增 siteId、channel 和 revision2。混音设置内导入导出及重置，拒绝跨环境文件。首次写入前 original、轮转 backup、显式替换 beforeReplace。坏档仅可导出，配额异常明确提示。build、storage.mjs 三项与双引擎 P06.04 2 项通过。npm run typecheck、npm test 96 通过。下一 P06.05。
+
+## P06.05 生产主线还款及次周目验证
+
+起点 9eefe22，终点见 git log --grep=^program/P06.05。文件 docs/program-P06-report.md,reports/program/production.txt,tests/campaign.mjs。
+
+01 债务，02 凭证，03 继承，04 存档，05 主线均通过。npm run typecheck、npm test 96、build、BU_PREVIEW=http://127.0.0.1:5592/ node tests/campaign.mjs，生产浏览器时间加速，以真实控件首楼手动116趟，不做判定，接班完成七栋，还清10000、刷新、预装备安全帽开启次周目再刷新。见 reports/program/production.txt。实验仅核心模拟，0 和 4294967295 边界另测、seed41 三方案。旧楼满载时可主动撤队。试玩从 / 开始，债务结局和局内未领取机会是否继承待定。下一 P07。

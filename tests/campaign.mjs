@@ -140,7 +140,7 @@ try {
       for (const i of [0, 1, 2, 3, 4, 5, 6]) {
         await fresh.getByTestId('focus-' + i).click()
         await capture('visit' + i)
-        assert.equal(await fresh.locator('main').getAttribute('data-selected'),String(i))
+        assert.equal(await fresh.locator('main').getAttribute('data-selected'), String(i))
         if (i === 4) {
           await fresh.mouse.move(640, 320)
           await fresh.mouse.wheel(0, 480)
@@ -161,6 +161,10 @@ try {
       await fresh.close()
       await fresh.video().saveAs(dir + '/visit.webm')
     }
+    console.log('seven buildings complete, paying debt')
+    await p.locator('.debt').click()
+    await p.reload()
+    await p.waitForSelector('main[data-delivered=true]')
     await p.locator('.next-run').click()
     await p.locator('.prep button').first().click()
     await p.getByText('确认开启').click()
@@ -169,6 +173,8 @@ try {
     await p.waitForSelector('main[data-phase=idle]')
     const save = await p.evaluate(() => JSON.parse(localStorage.getItem('bu-main')))
     assert.equal(save.run, 2)
+    assert.equal(save.debt.due, 0)
+    assert.equal(save.debt.paid, save.debt.principal)
     assert.equal(save.equipment.length, 1)
     assert.equal(save.debt.checkpoints.length, 5)
     assert.deepEqual(errors, [])
