@@ -303,10 +303,29 @@ export class Game {
   get pendingCrewSite() {
     return this.intent(0) === 'move' ? this.crew : null
   }
+  private routes: ({ queue: number[] | null; zone: number | null } | null)[] = [null, null]
+  route(id: number, queue: number[] | null, zone: number | null) {
+    if (
+      this.notifying ||
+      !natural(id) ||
+      !this.teams[id] ||
+      (zone !== null && (!natural(zone) || !regions[zone])) ||
+      (queue !== null &&
+        (!Array.isArray(queue) ||
+          queue.length > this.buildings.length ||
+          queue.some((n) => !natural(n) || !this.buildings[n]) ||
+          new Set(queue).size !== queue.length))
+    )
+      return false
+    this.routes[id] = { queue: queue?.slice() ?? null, zone }
+    return true
+  }
   private dispatch(id: number) {
     const team = this.teams[id]
     if (!team.policy || team.target !== null || this.running(id)) return
+    const route = this.routes[id]
     const score = (b: Building) => {
+      if (route?.queue) return route.queue.indexOf(b.spec.id)
       const seconds = createProfile(b.autoHeight, this.levels[1]).duration + this.delay
       if (team.policy === 2)
         return (((1 - b.progress) * b.spec.floors * b.topK.length) / b.autoHeight) * seconds
@@ -321,7 +340,14 @@ export class Game {
     const next = this.buildings
       .filter(
         (b) =>
-          b.unlocked && !b.manualPriority && !b.delivered && !b.auto && !b.autoFlight && b.phase === 'idle',
+          (route?.zone == null || b.region === route.zone) &&
+          (!route?.queue || route.queue.includes(b.spec.id)) &&
+          b.unlocked &&
+          !b.manualPriority &&
+          !b.delivered &&
+          !b.auto &&
+          !b.autoFlight &&
+          b.phase === 'idle',
       )
       .sort((a, b) => score(a) - score(b) || a.spec.id - b.spec.id)[0]
     if (next) this.assign(next.spec.id, id)
@@ -437,6 +463,7 @@ export class Game {
       run: this.run,
       crewUnlocked: this.labCrew,
       teams: this.teams,
+      routes: this.routes,
       draft: this.draft,
       draftSeed: this.draftSeed,
       rhythm: this.rhythm,
@@ -526,6 +553,13 @@ export class Game {
     })
     if (data.teams) g.teams = data.teams
     else Object.assign(g.teams[0], { target: crew, ready: nextAuto ?? 0 })
+    if (
+      data.routes !== undefined &&
+      (!Array.isArray(data.routes) ||
+        data.routes.length !== 2 ||
+        !data.routes.every((r: any, i: number) => r === null || (r && g.route(i, r.queue, r.zone))))
+    )
+      throw Error('非法自动路线')
     const { rhythm: r, tiers } = data
     if (
       !Array.isArray(tiers) ||

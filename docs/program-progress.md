@@ -76,3 +76,9 @@ assign 和 intent 维持一队一楼，撤回不打断旧趟，空闲可立即�
 起点 953abfb，终点见 git log --grep=^program/P04.02。文件 src/core/game.ts,tests/program.test.ts。
 
 将已有频率、成长、覆盖、上限、分成归入 crewPlan。60/144Hz 与整分钟推进对照，无幽灵结算。首分钟收入见 reports/program/curves.json。npm run typecheck、npm test 83 通过。下一 P04.03。
+
+## P04.03 可选有序接班白名单
+
+起点 a38151d，终点见 git log --grep=^program/P04.03。文件 src/core/game.ts,src/lab.ts,tests/program.test.ts。
+
+lab=1&queue=1,0&cross=0 限第一队当前实验区，仍需开启接班。空白名单待命，手动可覆盖。只选已开放楼，跨刷新保留。npm run typecheck、npm test 84 通过。下一 P04.04。

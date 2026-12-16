@@ -12,6 +12,8 @@ export function labConfig(q: URLSearchParams) {
     breakthrough:
       q.get('growth') === 'B' ? ('B' as const) : q.get('growth') === 'C' ? ('C' as const) : ('A' as const),
     curve: q.get('curve') === 'steep' ? ('steep' as const) : ('base' as const),
+    local: q.get('cross') === '0',
+    queue: q.has('queue') ? (q.get('queue') ? q.get('queue')!.split(',').map(Number) : []) : null,
     stage,
     site,
     coins: q.has('coins') ? bounded('coins', 0, 1e9) : null,
@@ -34,6 +36,8 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
     if (b.pendingChoice) g.choose(b.spec.id, g.choices(b.spec.id)[0])
   }
   if (!g.select(c.site)) throw Error('目标不可选')
+  if ((c.local || c.queue) && !g.route(0, c.queue, c.local ? g.current.region : null))
+    throw Error('实验队列无效')
   if (c.coins !== null) g.coins = c.coins
   return Game.restore(g.checkpoint(), g.labCrew)
 }
