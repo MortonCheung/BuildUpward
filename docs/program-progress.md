@@ -10,3 +10,9 @@
 起点 396c3eb，终点见 git log --grep=^program/P02.02。文件 。
 
 已有等效实现，跳过重复开发。4652ca0、6e525c1，environment.ts 按相机中心选择，regions.ts 相邻归一，scene.ts 单独地形。05.02 双浏览器 world.spec.ts 及实录 visit.webm 通过。证据见 docs/staged-progress.md。下一 3。
+
+## P02.03 验证七站逐楼聚焦
+
+起点 2090e1a，终点见 git log --grep=^program/P02.03。文件 reports/staged/05/narrow.png,reports/staged/05/side.png,reports/staged/05/visit.webm,reports/staged/05/visit0.png,reports/staged/05/visit1.png,reports/staged/05/visit2.png,reports/staged/05/visit3.png,reports/staged/05/visit4.png,reports/staged/05/visit5.png,reports/staged/05/visit6.png,reports/staged/05/wide.png,tests/campaign.mjs。
+
+41d3586 坐标见 src/core/config.ts positions 和 elevations，站4由0至72层，峰顶向右16。typecheck、npm test 76、build、VISIT=1 5592 campaign.mjs 生产七次楼表聚焦通过。reports/staged/05/visit0–6 与 visit.webm。布局待试玩。下一 P02.04。

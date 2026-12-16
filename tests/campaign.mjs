@@ -137,9 +137,10 @@ try {
         await fresh.waitForTimeout(1000)
         await fresh.screenshot({ path: dir + '/' + name + '.png' })
       }
-      for (const i of [0, 2, 4, 5, 6]) {
+      for (const i of [0, 1, 2, 3, 4, 5, 6]) {
         await fresh.getByTestId('focus-' + i).click()
         await capture('visit' + i)
+        assert.equal(await fresh.locator('main').getAttribute('data-selected'),String(i))
         if (i === 4) {
           await fresh.mouse.move(640, 320)
           await fresh.mouse.wheel(0, 480)
