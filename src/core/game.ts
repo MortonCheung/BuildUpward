@@ -201,7 +201,11 @@ export class Game {
       const seconds = createProfile(b.autoHeight, this.levels[1]).duration + this.delay
       if (team.policy === 2)
         return (((1 - b.progress) * b.spec.floors * b.topK.length) / b.autoHeight) * seconds
-      if (team.policy === 3) return -b.topK.reduce((s, n) => s + Math.max(0, b.autoHeight - n), 0) / seconds
+      if (team.policy === 3)
+        return (
+          (-economy.construction[b.region] * b.topK.reduce((s, n) => s + Math.max(0, b.autoHeight - n), 0)) /
+          seconds
+        )
       return b.spec.id
     }
     const next = this.buildings
@@ -307,6 +311,7 @@ export class Game {
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
       schemaVersion: 1,
+      investment: this.investment,
       surprise: this.surprise,
       collection: this.collection,
       equipment: this.equipment,
@@ -445,6 +450,7 @@ export class Game {
           ['drag', 'land', 'rebound'].includes(g.buildings[crew].phase)))
     )
       throw Error('非法施工队状态')
+    if (data.investment && !g.invest(data.investment.skill, data.investment.keep)) throw Error('投资配置无效')
     if (data.preparing && (!g.prepare() || !g.equip(data.preparing))) throw Error('准备状态无效')
     return g
   }
@@ -491,6 +497,29 @@ export class Game {
     if (this.notifying) return
     this.cancel()
     this.view = 'L2'
+  }
+  investment = { skill: -1, keep: 0 }
+  get canInvest() {
+    return automation.investmentEnabled && this.completions >= automation.investmentAfter
+  }
+  invest(skill: number, keep: number) {
+    if (
+      this.notifying ||
+      !natural(keep) ||
+      !Number.isInteger(skill) ||
+      skill < -1 ||
+      skill >= this.levels.length ||
+      (skill !== -1 && !this.canInvest)
+    )
+      return false
+    this.investment = { skill, keep }
+    return true
+  }
+  settleInvestment() {
+    const { skill, keep } = this.investment
+    return (
+      skill >= 0 && this.canInvest && this.coins - this.debt.due - keep >= this.cost(skill) && this.buy(skill)
+    )
   }
   cost(i: number) {
     return Math.ceil(
@@ -554,6 +583,7 @@ export class Game {
       this.time += step
       for (const b of active)
         if (!b.autoFlight) {
+          this.settleInvestment()
           const t = this.teams[b.operator]
           t.ready = this.time + (b.autoHit && t.target === b.spec.id ? rules.reboundSeconds : this.delay)
         }
@@ -1188,6 +1218,8 @@ export class Building {
       if (this.autoFlight && !this.delivering && this.game.completions >= automation.qte) {
         const roll = Math.imul(this.decorationSeed ^ Math.imul(this.flightId, 0x9e3779b9), 0x45d9f3b) >>> 0
         this.autoHit = roll / 2 ** 32 < automation.chance
+        if (this.autoHit)
+          this.autoGrowth = Math.min(this.spec.floors, this.autoGrowth + automation.autoBreakthrough)
       }
       this.game.surprise.earn(progress(this.baseline, this.spec.floors), this.progress)
       this.emit('apex', this.flightTarget, this.height - this.baseline.at(-1)!)

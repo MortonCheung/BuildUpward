@@ -185,6 +185,34 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
           </div>
         </>
       )}
+      {g.canInvest && g.view === 'L1' && (
+        <details className="invest">
+          <summary>自动投资 · {names[g.investment.skill] ?? '关闭'}</summary>
+          <label>
+            另留金币{' '}
+            <input
+              aria-label="保留金币"
+              type="number"
+              min={0}
+              value={g.investment.keep}
+              onChange={(e) => g.invest(g.investment.skill, Number(e.currentTarget.value))}
+            />
+          </label>
+          <select
+            aria-label="自动投资"
+            value={g.investment.skill}
+            onChange={(e) => g.invest(Number(e.currentTarget.value), g.investment.keep)}
+          >
+            <option value={-1}>关闭</option>
+            {names.map((n, i) => (
+              <option key={i} value={i}>
+                {n}
+              </option>
+            ))}
+          </select>
+          <small>施工队落地时最多买一级，另保留到期债务。</small>
+        </details>
+      )}
     </aside>
   )
 }
@@ -500,13 +528,13 @@ export function Hud({
         if (
           e.detail > 0 &&
           e.target instanceof Element &&
-          e.target.closest('button,input') &&
+          e.target.closest('button,input[type=range]') &&
           document.activeElement instanceof HTMLElement
         )
           document.activeElement.blur()
       }}
       onPointerUpCapture={(e) => {
-        if (e.target instanceof HTMLInputElement) e.target.blur()
+        if (e.target instanceof HTMLInputElement && e.target.type === 'range') e.target.blur()
       }}
     >
       {(pending > 0 || award) && !g.preparing && (

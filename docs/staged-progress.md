@@ -58,3 +58,7 @@
 ## 03.05 双向拖尾随连击分层
 
 起始 HEAD 5df82e10ebcfce181a3e4eb59675fbbdd8cc33bc，工程验证通过。沿用六条速度线与双向裁剪，热度 10 连封顶，低品质两条。npm run typecheck、npm test 70/70、Chromium 03.05 连续10次命中后停稳归零，1280×720 speed3，reports/staged/03/trails.webm。下一 03.06。
+
+## 03.06 自动突破、接班估算与自愿投资
+
+起始 HEAD a15ca0d762175f9c2b472b2853a0c87b3d79a72e，工程验证通过。typecheck、npm test 71/71、build、5592 生产 campaign.mjs 通过，reports/staged/03/invest.png 和 automation.md。自动判定加0.5层，仅自动落地时检查投资，默认关，保护已到期金额和自设保留额。下一 03.07。

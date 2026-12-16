@@ -99,3 +99,25 @@ it('03.04 前缘领先轿厢，独立消失', () => {
       expect(sweepPose(0.44, p).opacity).toBe(0)
     }
 })
+it('03.06 投资开关、还款预留和恢复', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  expect(g.invest(0, 40)).toBe(false)
+  for (let i = 0; i < 5; i++) {
+    g.assign(i)
+    g.tick(300)
+  }
+  const prepare = (amount: number) => {
+    g.coins = g.debt.due + amount
+    return Game.restore(g.checkpoint())
+  }
+  const disabled = prepare(999)
+  expect(disabled.settleInvestment()).toBe(false)
+  expect(g.invest(0, 40)).toBe(true)
+  expect(prepare(59).settleInvestment()).toBe(false)
+  const a = prepare(60)
+  expect(a.settleInvestment()).toBe(true)
+  expect(a.coins).toBe(a.debt.due + 40)
+  expect(a.invest(-1, 0)).toBe(true)
+  a.coins = 99999
+  expect(a.settleInvestment()).toBe(false)
+})

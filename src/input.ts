@@ -45,14 +45,16 @@ export function bindInput(
   const edge = host.querySelector<HTMLElement>('#prompt')!
   const ui = (e: Event) =>
     e.target instanceof Element &&
-    e.target.closest('button,input,textarea,select,a,.ledger,[contenteditable=true],[role=dialog]')
+    e.target.closest('button,summary,input,textarea,select,a,.ledger,[contenteditable=true],[role=dialog]')
   let owner: Owner | null = null,
     space = false
   let cameraDrag: { id: number; x: number; y: number; drag: boolean; middle: boolean } | null = null
   const held = new Set<string>()
   const blocked = () =>
     game.preparing !== null ||
-    !!document.activeElement?.closest('button,input,textarea,select,[contenteditable=true],[role=dialog]')
+    !!document.activeElement?.closest(
+      'button,summary,input,textarea,select,[contenteditable=true],[role=dialog]',
+    )
   window.addEventListener(
     'focusin',
     () => {

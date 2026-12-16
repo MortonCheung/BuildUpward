@@ -878,3 +878,21 @@
     max-height: min(48vh, calc(100% - 44px));
   }
 }
+#hud .invest {
+  pointer-events: auto;
+  background: var(--paper);
+  padding: 6px;
+  margin-top: 6px;
+  font-size: var(--caption);
+}
+#hud .invest summary {
+  cursor: pointer;
+  padding: 4px;
+}
+#hud .invest :is(input, select) {
+  width: 7em;
+  max-width: 100%;
+}
+#hud .invest small {
+  display: block;
+}

@@ -47,6 +47,14 @@ try {
   await by('crew').click()
   await by('policy').click()
   for (let i = 0; i < 100 && !(await p.locator('.next-run').isVisible()); i++) await advance(15000)
+  await p.locator('.invest summary').click()
+  await p.getByLabel('保留金币').fill('500')
+  await p.getByLabel('自动投资',{exact:true}).selectOption('0')
+  await advance(100)
+  assert.equal(await p.getByLabel('保留金币').inputValue(),'500')
+  if(process.env.MECH_RECORD)await p.screenshot({path:'reports/staged/03/invest.png'})
+  await p.getByLabel('自动投资',{exact:true}).selectOption('-1')
+  await p.locator('.invest summary').click()
   for (const [width, height] of [
     [1280, 720],
     [1440, 900],
