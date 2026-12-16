@@ -9,6 +9,8 @@ export function validSet(v: Relic[], limit: number) {
     Array.isArray(v) &&
     v.length <= limit &&
     new Set(v).size === v.length &&
-    v.every((k) => Object.hasOwn(relics, k))
+    v.every((k) => typeof k === 'string' && Object.hasOwn(relics, k))
   )
 }
+
+export const relicSource: Partial<Record<number, Relic>> = { 0: 'helmet', 1: 'watch', 2: 'plan' }

@@ -112,3 +112,9 @@ lab=1&queue=1,0&cross=0 限第一队当前实验区，仍需开启接班。空�
 起点 3812d75，终点见 git log --grep=^program/P05.02。文件 src/Hud.tsx,src/core/game.ts,src/main.tsx,tests/program.test.ts。
 
 draft=1 复用现有三种候选，不另扩池。并发候选按快照去除已选项，跨楼可返回，选择和放弃立即保存。双引擎真实交付2通过。npm run typecheck、npm test 88 通过。下一 P05.03。
+
+## P05.03 遗物来源和类型校验
+
+起点 88fd84f，终点见 git log --grep=^program/P05.03。文件 src/core/game.ts,src/core/relics.ts,tests/program.test.ts。
+
+沿用两槽、独立收藏及预装备。拒绝数组伪装字符串或未知 ID，原文保留。npm run typecheck、npm test 89 通过。下一 P05.04。

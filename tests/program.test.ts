@@ -237,3 +237,8 @@ it('P05.02 后台候选稳定、可放弃且不可重复选择', () => {
   expect(r.choose(1, second[0])).toBe(false)
   expect(r.finished).toBe(true)
 })
+it('P05.03 非字符串伪装收藏与未知收藏整档拒绝', () => {
+  const save = JSON.parse(new Game().checkpoint())
+  for (const collection of [[['helmet']], ['unknown'], ['plan', 'plan']])
+    expect(() => Game.restore(JSON.stringify({ ...save, collection }))).toThrow('遗物无效')
+})

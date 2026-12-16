@@ -2,7 +2,7 @@ import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
 import { Surprise, pool } from './surprise'
 import { automation, regions, frontier } from './config'
-import { type Relic, validSet } from './relics'
+import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
 import { applyGear, resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
@@ -242,7 +242,7 @@ export class Game {
       this.noticeEnd = this.time + 4
     }
 
-    const reward = (['helmet', 'watch', 'plan'] as const)[spec.id]
+    const reward = relicSource[spec.id]
     if (reward && !this.collection.includes(reward)) this.collection.push(reward)
     const stage = regions.findIndex((r) => r.sites.includes(spec.id))
     if (this.stageDone(stage)) this.debt.mark(this.run, stage)
