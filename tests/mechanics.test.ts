@@ -167,3 +167,20 @@ it('03.08 动能仅真人二连触发，竣工接力给下一楼且只发一次'
   expect(copy.buildings[1].maxHeight).toBe(8)
   expect(copy.rhythm.successes).toBe(0)
 })
+it('03.09 只读载荷和刷新重复回调', () => {
+  const g = new Game(undefined, undefined, 41)
+  g.surprise.earn(0, 1)
+  const req = g.rewardView()!
+  expect(Object.isFrozen(req)).toBe(true)
+  expect(g.respond(req.rewardId, 'open')).toBe(true)
+  expect(g.respond(req.rewardId, 'open')).toBe(false)
+  const a = Game.restore(g.checkpoint()),
+    view = a.rewardView()!
+  expect(a.respond(view.rewardId, 'claim')).toBe(true)
+  const b = Game.restore(a.checkpoint())
+  expect(b.respond(view.rewardId, 'claim')).toBe(false)
+  expect(b.coins).toBe(a.coins)
+  expect(b.respond(view.rewardId, 'close')).toBe(true)
+  expect(b.respond(view.rewardId, 'close')).toBe(false)
+  expect(b.surprise.pending).toBe(3)
+})

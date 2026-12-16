@@ -262,9 +262,9 @@ async function run() {
       hud++
       root.render(
         <Hud
-          prize={() => {
+          prize={(id, action) => {
             sync()
-            if (game.openPrize()) {
+            if (game.respond(id, action)) {
               save()
               sound.ui()
             }

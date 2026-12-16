@@ -59,7 +59,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
   )
 }
 type Props = {
-  prize: () => void
+  prize: (id: string, action: 'open' | 'claim' | 'close') => void
   restart: () => void
   g: Game
   sound: Sound
@@ -249,6 +249,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
     const timeout = setTimeout(() => setBusy(false), 1100)
     return () => clearTimeout(timeout)
   }, [busy])
+  const choices = g.choiceView()
   const owner = g.teamAt(b.spec.id)
   const [picked, pick] = useState(0)
   const team = owner ?? g.teams[picked]
@@ -285,7 +286,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
       </div>
       {b.pendingChoice ? (
         <div className="choices">
-          {g.choices(b.spec.id).map((t) => (
+          {(choices?.kind === 'talent' ? choices.candidates : []).map((t) => (
             <button key={t} data-testid={'choice-' + t} onClick={() => onChoose(b.spec.id, t)}>
               <b>{talentLabels[t][0]}</b>
               <small>{talentLabels[t][1]}</small>
@@ -526,7 +527,9 @@ export function Hud({
   onChoose,
   onBuy,
 }: Props) {
-  const { pending, award } = g.surprise
+  const selection = g.choiceView()
+  const reward = g.rewardView(),
+    award = reward?.state === 'available' ? null : reward
   const [preview, show] = useState(false)
   return (
     <div
@@ -546,7 +549,7 @@ export function Hud({
         if (e.target instanceof HTMLInputElement && e.target.type === 'range') e.target.blur()
       }}
     >
-      {(pending > 0 || award) && !g.preparing && (
+      {reward && !g.preparing && (
         <div className="parcel">
           {preview && !award && (
             <small>
@@ -555,7 +558,7 @@ export function Hud({
               {pool.map((p, i) => p.coins + ' 金 ' + (p.end - (pool[i - 1]?.end ?? 0)) + '%').join(' · ')}
             </small>
           )}
-          {award?.state === 'claimed' && award.index === 2 && (
+          {award?.state === 'claimed' && award.rarity === 2 && (
             <div className="goldfall">
               {Array.from({ length: 42 }, (_, i) => (
                 <i key={i} style={{ left: ((i * 37) % 100) + '%', animationDelay: (i % 9) * 0.06 + 's' }} />
@@ -566,30 +569,29 @@ export function Hud({
             data-testid="prize"
             key={award?.state ?? 'preview'}
             onClick={() => {
-              if (!award && !preview) show(true)
-              else {
-                show(false)
-                prize()
-              }
+              show(false)
+              prize(reward.rewardId, !award ? 'open' : award.state === 'claimed' ? 'close' : 'claim')
             }}
           >
             {award ? (
               <b className="reveal">
-                +{pool[award.index].coins} 金 · {award.state === 'claimed' ? '已领取 ×' : '领取'}
+                +{award.coins} 金 · {award.state === 'claimed' ? '已领取 ×' : '领取'}
               </b>
-            ) : preview ? (
-              '免费翻牌'
             ) : (
-              '惊喜 × ' + pending
+              '惊喜 × ' + reward.pending
             )}
           </button>
-          {preview && !award && <button onClick={() => show(false)}>收起</button>}
+          {!award && (
+            <button aria-label="惊喜概率" onClick={() => show(!preview)}>
+              {preview ? '收起' : '?'}
+            </button>
+          )}
         </div>
       )}
       {g.preparing && (
         <aside className="prep" role="dialog">
           <b>第 {g.run + 1} 周目 · 选择至多两件</b>
-          {g.collection.map((k) => (
+          {(selection?.kind === 'equipment' ? selection.candidates : []).map((k) => (
             <button
               key={k}
               onClick={() =>

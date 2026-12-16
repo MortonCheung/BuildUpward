@@ -42,7 +42,6 @@ try {
   await by('prize').click()
   await by('prize').click()
   await by('prize').click()
-  await by('prize').click()
   await by('focus-1').click()
   await by('crew').click()
   for (let i = 0; i < 32 && !(await by('focus-2').isVisible()); i++) await advance(6000)

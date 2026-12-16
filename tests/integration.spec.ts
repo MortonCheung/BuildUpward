@@ -69,7 +69,6 @@ test('B07 翻牌刷新', async ({ page: p }) => {
   await p.getByTestId('crew').click()
   const btn = p.getByTestId('prize')
   await btn.click({ timeout: 20000 })
-  await btn.click()
   await expect(btn).toContainText('领取')
   const value = await btn.innerText()
   await p.reload()

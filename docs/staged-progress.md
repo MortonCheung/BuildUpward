@@ -70,3 +70,7 @@
 ## 03.08 实验天赋分流与已选旧能力兼容
 
 起始 HEAD 7f770665daf2b7377b3ad5d9fb2ae29013ff1ba8，工程验证通过。typecheck、npm test 73/73、Chromium 真实交付选择通过。见 reports/staged/03/choices.md。生产关闭，开发 draft=1，已选旧项继续生效。下一 03.09。
+
+## 03.09 只读奖励快照和幂等展示回调
+
+起始 HEAD e90573e49b315a0de23e1d360b2b33d44b6e6dd6，工程验证通过。见 docs/reward-adapter.md。npm run typecheck、npm test 74/74、build、5192 双浏览器 mechanics.spec.ts 4/4、B07 与真实交付 4/4、5592 生产完整流程通过。未接入独立扭蛋或收藏存档。第三阶段结束，转 04。

@@ -908,3 +908,10 @@
   border-radius: 5px;
   pointer-events: none;
 }
+#hud .parcel button[aria-label='惊喜概率'] {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background: var(--paper);
+  min-width: 28px;
+}

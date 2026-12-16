@@ -44,6 +44,42 @@ export class Game {
   private sequence = 0
   private notifying = false
   surprise: Surprise
+  rewardView() {
+    const { pending, award, sequence } = this.surprise
+    if (!award && !pending) return null
+    return Object.freeze({
+      kind: 'surprise' as const,
+      pending,
+      rewardId: award?.id ?? 'open/' + this.run + '/' + (sequence + 1),
+      state: award?.state ?? 'available',
+      coins: award ? pool[award.index].coins : 0,
+      rarity: award?.index ?? -1,
+    })
+  }
+  choiceView() {
+    if (this.preparing)
+      return Object.freeze({
+        kind: 'equipment',
+        rewardId: 'equip/' + this.run,
+        candidates: Object.freeze([...this.collection]),
+        selected: Object.freeze([...this.preparing]),
+      })
+    if (this.current.pendingChoice)
+      return Object.freeze({
+        kind: 'talent',
+        rewardId: 'choice/' + this.run + '/' + this.selected,
+        candidates: Object.freeze(this.choices(this.selected)),
+      })
+    return null
+  }
+  respond(id: string, action: 'open' | 'claim' | 'close' | 'skip') {
+    const view = this.rewardView()
+    if (view?.rewardId !== id) return false
+    if (action === 'skip') return view.state !== 'available'
+    if (action !== ({ available: 'open', committed: 'claim', claimed: 'close' } as const)[view.state])
+      return false
+    return this.openPrize()
+  }
   openPrize() {
     if (this.notifying) return false
     const s = this.surprise,

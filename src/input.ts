@@ -267,6 +267,10 @@ export function bindInput(
         if (!e.repeat) held.add(e.code)
         return
       }
+      if (e.code === 'Space' && (game.preparing || game.surprise.award)) {
+        e.preventDefault()
+        return
+      }
       if (e.code === 'Space') {
         e.preventDefault()
         if (space || e.repeat) return
