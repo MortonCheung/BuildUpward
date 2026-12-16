@@ -84,7 +84,7 @@ describe('施工', () => {
       if (e.kind === 'launch') launches++
     }
     for (let i = 0; i < 100; i++) {
-      if (g.current.serviceY) g.tick(5.6 - (g.current.landingAge % 5.6) + 0.01)
+      if(g.current.serviceY){g.current.requestBase();g.tick(6)}
       launch(g)
       g.tick(4)
       expect(g.current.topK.length).toBe(4)
@@ -271,19 +271,17 @@ describe('共享建设与交付', () => {
     expect(b.progress).toBe(1)
     expect(b.delivered).toBe(false)
     expect(g.tap()).toBe(false)
-    g.tick(0.1 + rules.operationSeconds - 0.01)
+    g.tick(0.11)
     expect(b.delivered).toBe(true)
     expect(b.delivering).toBe(false)
     expect(g.cap(0)).toBe(rules.branchCap)
     expect(g.cap(1)).toBe(rules.initialCap)
     expect(events.filter((e) => e.source === 'operation')).toHaveLength(0)
     const before = g.coins
-    g.tick(0.01)
-    expect(g.coins).toBe(before + 1)
-    g.tick(0.7) // 等运营电梯返回底座
+    g.tick(7); expect(g.coins).toBeGreaterThan(before);b.requestBase();g.tick(6)
     launch(g)
     g.tick(20)
-    expect(g.coins).toBe(before + 5)
+    expect(g.coins).toBe(before+events.filter(e=>e.source==='operation').length)
     expect(events.filter((e) => e.kind === 'delivery')).toHaveLength(1)
     const payouts = events.filter((e) => e.source === 'sweep' || e.source === 'delivery')
     expect(payouts.reduce((sum, e) => sum + e.amount, 0)).toBe(b.spec.deliveryReward)

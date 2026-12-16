@@ -23,3 +23,15 @@ it('A03 逆序发放及在途恢复守恒',()=>{
  });expect(new Set(sums).size).toBe(1)
  }
 })
+it('A04 两楼独立停站与分步一致',()=>{
+ const run=(step:number)=>{
+ const g=new Game(undefined,undefined,41)
+ for(const b of g.buildings){b.delivered=true;b.litCount=b.spec.floors;b.topK.fill(b.spec.floors)}
+ const logs=[[],[]] as string[][]
+ g.onEvent=e=>{if(e.source==='operation')logs[e.index].push(e.floor+'@'+e.at!.toFixed(5))}
+ for(let i=0;i<120/step;i++)g.tick(step)
+ expect(logs[0].length).toBeGreaterThan(10);expect(logs[0]).not.toEqual(logs[1])
+ if(step===120)console.log("station counts",logs.map(x=>x.length));return logs
+ }
+ expect(run(1/60)).toEqual(run(120));expect(run(1/144)).toEqual(run(120))
+})

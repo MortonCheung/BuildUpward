@@ -3,3 +3,4 @@
 - A01 | 工程通过 | integration/A01 | 嵌套判定与收缩光框。43 单测及 Chromium 早按和镜头录像通过，外层 -300/+180ms | 下一 A02
 - A02 | 工程通过 | integration/A02 | 独立空弹簧与角色捕获。43 单测及 Chromium 持续按压通过，spring.png | 下一 A03
 - A03 | 工程通过 | integration/A03 | 下降按楼层底边逆序发放。44 单测和 Chromium 录像通过，沿用 landingShare 字段，默认35%，旧在途历史余款落地补齐，超高楼四批 | 下一 A04
+- A04 | 工程通过 | integration/A04 | 独立停站计划和返底预约。45 单测、Chromium 录像通过，种子41两楼120秒各23站，旧24，旧计时折入首程 | 下一 A05

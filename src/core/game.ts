@@ -385,6 +385,13 @@ export class Building {
   }
 
   private operationAge = 0
+  service={from:0,to:0,wait:0,duration:0,trip:0,manual:false}
+  requestBase(){
+    if(!this.delivered||this.pendingChoice||this.phase!=='idle')return
+    const s=this.service
+    s.manual=true
+    if(this.operationAge<=s.wait){s.duration=0;s.to=s.from;this.operationAge=0}
+  }
   private growth = 0
   profile?: MotionProfile
   flightId = 0
@@ -451,7 +458,7 @@ export class Building {
     } = this
     return {
       work: this.work,
-      reserve:this.reserve,window:this.window,attempt: this.attempt,
+      service:this.service,reserve:this.reserve,window:this.window,attempt: this.attempt,
       pendingChoice: this.pendingChoice,
       floors: this.spec.floors,
       phase: this.phase === 'drag' ? 'idle' : this.phase,
@@ -491,6 +498,8 @@ export class Building {
   restoreState(d: ReturnType<Building['snapshot']>) {
     d.work ??= 1
     if (!natural(d.work) || !d.work || d.work > this.topK.length) throw Error('非法施工量')
+    if(!d.service){d.service=this.service;d.operationAge=d.operationAge/rules.operationSeconds*3}
+    if(!['from','to','wait','duration','trip'].every(k=>{const value=d.service[k as keyof typeof d.service];return typeof value==='number'&&Number.isFinite(value)&&value>=0})||d.service.to>this.spec.floors||d.service.from>this.spec.floors||typeof d.service.manual!=='boolean')throw Error('非法运营计划')
     d.reserve??=[]
     if(!Array.isArray(d.reserve)||d.reserve.length>16384||d.reserve.some((r,i)=>!natural(r.amount)||!natural(r.floor)||!r.floor||r.floor>d.flightTarget||i&&r.floor<d.reserve[i-1].floor))throw Error('非法下降预留')
     d.window??=this.window
@@ -549,7 +558,7 @@ export class Building {
       (d.pendingChoice && this.game.rhythm.active.length === candidates.length) ||
       (d.phase === 'land' && d.landingAge === null) ||
       (d.phase === 'rebound' && (!d.flightTarget || d.reboundAge >= rules.reboundSeconds)) ||
-      d.operationAge >= rules.operationSeconds ||
+      d.operationAge > 10 ||
       d.speedLevel < 1 ||
       d.speedLevel > 100 ||
       d.share > 1 ||
@@ -625,16 +634,17 @@ export class Building {
     if(this.auto||this.autoFlight||this.delivering||this.armed||!['up','down'].includes(this.phase))return false
     return this.spring.held=true
   }
-  get serviceY() {
-    if (!this.delivered || this.pendingChoice || this.phase !== 'idle' || !Number.isFinite(this.landingAge))
-      return 0
-    const t = this.landingAge % 5.6
-    const u = normalize(Math.min(t - 1.3, 5.6 - t) / 1.9)
-    return Math.max(1, this.spec.floors - 1) * u * u * (3 - 2 * u)
+  get serviceY(){
+    const s=this.service
+    if(!this.delivered||this.pendingChoice||this.phase!=='idle'||!s.duration)return s.from
+    const t=normalize((this.operationAge-s.wait)/s.duration)
+    const r=.24
+    const u=t<r?t*t/(2*r):t>1-r?1-r/2-(1-t)**2/(2*r):t-r/2
+    return s.from+(s.to-s.from)*u/(1-r)
   }
   begin() {
     if (this.phase !== 'idle' || this.auto || this.serviceY > 0 || this.pendingChoice) return false
-    if (this.delivered) this.landingAge = 0
+    if(this.delivered){this.landingAge=0;this.operationAge=0;this.service={from:0,to:0,trip:this.service.trip,manual:false,wait:0,duration:0}}
     this.phase = 'drag'
     return true
   }
@@ -826,25 +836,37 @@ export class Building {
     }
   }
 
-  private operate(dt: number) {
-    this.operationAge += dt
-    const coins = Math.floor((this.operationAge + epsilon) / rules.operationSeconds)
-    this.operationAge = Math.max(0, this.operationAge - coins * rules.operationSeconds)
-    this.credit('operation', coins)
+  private operate(dt:number){
+    const s=this.service,n=this.spec.floors
+    while(dt>0){
+      if(!s.duration){
+        if(s.manual&&s.from===0)return
+        const x=Math.imul(this.decorationSeed^Math.imul(s.trip+1,2654435761),0x45d9f3b)>>>0
+        s.to=s.manual||s.trip%4===3?0:1+x%Math.max(1,n-1)
+        if(s.to===s.from)s.to=s.from?0:1
+        s.wait=s.manual?.15:1.7+(x>>>16)/65536*1.9
+        s.duration=s.manual?1.05:1.4+1.8*Math.sqrt(Math.abs(s.to-s.from)/n)
+      }
+      const left=s.wait+s.duration-this.operationAge
+      if(dt+epsilon<left){this.operationAge+=dt;return}
+      dt-=left;this.now+=left
+      this.operationAge=0;s.from=s.to;s.duration=0;s.trip++
+      this.credit('operation',1,s.from)
+    }
   }
 
   // 同一帧可能跨过触底、回弹和下一趟起飞，余时不能舍弃。
   tick(dt: number) {
     this.now = this.game.time
-    if (this.delivered && !this.pendingChoice) this.operate(dt)
+
     while (dt > 0) {
       if (this.phase === 'up' || this.phase === 'down') {
         const step = Math.min(dt, this.timeToLand)
-        const operating = this.delivered
+
         this.now += step
         this.advanceFlight(step)
         dt -= step
-        if (!operating && this.delivered && !this.pendingChoice) this.operate(dt) // 只累计交付当帧的剩余时间
+
       } else if (this.phase === 'rebound') {
         const step = Math.min(dt, rules.reboundSeconds - this.reboundAge)
         this.landingAge += step
@@ -854,6 +876,7 @@ export class Building {
           this.launch(normalize(this.releaseCharge + rules.reboundBoost), 'qte')
         dt -= step
       } else {
+        if(this.phase==="idle"&&this.delivered&&!this.pendingChoice)this.operate(dt)
         this.landingAge += dt
         if (this.phase === 'land' && this.landingAge > this.window[4] + epsilon) {
           if (this.attempt === 'ready') this.fail('expired')

@@ -248,6 +248,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
         </div>
       ) : b.delivered ? (
         <div className="unlocked">
+          <button className="crew" disabled={b.service.manual} onClick={()=>b.requestBase()}><span>{b.service.manual?(b.service.from===0&&!b.service.duration?'可手动弹射':'返底中'):'召回电梯'}</span></button>
           {b.spec.branches.length
             ? '已开放' + b.spec.branches.map((i) => names[i]).join('、') + '进阶'
             : '已投入运营'}

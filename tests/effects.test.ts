@@ -65,7 +65,7 @@ it('待选时暂停运营，恢复顺序稳定且只能选择一次', () => {
   expect(saved.choose(0, offers[1])).toBe(true)
   expect(saved.choose(0, offers[0])).toBe(false)
   saved.tick(10)
-  expect(saved.coins).toBe(g.coins + 2)
+  expect(saved.coins).toBe(g.coins + saved.current.service.trip)
 })
 it('两次住宅交付解锁商务区，旧楼与在途状态可恢复', () => {
   const g = new Game(undefined, undefined, 41, true)
@@ -107,5 +107,5 @@ it('两栋商务楼同时待选最后一张，选定后均运营并可恢复', (
   expect(g.buildings.some((b) => b.pendingChoice)).toBe(false)
   const restored = Game.restore(g.checkpoint())
   restored.tick(5)
-  expect(restored.coins).toBe(g.coins + 4)
+  expect(restored.coins-g.coins).toBe(restored.buildings.reduce((n,b,i)=>n+b.service.trip-g.buildings[i].service.trip,0))
 })

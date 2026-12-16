@@ -185,7 +185,7 @@ async function run() {
         t.autoFlight,
         t.delivering,
         t.delivered,
-        t.pendingChoice,
+        t.pendingChoice,t.service.manual,t.service.trip,
         t.unlocked,
       ]),
     ].join()
