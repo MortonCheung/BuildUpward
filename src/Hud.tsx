@@ -409,68 +409,70 @@ function Mixer({ sound }: { sound: Sound }) {
 function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
   const [open, toggle] = useState(false)
   const [filter, set] = useState(0)
-  const [group, expand] = useState<number | null>(null)
-  const current = regions.findIndex((r) => r.sites.includes(g.selected))
   return (
-    <nav className="directory">
-      {open && (
-        <div className="ledger">
-          <div>
-            {['全部', '在建', '自动', '运营'].map((label, i) => (
-              <button key={i} aria-pressed={filter === i} onClick={() => set(i)}>
-                {label}
-              </button>
-            ))}
-          </div>
-          {regions.map((r, i) => {
-            const unlocked = g.buildings[r.sites[0]].unlocked
-            const show = (group ?? current) === i
-            const rows = r.sites
-              .map((id) => g.buildings[id])
-              .filter((b) => [true, !b.delivered, b.auto || b.autoFlight, b.delivered][filter])
-            if (filter && (!unlocked || !rows.length)) return null
-            return (
-              <section key={i}>
-                <button disabled={!unlocked} aria-expanded={show} onClick={() => expand(show ? -1 : i)}>
-                  {r.name} {unlocked ? (show ? '−' : '+') : '· 需' + regions[i - 1].key}
-                </button>
-                {show &&
-                  rows.map((b) => (
-                    <button
-                      key={b.spec.id}
-                      data-testid={'focus-' + b.spec.id}
-                      aria-current={g.selected === b.spec.id}
-                      onClick={() => {
-                        navigate(b.spec.id)
-                        toggle(false)
-                        expand(null)
-                      }}
-                    >
-                      {b.spec.name} ·{' '}
-                      {b.auto && g.intent(g.teamAt(b.spec.id)!.id) === 'move'
-                        ? '预约'
-                        : b.auto
-                          ? '自动'
-                          : b.autoFlight
-                            ? '收尾'
-                            : b.delivered
-                              ? '运营'
-                              : b.height
-                                ? '施工'
-                                : '免费开工'}
-                      <small>
-                        {b.height}/{b.spec.floors} 层　{Math.floor(b.progress * 100)}%{' '}
-                        {b.auto ? '· ' + (g.teamAt(b.spec.id)!.id + 1) + ' 队' : ''}
-                      </small>
-                    </button>
-                  ))}
-              </section>
-            )
-          })}
+    <nav className="directory" aria-label="楼房表" data-open={open}>
+      <div className="ledger">
+        <div>
+          {['全部', '在建', '自动', '运营'].map((label, i) => (
+            <button key={i} aria-pressed={filter === i} onClick={() => set(i)}>
+              {label}
+            </button>
+          ))}
         </div>
-      )}
-      <button data-testid="directory" aria-expanded={open} onClick={() => toggle(!open)}>
-        {open ? '收起' : '楼房表'} {open ? '⌄' : '⌃'}
+        {regions.map((r, i) => {
+          const unlocked = g.buildings[r.sites[0]].unlocked
+          const rows = r.sites
+            .map((id) => g.buildings[id])
+            .filter((b) => [true, !b.delivered, b.auto || b.autoFlight, b.delivered][filter])
+          if (filter && (!unlocked || !rows.length)) return null
+          return (
+            <section key={r.key}>
+              <h2>
+                {r.name}
+                {!unlocked && <small>需{regions[i - 1].key}</small>}
+              </h2>
+              {unlocked &&
+                rows.map((b) => {
+                  const id = b.spec.id,
+                    team = g.teamAt(id)
+                  const state = b.pendingChoice
+                    ? '待选择'
+                    : b.delivering
+                      ? '通电'
+                      : b.delivered
+                        ? '运营'
+                        : team
+                          ? team.id + 1 + '队 · ' + (g.intent(team.id) === 'move' ? '预约' : '自动')
+                          : b.autoFlight
+                            ? b.operator + 1 + '队 · 收尾'
+                            : b.height
+                              ? '手动'
+                              : '免费开工'
+                  return (
+                    <button
+                      key={id}
+                      data-testid={'focus-' + id}
+                      aria-current={g.selected === id}
+                      onClick={() => navigate(id)}
+                    >
+                      <b>{b.spec.name}</b>
+                      <small>{state}</small>
+                      <small>
+                        {b.height} / {b.spec.floors} 层
+                      </small>
+                      <small>{Math.floor(b.progress * 100)}%</small>
+                    </button>
+                  )
+                })}
+            </section>
+          )
+        })}
+        {!g.buildings.some(
+          (b) => b.unlocked && [true, !b.delivered, b.auto || b.autoFlight, b.delivered][filter],
+        ) && <p>暂无符合条件的楼房</p>}
+      </div>
+      <button className="drawer" data-testid="directory" aria-expanded={open} onClick={() => toggle(!open)}>
+        {open ? '收起 ⌄' : '楼房表 ⌃'}
       </button>
     </nav>
   )
@@ -576,11 +578,13 @@ export function Hud({
           {g.ending} · 准备下一周目
         </button>
       )}
-      {g.buildings.length === 7 && <Directory g={g} navigate={navigate} />}
+
       <Skills g={g} onBuy={onBuy} />
-      {g.view === 'L1' ? (
-        <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />
-      ) : g.view === 'L3' ? (
+      <div className={g.buildings.length === 7 ? 'site-rail' : undefined}>
+        {g.view === 'L1' && <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />}
+        {g.buildings.length === 7 && <Directory g={g} navigate={navigate} />}
+      </div>
+      {g.view === 'L1' ? null : g.view === 'L3' ? (
         <>
           {g.buildings.map((b, i) => (
             <button

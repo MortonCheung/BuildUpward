@@ -18,7 +18,7 @@ try {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
       })
   })
-  await p.goto('http://127.0.0.1:5392/')
+  await p.goto(process.env.BU_PREVIEW ?? 'http://127.0.0.1:5392/')
   const meta = (name) => p.locator('meta[name=' + name + ']').getAttribute('content')
   assert.equal(await meta('bu-head'), execSync('git rev-parse HEAD').toString().trim())
   assert.equal(await meta('build-upward'), 'BU-night-02:production')
@@ -43,11 +43,27 @@ try {
   await by('prize').click()
   await by('prize').click()
   await by('prize').click()
-  await by('directory').click()
   await by('focus-1').click()
   await by('crew').click()
   await by('policy').click()
   for (let i = 0; i < 100 && !(await p.locator('.next-run').isVisible()); i++) await advance(15000)
+  for (const [width, height] of [
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    await p.setViewportSize({ width, height })
+    await advance(800)
+    const rail = p.locator('.ledger')
+    assert.equal(await rail.locator('section button').count(), 7)
+    const overflow = await rail.evaluate((el) => el.scrollHeight - el.clientHeight)
+    console.log(width, 'overflow', overflow)
+    if (process.env.STAGE_RECORD) await p.screenshot({ path: 'reports/staged/01/all-' + width + '.png' })
+    assert.equal(overflow, 0)
+    await by('focus-6').click()
+    await advance(800)
+    assert.equal(await main.getAttribute('data-selected'), '6')
+    assert.equal(await by('focus-0').isVisible(), true)
+  }
   const shot = async (name) => {
     if (process.env.BU_RECORD) await p.screenshot({ path: 'reports/integration/' + name + '.png' })
   }

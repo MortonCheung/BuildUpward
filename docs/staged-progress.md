@@ -12,3 +12,13 @@
 ## 01.03 按时间步平移与按键清理 · 工程通过
 
 起始 HEAD 2142131ee5f04d27b6418dcc0817ec0621497288。实验 660 CSS 像素/秒。npm run typecheck、npm test 61/61，npm run test:e2e -- -g 01.03 双引擎 4/4，含失焦、模拟 visibilitychange、文本录入和拖动接管。reports/staged/01/keys.png。移动速度待试玩。下一 01.04。
+
+## 01.04 常驻楼房表与阶段验收 · 工程通过
+
+起始 HEAD `b3397619ac55f2318b835ada9b479b26a672a825`。桌面常驻平铺，标题只分组。自动构图为双楼视角收窄取景宽度，保留单楼中心。宽度不超过 950 或高度不超过 620 CSS 像素时用单层抽屉，打开时隐藏局部控制，收起后恢复。筛选不切换目标。右栏尺寸、抽屉断点和移动速度待人工确认。
+
+- npm run typecheck、npm test 61/61、npm run build、git diff --check 均通过。
+- STAGE_RECORD=1 caffeinate -i npm run test:e2e 完整运行 56 例。首轮 53 通过，2 条 01.04 错误假设 720×450 一定溢出，1 条 Chromium CDP 触摸取消用例在 WebKit 跳过。实测 Chromium 内容与容器同为 221px，720×300 时容器 185px。仅修正测试的溢出前提后，STAGE_RECORD=1 npm run test:e2e -- -g 01.04 双端复跑 2/2 通过。合计 55 通过，1 跳过。真实 Safari、实体触摸及高刷屏手感未测。
+- npm run preview -- --host 127.0.0.1 --port 5492 --strictPort --bypass-lock，BU_PREVIEW=http://127.0.0.1:5492/ node tests/campaign.mjs。使用独立 Chromium 加速浏览器时钟，全程真实控件、生产随机种子、默认画质。零金币开局，手动首栋 32 趟，自动接班、跨区、七栋交付、五个债务节点、第二周目装备与刷新成功。1280×720 和 1440×900 七行列表均无溢出。
+- 证据在 reports/staged/01，list-1280、list-1440、list-720 为不同视口，all-1280 和 all-1440 为全开放。复测同步更新前三项画面和录像。
+- 本阶段提交索引为 7ac01de、2142131、b339761 和本条所在的 stage/01.04。下一步停止开发，等待人工验收与新指令。

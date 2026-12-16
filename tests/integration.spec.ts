@@ -52,7 +52,6 @@ test('B04 世界视角', async ({ page: p, browserName }) => {
 })
 test('B06 筛选不切换操作对象', async ({ page: p }) => {
   await p.getByTestId('crew').click()
-  await p.getByTestId('directory').click()
   await p.getByRole('button', { name: '自动', exact: true }).click()
   await expect(p.getByTestId('focus-0')).toBeVisible()
   await expect(p.getByTestId('focus-1')).toHaveCount(0)
@@ -75,7 +74,6 @@ test('B07 翻牌刷新', async ({ page: p }) => {
 })
 test('B08 双队', async ({ page: p }) => {
   await p.getByTestId('crew').click()
-  await p.getByTestId('directory').click()
   await p.getByTestId('focus-1').click()
   await p.getByTestId('team').click()
   await p.getByTestId('crew').click()

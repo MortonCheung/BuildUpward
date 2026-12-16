@@ -635,41 +635,6 @@
 #hud .map-site:disabled {
   opacity: 0.65;
 }
-#hud .directory {
-  position: absolute;
-  right: var(--gutter);
-  bottom: calc(var(--bottom) + 56px);
-  z-index: 5;
-  display: grid;
-  justify-items: end;
-  font-size: var(--caption);
-}
-#hud .directory button {
-  background: var(--paper);
-  padding: 7px 9px;
-  border-radius: 5px;
-  text-align: left;
-}
-#hud .ledger {
-  background: var(--paper);
-  padding: 6px;
-  max-height: 45vh;
-  overflow: auto;
-  pointer-events: auto;
-  touch-action: pan-y;
-  overscroll-behavior: contain;
-}
-#hud .ledger section button {
-  display: block;
-  width: 100%;
-}
-#hud .ledger small {
-  display: block;
-  color: var(--sub);
-}
-#hud .ledger :is([aria-current='true'], [aria-pressed='true']) {
-  background: #bfe3ce;
-}
 #hud .parcel {
   position: absolute;
   top: var(--top);
@@ -768,15 +733,148 @@
 #hud .dispatch small {
   width: 100%;
 }
-#hud .directory .ledger section button {
-  min-height: 32px;
-}
-#hud .ledger > div {
-  display: flex;
-}
-#hud .ledger > div button {
-  min-width: 0;
-}
 #hud .next-run {
   top: calc(var(--top) + 55px);
+}
+#hud .site-rail {
+  position: absolute;
+  right: var(--gutter);
+  top: var(--top);
+  bottom: calc(var(--bottom) + 55px);
+  width: clamp(194px, 16vw, 244px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#hud .site-rail .local {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  flex: none;
+}
+#hud .directory {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  font-size: var(--caption);
+}
+#hud .directory .drawer {
+  display: none;
+}
+#hud .ledger {
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  padding: 0 6px 6px;
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+}
+#hud .ledger > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+#hud .ledger button {
+  min-width: 0;
+  min-height: 32px;
+  border-radius: 4px;
+  touch-action: pan-y;
+}
+#hud .ledger h2,
+#hud .ledger section button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  justify-items: start;
+  text-align: left;
+  padding: 4px 7px;
+  width: 100%;
+}
+#hud .ledger h2 {
+  font-size: 1em;
+  margin: 0;
+  color: var(--accent);
+  line-height: 1.25;
+}
+#hud .ledger small {
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 500;
+}
+#hud .ledger small:nth-child(even) {
+  justify-self: end;
+}
+#hud .ledger button:hover {
+  background: var(--surface);
+}
+#hud .ledger [aria-current='true'] {
+  background: #cce6d9;
+  box-shadow: inset 3px 0 var(--accent);
+}
+#hud .ledger [aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--accent);
+}
+@media (max-height: 790px) {
+  #hud .site-rail {
+    gap: 6px;
+  }
+  #hud .site-rail .local h1 {
+    margin: 0 0 5px;
+  }
+  #hud .site-rail .crew {
+    margin-top: 3px;
+  }
+  #hud .site-rail .dispatch button {
+    min-height: 30px;
+  }
+  #hud .ledger h2,
+  #hud .ledger section button {
+    padding-block: 2px;
+  }
+}
+@media (max-width: 950px), (max-height: 620px) {
+  #hud .site-rail {
+    width: var(--site-width);
+  }
+  #hud .directory {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 202px;
+    align-items: end;
+    z-index: 6;
+  }
+  #hud .directory .drawer {
+    display: flex;
+    background: var(--paper);
+    padding: 0 10px;
+  }
+  #hud .ledger {
+    width: 100%;
+    max-height: 42vh;
+    background: var(--paper);
+  }
+  #hud .directory[data-open='false'] .ledger {
+    display: none;
+  }
+  #hud .ledger section button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 950px), (max-height: 620px) {
+  #hud .site-rail:has(.directory[data-open='true']) .local {
+    visibility: hidden;
+  }
+  #hud .site-rail:has(.directory[data-open='true']) .directory {
+    max-height: 100%;
+  }
+  #hud .site-rail:has(.directory[data-open='true']) .ledger {
+    max-height: min(48vh, calc(100% - 44px));
+  }
 }

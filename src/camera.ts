@@ -49,7 +49,7 @@ export function fit(w: number, h: number, index: number, height: number, group =
   const ground = h * L.ground
   const floor = Math.min(
     (ground - h * (group ? 0.18 : 0.033)) / (Math.max(height, 6) + 1.12),
-    w * (group ? 0.72 / (L.spacing + 6) : 0.31 / L.building),
+    w * (group ? 0.56 / (L.spacing + 6) : 0.31 / L.building),
     (h - ground - h * 0.026) / L.pit,
   )
   return {

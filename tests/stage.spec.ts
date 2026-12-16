@@ -130,3 +130,46 @@ test('01.03 拖动接管镜头，隐藏清除移动，输入框保留按键', as
   expect(await p.evaluate(() => (document.activeElement as HTMLInputElement).value)).toBe('wasd')
   expect(await origin()).toBe(stopped)
 })
+test('01.04 桌面常驻平铺与窄屏独立滚动', async ({ page: p, browserName }) => {
+  await open(p)
+  for (const [width, height] of [
+    [1440, 900],
+    [1280, 720],
+    [720, 450],
+  ]) {
+    await p.setViewportSize({ width, height })
+    if (width === 720) await p.getByTestId('directory').click()
+    const row = p.getByTestId('focus-1')
+    await expect(row).toBeVisible({ timeout: 1500 })
+    await row.click()
+    await expect(row).toHaveAttribute('aria-current', 'true')
+    await expect(p.getByTestId('focus-0')).toBeVisible()
+    await p.waitForTimeout(550)
+    const main = p.locator('main'),
+      scale = await main.getAttribute('data-scale')
+    const list = p.locator('.ledger')
+    await list.hover()
+    await p.mouse.wheel(0, 410)
+    await p.waitForTimeout(240)
+    expect(await main.getAttribute('data-scale')).toBe(scale)
+    if (width === 720) {
+      await expect(p.locator('.local')).toBeHidden()
+      // At 450px the initial two rows can fit. Force a shorter viewport for scroll isolation.
+      await p.setViewportSize({ width, height: 300 })
+      await expect.poll(() => list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(0)
+      await list.hover()
+      const before = await main.getAttribute('data-scale')
+      await p.mouse.wheel(0, 410)
+      await expect.poll(() => list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0)
+      expect(await main.getAttribute('data-scale')).toBe(before)
+      await p.setViewportSize({ width, height })
+      await p.waitForTimeout(180)
+    }
+    if (browserName === 'chromium' && process.env.STAGE_RECORD)
+      await p.screenshot({ path: 'reports/staged/01/list-' + width + '.png' })
+    if (width === 720) await p.getByTestId('directory').click()
+    await p.getByTestId('crew').click()
+    await expect(main).toHaveAttribute('data-auto', 'true')
+    await p.getByTestId('crew').click()
+  }
+})
