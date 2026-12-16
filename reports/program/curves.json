@@ -1,0 +1,327 @@
+{
+  "seed": 41,
+  "hz": 120,
+  "seconds": 60,
+  "results": [
+    {
+      "curve": "base",
+      "zone": "住宅区",
+      "manual": {
+        "earned": 250,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 7.81
+      },
+      "auto": {
+        "earned": 265,
+        "lucky": 0,
+        "flights": 28,
+        "perLaunch": 9.46
+      },
+      "chain": {
+        "earned": 1717,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 50.5
+      },
+      "lucky": {
+        "earned": 250,
+        "lucky": 12,
+        "flights": 32,
+        "perLaunch": 7.81
+      },
+      "price": 20,
+      "seconds": 4.8,
+      "old": 741,
+      "delta": 250
+    },
+    {
+      "curve": "base",
+      "zone": "商务区",
+      "manual": {
+        "earned": 959,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 29.97
+      },
+      "auto": {
+        "earned": 1144,
+        "lucky": 0,
+        "flights": 31,
+        "perLaunch": 36.9
+      },
+      "chain": {
+        "earned": 7916,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 232.82
+      },
+      "lucky": {
+        "earned": 959,
+        "lucky": 156,
+        "flights": 32,
+        "perLaunch": 29.97
+      },
+      "price": 55,
+      "seconds": 3.441084462982273,
+      "old": 1913,
+      "delta": 218
+    },
+    {
+      "curve": "base",
+      "zone": "珠峰",
+      "manual": {
+        "earned": 3911,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 122.22
+      },
+      "auto": {
+        "earned": 8419,
+        "lucky": 0,
+        "flights": 33,
+        "perLaunch": 255.12
+      },
+      "chain": {
+        "earned": 31017,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 912.26
+      },
+      "lucky": {
+        "earned": 3911,
+        "lucky": 276,
+        "flights": 32,
+        "perLaunch": 122.22
+      },
+      "price": 149,
+      "seconds": 2.2858603937611863,
+      "old": 4259,
+      "delta": 1998
+    },
+    {
+      "curve": "base",
+      "zone": "月球",
+      "manual": {
+        "earned": 15879,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 496.22
+      },
+      "auto": {
+        "earned": 31254,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 976.69
+      },
+      "chain": {
+        "earned": 123185,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 3623.09
+      },
+      "lucky": {
+        "earned": 15879,
+        "lucky": 348,
+        "flights": 32,
+        "perLaunch": 496.22
+      },
+      "price": 718,
+      "seconds": 2.7130171925184206,
+      "old": 9416,
+      "delta": 11620
+    },
+    {
+      "curve": "base",
+      "zone": "深空",
+      "manual": {
+        "earned": 66331,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 2072.84
+      },
+      "auto": {
+        "earned": 130213,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 4069.16
+      },
+      "chain": {
+        "earned": 491718,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 14462.29
+      },
+      "lucky": {
+        "earned": 66331,
+        "lucky": 444,
+        "flights": 32,
+        "perLaunch": 2072.84
+      },
+      "price": 3473,
+      "seconds": 3.1415175408180187,
+      "old": 20674,
+      "delta": 56915
+    },
+    {
+      "curve": "steep",
+      "zone": "住宅区",
+      "manual": {
+        "earned": 250,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 7.81
+      },
+      "auto": {
+        "earned": 265,
+        "lucky": 0,
+        "flights": 28,
+        "perLaunch": 9.46
+      },
+      "chain": {
+        "earned": 1717,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 50.5
+      },
+      "lucky": {
+        "earned": 250,
+        "lucky": 12,
+        "flights": 32,
+        "perLaunch": 7.81
+      },
+      "price": 20,
+      "seconds": 4.8,
+      "old": 741,
+      "delta": 250
+    },
+    {
+      "curve": "steep",
+      "zone": "商务区",
+      "manual": {
+        "earned": 1132,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 35.38
+      },
+      "auto": {
+        "earned": 1368,
+        "lucky": 0,
+        "flights": 31,
+        "perLaunch": 44.13
+      },
+      "chain": {
+        "earned": 9737,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 286.38
+      },
+      "lucky": {
+        "earned": 1132,
+        "lucky": 156,
+        "flights": 32,
+        "perLaunch": 35.38
+      },
+      "price": 55,
+      "seconds": 2.9151943462897525,
+      "old": 1913,
+      "delta": 391
+    },
+    {
+      "curve": "steep",
+      "zone": "珠峰",
+      "manual": {
+        "earned": 5738,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 179.31
+      },
+      "auto": {
+        "earned": 12471,
+        "lucky": 0,
+        "flights": 33,
+        "perLaunch": 377.91
+      },
+      "chain": {
+        "earned": 47675,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 1402.21
+      },
+      "lucky": {
+        "earned": 5738,
+        "lucky": 276,
+        "flights": 32,
+        "perLaunch": 179.31
+      },
+      "price": 149,
+      "seconds": 1.5580341582432904,
+      "old": 4259,
+      "delta": 3825
+    },
+    {
+      "curve": "steep",
+      "zone": "月球",
+      "manual": {
+        "earned": 29583,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 924.47
+      },
+      "auto": {
+        "earned": 58682,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 1833.81
+      },
+      "chain": {
+        "earned": 237743,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 6992.44
+      },
+      "lucky": {
+        "earned": 29583,
+        "lucky": 348,
+        "flights": 32,
+        "perLaunch": 924.47
+      },
+      "price": 927,
+      "seconds": 1.8801338606632187,
+      "old": 9416,
+      "delta": 25324
+    },
+    {
+      "curve": "steep",
+      "zone": "深空",
+      "manual": {
+        "earned": 157105,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 4909.53
+      },
+      "auto": {
+        "earned": 309893,
+        "lucky": 0,
+        "flights": 32,
+        "perLaunch": 9684.16
+      },
+      "chain": {
+        "earned": 1191305,
+        "lucky": 0,
+        "flights": 34,
+        "perLaunch": 35038.38
+      },
+      "lucky": {
+        "earned": 157105,
+        "lucky": 444,
+        "flights": 32,
+        "perLaunch": 4909.53
+      },
+      "price": 5791,
+      "seconds": 2.211641895547564,
+      "old": 20674,
+      "delta": 147689
+    }
+  ]
+}

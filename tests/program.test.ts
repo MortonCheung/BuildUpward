@@ -65,3 +65,10 @@ it('P03.02 半饱和区在多重、自动、回弹恢复后守恒', () => {
     expect(a[0]).toBeGreaterThan(0)
   }
 })
+it('P03.03 曲线独立恢复', () => {
+  const g = new Game()
+  g.levels[0] = 8
+  const n = g.cost(0)
+  g.curve = 'steep'
+  expect(Game.restore(g.checkpoint()).cost(0)).toBeGreaterThan(n)
+})

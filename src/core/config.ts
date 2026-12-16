@@ -141,3 +141,6 @@ export const economy = {
   comboCap: 6,
   advancedPrice: 2.2,
 }
+
+// Alternative curve for lab comparisons only. Leave historic floors untouched.
+export const steep = { ...economy, construction: [1, 5, 25, 125, 625], advancedPrice: 2.5 }

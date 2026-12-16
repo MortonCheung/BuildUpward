@@ -1,4 +1,4 @@
-import { economy } from './config'
+import { economy, steep } from './config'
 import { Surprise, pool } from './surprise'
 import { automation, regions, frontier } from './config'
 import { type Relic, validSet } from './relics'
@@ -48,6 +48,10 @@ export type GameEvent = {
 }
 
 export class Game {
+  curve: 'base' | 'steep' = 'base'
+  get prices() {
+    return this.curve === 'steep' ? steep : economy
+  }
   time = 0
   private sequence = 0
   private notifying = false
@@ -179,6 +183,7 @@ export class Game {
       this.buildings.length === 7 ? 'world' : this.buildings.length >= 4,
       this.labCrew,
     )
+    next.curve = this.curve
     next.run = this.run + 1
     next.draft = this.draft
     next.collection = [...this.collection]
@@ -305,7 +310,8 @@ export class Game {
         return (((1 - b.progress) * b.spec.floors * b.topK.length) / b.autoHeight) * seconds
       if (team.policy === 3)
         return (
-          (-economy.construction[b.region] * b.topK.reduce((s, n) => s + Math.max(0, b.autoHeight - n), 0)) /
+          (-this.prices.construction[b.region] *
+            b.topK.reduce((s, n) => s + Math.max(0, b.autoHeight - n), 0)) /
           seconds
         )
       return b.spec.id
@@ -416,6 +422,7 @@ export class Game {
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
       schemaVersion: 1,
+      curve: this.curve,
       income: this.income,
       plannedStop: this.plannedStop,
       investment: this.investment,
@@ -457,6 +464,9 @@ export class Game {
       data.sites.length === 7 ? 'world' : data.sites.length === 4,
       allowCrew && (data.crewUnlocked ?? true),
     )
+    if (data.curve !== undefined && data.curve !== 'base' && data.curve !== 'steep')
+      throw Error('非法经济方案')
+    g.curve = data.curve ?? 'base'
     if (data.income !== undefined) {
       for (const key of channels) {
         if (!natural(data.income?.[key])) throw Error('收入记录无效')
@@ -641,7 +651,7 @@ export class Game {
     return Math.ceil(
       rules.baseCosts[i] *
         rules.costFactor ** Math.min(4, this.levels[i] - 1) *
-        economy.advancedPrice ** Math.max(0, this.levels[i] - 5),
+        this.prices.advancedPrice ** Math.max(0, this.levels[i] - 5),
     )
   }
   cap(i: number): number {
@@ -939,7 +949,7 @@ export class Building {
     )
       throw Error('非法运营计划')
     d.unit ??= 1
-    if (d.unit !== 1 && d.unit !== economy.construction[this.region]) throw Error('阶段倍率无效')
+    if (d.unit !== 1 && d.unit !== this.game.prices.construction[this.region]) throw Error('阶段倍率无效')
     d.transit ??= this.transit
     const t = d.transit
     if (
@@ -1187,7 +1197,7 @@ export class Building {
     if (this.autoFlight)
       this.gain *= rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1))
     const overflow = Math.min(rules.overflowCap, Math.max(1, (this.stats.power * ratio) / this.spec.floors))
-    if (!this.delivered) this.unit = economy.construction[this.region]
+    if (!this.delivered) this.unit = this.game.prices.construction[this.region]
     this.multiplier = overflow * (1 + Math.min(economy.comboCap, this.combo) * rules.comboStep)
     const limit = Math.min(this.topK[0], this.flightTarget),
       start = this.transit.carry

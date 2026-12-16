@@ -40,3 +40,9 @@
 起点 a4f86e0，终点见 git log --grep=^program/P03.02。文件 tests/program.test.ts。
 
 沿用 fa219a7 的前缀和与补差。人工、自动、回弹跨恢复比较。npm run typecheck、npm test 78 通过。下一 P03.03。
+
+## P03.03 可选陡峭曲线与收益差值
+
+起点 33a2908，终点见 git log --grep=^program/P03.03。文件 reports/program/curves.json,src/core/config.ts,src/core/game.ts,src/lab.ts,tests/program.test.ts,tools/curves.cjs,tools/program.sh。
+
+sh tools/program.sh curves 输出 reports/program/curves.json。lab=1&curve=steep 试验 5 倍递增，对照默认4倍。首分钟各区普通均超过此前完工楼满级连击样本。lucky 独立记领奖，未穷举最优策略，seconds 按均速估算。npm run typecheck、npm test 79 通过。下一 P03.04。

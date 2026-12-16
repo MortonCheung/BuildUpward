@@ -9,12 +9,14 @@ export function labConfig(q: URLSearchParams) {
   const site = bounded('site', regions[stage - 1].sites[0], 6)
   return {
     seed: bounded('seed', 41, 0xffffffff),
+    curve: q.get('curve') === 'steep' ? ('steep' as const) : ('base' as const),
     stage,
     site,
     coins: q.has('coins') ? bounded('coins', 0, 1e9) : null,
   }
 }
 export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
+  g.curve = c.curve
   if (g.buildings.length !== 7) throw Error('实验跳转仅适用于完整世界')
   for (const b of g.buildings.slice(0, c.site)) {
     if (!g.select(b.spec.id)) throw Error('前置楼未开放')
