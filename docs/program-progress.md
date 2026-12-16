@@ -94,3 +94,9 @@ lab=1&queue=1,0&cross=0 限第一队当前实验区，仍需开启接班。空�
 起点 1d594a4，终点见 git log --grep=^program/P04.05。文件 src/core/config.ts,src/core/game.ts,src/lab.ts,tests/program.test.ts。
 
 配置 abilities，authorized 按交付数。lab=1&coop=1 七栋交付后深空首次停稳额外1金，同一事件结算一次，默认关。npm run typecheck、npm test 86 通过。下一 P04.06。
+
+## P04.06 自动化等时模拟
+
+起点 00fd898，终点见 git log --grep=^program/P04.06。文件 docs/program-P04-report.md,reports/program/crew.json,tools/crew.cjs。
+
+01 双队撤回，02 自动快照，03 队列，04 投资备选，05 授权及协作，06 模拟通过。sh tools/program.sh crew 见 reports/program/crew.json，seed41 商务区起三策略各含纯自动和第四楼手动连击，60秒与900秒，六组均完工，闲时含完工等待。npm run typecheck、npm test 86、build、5592 生产 campaign.mjs 通过。/?lab=1&stage=4&coop=1，协作及策略偏好待试玩。下一 P05。
