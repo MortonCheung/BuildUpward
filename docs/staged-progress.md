@@ -98,3 +98,7 @@
 ## 04.06 惊喜开壳与可跳过的奖励卡面
 
 起始 HEAD fb0c34d081be989f596e18eb018647b4c4cbde7e，工程验证通过。复用范围见 docs/staged-assets.md。typecheck、npm test 74/74、build 通过，5192 双引擎 -g "B07|04.0|01.01" 14/14，避开井道后 B07 复跑 2/2。HOME_FILM=reports/staged/04 BU_PREVIEW=http://127.0.0.1:5592/ node tests/campaign.mjs 生产无种子 1440×900 自动品质，home.webm 和 card.png。主包超 500kB 警告。第四阶段工程通过，视觉与听感待人工验收。按最新指令继续 05。
+
+## 05.01 旧趟迁移与损坏存档保护
+
+起始 HEAD 3f5d8619210e05a12152ed30f89b932a575576ec，工程验证通过。git archive ff18181 src/core 隔离编译并取七栋首趟 0.5 秒快照，对照原版再过 3 秒余额和 Top-K；另有 16fcc1b 双楼样本。schemaVersion 1 支持 1/2/4/7 栋，未穷举历史组合。生产空串原被当成新档，现拒绝并保留，补缺周目带装备校验。npm run typecheck、npm test 76/76、npm run build，BU_PREVIEW=http://127.0.0.1:5592/ 分别 node tests/storage.mjs 和 tests/campaign.mjs，独立 Chromium 无调试入口，三类坏档两读保留，正常零余额不判定 116 趟到七楼全交付再周目，见 reports/staged/05/save.txt。下一 05.02。

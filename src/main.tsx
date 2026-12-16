@@ -51,7 +51,7 @@ const saveKey = import.meta.env.DEV ? 'bu-lab:' + location.search : 'bu-main'
 const persistent = !import.meta.env.DEV || params.has('campaign')
 const storage = persistent ? localStorage : sessionStorage
 const saved = storage.getItem(saveKey)
-if (saved) {
+if (saved !== null) {
   try {
     game = Game.restore(saved, import.meta.env.DEV)
   } catch (error) {

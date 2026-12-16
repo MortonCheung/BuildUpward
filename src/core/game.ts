@@ -423,7 +423,7 @@ export class Game {
       !validSet(owned, 3) ||
       !validSet(items, 2) ||
       !items.every((k: Relic) => owned.includes(k)) ||
-      (data.run === 1 && items.length)
+      ((data.run ?? 1) === 1 && items.length)
     )
       throw Error('遗物无效')
     g.collection = owned
