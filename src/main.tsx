@@ -18,7 +18,7 @@ const game = new Game(
   undefined,
   [6, 9, 18, 32, 36, 48, 1000, 1000000].includes(stress) ? stress : undefined,
   params.has('seed') ? Number(params.get('seed')) : undefined,
-  params.get('districts') === '2',
+  params.get('districts') === '2',import.meta.env.DEV&&params.get('crew')!=='locked',
 )
 game.draft = params.get('draft') === '1'
 game.rhythm.active = candidates.filter((t) => params.getAll('talent').includes(t))
@@ -162,7 +162,7 @@ async function run() {
       game.selected,
       camera.moving,
       coins,
-      game.crew,
+      game.crew,game.pendingCrewSite,
       ...game.levels,
       ...game.buildings.flatMap((t) => [
         t.progress,

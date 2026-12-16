@@ -177,7 +177,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
 }
 
 function status(b: Building) {
-  return b.pendingChoice
+  return b.auto&&!b.autoFlight&&b.phase!=='idle'?'已预约·落地接管':b.pendingChoice
     ? '选择天赋后运营'
     : b.delivered
       ? '运营中'
@@ -207,7 +207,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
   function assign() {
     setBusy(!onAssign(b.auto ? null : b.spec.id))
   }
-  const crew = b.auto ? '收回施工队' : g.crew === null ? '派施工队' : '调施工队来'
+  const crew = !g.crewUnlocked?'施工队未解锁':g.pendingCrewSite===b.spec.id?'取消预约':b.auto ? '收回施工队' : g.crew === null ? '派施工队' : '调施工队来'
   return (
     <aside className="local">
       <h1>
@@ -243,7 +243,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
             : '已投入运营'}
         </div>
       ) : (
-        <button data-testid="crew" disabled={b.delivering} className="crew" onClick={assign}>
+        <button data-testid="crew" disabled={b.delivering||!g.crewUnlocked} className="crew" onClick={assign}>
           <span>
             <Icon name="team" />
             {busy ? '落地后再派' : crew}

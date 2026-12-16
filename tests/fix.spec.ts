@@ -37,3 +37,9 @@ test('镜头实录',async({browser,browserName})=>{
  await c.close()
  if(browserName==='chromium')await p.video()!.saveAs('reports/fix/camera.webm')
 })
+test('空中预约接管',async({page:p})=>{
+ await openGame(p,'crew=locked');await expect(p.getByTestId('crew')).toBeDisabled()
+ await openGame(p);await launch(p);await p.getByTestId('crew').click()
+ await expect(p.locator('.status')).toContainText('已预约')
+ await p.waitForSelector('main[data-flight="2"][data-auto=true]')
+})

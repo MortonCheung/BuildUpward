@@ -112,3 +112,13 @@ it('早按不可重试，恢复后仍失败且只发一次',()=>{
  copy.tick(1);expect(misses).toBe(1);expect(copy.begin()).toBe(true)
  }
 })
+it('预约取消与已确认命中，落地结算后交接',()=>{
+ const g=new Game()
+ launch(g);expect(g.assign(0)).toBe(true);expect(g.pendingCrewSite).toBe(0)
+ g.tick(g.current.timeToLand-.05);expect(g.tap()).toBe(false)
+ g.assign(null);expect(g.tap()).toBe(true);g.assign(0)
+ const b=Game.restore(g.checkpoint());let bonus=0
+ b.onEvent=e=>{if(e.source==='combo')bonus+=e.amount}
+ b.tick(.6);expect(b.current.autoFlight).toBe(true);expect(bonus).toBe(5)
+ expect(new Game(undefined,undefined,1,false,false).assign(0)).toBe(false)
+})
