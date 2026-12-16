@@ -30,3 +30,38 @@ it('P03.01 奖励与施工事件跨刷新守恒', () => {
   expect(legs.size).toBe(3)
   expect(() => Game.restore(JSON.stringify({ ...JSON.parse(g.checkpoint()), income: {} }))).toThrow()
 })
+it('P03.02 半饱和区在多重、自动、回弹恢复后守恒', () => {
+  for (const mode of ['manual', 'auto', 'qte']) {
+    const run = (reload: boolean, work: number) => {
+      let g = new Game(undefined, 36, 41)
+      const b = g.current
+      b.restoreState({ ...b.snapshot(), topK: [18, 20, 22, 36], baseline: [18, 20, 22, 36] })
+      g.levels[2] = work
+      if (mode === 'auto') g.assign(0)
+      else {
+        g.begin()
+        g.drag(1)
+        g.release()
+      }
+      let hit = false
+      for (let i = 0; i < 600; i++) {
+        g.tick(0.01)
+        if (i === 50 && reload) g = Game.restore(g.checkpoint())
+        if (mode === 'qte' && !hit && g.current.qteOpen) {
+          expect(g.current.tap()).toBe(true)
+          hit = true
+        }
+        if (
+          g.current.delivered ||
+          (g.current.flightId > 1 && mode === 'auto') ||
+          (g.current.flightId > 0 && g.current.phase === 'idle')
+        )
+          break
+      }
+      return [g.totals().passUp, g.totals().passDown, g.current.topK, g.coins]
+    }
+    const a = run(true, 2)
+    expect(a).toEqual(run(false, 2))
+    expect(a[0]).toBeGreaterThan(0)
+  }
+})

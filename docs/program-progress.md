@@ -34,3 +34,9 @@
 起点 b541baf，终点见 git log --grep=^program/P03.01。文件 src/core/game.ts,src/feedback.ts,tests/program.test.ts。
 
 原事件增加周目序号、方向，惊喜走同一入口，旧档累计从恢复起算，保留65比35。npm run typecheck、npm test 77 通过。下一 P03.02。
+
+## P03.02 补验多重施工的饱和通行收益
+
+起点 a4f86e0，终点见 git log --grep=^program/P03.02。文件 tests/program.test.ts。
+
+沿用 fa219a7 的前缀和与补差。人工、自动、回弹跨恢复比较。npm run typecheck、npm test 78 通过。下一 P03.03。
