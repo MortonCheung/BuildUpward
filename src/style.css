@@ -196,7 +196,7 @@ canvas {
   animation: none;
   box-shadow: none;
 }
-:is(#contact, .control-site):is([data-stage='preview'], [data-stage='armed'], [data-stage='hit'])::before {
+:is(#contact, .control-site):is([data-stage='preview'], [data-stage='closing'], [data-stage='armed'], [data-stage='hit'])::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -213,3 +213,10 @@ canvas {
 :is(#contact, .control-site)[data-stage='hit']::before {
   background: #41f7c433;
 }
+
+:is(#contact,.control-site)[data-stage='closing']::before {
+  border-color:#ff996f;
+  opacity:.65;
+}
+#prompt.miss {color:#ffd1a0;background:#452b36}
+#prompt.pull {border-bottom:3px solid #ffaf34}

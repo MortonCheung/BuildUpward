@@ -170,16 +170,26 @@ export class Rewards extends Container {
     if (e.amount <= 0) return
     const source = e.source || 'floor',
       sweep = source === 'sweep',
-      floor = source === 'passUp' || source === 'passDown' || source === 'floor' || source === 'descent'
+      passage = source === 'passUp' || source === 'passDown',
+      floor = passage || source === 'floor' || source === 'descent'
     const importance =
-      source === 'delivery' ? 4 : source === 'combo' || sweep ? 3 : source === 'operation' ? 1 : 2
+      source === 'delivery' ? 4 : source === 'combo' || sweep ? 3 : source === 'operation' || passage ? 1 : 2
     const interval = far ? 0.16 : sweep ? 0.075 : cfg.interval
     if (floor || sweep) {
       const hits = Math.min(4, e.hits ?? 1)
-      const count = far ? 2 : cfg.count + (sweep ? 2 : 0)
+      const count = far ? 2 : passage ? Math.max(2, Math.ceil(cfg.count * 0.4)) : cfg.count + (sweep ? 2 : 0)
       for (let pass = 0; pass < hits; pass++) {
         for (const sign of [-1, 1]) {
-          this.spray(Math.ceil(count / 2), sign * 0.14, e.floor, 0, importance, 0xffffff, far, pass * 0.032)
+          this.spray(
+            Math.ceil(count / 2),
+            sign * 0.14,
+            e.floor,
+            0,
+            importance,
+            passage ? 0xb9f4ff : 0xffffff,
+            far,
+            pass * 0.032,
+          )
         }
       }
     }
@@ -235,7 +245,16 @@ export class Rewards extends Container {
     this.last = effect
     if (source === 'operation' || floor || sweep) return
     if (source === 'delivery') {
-      for (const sign of [-1, 1]) this.spray(far ? 2 : cfg.count * 3, sign * 0.186, 0, -8, 4, 0xffffff, far)
+      for (const sign of [-1, 1])
+        this.spray(
+          far ? 2 : passage ? Math.max(2, Math.ceil(cfg.count * 0.4)) : cfg.count * 3,
+          sign * 0.186,
+          0,
+          -8,
+          4,
+          0xffffff,
+          far,
+        )
     } else {
       const count = far ? 1 : sweep ? cfg.count + 1 : source === 'combo' ? cfg.count * 2 : cfg.count
       this.spray(count, effect.side * 0.285, e.floor, 0, importance, 0xffffff, far)

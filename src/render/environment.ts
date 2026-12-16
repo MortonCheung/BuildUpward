@@ -61,7 +61,7 @@ export function environment(stage: Container) {
     if (id !== 'home') fill.tint = cfg.sky
     const far = group.addChild(new Graphics()),
       mid = group.addChild(new Graphics()),
-      near = detail.addChild(new Graphics()),
+      near = detail.addChild(new Container()),
       lights = detail.addChild(new Graphics())
     const city = id === 'home' ? group.addChild(new TilingSprite({ texture: district })) : null
     const street = city ? group.addChild(new TilingSprite({ texture: blocks })) : null
@@ -77,6 +77,7 @@ export function environment(stage: Container) {
       }
       for (const x of [-2, 4, 11, 15, 23, 28, 36, 41]) {
         near
+          .addChild(new Graphics())
           .rect(x, -2, 0.06, 2)
           .fill(0x494a47)
           .rect(x - 0.14, -2.15, 0.34, 0.25)

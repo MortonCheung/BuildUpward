@@ -44,3 +44,50 @@ test('04.02 空场到封顶', async ({ page: p }) => {
     expect((await stats(p)).pose.floor).toBeGreaterThan(0)
   }
 })
+async function pull(p: Page) {
+  await p.keyboard.down('Space')
+  await p.waitForSelector('main[data-charge="1"]')
+  await p.keyboard.up('Space')
+  await p.waitForSelector('main[data-phase=up]')
+}
+test('04.03 命中与错过', async ({ browser }) => {
+  test.setTimeout(50000)
+  const c = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    recordVideo: { dir: 'test-results/home', size: { width: 1152, height: 720 } },
+  })
+  const p = await c.newPage()
+  await start(p)
+  await pull(p)
+  await p.keyboard.down('Space')
+  await p.waitForSelector('main[data-spring="1"]')
+  await shot(p, 'coil')
+  await p.keyboard.up('Space')
+  await p.waitForSelector('main[data-phase=idle]')
+  for (const [s, t] of [
+    ['armed', '过早'],
+    ['closing', '过晚'],
+  ]) {
+    await pull(p)
+    await p.waitForFunction((s) => document.querySelector('#contact')?.getAttribute('data-stage') === s, s)
+    await p.keyboard.press('Space')
+    await expect(p.locator('#prompt')).toHaveText(t)
+    await p.waitForSelector('main[data-phase=idle]')
+    await p.waitForTimeout(350)
+  }
+  await pull(p)
+  for (let i = 0; i < 2; i++) {
+    await p.waitForFunction(() => document.querySelector('main')?.dataset.qte === 'true')
+    await p.keyboard.press('Space')
+    await p.waitForSelector('main[data-phase=up]')
+    await shot(p, 'sweep')
+  }
+  await start(p, '&quality=low&stress=36&final=1')
+  await pull(p)
+  await p.waitForSelector('main[data-phase=down]')
+  await p.waitForTimeout(450)
+  await shot(p, 'pass')
+  await p.waitForSelector('main[data-delivered=true]')
+  await c.close()
+  if (process.env.EVIDENCE) await p.video()!.saveAs('reports/staged/04/action.webm')
+})

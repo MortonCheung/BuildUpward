@@ -82,3 +82,7 @@
 ## 04.02 钢架砖墙玻璃与施工设备
 
 起始 HEAD 25556be3c1e00484b8eeaf00850014d1153f4437，工程验证通过。保留工人动作及区间 LOD，增加可换吊钩和警示纹，基础组件共享。empty 开发空场、start 新开、half 18层半施工、roof 36层末趟前。npm run typecheck、npm test 74/74、EVIDENCE=1 npm run test:e2e -- --project chromium -g 04.02 通过。5192 开发版 1440×900 seed41 自动品质 B，证据 reports/staged/04/。下一项 04.03。
+
+## 04.03 分层金币及回弹窗口结束反馈
+
+起始 HEAD c0f69e516cabe4c41b4bfc5a92cba7fa8de32dc4，工程验证通过。action.webm、coil/sweep/pass。通行粒子约四成，晚按区珊瑚描边，不改判定。修复 Pixi Graphics 加子项警告。初测定位器轮询错过短窗口，改按动画帧读取。npm run typecheck、npm test 74/74、EVIDENCE=1 npm run test:e2e -- --project chromium -g 04.03 通过。5192 开发版 1440×900 seed41 自动品质 B，证据 reports/staged/04/。下一项 04.04。

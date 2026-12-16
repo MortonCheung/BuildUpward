@@ -46,7 +46,9 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
             : state === 'accepted'
               ? '命中！'
               : state === 'soon'
-                ? '准备回弹'
+                ? b.delta > 0
+                  ? '窗口已过'
+                  : '准备回弹'
                 : state === 'combo'
                   ? '连击 × ' + combo
                   : state === 'grab'
@@ -71,7 +73,7 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
 }
 
 export function paintWindow(el: HTMLElement, b: Building) {
-  const stage = b.qteOpen ? 'hit' : b.armed ? 'armed' : b.qteSoon ? 'preview' : ''
+  const stage = b.qteOpen ? 'hit' : b.armed ? (b.delta > 0 ? 'closing' : 'armed') : b.qteSoon ? 'preview' : ''
   if (el.dataset.stage !== stage) el.dataset.stage = stage
   if (!stage) return
   const t = Math.max(0, -b.delta / b.window[0])
