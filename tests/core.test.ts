@@ -164,7 +164,6 @@ describe('连击', () => {
     const t = launch(g, 0.5)
     g.tick(t - 0.35)
     expect(g.current.qteSoon).toBe(true)
-    expect(g.tap()).toBe(false)
     g.tick(0.25)
     expect(g.tap()).toBe(true)
     expect(g.tap()).toBe(false)

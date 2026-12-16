@@ -11,7 +11,7 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
       ? ''
       : phase === 'drag'
         ? 'pull'
-        : b.accepted
+        : (b.attempt==='early'||b.attempt==='expired')&&(phase==='down'||b.landingAge<.5)?'miss': b.accepted
           ? 'accepted'
           : qteOpen
             ? 'hit'
@@ -30,7 +30,7 @@ export function createPrompt(label: HTMLElement, outline: HTMLElement) {
           : pct === 100
             ? '满蓄 · 松开发射'
             : '松开发射'
-        : state === 'hit'
+        : state==='miss'?(b.attempt==='early'?'过早':'错过回弹'): state === 'hit'
           ? '点击回弹 · 空格'
           : state === 'accepted'
             ? '命中！'

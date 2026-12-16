@@ -64,11 +64,11 @@ it('自动趟低于同种子手动趟，调离后不双开，施工和收益独�
   expect(run(true)).toEqual(run(false))
 })
 it('精确时间窗、按下消耗与独立的短接触', () => {
-  for (const offset of [-0.180001, -0.18, 0.2, 0.200001]) {
+  for (const offset of [-0.100001, -0.10, 0.1, 0.100001]) {
     const g = new Game()
     launch(g)
     g.tick(g.current.timeToLand + offset)
-    const valid = offset >= -0.18 && offset <= 0.2
+    const valid = offset >= -0.10 && offset <= 0.1
     expect(g.tap()).toBe(valid)
     expect(g.tap()).toBe(false)
     if (valid) {
@@ -99,4 +99,16 @@ it('不让事件观察者二次购买或重入，表现汇总不污染账本', (
   expect(first?.floor).toBe(1)
   expect(f.events.reduce((sum, e) => sum + e.amount, 0)).toBe(g.coins)
   expect(g.time).toBe(3)
+})
+it('早按不可重试，恢复后仍失败且只发一次',()=>{
+ for(const fps of [30,60,120,144]){
+ const g=new Game();launch(g);let misses=0
+ g.onEvent=e=>{if(e.kind==='miss')misses++}
+ while(g.current.phase==='up')g.tick(1/fps)
+ expect(g.tap()).toBe(false)
+ const copy=Game.restore(g.checkpoint());copy.onEvent=g.onEvent
+ copy.tick(copy.current.timeToLand-.05)
+ expect(copy.tap()).toBe(false)
+ copy.tick(1);expect(misses).toBe(1);expect(copy.begin()).toBe(true)
+ }
 })

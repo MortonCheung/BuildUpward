@@ -31,8 +31,9 @@ export function bindInput(
   }
   function press(id: Owner['id'], origin: number, canGrab: boolean, time: number) {
     if (owner || document.hidden) return
+    const judging=game.current.phase==="land"||game.current.phase==="down"
     sync(time)
-    if (game.tap() || !canGrab || !game.begin()) return
+    if (game.tap() || judging || !canGrab || !game.begin()) return
     owner = { id, site: game.selected, start: game.time, origin, travel: view().drag }
     if (id !== 'key')
       try {

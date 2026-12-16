@@ -375,6 +375,7 @@ export class Building {
   private cursor = 0
   private gross = 0
   private share = 0
+  attempt:'ready'|'early'|'accepted'|'expired'='ready'
   private pendingTap = false
   private reboundAge = 0
 
@@ -421,7 +422,7 @@ export class Building {
       speedLevel,
     } = this
     return {
-      pendingChoice: this.pendingChoice,
+      attempt:this.attempt, pendingChoice: this.pendingChoice,
       floors: this.spec.floors,
       phase: this.phase === 'drag' ? 'idle' : this.phase,
       landingAge: Number.isFinite(this.landingAge) ? this.landingAge : null,
@@ -458,6 +459,8 @@ export class Building {
     }
   }
   restoreState(d: ReturnType<Building['snapshot']>) {
+    d.attempt ??= d.pendingTap ? "accepted":"ready"
+    if(!["ready","early","accepted","expired"].includes(d.attempt))throw Error("非法判定")
     const n = this.spec.floors
     const sorted = (v: number[]) =>
       Array.isArray(v) &&
@@ -621,6 +624,7 @@ export class Building {
     this.gross = this.earnedCoins = this.reached = this.cursor = this.flightAge = 0
     this.landingAge = Infinity
     this.pendingTap = false
+    this.attempt='ready'
     this.phase = 'up'
     this.emit('launch')
   }
@@ -629,7 +633,7 @@ export class Building {
     return (
       !this.delivering &&
       !this.autoFlight &&
-      !this.pendingTap &&
+      this.attempt==='ready' &&
       (this.phase === 'land' || (this.phase === 'down' && this.timeToLand <= rules.earlyWindow + epsilon))
     )
   }
@@ -638,17 +642,26 @@ export class Building {
       this.phase === 'down' &&
       !this.delivering &&
       !this.autoFlight &&
-      !this.pendingTap &&
+      this.attempt==='ready' &&
       !this.qteOpen &&
       this.timeToLand <= rules.previewSeconds
     )
   }
   tap() {
-    if (!this.qteOpen) return false
+    if(!this.qteOpen){
+      if(this.phase==='down'&&!this.delivering&&!this.autoFlight&&this.attempt==='ready')this.fail('early')
+      return false
+    }
+    this.attempt='accepted'
     this.emit('accepted')
     if (this.phase === 'down') this.pendingTap = true
     else this.rebound()
     return true
+  }
+  private fail(reason:'early'|'expired'){
+    this.attempt=reason
+    if(!this.game.rhythm.protect(this.combo))this.combo=0
+    this.emit('miss')
   }
   private rebound() {
     this.pendingTap = false
@@ -725,6 +738,7 @@ export class Building {
       this.emit('delivery', 0, this.spec.deliveryReward)
       this.game.delivered(this.spec)
     } else if (this.pendingTap) this.rebound()
+    else if(this.attempt==='early')this.phase='idle'
   }
 
   private light() {
@@ -772,8 +786,7 @@ export class Building {
       } else {
         this.landingAge += dt
         if (this.phase === 'land' && this.landingAge > rules.lateWindow + epsilon) {
-          this.emit('miss')
-          if (!this.game.rhythm.protect(this.combo)) this.combo = 0
+          if(this.attempt==='ready')this.fail('expired')
           this.phase = 'idle'
         }
         return
