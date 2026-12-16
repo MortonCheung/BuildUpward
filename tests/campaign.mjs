@@ -119,6 +119,47 @@ try {
       await by('world').click()
       await advance(1000)
     }
+    if (process.env.VISIT) {
+      const dir = 'reports/staged/05'
+      await p.evaluate(() => window.dispatchEvent(new Event('pagehide')))
+      const storageState = await p.context().storageState()
+      const fresh = await browser.newPage({
+        storageState,
+        viewport: { width: 1280, height: 720 },
+        recordVideo: { dir: 'test-results/visit', size: { width: 1280, height: 720 } },
+      })
+      await fresh.goto(process.env.BU_PREVIEW)
+      assert.equal(
+        await fresh.locator('meta[name=bu-head]').getAttribute('content'),
+        execSync('git rev-parse HEAD').toString().trim(),
+      )
+      const capture = async (name) => {
+        await fresh.waitForTimeout(1000)
+        await fresh.screenshot({ path: dir + '/' + name + '.png' })
+      }
+      for (const i of [0, 2, 4, 5, 6]) {
+        await fresh.getByTestId('focus-' + i).click()
+        await capture('visit' + i)
+        if (i === 4) {
+          await fresh.mouse.move(640, 320)
+          await fresh.mouse.wheel(0, 480)
+          await fresh.waitForTimeout(440)
+          await fresh.mouse.down()
+          await fresh.mouse.move(840, 450, { steps: 18 })
+          await fresh.mouse.up()
+          await capture('side')
+          await fresh.keyboard.press('r')
+          await fresh.waitForTimeout(800)
+        }
+      }
+      await fresh.getByTestId('focus-0').click()
+      await fresh.setViewportSize({ width: 1440, height: 900 })
+      await capture('wide')
+      await fresh.setViewportSize({ width: 390, height: 844 })
+      await capture('narrow')
+      await fresh.close()
+      await fresh.video().saveAs(dir + '/visit.webm')
+    }
     await p.locator('.next-run').click()
     await p.locator('.prep button').first().click()
     await p.getByText('确认开启').click()

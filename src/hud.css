@@ -1047,3 +1047,61 @@
     white-space: normal;
   }
 }
+
+/* Reserve the central shaft for flight, even at the end of a run. */
+#hud .next-run {
+  top: auto;
+  bottom: calc(var(--bottom) + 60px);
+  left: var(--gutter);
+  transform: none;
+  max-width: var(--skill-width);
+  padding: 0.75em;
+  white-space: normal;
+  font-size: var(--caption);
+  box-shadow: 0 3px 0 var(--edge);
+}
+#hud .global::before,
+#hud .local::before {
+  background: radial-gradient(
+    ellipse closest-side,
+    var(--paper) 40%,
+    color-mix(in srgb, var(--paper) 90%, transparent) 76%,
+    transparent
+  );
+}
+#hud .debt {
+  white-space: normal;
+  max-width: 100%;
+  text-align: left;
+}
+@media (max-width: 799px) {
+  #hud .parcel {
+    top: auto;
+    bottom: calc(var(--bottom) + 136px);
+    --slot: min(18vw, 92px);
+  }
+  #hud .parcel .capsule {
+    top: auto;
+    bottom: 52px;
+  }
+  #hud .next-run {
+    width: 32vw;
+  }
+  #hud .global {
+    width: min(33vw, 190px);
+  }
+  #hud .invest {
+    white-space: normal;
+  }
+}
+@media (max-width: 799px), (max-height: 600px) {
+  #hud .global:has(.skills.expanded, .invest[open]) {
+    max-height: calc(100dvh - 212px);
+    overflow: auto;
+    pointer-events: auto;
+    touch-action: pan-y;
+    background: var(--paper);
+    z-index: 5;
+    scrollbar-width: thin;
+  }
+}

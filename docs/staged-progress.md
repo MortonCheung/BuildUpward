@@ -102,3 +102,7 @@
 ## 05.01 旧趟迁移与损坏存档保护
 
 起始 HEAD 3f5d8619210e05a12152ed30f89b932a575576ec，工程验证通过。git archive ff18181 src/core 隔离编译并取七栋首趟 0.5 秒快照，对照原版再过 3 秒余额和 Top-K；另有 16fcc1b 双楼样本。schemaVersion 1 支持 1/2/4/7 栋，未穷举历史组合。生产空串原被当成新档，现拒绝并保留，补缺周目带装备校验。npm run typecheck、npm test 76/76、npm run build，BU_PREVIEW=http://127.0.0.1:5592/ 分别 node tests/storage.mjs 和 tests/campaign.mjs，独立 Chromium 无调试入口，三类坏档两读保留，正常零余额不判定 116 趟到七楼全交付再周目，见 reports/staged/05/save.txt。下一 05.02。
+
+## 05.02 全流程视口与逐帧运营验收
+
+起始 HEAD 4a56096c304da6d85d24ef022b61ab529fa9218e，工程验证通过。npm run test:e2e 原集 75 通过 1 WebKit CDP 跳过，新增 05.02 双引擎 2/2，typecheck、npm test 76、build 通过。逐帧记录见 reports/staged/05 双 JSON，实录 04/home.webm 2.96 秒起每 80ms 检查扫光，VISIT=1 生产 5592 加速到七栋后新页面原速 visit.webm。下一周目移到左下，窄屏债务换行，复查 wide/narrow。后续按新程序包接续，05.03/04 合入 P07/P08。
