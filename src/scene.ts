@@ -207,6 +207,7 @@ export async function scene(host: HTMLElement) {
       groundPeriod,
       cityOffset,
       environment: env.stats(),
+      offsets: env.offsets(),
     }),
     destroy: () => {
       if (disposed) return

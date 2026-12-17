@@ -39,3 +39,20 @@ it('施工终点与峰顶等高且侧向分开', () => {
     expect(regions[s.regionId].sites).toContain(i)
   }
 })
+
+it('R02.04 区域锚点在任意缩放下连续，100px平移只衰减一次', () => {
+  for (const { id, x, y } of siteGeometry)
+    for (const scale of [0.8, 8, 80, 220]) {
+      const ox = 640 - x * scale,
+        base = 720 * 0.766 + y * scale
+      for (const z of [0.15, 0.45, 1]) {
+        const a = layerPose(1280, 720, ox, base, scale, z, id)
+        const b = layerPose(1280, 720, ox - 100, base + 100, scale, z, id)
+        expect(a.x - b.x).toBeCloseTo(100 * z)
+        expect(b.y - a.y).toBeCloseTo(100 * z)
+        expect(a.scale).toBe(b.scale)
+        expect(a.x).toBeCloseTo(z === 1 ? ox : 640)
+        expect(a.y).toBeCloseTo(z === 1 ? base : 720 * 0.766)
+      }
+    }
+})

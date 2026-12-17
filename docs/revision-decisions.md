@@ -50,3 +50,7 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 
 ## R02.03 区域构图
 延用 [Itay Keren 的构图分析](https://www.youtube.com/watch?v=pdvCO97jOQk)，对照 [Cinemachine 组取景](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine%402.6/api/Cinemachine.CinemachineFramingTransposer.m_GroupFramingSize.html) 和 [玩家对 HUD 安全区的反馈](https://www.reddit.com/r/Helldivers/comments/1am955g)。原 g.sites 已局部过滤，改为共用 regions。L1 锚在井，L2 含地形，L3 使用地形边界及动态实际高度。窄屏总览收起侧栏，惊喜移顶，保证地图点击。源代码仅绑定 R，补普通数字 0 和小键盘 0，保留组合键拦截。首轮地图入口被惊喜覆盖，另有测试未解锁与过早取帧，修复后复测。Chromium 2.48–2.92 秒逐帧由地图进珠峰，窄屏山尖可见。DPR 2 为模拟。
+
+## R02.04 三层投影
+
+参考 [Cornell 游戏课投影与视差](https://www.cs.cornell.edu/courses/cs3152/2026sp/lectures/lecture13/slides-13.pdf#page=27)、[Godot Parallax2D](https://docs.godotengine.org/en/latest/classes/class_parallax2d.html) 与 [社区在滚动系数上的困惑](https://www.reddit.com/r/godot/comments/1vgxcty/help_with_parallax/)。保留 Pixi TilingSprite，平移 1、0.45、0.15，缩放另算。以本区设施投影为锚，树和灯光保持世界投影。新增 horizon.ts 原创 256×128 静态候选 city、peak、stars、dust，地面纹理贴底，太空纹理双轴循环，颜色在绘制函数内，可换同尺寸透明纹理。额外 131072 纹素，约 0.5 MiB RGBA 基层，未含驱动开销。首轮山脚硬边，改为渐隐并裁掉纵向回绕采样。保留单份可交互地形。检查 Pixi 平铺相位和数学投影两套数据。

@@ -218,3 +218,48 @@ test('R02.03 高 DPR 地图目标命中与区域复位', async ({ browser, brows
     if (capture) await p.video()!.saveAs(dir + '/safe.webm')
   }
 })
+
+test('R02.04 五区视差上下反向与缩放', async ({ browser, browserName, baseURL }) => {
+  const dir = 'reports/revision/R02/' + browserName
+  const record = !!process.env.REV_LAYERS
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 1280, height: 720 },
+    recordVideo: record ? { dir: 'test-results/layers', size: { width: 960, height: 540 } } : undefined,
+  })
+  const p = await ctx.newPage()
+  const errors: string[] = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  try {
+    await start(p, '&lab=1&stage=5')
+    for (const id of [5, 4, 0, 2, 6]) {
+      await p.getByTestId('focus-' + id).click()
+      await expect(p.locator('main')).toHaveAttribute('data-selected', String(id))
+      await p.waitForTimeout(650)
+      const a = await stats(p)
+      await p.mouse.move(460, 320)
+      await p.mouse.down()
+      await p.mouse.move(560, 420, { steps: 7 })
+      await p.mouse.up()
+      await p.waitForTimeout(90)
+      const b = await stats(p)
+      expect(b.groundOrigin - a.groundOrigin).toBeCloseTo(100, 0)
+      expect(b.cityOffset - a.cityOffset).toBeCloseTo(15, 0)
+      const same = b.offsets.find((t: { id: string }) => t.id === a.offsets[0].id)
+      expect(same.mid - a.offsets[0].mid).toBeCloseTo(45, 0)
+      expect(same.far - a.offsets[0].far).toBeCloseTo(15, 0)
+      if (record) await p.screenshot({ path: dir + '/layer-' + id + '.jpg', quality: 84 })
+      await p.mouse.down()
+      await p.mouse.move(460, 320, { steps: 7 })
+      await p.mouse.up()
+      await p.mouse.wheel(0, 620)
+      await p.waitForTimeout(210)
+      await p.mouse.wheel(0, -620)
+      await p.waitForTimeout(210)
+    }
+    expect(errors).toEqual([])
+  } finally {
+    await ctx.close()
+    if (record) await p.video()!.saveAs(dir + '/layers.webm')
+  }
+})

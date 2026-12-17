@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R02.03",
+  "currentTask": "R02.04",
   "tasks": [
     {
       "id": "R00.01",
@@ -440,61 +440,92 @@
       "stage": "R02",
       "title": "镜头边界、构图与可见性",
       "path": "R02_世界空间与镜头/03_镜头边界、构图与可见性.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R02.02"
       ],
-      "next": "看 /tmp/safe2",
-      "evidence": [],
+      "next": "读 R02.04",
+      "evidence": [
+        "tests/camera.test.ts",
+        "reports/revision/R02/chromium/safe.webm"
+      ],
       "checkpoint": {
         "stage": "R02",
         "task": "R02.03",
-        "status": "verifying",
-        "step": "验证地图点击和区域构图",
-        "done": "按区域投影，修复首轮390入口遮挡与未解锁夹具",
-        "remaining": "双引擎复测逐帧",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "按区域取景并留出地图点击空间",
+        "remaining": "无",
         "files": [
-          "M README.md",
-          " M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M src/Hud.tsx",
-          " M src/camera.ts",
-          " M src/core/game.ts",
-          " M src/hud.css",
-          " M src/input.ts",
-          " M tests/camera.test.ts",
-          " M tests/world.spec.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R02/chromium/safe-390.jpg",
-          "?? reports/revision/R02/chromium/safe.webm",
-          "?? reports/revision/R02/webkit/safe-390.jpg",
-          "?? reports/revision/R02/webkit/safe.webm"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "e3c728b524a33265ce2428697db2826f416eb1df",
-        "tests": "离屏弹射与跨区4过",
-        "pendingTests": "新地图和区域",
-        "issues": "首轮地图惊喜挡住5",
-        "next": "看 /tmp/safe2",
-        "evidence": []
-      }
+        "head": "4f7fe88b391713cea7d1941b6329dda7b5ebc63d",
+        "tests": "类型检查、6 单测、两引擎离屏与聚焦 4 过、新增高 DPR 2 过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R02.04",
+        "evidence": [
+          "tests/camera.test.ts",
+          "reports/revision/R02/chromium/safe.webm"
+        ]
+      },
+      "commit": "4f7fe88b391713cea7d1941b6329dda7b5ebc63d"
     },
     {
       "id": "R02.04",
       "stage": "R02",
       "title": "三层视差几何",
       "path": "R02_世界空间与镜头/04_三层视差几何.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R02.03"
-      ]
+      ],
+      "next": "查 /tmp/lay",
+      "evidence": [
+        "tests/world.test.ts"
+      ],
+      "checkpoint": {
+        "stage": "R02",
+        "task": "R02.04",
+        "status": "verifying",
+        "step": "三层平移复测",
+        "done": "区锚点、可平铺几何、运动测量",
+        "remaining": "双引擎录屏逐帧并提交",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/render/environment.ts",
+          " M src/render/regions.ts",
+          " M tests/world.spec.ts",
+          " M tests/world.test.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R02/chromium/layer-4.jpg",
+          "?? reports/revision/R02/chromium/layer-5.jpg",
+          "?? src/render/horizon.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "4f7fe88b391713cea7d1941b6329dda7b5ebc63d",
+        "tests": "类型与单测",
+        "pendingTests": "五区录屏",
+        "issues": "待复核",
+        "next": "查 /tmp/lay",
+        "evidence": [
+          "tests/world.test.ts"
+        ]
+      }
     },
     {
       "id": "R02.05",
