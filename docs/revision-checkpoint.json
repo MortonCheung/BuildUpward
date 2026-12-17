@@ -1,15 +1,16 @@
 {
   "stage": "R02",
-  "task": "R02.04",
+  "task": "R02.05",
   "status": "verifying",
-  "step": "三层平移复测",
-  "done": "区锚点、可平铺几何、运动测量",
-  "remaining": "双引擎录屏逐帧并提交",
+  "step": "核查边界回归",
+  "done": "AlphaFilter、连续权重与录像",
+  "remaining": "修正住宅边界后复测",
   "files": [
     "M docs/revision-20261217/progress.json",
     " M docs/revision-checkpoint.json",
     " M src/render/environment.ts",
     " M src/render/regions.ts",
+    " M src/scene.ts",
     " M tests/world.spec.ts",
     " M tests/world.test.ts",
     "?? docs/BuildUpward_Fix_Round/",
@@ -18,17 +19,18 @@
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
     "?? docs/BuildUpward_Stage_Workpack/",
-    "?? reports/revision/R02/chromium/layer-4.jpg",
-    "?? reports/revision/R02/chromium/layer-5.jpg",
-    "?? src/render/horizon.ts"
+    "?? reports/revision/R02/chromium/blend.csv",
+    "?? reports/revision/R02/chromium/blend.jpg",
+    "?? reports/revision/R02/chromium/blend.webm",
+    "?? reports/revision/R02/webkit/blend.csv",
+    "?? reports/revision/R02/webkit/blend.jpg",
+    "?? reports/revision/R02/webkit/blend.webm"
   ],
   "branch": "experiment/night-20261216",
-  "head": "4f7fe88b391713cea7d1941b6329dda7b5ebc63d",
-  "tests": "类型与单测",
-  "pendingTests": "五区录屏",
-  "issues": "待复核",
-  "next": "查 /tmp/lay",
-  "evidence": [
-    "tests/world.test.ts"
-  ]
+  "head": "ce7d7868b2806aa9353da0da28a2541b0732bda6",
+  "tests": "双向初测，旧往返失败",
+  "pendingTests": "旧往返与视频曲线",
+  "issues": "住宅商务站间距近",
+  "next": "看 /tmp/blo",
+  "evidence": []
 }

@@ -1,11 +1,11 @@
 import { visual } from './catalog'
 import { cloudTexture } from './providers'
-import { Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js'
+import { AlphaFilter, Rectangle, Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { skyGradient, skyline } from './site'
 import type { View } from '../camera'
 import { paint } from './brush'
 import { horizon } from './horizon'
-import { anchors, themes, resolveRegion, layerPose, skyLayers, lighting } from './regions'
+import { anchors, themes, RegionBlend, layerPose, skyLayers, lighting } from './regions'
 export function environment(stage: Container) {
   const back = stage.addChild(new Container()),
     front = new Container()
@@ -157,18 +157,35 @@ export function environment(stage: Container) {
     }
   }
   const cache = new Map<string, ReturnType<typeof build>>()
-  let active: ReturnType<typeof resolveRegion> = []
+  const blend = new RegionBlend()
+  const fade = new AlphaFilter({ alpha: 1, resolution: 'inherit' })
+  const screen = new Rectangle()
+  let overlay: Container | undefined
+  let active: ReturnType<RegionBlend['sample']> = []
   return {
     front,
     textures: [sky, district, wash, cloud, tree, sunTex, blocks, ...Object.values(bands)],
     stats: () => active,
+    get moving() {
+      return blend.moving
+    },
+    destroy() {
+      if (overlay) overlay.filters = null
+      fade.destroy()
+    },
     offsets: () =>
       active.map(({ id }) => {
         const { street, city } = cache.get(id)!
         return { id, mid: street.tilePosition.x, far: city.tilePosition.x }
       }),
-    update({ w, h, originX, worldGround: b, floor }: View, lit: boolean) {
-      active = resolveRegion((w * 0.5 - originX) / floor)
+    update({ w, h, originX, worldGround: b, floor }: View, lit: boolean, dt: number) {
+      active = blend.sample((w * 0.5 - originX) / floor, w / floor, dt)
+      screen.width = w
+      screen.height = h
+      if (overlay && active[1]?.id !== overlay.label) {
+        overlay.filters = null
+        overlay = undefined
+      }
       for (const [id, c] of cache) c.group.visible = c.detail.visible = active.some((a) => a.id === id)
       const offset = layerPose(w, h, originX, b, floor, skyLayers.depth).x
       for (const [index, { id, weight }] of active.entries()) {
@@ -176,7 +193,17 @@ export function environment(stage: Container) {
         cache.set(id, c)
         const { group, detail, fill, far, foot, space, near, lights, city, sun, street } = c
         back.setChildIndex(group, back.children.length - 1)
-        group.alpha = index === 0 ? 1 : weight
+        // The lower sky is opaque. Composite the upper sky exactly once
+        // after flattening all of its translucent sprites and lighting.
+        if (index === 1) {
+          fade.alpha = weight
+          if (overlay !== group) {
+            overlay = group
+            group.label = id
+            group.filterArea = screen
+            group.filters = [fade]
+          }
+        }
         detail.alpha = weight
         fill.setSize(w, h)
         c.ambient.setSize(w, h)

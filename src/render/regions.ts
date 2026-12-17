@@ -6,19 +6,48 @@ export const themes = [
   { id: 'city', sky: 0xe4eef3, split: (x[3] + x[6]) / 2 },
   { id: 'deep', sky: 0x100f26, split: Infinity },
 ]
-export function resolveRegion(x: number) {
+// A continuous coordinate in spatial theme order. Clamp the half-width
+// short of each station so that a centered building keeps its own sky.
+function coordinate(x: number, span: number) {
   for (let i = 0; i < themes.length - 1; i++) {
-    const t = (x - themes[i].split + 4) / 8
-    if (t <= 0) return [{ id: themes[i].id, weight: 1 }]
-    if (t < 1) {
-      const weight = t * t * (3 - 2 * t)
-      return [
-        { id: themes[i].id, weight: 1 - weight },
-        { id: themes[i + 1].id, weight },
-      ]
-    }
+    const half = Math.min([24, 24, 4.8, 30][i], 4 + Math.max(0, span) * 0.14)
+    const t = (x - themes[i].split + half) / (2 * half)
+    if (t <= 0) return i
+    if (t < 1) return i + t * t * (3 - 2 * t)
   }
-  return [{ id: themes.at(-1)!.id, weight: 1 }]
+  return themes.length - 1
+}
+function pair(value: number) {
+  const i = Math.floor(value),
+    weight = value - i
+  const a = { id: themes[i].id, weight: 1 - weight }
+  return weight ? [a, { id: themes[i + 1].id, weight }] : [a]
+}
+export function resolveRegion(x: number, span = 0) {
+  return pair(coordinate(x, span))
+}
+
+export class RegionBlend {
+  private value?: number
+  moving = false
+  sample(x: number, span: number, dt: number) {
+    const goal = coordinate(x, span)
+    const current = this.value ?? goal
+    const distance = goal - current
+    // Limit a single visible step even on a slow frame. A reversal immediately
+    // changes the sign of travel without retaining any third background.
+    // Give the large luminance change into space more time than the
+    // short daytime commute between home and the business district.
+    const dark = current < 1 || current > 3 || (current === 1 && goal < 1) || (current === 3 && goal > 3)
+    const step = Math.min(
+      dark ? 0.12 : 0.176,
+      Math.max(0, dt) * (dark ? 5 : 8),
+      Math.abs(distance) * -Math.expm1(-90 * Math.max(0, dt)),
+    )
+    this.moving = Math.abs(distance) - step > 1 / 255
+    this.value = this.moving ? current + Math.sign(distance) * step : goal
+    return pair(this.value)
+  }
 }
 export const skyLayers = { depth: 0.15, mid: 0.45, zoom: 0.12, coverage: 0.84 }
 export const anchors: Record<string, number> = { home: 0, city: 2, peak: 4, moon: 5, deep: 6 }

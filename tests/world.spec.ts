@@ -263,3 +263,78 @@ test('R02.04 五区视差上下反向与缩放', async ({ browser, browserName, 
     if (record) await p.video()!.saveAs(dir + '/layers.webm')
   }
 })
+
+test('R02.05 慢拖与快速导航双向混合', async ({ browser, browserName, baseURL }) => {
+  const dir = 'reports/revision/R02/' + browserName
+  const capture = !!process.env.REV_BLEND
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 1280, height: 720 },
+    recordVideo: capture ? { dir: 'test-results/blend', size: { width: 960, height: 540 } } : undefined,
+  })
+  const p = await ctx.newPage()
+  const errors: string[] = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  try {
+    await start(p, '&lab=1&stage=5')
+    await p.getByTestId('focus-0').click()
+    await p.waitForTimeout(750)
+    await p.evaluate(() => {
+      const a: number[][] = []
+      const ids = ['moon', 'peak', 'home', 'city', 'deep']
+      const sample = (t: number) => {
+        const s = (window as any).__bu.stats()
+        const weights = ids.map((id) => s.environment.find((r: { id: string }) => r.id === id)?.weight ?? 0)
+        a.push([t, ...weights])
+        ;(window as any).nextSample = requestAnimationFrame(sample)
+      }
+      ;(window as any).weights = a
+      requestAnimationFrame(sample)
+    })
+    const dx = (await stats(p)).pose.floor * 26
+    await p.mouse.move(510, 320)
+    await p.mouse.down()
+    for (const f of [1, 0.72, 0.85, 0]) await p.mouse.move(510 - f * dx, 320, { steps: 28 })
+    await p.mouse.up()
+    for (const id of [5, 6, 5, 0]) {
+      await p.getByTestId('focus-' + id).click()
+      await p.waitForTimeout(880)
+      expect((await stats(p)).environment).toEqual([
+        { id: ({ 0: 'home', 5: 'moon', 6: 'deep' } as Record<number, string>)[id], weight: 1 },
+      ])
+    }
+    const rows: number[][] = await p.evaluate(() => {
+      cancelAnimationFrame((window as any).nextSample)
+      return (window as any).weights
+    })
+    let previous = 2
+    const seen = new Set<number>()
+    for (const [, ...weights] of rows) {
+      expect(weights.reduce((s, w) => s + w, 0)).toBeCloseTo(1)
+      const u = weights.reduce((s, w, i) => s + w * i, 0)
+      expect(Math.abs(u - previous)).toBeLessThan(0.182)
+      previous = u
+      weights.forEach((w, i) => {
+        if (w > 0) {
+          seen.add(i)
+          expect(Math.abs(i - u)).toBeLessThan(1)
+        }
+      })
+    }
+    expect(seen.size).toBe(5)
+    expect(errors).toEqual([])
+    if (capture) {
+      const fs = await import('node:fs')
+      fs.writeFileSync(
+        dir + '/blend.csv',
+        'ms,moon,peak,home,city,deep\n' +
+          rows.map((row) => row.map((n) => n.toFixed(5)).join(',')).join('\n') +
+          '\n',
+      )
+      await p.screenshot({ path: dir + '/blend.jpg', quality: 84 })
+    }
+  } finally {
+    await ctx.close()
+    if (capture) await p.video()!.saveAs(dir + '/blend.webm')
+  }
+})

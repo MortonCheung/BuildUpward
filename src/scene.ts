@@ -145,9 +145,9 @@ export async function scene(host: HTMLElement) {
       counts.staticBuilds++
     }
     const projection = [originX, b, floor, quality].join('/')
-    if (dirty || projection !== camera) {
+    if (dirty || projection !== camera || env.moving) {
       camera = projection
-      cityOffset = env.update(focus, quality !== 'low')
+      cityOffset = env.update(focus, quality !== 'low', dt)
       // A world-space strip: one texture every 12.8 floors, phase locked to world x=0.
       // No UV drift and no stretching the road to match the browser width.
       land.position.set(originX, b)
@@ -212,6 +212,7 @@ export async function scene(host: HTMLElement) {
     destroy: () => {
       if (disposed) return
       disposed = true
+      env.destroy()
       app.destroy(true, { children: true, style: true })
       towers.clear()
       for (const char of digits) char.destroy(false)

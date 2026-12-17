@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R02.04",
+  "currentTask": "R02.05",
   "tasks": [
     {
       "id": "R00.01",
@@ -483,27 +483,69 @@
       "stage": "R02",
       "title": "三层视差几何",
       "path": "R02_世界空间与镜头/04_三层视差几何.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R02.03"
       ],
-      "next": "查 /tmp/lay",
+      "next": "读 R02.05",
       "evidence": [
-        "tests/world.test.ts"
+        "src/render/horizon.ts",
+        "reports/revision/R02/chromium/layers.webm"
       ],
       "checkpoint": {
         "stage": "R02",
         "task": "R02.04",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "分离三层投影与背景平铺",
+        "remaining": "无",
+        "files": [
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "ce7d7868b2806aa9353da0da28a2541b0732bda6",
+        "tests": "类型检查、5 单测、双引擎 4 过，实际平铺位移 45/15",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R02.05",
+        "evidence": [
+          "src/render/horizon.ts",
+          "reports/revision/R02/chromium/layers.webm"
+        ]
+      },
+      "commit": "ce7d7868b2806aa9353da0da28a2541b0732bda6"
+    },
+    {
+      "id": "R02.05",
+      "stage": "R02",
+      "title": "区域渐变与快速导航",
+      "path": "R02_世界空间与镜头/05_区域渐变与快速导航.md",
+      "status": "partial",
+      "state": "verifying",
+      "dependencies": [
+        "R02.04"
+      ],
+      "next": "看 /tmp/blo",
+      "evidence": [],
+      "checkpoint": {
+        "stage": "R02",
+        "task": "R02.05",
         "status": "verifying",
-        "step": "三层平移复测",
-        "done": "区锚点、可平铺几何、运动测量",
-        "remaining": "双引擎录屏逐帧并提交",
+        "step": "核查边界回归",
+        "done": "AlphaFilter、连续权重与录像",
+        "remaining": "修正住宅边界后复测",
         "files": [
           "M docs/revision-20261217/progress.json",
           " M docs/revision-checkpoint.json",
           " M src/render/environment.ts",
           " M src/render/regions.ts",
+          " M src/scene.ts",
           " M tests/world.spec.ts",
           " M tests/world.test.ts",
           "?? docs/BuildUpward_Fix_Round/",
@@ -512,31 +554,21 @@
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
           "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R02/chromium/layer-4.jpg",
-          "?? reports/revision/R02/chromium/layer-5.jpg",
-          "?? src/render/horizon.ts"
+          "?? reports/revision/R02/chromium/blend.csv",
+          "?? reports/revision/R02/chromium/blend.jpg",
+          "?? reports/revision/R02/chromium/blend.webm",
+          "?? reports/revision/R02/webkit/blend.csv",
+          "?? reports/revision/R02/webkit/blend.jpg",
+          "?? reports/revision/R02/webkit/blend.webm"
         ],
         "branch": "experiment/night-20261216",
-        "head": "4f7fe88b391713cea7d1941b6329dda7b5ebc63d",
-        "tests": "类型与单测",
-        "pendingTests": "五区录屏",
-        "issues": "待复核",
-        "next": "查 /tmp/lay",
-        "evidence": [
-          "tests/world.test.ts"
-        ]
+        "head": "ce7d7868b2806aa9353da0da28a2541b0732bda6",
+        "tests": "双向初测，旧往返失败",
+        "pendingTests": "旧往返与视频曲线",
+        "issues": "住宅商务站间距近",
+        "next": "看 /tmp/blo",
+        "evidence": []
       }
-    },
-    {
-      "id": "R02.05",
-      "stage": "R02",
-      "title": "区域渐变与快速导航",
-      "path": "R02_世界空间与镜头/05_区域渐变与快速导航.md",
-      "status": "todo",
-      "state": "pending",
-      "dependencies": [
-        "R02.04"
-      ]
     },
     {
       "id": "R03.01",

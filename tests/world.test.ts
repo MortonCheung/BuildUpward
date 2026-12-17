@@ -56,3 +56,26 @@ it('R02.04 区域锚点在任意缩放下连续，100px平移只衰减一次', (
       }
     }
 })
+
+import { RegionBlend } from '../src/render/regions'
+it('R02.05 极端跨区、掉帧、反转的权重有界且最终收敛', () => {
+  expect(resolveRegion(12, 100)).toEqual([{ id: 'home', weight: 1 }])
+  expect(resolveRegion(-125, 120)).toHaveLength(2)
+  for (const hz of [30, 60, 120, 144]) {
+    const blend = new RegionBlend()
+    let last = 0
+    blend.sample(-168, 20, 0)
+    for (const x of [112, -168, 0, 38, 0]) {
+      for (let j = 0; j < hz; j++) {
+        const a = blend.sample(x, 100, j === 1 ? 0.3 : 1 / hz)
+        expect(a.length).toBeLessThanOrEqual(2)
+        expect(a.reduce((s, r) => s + r.weight, 0)).toBeCloseTo(1)
+        const u = a.reduce((s, r) => s + themes.findIndex((t) => t.id === r.id) * r.weight, 0)
+        expect(Math.abs(last - u)).toBeLessThanOrEqual(0.182)
+        last = u
+      }
+      expect(blend.moving).toBe(false)
+      expect(blend.sample(x, 100, 0)).toEqual(resolveRegion(x, 100))
+    }
+  }
+})

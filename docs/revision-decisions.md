@@ -54,3 +54,6 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 ## R02.04 三层投影
 
 参考 [Cornell 游戏课投影与视差](https://www.cs.cornell.edu/courses/cs3152/2026sp/lectures/lecture13/slides-13.pdf#page=27)、[Godot Parallax2D](https://docs.godotengine.org/en/latest/classes/class_parallax2d.html) 与 [社区在滚动系数上的困惑](https://www.reddit.com/r/godot/comments/1vgxcty/help_with_parallax/)。保留 Pixi TilingSprite，平移 1、0.45、0.15，缩放另算。以本区设施投影为锚，树和灯光保持世界投影。新增 horizon.ts 原创 256×128 静态候选 city、peak、stars、dust，地面纹理贴底，太空纹理双轴循环，颜色在绘制函数内，可换同尺寸透明纹理。额外 131072 纹素，约 0.5 MiB RGBA 基层，未含驱动开销。首轮山脚硬边，改为渐隐并裁掉纵向回绕采样。保留单份可交互地形。检查 Pixi 平铺相位和数学投影两套数据。
+
+## R02.05 区域过渡
+[Bartosz 的预乘合成推导](https://ciechanow.ski/alpha-compositing/)、[Pixi 整组 AlphaFilter](https://pixijs.com/7.x/guides/components/containers) 与本地 Pixi 8 声明一致。[玩家对生物群系硬切的反馈](https://www.reddit.com/r/valheim/comments/1x9ut0h/ugly_biomes_waters/) 提醒检查实际边界。底层保持不透明，上层在视口内整组合成一次。区域序号按空间顺序连续化，限制单帧变化及每秒速度，只保留相邻权重。过渡半宽依视口调节，住宅和商务上限 4.8，残差小于 1/255 停止绘制。初版 WebKit 自由拖动余量 0.00274 触发回归，已修正。25fps 录像中明暗跨区红通道单步曾达 75，太空边界改用每秒 5 区、每帧 0.12 的实验上限，白天每秒 8 区。权重按渲染帧记录于 blend.csv，sky.csv 按录像 40ms 采样顶部小块，包含云和飞过的楼，二者采样频率不同。
