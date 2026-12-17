@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R03.02",
+  "currentTask": "R03.03",
   "tasks": [
     {
       "id": "R00.01",
@@ -612,73 +612,96 @@
       "stage": "R03",
       "title": "多维升级候选",
       "path": "R03_升级经济与后期能力/02_多维升级候选.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R03.01"
       ],
-      "next": "复核 /tmp/u3",
+      "next": "读 R03.03",
       "evidence": [
-        "tests/upgrades.test.ts"
+        "src/core/upgrades.ts",
+        "reports/revision/R03/chromium/extra.webm"
       ],
       "checkpoint": {
         "stage": "R03",
         "task": "R03.02",
-        "status": "verifying",
-        "step": "多维升级录屏与分组检查",
-        "done": "5项候选、旧档补位、锁定本趟收益",
-        "remaining": "录屏、观察并提交",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "加入计件、概率、连击、运营和调度升级",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M reports/revision/R03/chromium/shop-bought.jpg",
-          " M reports/revision/R03/chromium/shop-poor.jpg",
-          " M reports/revision/R03/chromium/shop-small.jpg",
-          " M reports/revision/R03/chromium/shop.webm",
-          " M reports/revision/R03/webkit/shop-bought.jpg",
-          " M reports/revision/R03/webkit/shop-poor.jpg",
-          " M reports/revision/R03/webkit/shop-small.jpg",
-          " M reports/revision/R03/webkit/shop.webm",
-          " M src/Hud.tsx",
-          " M src/analysis.ts",
-          " M src/core/game.ts",
-          " M src/core/upgrades.ts",
-          " M src/hud.css",
-          " M src/main.tsx",
-          " M tests/upgrades.spec.ts",
-          " M tests/upgrades.test.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R03/chromium/extra-3.jpg",
-          "?? reports/revision/R03/chromium/extra-6.jpg",
-          "?? reports/revision/R03/webkit/extra-3.jpg",
-          "?? reports/revision/R03/webkit/extra-6.jpg"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "bf8e8f374d27b8ff807c9b25e308c647ae3dadfe",
-        "tests": "60单测、两引擎4过",
-        "pendingTests": "录屏校验",
-        "issues": "实验数值",
-        "next": "复核 /tmp/u3",
+        "head": "e8d6488482c7273f5707da91254c49f2c60931cb",
+        "tests": "类型检查、60 单测、双引擎 4 过，录屏复测 2 过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R03.03",
         "evidence": [
-          "tests/upgrades.test.ts"
+          "src/core/upgrades.ts",
+          "reports/revision/R03/chromium/extra.webm"
         ]
-      }
+      },
+      "commit": "e8d6488482c7273f5707da91254c49f2c60931cb"
     },
     {
       "id": "R03.03",
       "stage": "R03",
       "title": "经济软限制与购买力",
       "path": "R03_升级经济与后期能力/03_经济软限制与购买力.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R03.02"
-      ]
+      ],
+      "next": "检查 /tmp/e3",
+      "evidence": [
+        "reports/revision/R03/purchasing.json"
+      ],
+      "checkpoint": {
+        "stage": "R03",
+        "task": "R03.03",
+        "status": "verifying",
+        "step": "购买力账本实测",
+        "done": "五区基准、修正商务区、50次网格无失败、零币通关",
+        "remaining": "旧档和面板验证",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/analysis.ts",
+          " M src/core/config.ts",
+          " M src/core/game.ts",
+          " M src/labPanel.ts",
+          " M tests/upgrades.spec.ts",
+          " M tests/upgrades.test.ts",
+          " M tools/sim.sh",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R03/before.json",
+          "?? reports/revision/R03/grid.json",
+          "?? reports/revision/R03/purchasing.json",
+          "?? tools/purchasing.cjs"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "e8d6488482c7273f5707da91254c49f2c60931cb",
+        "tests": "sh tools/sim.sh purchasing 和 grid",
+        "pendingTests": "回归录屏",
+        "issues": "尚未平衡后期",
+        "next": "检查 /tmp/e3",
+        "evidence": [
+          "reports/revision/R03/purchasing.json"
+        ]
+      }
     },
     {
       "id": "R03.04",

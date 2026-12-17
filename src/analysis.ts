@@ -1,4 +1,4 @@
-import { upgrades } from './core/upgrades'
+import { upgrades, quote } from './core/upgrades'
 import type { Game, GameEvent } from './core/game'
 // Fixed cardinality: site × owner × channel × leg. Never retain event objects.
 export function analyze(g: Game) {
@@ -9,6 +9,8 @@ export function analyze(g: Game) {
     bins = new Map<string, number>()
   const teams = g.teams.map((t) => ({ busy: 0, since: g.running(t.id) ? start : (null as number | null) }))
   let earned = 0,
+    construction = 0,
+    passage = 0,
     hits = 0,
     miss = 0,
     records = 0,
@@ -23,6 +25,8 @@ export function analyze(g: Game) {
             : 'manual'
       const key = [e.index, g.buildings[e.index]?.region ?? -1, source, e.leg, e.source].join('/')
       bins.set(key, (bins.get(key) ?? 0) + e.amount)
+      if (e.source === 'floor' || e.source === 'landing' || e.source === 'descent') construction += e.amount
+      if (e.source === 'passUp' || e.source === 'passDown') passage += e.amount
       earned += e.amount
     }
     if (e.kind === 'launch') flights++
@@ -49,6 +53,15 @@ export function analyze(g: Game) {
       balance: g.coins,
       spent: initial + earned - g.coins,
       perMinute,
+      construction,
+      passage,
+      affordable: upgrades.filter((_, i) => !quote(g, i).reason).length,
+      prices: upgrades.map((u, i) => ({
+        id: u.id,
+        name: u.name,
+        price: g.cost(i),
+        reason: quote(g, i).reason,
+      })),
       workPerMinute: seconds >= 10 ? ((work() - baseline) * 60) / seconds : null,
       flights,
       records,

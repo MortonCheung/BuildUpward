@@ -137,9 +137,17 @@ export function panel(
     info.querySelector('pre')!.textContent = [
       '模拟秒 ' + num(s.seconds) + '  收入 ' + s.earned + '  支出 ' + s.spent + '  余额 ' + s.balance,
       '金币/分 ' + num(s.perMinute) + '  覆盖/分 ' + num(s.workPerMinute),
+      '施工 ' + s.construction + ' · 通行 ' + s.passage + ' · 可买 ' + s.affordable + ' 项',
       '突破 ' + s.records + '  QTE ' + s.hits + '/' + (s.hits + s.miss),
       '队伍利用率 % ' + s.utilization.map((x) => num(x === null ? null : 100 * x)).join(' / '),
-      '攒够升级估计秒 ' + s.waitSeconds.map(num).join(' / '),
+      ...s.prices.map(
+        ({ name, price, reason }, i) =>
+          name +
+          ' ' +
+          price +
+          ' 金 · ' +
+          (s.waitSeconds[i] === null ? reason || '待采样' : num(s.waitSeconds[i]) + ' 秒可买'),
+      ),
       '楼/区/操作/方向/渠道',
       ...Object.entries(s.channels).map(([k, v]) => k + '  ' + v),
     ].join('\n')

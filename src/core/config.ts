@@ -154,14 +154,14 @@ export const automation = {
 }
 // Experimental purchasing-power curve. A site never changes scale after a later unlock.
 export const economy = {
-  construction: [1, 4, 16, 64, 256],
+  construction: [1, 7, 16, 64, 256],
   pass: [1, 2, 4, 8, 16],
   comboCap: 6,
   advancedPrice: 2.2,
 }
 
 // Alternative curve for lab comparisons only. Leave historic floors untouched.
-export const steep = { ...economy, construction: [1, 5, 25, 125, 625], advancedPrice: 2.5 }
+export const steep = { ...economy, construction: [1, 8, 25, 125, 625], advancedPrice: 2.5 }
 
 export const breakthroughs = {
   A: { step: rules.manualStep, power: rules.powerPerLevel },

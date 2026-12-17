@@ -146,3 +146,29 @@ it('R03.02 途中新购不回写本次收益，旧快照补零', () => {
   }
   expect(fresh.totals()).toEqual(old.totals())
 })
+
+it('R03.03 商务区旧航次保留原单价，下一趟按本区配置', () => {
+  for (const curve of ['base', 'steep'] as const) {
+    const g = new Game(undefined, undefined, 41, 'world').enableFineWork()
+    g.curve = curve
+    for (const i of [0, 1]) {
+      g.assign(i)
+      g.tick(900)
+    }
+    expect(g.select(2)).toBe(true)
+    g.begin()
+    g.drag(1)
+    g.release()
+    const state = JSON.parse(g.checkpoint())
+    const legacy = curve === 'base' ? 4 : 5
+    state.sites[2].unit = legacy
+    const r = Game.restore(JSON.stringify(state))
+    expect(r.current.snapshot().unit).toBe(legacy)
+    r.tick(3)
+    expect(r.current.snapshot().unit).toBe(legacy)
+    expect(r.begin()).toBe(true)
+    r.drag(1)
+    r.release()
+    expect(r.current.snapshot().unit).toBe(r.prices.construction[1])
+  }
+})

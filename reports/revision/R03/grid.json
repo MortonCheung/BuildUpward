@@ -1,0 +1,5509 @@
+{
+  "version": 1,
+  "head": "e8d6488482c7273f5707da91254c49f2c60931cb",
+  "command": "sh tools/sim.sh grid",
+  "clock": "simulation seconds; wait is missed three-second purchase slots",
+  "failed": 0,
+  "rows": [
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "plain",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2452,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 3994,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 10265,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 14501,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 12565,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 27475,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 32048,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 60125,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 114035,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 174985,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 428748,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 604814,
+          "flights": 308
+        }
+      ],
+      "steps": 145183,
+      "coins": 604814,
+      "channels": {
+        "passUp": 107331,
+        "passDown": 56698,
+        "recovery": 0,
+        "descent": 111113,
+        "sweep": 94488,
+        "floor": 208294,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 3268,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "plain",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 66,
+          "due": 1000,
+          "earned": 720,
+          "run": 1,
+          "site": 1,
+          "seconds": 70.7667,
+          "coins": 589,
+          "flights": 24
+        },
+        {
+          "wait": 54,
+          "due": 1000,
+          "earned": 6159,
+          "run": 1,
+          "site": 2,
+          "seconds": 58.7667,
+          "coins": 4475,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7154,
+          "run": 1,
+          "site": 3,
+          "seconds": 58.7667,
+          "coins": 8189,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18416,
+          "run": 1,
+          "site": 4,
+          "seconds": 58.7667,
+          "coins": 26649,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 74752,
+          "run": 1,
+          "site": 5,
+          "seconds": 58.8,
+          "coins": 101457,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 333824,
+          "run": 1,
+          "site": 6,
+          "seconds": 58.8,
+          "coins": 435347,
+          "flights": 20
+        }
+      ],
+      "steps": 13783,
+      "coins": 435347,
+      "channels": {
+        "passUp": 77,
+        "passDown": 27,
+        "recovery": 0,
+        "descent": 113089,
+        "sweep": 94488,
+        "floor": 210236,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 236,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        165.5334,
+        117.5334,
+        58.7667,
+        58.8,
+        58.8
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "plain",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2396,
+          "run": 1,
+          "site": 0,
+          "seconds": 730.7667,
+          "coins": 2396,
+          "flights": 244
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4233,
+          "run": 1,
+          "site": 1,
+          "seconds": 1066.7667,
+          "coins": 6838,
+          "flights": 356
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 15078,
+          "run": 1,
+          "site": 2,
+          "seconds": 1186.7667,
+          "coins": 22372,
+          "flights": 396
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 18872,
+          "run": 1,
+          "site": 3,
+          "seconds": 1354.7667,
+          "coins": 42031,
+          "flights": 452
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 47984,
+          "run": 1,
+          "site": 4,
+          "seconds": 1498.7667,
+          "coins": 91187,
+          "flights": 500
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 153318,
+          "run": 1,
+          "site": 5,
+          "seconds": 1642.8,
+          "coins": 246100,
+          "flights": 548
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 523673,
+          "run": 1,
+          "site": 6,
+          "seconds": 1786.8,
+          "coins": 771855,
+          "flights": 596
+        }
+      ],
+      "steps": 278023,
+      "coins": 771855,
+      "channels": {
+        "passUp": 214639,
+        "passDown": 113398,
+        "recovery": 0,
+        "descent": 110382,
+        "sweep": 94488,
+        "floor": 209025,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 6301,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        1797.5333999999998,
+        2541.5334,
+        1498.7667,
+        1642.8,
+        1786.8
+      ],
+      "firstRate": 196.72489181567798
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "plain",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2452,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 3994,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 11044,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 15280,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 13459,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 29148,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 41111,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 70861,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 185283,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 256969,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 909924,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 1167974,
+          "flights": 308
+        }
+      ],
+      "steps": 145183,
+      "coins": 1167974,
+      "channels": {
+        "passUp": 107331,
+        "passDown": 56698,
+        "recovery": 0,
+        "descent": 254460,
+        "sweep": 217432,
+        "floor": 474427,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 54358,
+        "operation": 3268,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "plain",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1926,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1926,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3343,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 5378,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 12672,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 18292,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 15718,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 34419,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 40016,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 75037,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 133676,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 209538,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 476211,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 686830,
+          "flights": 308
+        }
+      ],
+      "steps": 145183,
+      "coins": 686830,
+      "channels": {
+        "passUp": 160634,
+        "passDown": 85411,
+        "recovery": 0,
+        "descent": 111113,
+        "sweep": 94488,
+        "floor": 208294,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 3268,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 292.7298579135474
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "qte",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2164,
+          "run": 1,
+          "site": 0,
+          "seconds": 76.5,
+          "coins": 2164,
+          "flights": 43
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3010,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.2,
+          "coins": 5193,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 21601,
+          "run": 1,
+          "site": 2,
+          "seconds": 103.7667,
+          "coins": 26834,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 24513,
+          "run": 1,
+          "site": 3,
+          "seconds": 114.7,
+          "coins": 51412,
+          "flights": 64
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 61100,
+          "run": 1,
+          "site": 4,
+          "seconds": 122.1,
+          "coins": 112604,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 264234,
+          "run": 1,
+          "site": 5,
+          "seconds": 131.2667,
+          "coins": 376966,
+          "flights": 73
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 1136467,
+          "run": 1,
+          "site": 6,
+          "seconds": 140.4333,
+          "coins": 1513595,
+          "flights": 78
+        }
+      ],
+      "steps": 23549,
+      "coins": 1513595,
+      "channels": {
+        "passUp": 21486,
+        "passDown": 11339,
+        "recovery": 0,
+        "descent": 209358,
+        "sweep": 94488,
+        "floor": 389386,
+        "landing": 0,
+        "combo": 763410,
+        "delivery": 23622,
+        "operation": 506,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        172.7,
+        218.4667,
+        122.1,
+        131.2667,
+        140.4333
+      ],
+      "firstRate": 1697.2549019607843
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "qte",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 3,
+          "due": 0,
+          "earned": 2221,
+          "run": 1,
+          "site": 0,
+          "seconds": 85.3667,
+          "coins": 2221,
+          "flights": 48
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2832,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.7,
+          "coins": 5068,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 19298,
+          "run": 1,
+          "site": 2,
+          "seconds": 91.7,
+          "coins": 24368,
+          "flights": 51
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 20342,
+          "run": 1,
+          "site": 3,
+          "seconds": 90.1,
+          "coins": 44706,
+          "flights": 50
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 48082,
+          "run": 1,
+          "site": 4,
+          "seconds": 86.6333,
+          "coins": 92763,
+          "flights": 48
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 199592,
+          "run": 1,
+          "site": 5,
+          "seconds": 83.1333,
+          "coins": 292285,
+          "flights": 46
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 825357,
+          "run": 1,
+          "site": 6,
+          "seconds": 79.5667,
+          "coins": 1117408,
+          "flights": 44
+        }
+      ],
+      "steps": 18396,
+      "coins": 1117408,
+      "channels": {
+        "passUp": 7420,
+        "passDown": 3849,
+        "recovery": 0,
+        "descent": 192966,
+        "sweep": 94488,
+        "floor": 358789,
+        "landing": 0,
+        "combo": 436590,
+        "delivery": 23622,
+        "operation": 342,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        182.0667,
+        181.8,
+        86.6333,
+        83.1333,
+        79.5667
+      ],
+      "firstRate": 1561.0302377859284
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "qte",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2235,
+          "run": 1,
+          "site": 0,
+          "seconds": 80.0333,
+          "coins": 2235,
+          "flights": 45
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3172,
+          "run": 1,
+          "site": 1,
+          "seconds": 103.3,
+          "coins": 5427,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 22528,
+          "run": 1,
+          "site": 2,
+          "seconds": 110.9,
+          "coins": 27997,
+          "flights": 62
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 25443,
+          "run": 1,
+          "site": 3,
+          "seconds": 121.8333,
+          "coins": 53510,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 64402,
+          "run": 1,
+          "site": 4,
+          "seconds": 132.8667,
+          "coins": 118013,
+          "flights": 74
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 276627,
+          "run": 1,
+          "site": 5,
+          "seconds": 142.0333,
+          "coins": 394778,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 1184512,
+          "run": 1,
+          "site": 6,
+          "seconds": 151.2,
+          "coins": 1579463,
+          "flights": 84
+        }
+      ],
+      "steps": 25265,
+      "coins": 1579463,
+      "channels": {
+        "passUp": 23740,
+        "passDown": 12528,
+        "recovery": 0,
+        "descent": 209351,
+        "sweep": 94488,
+        "floor": 389440,
+        "landing": 0,
+        "combo": 825750,
+        "delivery": 23622,
+        "operation": 544,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        183.3333,
+        232.73329999999999,
+        132.8667,
+        142.0333,
+        151.2
+      ],
+      "firstRate": 1675.5525512505421
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "qte",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2164,
+          "run": 1,
+          "site": 0,
+          "seconds": 76.5,
+          "coins": 2164,
+          "flights": 43
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3010,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.2,
+          "coins": 5193,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 24549,
+          "run": 1,
+          "site": 2,
+          "seconds": 103.7667,
+          "coins": 29782,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 27832,
+          "run": 1,
+          "site": 3,
+          "seconds": 114.7,
+          "coins": 57679,
+          "flights": 64
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 93698,
+          "run": 1,
+          "site": 4,
+          "seconds": 122.1,
+          "coins": 151469,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 508624,
+          "run": 1,
+          "site": 5,
+          "seconds": 131.2667,
+          "coins": 660221,
+          "flights": 73
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 2747152,
+          "run": 1,
+          "site": 6,
+          "seconds": 140.4333,
+          "coins": 3407535,
+          "flights": 78
+        }
+      ],
+      "steps": 23549,
+      "coins": 3407535,
+      "channels": {
+        "passUp": 21486,
+        "passDown": 11339,
+        "recovery": 0,
+        "descent": 478017,
+        "sweep": 217432,
+        "floor": 888222,
+        "landing": 0,
+        "combo": 1736175,
+        "delivery": 54358,
+        "operation": 506,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        172.7,
+        218.4667,
+        122.1,
+        131.2667,
+        140.4333
+      ],
+      "firstRate": 1697.2549019607843
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "qte",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2275,
+          "run": 1,
+          "site": 0,
+          "seconds": 76.5,
+          "coins": 2275,
+          "flights": 43
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3188,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.2,
+          "coins": 5482,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 22084,
+          "run": 1,
+          "site": 2,
+          "seconds": 103.7667,
+          "coins": 27606,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 25156,
+          "run": 1,
+          "site": 3,
+          "seconds": 114.7,
+          "coins": 52827,
+          "flights": 64
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 62675,
+          "run": 1,
+          "site": 4,
+          "seconds": 122.1,
+          "coins": 115594,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 268146,
+          "run": 1,
+          "site": 5,
+          "seconds": 131.2667,
+          "coins": 383868,
+          "flights": 73
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 1145980,
+          "run": 1,
+          "site": 6,
+          "seconds": 140.4333,
+          "coins": 1530010,
+          "flights": 78
+        }
+      ],
+      "steps": 23549,
+      "coins": 1530010,
+      "channels": {
+        "passUp": 32151,
+        "passDown": 17089,
+        "recovery": 0,
+        "descent": 209358,
+        "sweep": 94488,
+        "floor": 389386,
+        "landing": 0,
+        "combo": 763410,
+        "delivery": 23622,
+        "operation": 506,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        172.7,
+        218.4667,
+        122.1,
+        131.2667,
+        140.4333
+      ],
+      "firstRate": 1784.313725490196
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "auto",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 809,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 2273,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4928,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 7261,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7754,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 15112,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18907,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.2333,
+          "coins": 34118,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 80797,
+          "run": 1,
+          "site": 5,
+          "seconds": 147.2,
+          "coins": 115057,
+          "flights": 77
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 340658,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 455890,
+          "flights": 79
+        }
+      ],
+      "steps": 39142,
+      "coins": 455890,
+      "channels": {
+        "passUp": 25268,
+        "passDown": 13248,
+        "recovery": 0,
+        "descent": 104274,
+        "sweep": 94488,
+        "floor": 194386,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 604,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        553.0667000000001,
+        328.3666,
+        126.2333,
+        147.2,
+        149.8667
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "auto",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 594,
+          "run": 1,
+          "site": 1,
+          "seconds": 110.6,
+          "coins": 947,
+          "flights": 50
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4305,
+          "run": 1,
+          "site": 2,
+          "seconds": 109.2,
+          "coins": 5295,
+          "flights": 55
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 6602,
+          "run": 1,
+          "site": 3,
+          "seconds": 123.2333,
+          "coins": 11966,
+          "flights": 62
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 16699,
+          "run": 1,
+          "site": 4,
+          "seconds": 91.1333,
+          "coins": 28735,
+          "flights": 48
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 75025,
+          "run": 1,
+          "site": 5,
+          "seconds": 107.5,
+          "coins": 103864,
+          "flights": 56
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 327790,
+          "run": 1,
+          "site": 6,
+          "seconds": 112.4333,
+          "coins": 431784,
+          "flights": 59
+        }
+      ],
+      "steps": 22466,
+      "coins": 431784,
+      "channels": {
+        "passUp": 9672,
+        "passDown": 5018,
+        "recovery": 0,
+        "descent": 104388,
+        "sweep": 94488,
+        "floor": 194341,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 437,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        205.36669999999998,
+        232.4333,
+        91.1333,
+        107.5,
+        112.4333
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "auto",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2396,
+          "run": 1,
+          "site": 0,
+          "seconds": 730.7667,
+          "coins": 2396,
+          "flights": 244
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 809,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 3236,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4928,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 8224,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7754,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 16075,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18907,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.2333,
+          "coins": 35081,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 80797,
+          "run": 1,
+          "site": 5,
+          "seconds": 147.2,
+          "coins": 116020,
+          "flights": 77
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 340658,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 456853,
+          "flights": 79
+        }
+      ],
+      "steps": 49222,
+      "coins": 456853,
+      "channels": {
+        "passUp": 25948,
+        "passDown": 13531,
+        "recovery": 0,
+        "descent": 104216,
+        "sweep": 94488,
+        "floor": 194444,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 604,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        889.0667000000001,
+        328.3666,
+        126.2333,
+        147.2,
+        149.8667
+      ],
+      "firstRate": 196.72489181567798
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "auto",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 809,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 2273,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 5498,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 7831,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 8616,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 16544,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 27555,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.2333,
+          "coins": 44198,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 148885,
+          "run": 1,
+          "site": 5,
+          "seconds": 147.2,
+          "coins": 193225,
+          "flights": 77
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 800953,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 994353,
+          "flights": 79
+        }
+      ],
+      "steps": 39142,
+      "coins": 994353,
+      "channels": {
+        "passUp": 25268,
+        "passDown": 13248,
+        "recovery": 0,
+        "descent": 238963,
+        "sweep": 217432,
+        "floor": 444480,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 54358,
+        "operation": 604,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        553.0667000000001,
+        328.3666,
+        126.2333,
+        147.2,
+        149.8667
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "auto",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1926,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1926,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 988,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 2945,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 5422,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 8427,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 8671,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 17195,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 20689,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.2333,
+          "coins": 37983,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 85504,
+          "run": 1,
+          "site": 5,
+          "seconds": 147.2,
+          "coins": 123629,
+          "flights": 77
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 351346,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 475150,
+          "flights": 79
+        }
+      ],
+      "steps": 39142,
+      "coins": 475150,
+      "channels": {
+        "passUp": 37792,
+        "passDown": 19984,
+        "recovery": 0,
+        "descent": 104274,
+        "sweep": 94488,
+        "floor": 194386,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 604,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        553.0667000000001,
+        328.3666,
+        126.2333,
+        147.2,
+        149.8667
+      ],
+      "firstRate": 292.7298579135474
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "farm",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2452,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 4515,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 10265,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 15023,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 12565,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 27997,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 32048,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 60647,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 114035,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 175507,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 428748,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 605336,
+          "flights": 308
+        }
+      ],
+      "steps": 146983,
+      "coins": 605336,
+      "channels": {
+        "passUp": 107671,
+        "passDown": 56847,
+        "recovery": 0,
+        "descent": 111113,
+        "sweep": 94488,
+        "floor": 208294,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 3268,
+        "surprise": 0
+      },
+      "farmIncome": 518,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "farm",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 57,
+          "due": 1000,
+          "earned": 720,
+          "run": 1,
+          "site": 1,
+          "seconds": 61.7667,
+          "coins": 864,
+          "flights": 21
+        },
+        {
+          "wait": 51,
+          "due": 1000,
+          "earned": 6237,
+          "run": 1,
+          "site": 2,
+          "seconds": 58.7667,
+          "coins": 1355,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7154,
+          "run": 1,
+          "site": 3,
+          "seconds": 58.7667,
+          "coins": 8542,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18416,
+          "run": 1,
+          "site": 4,
+          "seconds": 58.7667,
+          "coins": 27002,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 74752,
+          "run": 1,
+          "site": 5,
+          "seconds": 58.8,
+          "coins": 101810,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 333824,
+          "run": 1,
+          "site": 6,
+          "seconds": 58.8,
+          "coins": 435700,
+          "flights": 20
+        }
+      ],
+      "steps": 15313,
+      "coins": 435700,
+      "channels": {
+        "passUp": 235,
+        "passDown": 86,
+        "recovery": 0,
+        "descent": 113126,
+        "sweep": 94488,
+        "floor": 210304,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 234,
+        "surprise": 0
+      },
+      "farmIncome": 275,
+      "seconds": [
+        156.5334,
+        117.5334,
+        58.7667,
+        58.8,
+        58.8
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "farm",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2396,
+          "run": 1,
+          "site": 0,
+          "seconds": 730.7667,
+          "coins": 2396,
+          "flights": 244
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4233,
+          "run": 1,
+          "site": 1,
+          "seconds": 1066.7667,
+          "coins": 7361,
+          "flights": 356
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 15078,
+          "run": 1,
+          "site": 2,
+          "seconds": 1186.7667,
+          "coins": 22894,
+          "flights": 396
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 18872,
+          "run": 1,
+          "site": 3,
+          "seconds": 1354.7667,
+          "coins": 42554,
+          "flights": 452
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 47984,
+          "run": 1,
+          "site": 4,
+          "seconds": 1498.7667,
+          "coins": 91710,
+          "flights": 500
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 153318,
+          "run": 1,
+          "site": 5,
+          "seconds": 1642.8,
+          "coins": 246622,
+          "flights": 548
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 523673,
+          "run": 1,
+          "site": 6,
+          "seconds": 1786.8,
+          "coins": 772377,
+          "flights": 596
+        }
+      ],
+      "steps": 279823,
+      "coins": 772377,
+      "channels": {
+        "passUp": 214979,
+        "passDown": 113548,
+        "recovery": 0,
+        "descent": 110382,
+        "sweep": 94488,
+        "floor": 209025,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 6300,
+        "surprise": 0
+      },
+      "farmIncome": 518,
+      "seconds": [
+        1797.5333999999998,
+        2541.5334,
+        1498.7667,
+        1642.8,
+        1786.8
+      ],
+      "firstRate": 196.72489181567798
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "farm",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2452,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 4515,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 11044,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 15802,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 13459,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 29670,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 41111,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 71383,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 185283,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 257491,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 909924,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 1168496,
+          "flights": 308
+        }
+      ],
+      "steps": 146983,
+      "coins": 1168496,
+      "channels": {
+        "passUp": 107671,
+        "passDown": 56847,
+        "recovery": 0,
+        "descent": 254460,
+        "sweep": 217432,
+        "floor": 474427,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 54358,
+        "operation": 3268,
+        "surprise": 0
+      },
+      "farmIncome": 518,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "farm",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1926,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1926,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3343,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 6145,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 12672,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 19060,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 15718,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 35187,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 40016,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 75805,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 133676,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 210306,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 476211,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 687598,
+          "flights": 308
+        }
+      ],
+      "steps": 146983,
+      "coins": 687598,
+      "channels": {
+        "passUp": 161131,
+        "passDown": 85649,
+        "recovery": 0,
+        "descent": 111113,
+        "sweep": 94488,
+        "floor": 208294,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 3268,
+        "surprise": 0
+      },
+      "farmIncome": 760,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 292.7298579135474
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "upgrade",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 54,
+          "due": 0,
+          "earned": 1126,
+          "run": 1,
+          "site": 0,
+          "seconds": 250.7667,
+          "coins": 944,
+          "flights": 84
+        },
+        {
+          "wait": 303,
+          "due": 1000,
+          "earned": 1896,
+          "run": 1,
+          "site": 1,
+          "seconds": 310.7667,
+          "coins": 1706,
+          "flights": 104
+        },
+        {
+          "wait": 99,
+          "due": 1000,
+          "earned": 8283,
+          "run": 1,
+          "site": 2,
+          "seconds": 298.7667,
+          "coins": 5052,
+          "flights": 100
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 10578,
+          "run": 1,
+          "site": 3,
+          "seconds": 382.7667,
+          "coins": 15853,
+          "flights": 128
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 27728,
+          "run": 1,
+          "site": 4,
+          "seconds": 454.7667,
+          "coins": 43931,
+          "flights": 152
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 104704,
+          "run": 1,
+          "site": 5,
+          "seconds": 526.8,
+          "coins": 149144,
+          "flights": 176
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 408704,
+          "run": 1,
+          "site": 6,
+          "seconds": 598.8,
+          "coins": 558543,
+          "flights": 200
+        }
+      ],
+      "steps": 84703,
+      "coins": 558543,
+      "channels": {
+        "passUp": 81978,
+        "passDown": 43524,
+        "recovery": 0,
+        "descent": 111387,
+        "sweep": 94488,
+        "floor": 208020,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 1952,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        561.5334,
+        681.5334,
+        454.7667,
+        526.8,
+        598.8
+      ],
+      "firstRate": 269.4137618750815
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "upgrade",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 66,
+          "due": 1000,
+          "earned": 720,
+          "run": 1,
+          "site": 1,
+          "seconds": 70.7667,
+          "coins": 589,
+          "flights": 24
+        },
+        {
+          "wait": 54,
+          "due": 1000,
+          "earned": 6159,
+          "run": 1,
+          "site": 2,
+          "seconds": 58.7667,
+          "coins": 4475,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7154,
+          "run": 1,
+          "site": 3,
+          "seconds": 58.7667,
+          "coins": 8189,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18416,
+          "run": 1,
+          "site": 4,
+          "seconds": 58.7667,
+          "coins": 26649,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 74752,
+          "run": 1,
+          "site": 5,
+          "seconds": 58.8,
+          "coins": 101457,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 333824,
+          "run": 1,
+          "site": 6,
+          "seconds": 58.8,
+          "coins": 435347,
+          "flights": 20
+        }
+      ],
+      "steps": 13783,
+      "coins": 435347,
+      "channels": {
+        "passUp": 77,
+        "passDown": 27,
+        "recovery": 0,
+        "descent": 113089,
+        "sweep": 94488,
+        "floor": 210236,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 236,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        165.5334,
+        117.5334,
+        58.7667,
+        58.8,
+        58.8
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "upgrade",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 60,
+          "due": 0,
+          "earned": 1826,
+          "run": 1,
+          "site": 0,
+          "seconds": 442.7667,
+          "coins": 1644,
+          "flights": 148
+        },
+        {
+          "wait": 480,
+          "due": 1000,
+          "earned": 2791,
+          "run": 1,
+          "site": 1,
+          "seconds": 490.7667,
+          "coins": 1757,
+          "flights": 164
+        },
+        {
+          "wait": 30,
+          "due": 1000,
+          "earned": 11253,
+          "run": 1,
+          "site": 2,
+          "seconds": 538.7667,
+          "coins": 9747,
+          "flights": 180
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 14898,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 25052,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 39344,
+          "run": 1,
+          "site": 4,
+          "seconds": 850.7667,
+          "coins": 65056,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 134656,
+          "run": 1,
+          "site": 5,
+          "seconds": 994.8,
+          "coins": 200676,
+          "flights": 332
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 483584,
+          "run": 1,
+          "site": 6,
+          "seconds": 1138.8,
+          "coins": 685592,
+          "flights": 380
+        }
+      ],
+      "steps": 154903,
+      "coins": 685592,
+      "channels": {
+        "passUp": 163825,
+        "passDown": 87010,
+        "recovery": 0,
+        "descent": 111008,
+        "sweep": 94488,
+        "floor": 208399,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 3668,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        933.5334,
+        1245.5334,
+        850.7667,
+        994.8,
+        1138.8
+      ],
+      "firstRate": 247.4440828544694
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "upgrade",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 54,
+          "due": 0,
+          "earned": 1126,
+          "run": 1,
+          "site": 0,
+          "seconds": 250.7667,
+          "coins": 944,
+          "flights": 84
+        },
+        {
+          "wait": 303,
+          "due": 1000,
+          "earned": 1872,
+          "run": 1,
+          "site": 1,
+          "seconds": 310.7667,
+          "coins": 1429,
+          "flights": 104
+        },
+        {
+          "wait": 255,
+          "due": 1000,
+          "earned": 9196,
+          "run": 1,
+          "site": 2,
+          "seconds": 316.7667,
+          "coins": 2640,
+          "flights": 106
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 11472,
+          "run": 1,
+          "site": 3,
+          "seconds": 382.7667,
+          "coins": 14335,
+          "flights": 128
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 36791,
+          "run": 1,
+          "site": 4,
+          "seconds": 454.7667,
+          "coins": 51475,
+          "flights": 152
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 175952,
+          "run": 1,
+          "site": 5,
+          "seconds": 526.8,
+          "coins": 227936,
+          "flights": 176
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 889880,
+          "run": 1,
+          "site": 6,
+          "seconds": 598.8,
+          "coins": 1118512,
+          "flights": 200
+        }
+      ],
+      "steps": 85243,
+      "coins": 1118512,
+      "channels": {
+        "passUp": 82054,
+        "passDown": 43558,
+        "recovery": 0,
+        "descent": 254727,
+        "sweep": 217432,
+        "floor": 474160,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 54358,
+        "operation": 1960,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        561.5334,
+        699.5334,
+        454.7667,
+        526.8,
+        598.8
+      ],
+      "firstRate": 269.4137618750815
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 41,
+        "strategy": "upgrade",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 51,
+          "due": 0,
+          "earned": 1467,
+          "run": 1,
+          "site": 0,
+          "seconds": 250.7667,
+          "coins": 1285,
+          "flights": 84
+        },
+        {
+          "wait": 264,
+          "due": 1000,
+          "earned": 2202,
+          "run": 1,
+          "site": 1,
+          "seconds": 274.7667,
+          "coins": 767,
+          "flights": 92
+        },
+        {
+          "wait": 63,
+          "due": 1000,
+          "earned": 9745,
+          "run": 1,
+          "site": 2,
+          "seconds": 298.7667,
+          "coins": 7154,
+          "flights": 100
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 12738,
+          "run": 1,
+          "site": 3,
+          "seconds": 382.7667,
+          "coins": 20115,
+          "flights": 128
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 33536,
+          "run": 1,
+          "site": 4,
+          "seconds": 454.7667,
+          "coins": 54001,
+          "flights": 152
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 119680,
+          "run": 1,
+          "site": 5,
+          "seconds": 526.8,
+          "coins": 174190,
+          "flights": 176
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 446144,
+          "run": 1,
+          "site": 6,
+          "seconds": 598.8,
+          "coins": 621030,
+          "flights": 200
+        }
+      ],
+      "steps": 83623,
+      "coins": 621030,
+      "channels": {
+        "passUp": 122566,
+        "passDown": 65429,
+        "recovery": 0,
+        "descent": 111386,
+        "sweep": 94488,
+        "floor": 208021,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 1946,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        525.5334,
+        681.5334,
+        454.7667,
+        526.8,
+        598.8
+      ],
+      "firstRate": 351.00354233636284
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "plain",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2456,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 3997,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 10300,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 14537,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 12537,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 27485,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 32448,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 60534,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 114355,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 175714,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 430284,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 607071,
+          "flights": 308
+        }
+      ],
+      "steps": 145183,
+      "coins": 607071,
+      "channels": {
+        "passUp": 107331,
+        "passDown": 56698,
+        "recovery": 0,
+        "descent": 111894,
+        "sweep": 94488,
+        "floor": 209780,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 3258,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "plain",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 66,
+          "due": 1000,
+          "earned": 724,
+          "run": 1,
+          "site": 1,
+          "seconds": 70.7667,
+          "coins": 593,
+          "flights": 24
+        },
+        {
+          "wait": 54,
+          "due": 1000,
+          "earned": 6194,
+          "run": 1,
+          "site": 2,
+          "seconds": 58.7667,
+          "coins": 4512,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7126,
+          "run": 1,
+          "site": 3,
+          "seconds": 58.7667,
+          "coins": 8199,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18816,
+          "run": 1,
+          "site": 4,
+          "seconds": 58.7667,
+          "coins": 27059,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 75072,
+          "run": 1,
+          "site": 5,
+          "seconds": 58.8,
+          "coins": 102187,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 335360,
+          "run": 1,
+          "site": 6,
+          "seconds": 58.8,
+          "coins": 437616,
+          "flights": 20
+        }
+      ],
+      "steps": 13783,
+      "coins": 437616,
+      "channels": {
+        "passUp": 77,
+        "passDown": 27,
+        "recovery": 0,
+        "descent": 113879,
+        "sweep": 94488,
+        "floor": 211713,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 238,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        165.5334,
+        117.5334,
+        58.7667,
+        58.8,
+        58.8
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "plain",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2396,
+          "run": 1,
+          "site": 0,
+          "seconds": 730.7667,
+          "coins": 2396,
+          "flights": 244
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4237,
+          "run": 1,
+          "site": 1,
+          "seconds": 1066.7667,
+          "coins": 6840,
+          "flights": 356
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 15113,
+          "run": 1,
+          "site": 2,
+          "seconds": 1186.7667,
+          "coins": 22411,
+          "flights": 396
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 18844,
+          "run": 1,
+          "site": 3,
+          "seconds": 1354.7667,
+          "coins": 42040,
+          "flights": 452
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 48384,
+          "run": 1,
+          "site": 4,
+          "seconds": 1498.7667,
+          "coins": 91590,
+          "flights": 500
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 153638,
+          "run": 1,
+          "site": 5,
+          "seconds": 1642.8,
+          "coins": 246813,
+          "flights": 548
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 525209,
+          "run": 1,
+          "site": 6,
+          "seconds": 1786.8,
+          "coins": 774108,
+          "flights": 596
+        }
+      ],
+      "steps": 278023,
+      "coins": 774108,
+      "channels": {
+        "passUp": 214639,
+        "passDown": 113398,
+        "recovery": 0,
+        "descent": 111162,
+        "sweep": 94488,
+        "floor": 210512,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 6287,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        1797.5333999999998,
+        2541.5334,
+        1498.7667,
+        1642.8,
+        1786.8
+      ],
+      "firstRate": 196.72489181567798
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "plain",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2456,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 3997,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 11084,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 15321,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 13427,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 29159,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 41736,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 71496,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 185908,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 258229,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 913674,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 1172976,
+          "flights": 308
+        }
+      ],
+      "steps": 145183,
+      "coins": 1172976,
+      "channels": {
+        "passUp": 107331,
+        "passDown": 56698,
+        "recovery": 0,
+        "descent": 256202,
+        "sweep": 217432,
+        "floor": 477697,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 54358,
+        "operation": 3258,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "plain",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1926,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1926,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3347,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 5381,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 12707,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 18328,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 15690,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 34429,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 40416,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 75446,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 133996,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 210267,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 477747,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 689087,
+          "flights": 308
+        }
+      ],
+      "steps": 145183,
+      "coins": 689087,
+      "channels": {
+        "passUp": 160634,
+        "passDown": 85411,
+        "recovery": 0,
+        "descent": 111894,
+        "sweep": 94488,
+        "floor": 209780,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 3258,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 292.7298579135474
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "qte",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2164,
+          "run": 1,
+          "site": 0,
+          "seconds": 76.5,
+          "coins": 2164,
+          "flights": 43
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3014,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.2,
+          "coins": 5196,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 21636,
+          "run": 1,
+          "site": 2,
+          "seconds": 103.7667,
+          "coins": 26872,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 24485,
+          "run": 1,
+          "site": 3,
+          "seconds": 114.7,
+          "coins": 51422,
+          "flights": 64
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 61500,
+          "run": 1,
+          "site": 4,
+          "seconds": 122.1,
+          "coins": 113015,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 264554,
+          "run": 1,
+          "site": 5,
+          "seconds": 131.2667,
+          "coins": 377698,
+          "flights": 73
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 1138003,
+          "run": 1,
+          "site": 6,
+          "seconds": 140.4333,
+          "coins": 1515862,
+          "flights": 78
+        }
+      ],
+      "steps": 23549,
+      "coins": 1515862,
+      "channels": {
+        "passUp": 21486,
+        "passDown": 11339,
+        "recovery": 0,
+        "descent": 210152,
+        "sweep": 94488,
+        "floor": 390859,
+        "landing": 0,
+        "combo": 763410,
+        "delivery": 23622,
+        "operation": 506,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        172.7,
+        218.4667,
+        122.1,
+        131.2667,
+        140.4333
+      ],
+      "firstRate": 1697.2549019607843
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "qte",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 3,
+          "due": 0,
+          "earned": 2221,
+          "run": 1,
+          "site": 0,
+          "seconds": 85.3667,
+          "coins": 2221,
+          "flights": 48
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2836,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.7,
+          "coins": 5071,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 19333,
+          "run": 1,
+          "site": 2,
+          "seconds": 91.7,
+          "coins": 24406,
+          "flights": 51
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 20314,
+          "run": 1,
+          "site": 3,
+          "seconds": 90.1,
+          "coins": 44716,
+          "flights": 50
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 48482,
+          "run": 1,
+          "site": 4,
+          "seconds": 86.6333,
+          "coins": 93175,
+          "flights": 48
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 199912,
+          "run": 1,
+          "site": 5,
+          "seconds": 83.1333,
+          "coins": 293019,
+          "flights": 46
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 826893,
+          "run": 1,
+          "site": 6,
+          "seconds": 79.5667,
+          "coins": 1119677,
+          "flights": 44
+        }
+      ],
+      "steps": 18396,
+      "coins": 1119677,
+      "channels": {
+        "passUp": 7420,
+        "passDown": 3849,
+        "recovery": 0,
+        "descent": 193756,
+        "sweep": 94488,
+        "floor": 360266,
+        "landing": 0,
+        "combo": 436590,
+        "delivery": 23622,
+        "operation": 344,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        182.0667,
+        181.8,
+        86.6333,
+        83.1333,
+        79.5667
+      ],
+      "firstRate": 1561.0302377859284
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "qte",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2235,
+          "run": 1,
+          "site": 0,
+          "seconds": 80.0333,
+          "coins": 2235,
+          "flights": 45
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3176,
+          "run": 1,
+          "site": 1,
+          "seconds": 103.3,
+          "coins": 5430,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 22563,
+          "run": 1,
+          "site": 2,
+          "seconds": 110.9,
+          "coins": 28035,
+          "flights": 62
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 25415,
+          "run": 1,
+          "site": 3,
+          "seconds": 121.8333,
+          "coins": 53520,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 64802,
+          "run": 1,
+          "site": 4,
+          "seconds": 132.8667,
+          "coins": 118425,
+          "flights": 74
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 276947,
+          "run": 1,
+          "site": 5,
+          "seconds": 142.0333,
+          "coins": 395510,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 1186048,
+          "run": 1,
+          "site": 6,
+          "seconds": 151.2,
+          "coins": 1581732,
+          "flights": 84
+        }
+      ],
+      "steps": 25265,
+      "coins": 1581732,
+      "channels": {
+        "passUp": 23740,
+        "passDown": 12528,
+        "recovery": 0,
+        "descent": 210140,
+        "sweep": 94488,
+        "floor": 390918,
+        "landing": 0,
+        "combo": 825750,
+        "delivery": 23622,
+        "operation": 546,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        183.3333,
+        232.73329999999999,
+        132.8667,
+        142.0333,
+        151.2
+      ],
+      "firstRate": 1675.5525512505421
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "qte",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2164,
+          "run": 1,
+          "site": 0,
+          "seconds": 76.5,
+          "coins": 2164,
+          "flights": 43
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3014,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.2,
+          "coins": 5196,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 24589,
+          "run": 1,
+          "site": 2,
+          "seconds": 103.7667,
+          "coins": 29825,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 27800,
+          "run": 1,
+          "site": 3,
+          "seconds": 114.7,
+          "coins": 57690,
+          "flights": 64
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 94323,
+          "run": 1,
+          "site": 4,
+          "seconds": 122.1,
+          "coins": 152106,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 509249,
+          "run": 1,
+          "site": 5,
+          "seconds": 131.2667,
+          "coins": 661484,
+          "flights": 73
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 2750902,
+          "run": 1,
+          "site": 6,
+          "seconds": 140.4333,
+          "coins": 3412547,
+          "flights": 78
+        }
+      ],
+      "steps": 23549,
+      "coins": 3412547,
+      "channels": {
+        "passUp": 21486,
+        "passDown": 11339,
+        "recovery": 0,
+        "descent": 479770,
+        "sweep": 217432,
+        "floor": 891481,
+        "landing": 0,
+        "combo": 1736175,
+        "delivery": 54358,
+        "operation": 506,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        172.7,
+        218.4667,
+        122.1,
+        131.2667,
+        140.4333
+      ],
+      "firstRate": 1697.2549019607843
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "qte",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2275,
+          "run": 1,
+          "site": 0,
+          "seconds": 76.5,
+          "coins": 2275,
+          "flights": 43
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3192,
+          "run": 1,
+          "site": 1,
+          "seconds": 96.2,
+          "coins": 5485,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 22119,
+          "run": 1,
+          "site": 2,
+          "seconds": 103.7667,
+          "coins": 27644,
+          "flights": 58
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 25128,
+          "run": 1,
+          "site": 3,
+          "seconds": 114.7,
+          "coins": 52837,
+          "flights": 64
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 63075,
+          "run": 1,
+          "site": 4,
+          "seconds": 122.1,
+          "coins": 116005,
+          "flights": 68
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 268466,
+          "run": 1,
+          "site": 5,
+          "seconds": 131.2667,
+          "coins": 384600,
+          "flights": 73
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 1147516,
+          "run": 1,
+          "site": 6,
+          "seconds": 140.4333,
+          "coins": 1532277,
+          "flights": 78
+        }
+      ],
+      "steps": 23549,
+      "coins": 1532277,
+      "channels": {
+        "passUp": 32151,
+        "passDown": 17089,
+        "recovery": 0,
+        "descent": 210152,
+        "sweep": 94488,
+        "floor": 390859,
+        "landing": 0,
+        "combo": 763410,
+        "delivery": 23622,
+        "operation": 506,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        172.7,
+        218.4667,
+        122.1,
+        131.2667,
+        140.4333
+      ],
+      "firstRate": 1784.313725490196
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "auto",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 811,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 2274,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4954,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 7287,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7728,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 15113,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 19313,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.6,
+          "coins": 34527,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 80757,
+          "run": 1,
+          "site": 5,
+          "seconds": 140.1333,
+          "coins": 115417,
+          "flights": 74
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 342175,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 457764,
+          "flights": 79
+        }
+      ],
+      "steps": 38941,
+      "coins": 457764,
+      "channels": {
+        "passUp": 25116,
+        "passDown": 13164,
+        "recovery": 0,
+        "descent": 105011,
+        "sweep": 94488,
+        "floor": 195770,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 593,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        553.0667000000001,
+        328.3666,
+        126.6,
+        140.1333,
+        149.8667
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "auto",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 596,
+          "run": 1,
+          "site": 1,
+          "seconds": 110.6,
+          "coins": 949,
+          "flights": 50
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4331,
+          "run": 1,
+          "site": 2,
+          "seconds": 109.2,
+          "coins": 5321,
+          "flights": 55
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 6575,
+          "run": 1,
+          "site": 3,
+          "seconds": 123.2333,
+          "coins": 11966,
+          "flights": 62
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 17078,
+          "run": 1,
+          "site": 4,
+          "seconds": 90.7667,
+          "coins": 29113,
+          "flights": 48
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 75180,
+          "run": 1,
+          "site": 5,
+          "seconds": 102.4,
+          "coins": 104393,
+          "flights": 54
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 329258,
+          "run": 1,
+          "site": 6,
+          "seconds": 112.0667,
+          "coins": 433780,
+          "flights": 59
+        }
+      ],
+      "steps": 22291,
+      "coins": 433780,
+      "channels": {
+        "passUp": 9592,
+        "passDown": 4977,
+        "recovery": 0,
+        "descent": 105135,
+        "sweep": 94488,
+        "floor": 195718,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 430,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        205.36669999999998,
+        232.4333,
+        90.7667,
+        102.4,
+        112.0667
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "auto",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2396,
+          "run": 1,
+          "site": 0,
+          "seconds": 730.7667,
+          "coins": 2396,
+          "flights": 244
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 811,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 3237,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4954,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 8250,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7728,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 16076,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 19313,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.6,
+          "coins": 35490,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 80757,
+          "run": 1,
+          "site": 5,
+          "seconds": 140.1333,
+          "coins": 116380,
+          "flights": 74
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 342175,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 458727,
+          "flights": 79
+        }
+      ],
+      "steps": 49021,
+      "coins": 458727,
+      "channels": {
+        "passUp": 25796,
+        "passDown": 13447,
+        "recovery": 0,
+        "descent": 104951,
+        "sweep": 94488,
+        "floor": 195830,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 593,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        889.0667000000001,
+        328.3666,
+        126.6,
+        140.1333,
+        149.8667
+      ],
+      "firstRate": 196.72489181567798
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "auto",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 811,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 2274,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 5528,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 7861,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 8586,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 16545,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 28173,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.6,
+          "coins": 44819,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 149137,
+          "run": 1,
+          "site": 5,
+          "seconds": 140.1333,
+          "coins": 194089,
+          "flights": 74
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 804553,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 998814,
+          "flights": 79
+        }
+      ],
+      "steps": 38941,
+      "coins": 998814,
+      "channels": {
+        "passUp": 25116,
+        "passDown": 13164,
+        "recovery": 0,
+        "descent": 240619,
+        "sweep": 217432,
+        "floor": 447532,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 54358,
+        "operation": 593,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        553.0667000000001,
+        328.3666,
+        126.6,
+        140.1333,
+        149.8667
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "auto",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1926,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1926,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 990,
+          "run": 1,
+          "site": 1,
+          "seconds": 158.3,
+          "coins": 2946,
+          "flights": 72
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 5448,
+          "run": 1,
+          "site": 2,
+          "seconds": 156.1333,
+          "coins": 8453,
+          "flights": 79
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 8645,
+          "run": 1,
+          "site": 3,
+          "seconds": 172.2333,
+          "coins": 17196,
+          "flights": 87
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 21109,
+          "run": 1,
+          "site": 4,
+          "seconds": 126.6,
+          "coins": 38406,
+          "flights": 67
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 85294,
+          "run": 1,
+          "site": 5,
+          "seconds": 140.1333,
+          "coins": 123833,
+          "flights": 74
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 352898,
+          "run": 1,
+          "site": 6,
+          "seconds": 149.8667,
+          "coins": 476903,
+          "flights": 79
+        }
+      ],
+      "steps": 38941,
+      "coins": 476903,
+      "channels": {
+        "passUp": 37563,
+        "passDown": 19856,
+        "recovery": 0,
+        "descent": 105011,
+        "sweep": 94488,
+        "floor": 195770,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 593,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        553.0667000000001,
+        328.3666,
+        126.6,
+        140.1333,
+        149.8667
+      ],
+      "firstRate": 292.7298579135474
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "farm",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2456,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 4519,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 10300,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 15059,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 12537,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 28007,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 32448,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 61056,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 114355,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 176236,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 430284,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 607592,
+          "flights": 308
+        }
+      ],
+      "steps": 146983,
+      "coins": 607592,
+      "channels": {
+        "passUp": 107671,
+        "passDown": 56847,
+        "recovery": 0,
+        "descent": 111894,
+        "sweep": 94488,
+        "floor": 209780,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 3257,
+        "surprise": 0
+      },
+      "farmIncome": 518,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "farm",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 57,
+          "due": 1000,
+          "earned": 724,
+          "run": 1,
+          "site": 1,
+          "seconds": 61.7667,
+          "coins": 868,
+          "flights": 21
+        },
+        {
+          "wait": 51,
+          "due": 1000,
+          "earned": 6272,
+          "run": 1,
+          "site": 2,
+          "seconds": 58.7667,
+          "coins": 1393,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7126,
+          "run": 1,
+          "site": 3,
+          "seconds": 58.7667,
+          "coins": 8552,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18816,
+          "run": 1,
+          "site": 4,
+          "seconds": 58.7667,
+          "coins": 27412,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 75072,
+          "run": 1,
+          "site": 5,
+          "seconds": 58.8,
+          "coins": 102539,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 335360,
+          "run": 1,
+          "site": 6,
+          "seconds": 58.8,
+          "coins": 437968,
+          "flights": 20
+        }
+      ],
+      "steps": 15313,
+      "coins": 437968,
+      "channels": {
+        "passUp": 235,
+        "passDown": 86,
+        "recovery": 0,
+        "descent": 113918,
+        "sweep": 94488,
+        "floor": 211779,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 235,
+        "surprise": 0
+      },
+      "farmIncome": 275,
+      "seconds": [
+        156.5334,
+        117.5334,
+        58.7667,
+        58.8,
+        58.8
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "farm",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 2396,
+          "run": 1,
+          "site": 0,
+          "seconds": 730.7667,
+          "coins": 2396,
+          "flights": 244
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 4237,
+          "run": 1,
+          "site": 1,
+          "seconds": 1066.7667,
+          "coins": 7363,
+          "flights": 356
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 15113,
+          "run": 1,
+          "site": 2,
+          "seconds": 1186.7667,
+          "coins": 22934,
+          "flights": 396
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 18844,
+          "run": 1,
+          "site": 3,
+          "seconds": 1354.7667,
+          "coins": 42563,
+          "flights": 452
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 48384,
+          "run": 1,
+          "site": 4,
+          "seconds": 1498.7667,
+          "coins": 92113,
+          "flights": 500
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 153638,
+          "run": 1,
+          "site": 5,
+          "seconds": 1642.8,
+          "coins": 247336,
+          "flights": 548
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 525209,
+          "run": 1,
+          "site": 6,
+          "seconds": 1786.8,
+          "coins": 774631,
+          "flights": 596
+        }
+      ],
+      "steps": 279823,
+      "coins": 774631,
+      "channels": {
+        "passUp": 214979,
+        "passDown": 113548,
+        "recovery": 0,
+        "descent": 111162,
+        "sweep": 94488,
+        "floor": 210512,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 6287,
+        "surprise": 0
+      },
+      "farmIncome": 518,
+      "seconds": [
+        1797.5333999999998,
+        2541.5334,
+        1498.7667,
+        1642.8,
+        1786.8
+      ],
+      "firstRate": 196.72489181567798
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "farm",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1433,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1433,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 2456,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 4519,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 11084,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 15843,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 13427,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 29681,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 41736,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 72018,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 185908,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 258751,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 913674,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 1173497,
+          "flights": 308
+        }
+      ],
+      "steps": 146983,
+      "coins": 1173497,
+      "channels": {
+        "passUp": 107671,
+        "passDown": 56847,
+        "recovery": 0,
+        "descent": 256202,
+        "sweep": 217432,
+        "floor": 477697,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 54358,
+        "operation": 3257,
+        "surprise": 0
+      },
+      "farmIncome": 518,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 217.7995256438803
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "farm",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 0,
+          "due": 0,
+          "earned": 1926,
+          "run": 1,
+          "site": 0,
+          "seconds": 394.7667,
+          "coins": 1926,
+          "flights": 132
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 3347,
+          "run": 1,
+          "site": 1,
+          "seconds": 562.7667,
+          "coins": 6149,
+          "flights": 188
+        },
+        {
+          "wait": 0,
+          "due": 1000,
+          "earned": 12707,
+          "run": 1,
+          "site": 2,
+          "seconds": 622.7667,
+          "coins": 19096,
+          "flights": 208
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 15690,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 35197,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 40416,
+          "run": 1,
+          "site": 4,
+          "seconds": 778.7667,
+          "coins": 76214,
+          "flights": 260
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 133996,
+          "run": 1,
+          "site": 5,
+          "seconds": 850.8,
+          "coins": 211035,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 477747,
+          "run": 1,
+          "site": 6,
+          "seconds": 922.8,
+          "coins": 689854,
+          "flights": 308
+        }
+      ],
+      "steps": 146983,
+      "coins": 689854,
+      "channels": {
+        "passUp": 161131,
+        "passDown": 85649,
+        "recovery": 0,
+        "descent": 111894,
+        "sweep": 94488,
+        "floor": 209780,
+        "landing": 0,
+        "combo": 33,
+        "delivery": 23622,
+        "operation": 3257,
+        "surprise": 0
+      },
+      "farmIncome": 760,
+      "seconds": [
+        957.5334,
+        1329.5334,
+        778.7667,
+        850.8,
+        922.8
+      ],
+      "firstRate": 292.7298579135474
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "upgrade",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 54,
+          "due": 0,
+          "earned": 1126,
+          "run": 1,
+          "site": 0,
+          "seconds": 250.7667,
+          "coins": 944,
+          "flights": 84
+        },
+        {
+          "wait": 303,
+          "due": 1000,
+          "earned": 1900,
+          "run": 1,
+          "site": 1,
+          "seconds": 310.7667,
+          "coins": 1710,
+          "flights": 104
+        },
+        {
+          "wait": 99,
+          "due": 1000,
+          "earned": 8318,
+          "run": 1,
+          "site": 2,
+          "seconds": 298.7667,
+          "coins": 5090,
+          "flights": 100
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 10550,
+          "run": 1,
+          "site": 3,
+          "seconds": 382.7667,
+          "coins": 15863,
+          "flights": 128
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 28128,
+          "run": 1,
+          "site": 4,
+          "seconds": 454.7667,
+          "coins": 44338,
+          "flights": 152
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 105024,
+          "run": 1,
+          "site": 5,
+          "seconds": 526.8,
+          "coins": 149871,
+          "flights": 176
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 410240,
+          "run": 1,
+          "site": 6,
+          "seconds": 598.8,
+          "coins": 560812,
+          "flights": 200
+        }
+      ],
+      "steps": 84703,
+      "coins": 560812,
+      "channels": {
+        "passUp": 81978,
+        "passDown": 43524,
+        "recovery": 0,
+        "descent": 112180,
+        "sweep": 94488,
+        "floor": 209494,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 1954,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        561.5334,
+        681.5334,
+        454.7667,
+        526.8,
+        598.8
+      ],
+      "firstRate": 269.4137618750815
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "upgrade",
+        "growth": "B",
+        "curve": "base",
+        "passPercent": 5,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 27,
+          "due": 0,
+          "earned": 514,
+          "run": 1,
+          "site": 0,
+          "seconds": 94.7667,
+          "coins": 332,
+          "flights": 32
+        },
+        {
+          "wait": 66,
+          "due": 1000,
+          "earned": 724,
+          "run": 1,
+          "site": 1,
+          "seconds": 70.7667,
+          "coins": 593,
+          "flights": 24
+        },
+        {
+          "wait": 54,
+          "due": 1000,
+          "earned": 6194,
+          "run": 1,
+          "site": 2,
+          "seconds": 58.7667,
+          "coins": 4512,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 7126,
+          "run": 1,
+          "site": 3,
+          "seconds": 58.7667,
+          "coins": 8199,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 18816,
+          "run": 1,
+          "site": 4,
+          "seconds": 58.7667,
+          "coins": 27059,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 75072,
+          "run": 1,
+          "site": 5,
+          "seconds": 58.8,
+          "coins": 102187,
+          "flights": 20
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 335360,
+          "run": 1,
+          "site": 6,
+          "seconds": 58.8,
+          "coins": 437616,
+          "flights": 20
+        }
+      ],
+      "steps": 13783,
+      "coins": 437616,
+      "channels": {
+        "passUp": 77,
+        "passDown": 27,
+        "recovery": 0,
+        "descent": 113879,
+        "sweep": 94488,
+        "floor": 211713,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 238,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        165.5334,
+        117.5334,
+        58.7667,
+        58.8,
+        58.8
+      ],
+      "firstRate": 325.43076840282504
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "upgrade",
+        "growth": "C",
+        "curve": "base",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 60,
+          "due": 0,
+          "earned": 1826,
+          "run": 1,
+          "site": 0,
+          "seconds": 442.7667,
+          "coins": 1644,
+          "flights": 148
+        },
+        {
+          "wait": 480,
+          "due": 1000,
+          "earned": 2795,
+          "run": 1,
+          "site": 1,
+          "seconds": 490.7667,
+          "coins": 1760,
+          "flights": 164
+        },
+        {
+          "wait": 30,
+          "due": 1000,
+          "earned": 11288,
+          "run": 1,
+          "site": 2,
+          "seconds": 538.7667,
+          "coins": 9785,
+          "flights": 180
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 14870,
+          "run": 1,
+          "site": 3,
+          "seconds": 706.7667,
+          "coins": 25063,
+          "flights": 236
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 39744,
+          "run": 1,
+          "site": 4,
+          "seconds": 850.7667,
+          "coins": 65465,
+          "flights": 284
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 134976,
+          "run": 1,
+          "site": 5,
+          "seconds": 994.8,
+          "coins": 201404,
+          "flights": 332
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 485120,
+          "run": 1,
+          "site": 6,
+          "seconds": 1138.8,
+          "coins": 687848,
+          "flights": 380
+        }
+      ],
+      "steps": 154903,
+      "coins": 687848,
+      "channels": {
+        "passUp": 163825,
+        "passDown": 87010,
+        "recovery": 0,
+        "descent": 111790,
+        "sweep": 94488,
+        "floor": 209884,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 3657,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        933.5334,
+        1245.5334,
+        850.7667,
+        994.8,
+        1138.8
+      ],
+      "firstRate": 247.4440828544694
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "upgrade",
+        "growth": "A",
+        "curve": "steep",
+        "passPercent": 10,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 54,
+          "due": 0,
+          "earned": 1126,
+          "run": 1,
+          "site": 0,
+          "seconds": 250.7667,
+          "coins": 944,
+          "flights": 84
+        },
+        {
+          "wait": 303,
+          "due": 1000,
+          "earned": 1874,
+          "run": 1,
+          "site": 1,
+          "seconds": 310.7667,
+          "coins": 1431,
+          "flights": 104
+        },
+        {
+          "wait": 255,
+          "due": 1000,
+          "earned": 9236,
+          "run": 1,
+          "site": 2,
+          "seconds": 316.7667,
+          "coins": 2680,
+          "flights": 106
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 11440,
+          "run": 1,
+          "site": 3,
+          "seconds": 382.7667,
+          "coins": 14342,
+          "flights": 128
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 37416,
+          "run": 1,
+          "site": 4,
+          "seconds": 454.7667,
+          "coins": 52106,
+          "flights": 152
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 176577,
+          "run": 1,
+          "site": 5,
+          "seconds": 526.8,
+          "coins": 229193,
+          "flights": 176
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 893630,
+          "run": 1,
+          "site": 6,
+          "seconds": 598.8,
+          "coins": 1123522,
+          "flights": 200
+        }
+      ],
+      "steps": 85243,
+      "coins": 1123522,
+      "channels": {
+        "passUp": 82052,
+        "passDown": 43558,
+        "recovery": 0,
+        "descent": 256473,
+        "sweep": 217432,
+        "floor": 477426,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 54358,
+        "operation": 1960,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        561.5334,
+        699.5334,
+        454.7667,
+        526.8,
+        598.8
+      ],
+      "firstRate": 269.4137618750815
+    },
+    {
+      "reason": null,
+      "replay": {
+        "units": 20,
+        "seed": 217,
+        "strategy": "upgrade",
+        "growth": "A",
+        "curve": "base",
+        "passPercent": 15,
+        "hz": 30,
+        "runs": 1,
+        "limit": 12000
+      },
+      "timeline": [
+        {
+          "wait": 51,
+          "due": 0,
+          "earned": 1467,
+          "run": 1,
+          "site": 0,
+          "seconds": 250.7667,
+          "coins": 1285,
+          "flights": 84
+        },
+        {
+          "wait": 264,
+          "due": 1000,
+          "earned": 2206,
+          "run": 1,
+          "site": 1,
+          "seconds": 274.7667,
+          "coins": 770,
+          "flights": 92
+        },
+        {
+          "wait": 63,
+          "due": 1000,
+          "earned": 9780,
+          "run": 1,
+          "site": 2,
+          "seconds": 298.7667,
+          "coins": 7192,
+          "flights": 100
+        },
+        {
+          "wait": 0,
+          "due": 2500,
+          "earned": 12710,
+          "run": 1,
+          "site": 3,
+          "seconds": 382.7667,
+          "coins": 20124,
+          "flights": 128
+        },
+        {
+          "wait": 0,
+          "due": 4500,
+          "earned": 33936,
+          "run": 1,
+          "site": 4,
+          "seconds": 454.7667,
+          "coins": 54407,
+          "flights": 152
+        },
+        {
+          "wait": 0,
+          "due": 7000,
+          "earned": 120000,
+          "run": 1,
+          "site": 5,
+          "seconds": 526.8,
+          "coins": 174917,
+          "flights": 176
+        },
+        {
+          "wait": 0,
+          "due": 10000,
+          "earned": 447680,
+          "run": 1,
+          "site": 6,
+          "seconds": 598.8,
+          "coins": 623298,
+          "flights": 200
+        }
+      ],
+      "steps": 83623,
+      "coins": 623298,
+      "channels": {
+        "passUp": 122566,
+        "passDown": 65429,
+        "recovery": 0,
+        "descent": 112177,
+        "sweep": 94488,
+        "floor": 209497,
+        "landing": 0,
+        "combo": 0,
+        "delivery": 23622,
+        "operation": 1947,
+        "surprise": 0
+      },
+      "farmIncome": 0,
+      "seconds": [
+        525.5334,
+        681.5334,
+        454.7667,
+        526.8,
+        598.8
+      ],
+      "firstRate": 351.00354233636284
+    }
+  ]
+}

@@ -1157,7 +1157,10 @@ export class Building {
     )
       throw Error('飞行技能快照非法')
     d.unit ??= 1
-    if (d.unit !== 1 && d.unit !== this.game.prices.construction[this.region]) throw Error('阶段倍率无效')
+    // Previous CBD saves keep the actual launch unit through descent and delivery.
+    const oldBusiness = this.region === 1 && d.unit === (this.game.curve === 'steep' ? 5 : 4)
+    if (!oldBusiness && d.unit !== 1 && d.unit !== this.game.prices.construction[this.region])
+      throw Error('阶段倍率无效')
     d.transit ??= this.transit
     const t = d.transit
     if (

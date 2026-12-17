@@ -91,3 +91,40 @@ test('R03.02 收益与运营购买、存档恢复和对照开关', async ({ brow
     if (record) await p.video()!.saveAs('reports/revision/R03/' + browserName + '/extra.webm')
   }
 })
+
+test('R03.03 实验统计区分施工与通行，列出购买力', async ({ browser, baseURL, browserName }) => {
+  const capture = !!process.env.REV_METER
+  const dir = 'reports/revision/R03/' + browserName
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 1440, height: 900 },
+    recordVideo: capture ? { dir: 'test-results/meter', size: { width: 960, height: 600 } } : undefined,
+  })
+  const p = await ctx.newPage()
+  try {
+    await p.goto('/?lab=1&seed=41&coins=0')
+    await expect(p.locator('meta[name=bu-head]')).toHaveAttribute(
+      'content',
+      execSync('git rev-parse HEAD').toString().trim(),
+    )
+    await expect(p.locator('meta[name=build-upward]')).toHaveAttribute(
+      'content',
+      'BU-night-02:' + process.cwd(),
+    )
+    await p.waitForSelector('main[data-phase=idle]')
+    await p.keyboard.down('Space')
+    await p.waitForTimeout(750)
+    await p.keyboard.up('Space')
+    await p.waitForTimeout(2500)
+    await p.getByText('实验', { exact: true }).click()
+    await p.getByText('本页收益分析', { exact: false }).click()
+    const info = p.locator('dialog pre')
+    await expect(info).toContainText(/施工 [1-9]\d* · 通行 \d+ · 可买 [1-9]/)
+    await expect(info).toContainText('基础计件 38 金')
+    await info.scrollIntoViewIfNeeded()
+    if (capture) await p.screenshot({ path: dir + '/meter.jpg', quality: 87 })
+  } finally {
+    await ctx.close()
+    if (capture) await p.video()!.saveAs(dir + '/meter.webm')
+  }
+})

@@ -64,3 +64,17 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 
 ## R03.02 多维升级
 沿用 [Pecorella 成本与产出框架](https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i)，参考 [Cookie Clicker 独立概率升级](https://cookieclicker.wiki.gg/wiki/Template%3AGolden_Cookie_upgrades) 和 [主动与放置玩家讨论](https://www.reddit.com/r/incremental_games/comments/1t2riio/do_people_prefer_more_passive_games_or_more/)。基础计件改变施工基数，额外收获只调原有抽样阈值，连击奖励只在施工 QTE 成功时生效。三项随起飞锁定，旧快照补零。首栋交付后解锁停站收益、缩短调度间隔。仍保留原来的速度剖面与施工预算。三个技术适配槽只对应原始技能。新增参数位于 src/core/upgrades.ts，默认启用，开发服 ?lab=1&extraSkills=0 可做对照。0.22 固定随机数可区分首级概率，另比较每站入账、相同停站数、预约时刻与独立连击账本。
+
+## R03.03 购买力实验
+
+结合 [Pecorella GDC 演讲](https://media.gdcvault.com/gdc2015/presentations/Pecorella_Anthony_Idle_Games_The.pdf#page=27)、[Factorio 统计界面](https://updater.factorio.com/blog/post/fff-337) 和 [社区数值模拟经验](https://www.reddit.com/r/incremental_gamedev/comments/1utq0na/how_do_you_balance_your_numbers/)，以实际运动和施工结算验证路线。每区单价固定，通行、停站、QTE 与施工分别统计。原商务 A 全期 679.42 低于旧住宅 741。只提高商务单位，基础 4→7，对照 5→8，施工、竣工和在建连击随同区单价变化。旧档旧单价保留至新起飞，已交付楼无扣减。
+
+|区域|普通首分钟含通行|其中通行|每三秒起飞的全期普通每分|前区极端最高|可买项|计件等待秒|计件回本秒|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|住宅|163|67|198.65 / 240.95|无|6|13.99|114|
+|商务|1117|95|841.28 / 915.75|741|8|2.04|10.86|
+|珠峰|3046|242|2115.34|1913|8|0.75|3.99|
+|月球|13020|558|6381.15|4259|8|0.18|0.90|
+|深空|56065|1265|20819.88|9416|8|0.04|0.21|
+
+sh tools/sim.sh purchasing 输出见 reports/revision/R03/purchasing.json。固定 60 Hz，普通首分钟满蓄即发，按目标楼单独计入，不含前楼被动。等待和回本为 38 金除以平均每秒收入及增量的估计，未取整到首趟，实际最早以沿途结算为准。全期用零随机、无连击、无升级，剔除交付及扫光。旧楼测当前可达满级、连续命中、全幸运及停站，已交付不能派队，另测在建自动。详表含各趟均时、成本与四项边际回报。模拟 4848 秒零启动资金无随机无 QTE 走完全程，还清债务剩 572611。50 个 grid 组合未失败。后期低级升级回本很快，仍非平衡定稿。
