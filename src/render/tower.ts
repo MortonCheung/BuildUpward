@@ -1,3 +1,4 @@
+import { workState, workRules } from '../core/construction'
 import { Container, Sprite, Text, Texture, TilingSprite } from 'pixi.js'
 import { Impulse } from './impulse'
 import { FeedbackLayer } from './feedback'
@@ -6,11 +7,14 @@ import type { Materials } from './materials'
 
 // One non-empty (lo, hi] interval per retained threshold, including repeated heights.
 export function bands(topK: readonly number[]) {
-  const out: { lo: number; hi: number; stage: number }[] = []
+  const out: { lo: number; hi: number; stage: number; units: number }[] = []
   let lo = 0
   for (let i = 0; i < topK.length; i++) {
     const hi = topK[i]
-    if (hi > lo) out.push({ lo, hi, stage: Math.ceil((4 * (topK.length - i)) / topK.length) - 1 })
+    if (hi > lo) {
+      const state = workState(topK.length - i, topK.length)
+      out.push({ lo, hi, stage: state.majorPhase - 1, units: state.progressUnits })
+    }
     lo = hi
   }
   return out
@@ -135,11 +139,14 @@ export class Tower extends Container {
       const items = bands(g.topK)
       while (this.body.children.length > items.length)
         this.body.removeChildAt(this.body.children.length - 1).destroy()
-      items.forEach(({ lo, hi, stage }, i) => {
+      items.forEach(({ lo, hi, stage, units }, i) => {
         const s =
           (this.body.children[i] as TilingSprite | undefined) ?? this.body.addChild(new TilingSprite())
         const height = (hi - lo) * U
-        s.texture = (this.coarse ? this.mat.coarse : this.mat.tiles)[g.delivered ? 4 : stage]
+        s.texture =
+          !this.coarse && !g.delivered && g.topK.length === workRules.units
+            ? this.mat.workTiles[units - 1]
+            : (this.coarse ? this.mat.coarse : this.mat.tiles)[g.delivered ? 4 : stage]
         s.tint = frame.id === 1 ? 0xcbedff : 0xffffff
         repeat(s, -w / 2, -hi * U, w, height, this.coarse ? height : U)
       })

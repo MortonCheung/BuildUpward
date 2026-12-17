@@ -7,7 +7,7 @@ import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
 import { applyGear, resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
-import { countAt, insertTopK, progress, workBudget, workRules } from './construction'
+import { countAt, insertTopK, progress, workState, workBudget, workRules } from './construction'
 import { servicePosition, createProfile, sample, crossingTime, type MotionProfile } from './motion'
 
 // 仅消除跨帧累加在时间边界上的浮点误差。
@@ -1293,6 +1293,9 @@ export class Building {
   }
   get maxHeight() {
     return this.delivered ? this.spec.floors : Math.min(this.spec.floors, this.stats.power)
+  }
+  floorState(floor: number) {
+    return workState(this.count(floor), this.topK.length)
   }
   count(floor: number) {
     return countAt(this.topK, floor)

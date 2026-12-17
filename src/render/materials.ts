@@ -1,3 +1,5 @@
+import { paintWork } from './work-tile'
+import { workRules } from '../core/construction'
 import { visual, floors, decor } from './catalog'
 import { Rectangle, Texture } from 'pixi.js'
 import { equipment } from './site'
@@ -125,9 +127,12 @@ export function materials() {
     { length: 11 },
     (_, i) => new Texture({ source: symbols.source, frame: new Rectangle(i * 32, 0, 32, 48) }),
   )
+  const workTiles = Array.from({ length: workRules.units }, (_, i) =>
+    paint(128, 32, (c) => paintWork(c, i + 1)),
+  )
   const tiles = floors.map((key, i) => visual(key, storey(i)))
   // Prevent thin crossbars from aliasing when storeys shrink into a distant skyline.
-  for (const tile of tiles) {
+  for (const tile of [...tiles, ...workTiles]) {
     tile.source.autoGenerateMipmaps = true
     tile.source.style.maxAnisotropy = 4
   }
@@ -196,6 +201,7 @@ export function materials() {
       ),
     ),
     tiles,
+    workTiles,
     symbols,
     digits,
     ring: visual('qte.ring', ring),

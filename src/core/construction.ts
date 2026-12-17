@@ -27,3 +27,15 @@ export function countAt(topK: readonly number[], floor: number): number {
 export function progress(topK: readonly number[], floors: number): number {
   return topK.reduce((sum, h) => sum + h, 0) / (topK.length * floors)
 }
+
+// Unit zero is an empty site. Unit 20 is ready for inspection, not powered on.
+export function workState(count: number, k: number) {
+  if ((k !== 4 && k !== workRules.units) || !Number.isInteger(count) || count < 0 || count > k)
+    throw new RangeError('施工进度越界')
+  const progressUnits = (count * workRules.units) / k
+  return {
+    progressUnits,
+    majorPhase: Math.ceil((progressUnits * workRules.stages) / workRules.units),
+    materialKey: 'building.work.' + progressUnits,
+  }
+}

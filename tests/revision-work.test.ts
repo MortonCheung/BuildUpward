@@ -50,3 +50,13 @@ it('R01.01 饱和下界与非法负数', () => {
     expect(() => insertTopK([0], invalid)).toThrow()
   }
 })
+import { workState } from '../src/core/construction'
+it('R01.03 四阶段边界及旧楼等价', () => {
+  for (let i = 0; i <= 20; i++) {
+    const state = workState(i, 20)
+    expect(state.majorPhase).toBe(Math.ceil(i / 5))
+    expect(state.progressUnits).toBe(i)
+    expect(state.materialKey).toBe('building.work.' + i)
+    if (i % 5 === 0) expect(workState(i / 5, 4)).toEqual(state)
+  }
+})

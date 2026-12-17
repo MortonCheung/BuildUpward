@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R01.02",
+  "currentTask": "R01.03",
   "tasks": [
     {
       "id": "R00.01",
@@ -180,59 +180,95 @@
       "stage": "R01",
       "title": "存档与飞行迁移",
       "path": "R01_施工循环与TopK/02_存档与飞行迁移.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R01.01"
       ],
-      "next": "核查 /tmp/rr12c",
+      "next": "读 R01.03",
       "evidence": [
+        "tests/program.spec.ts",
         "tests/revision-migration.test.ts"
       ],
       "checkpoint": {
         "stage": "R01",
         "task": "R01.02",
-        "status": "verifying",
-        "step": "浏览器迁移",
-        "done": "迁移与恢复、在途旧档、备份、37项单测",
-        "remaining": "浏览器实际重载",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "按楼延迟迁移与旧飞行保护",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/core/game.ts",
-          " M src/main.tsx",
-          " M src/storage.ts",
-          " M tests/program.spec.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? tests/revision-migration.test.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "4191805652886c8842ee86cf3a190518f2c1eeef",
-        "tests": "单测通过，首次浏览器脚本JSON导入缺属性已修",
-        "pendingTests": "双浏览器",
-        "issues": "检查旧档写入",
-        "next": "核查 /tmp/rr12c",
+        "head": "b8ed8f70869e041aa6be1b6d4b07fcb1dc1cea94",
+        "tests": "typecheck，37 项单测及双浏览器 2/2",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R01.03",
         "evidence": [
+          "tests/program.spec.ts",
           "tests/revision-migration.test.ts"
         ]
-      }
+      },
+      "commit": "b8ed8f70869e041aa6be1b6d4b07fcb1dc1cea94"
     },
     {
       "id": "R01.03",
       "stage": "R01",
       "title": "20级可视进度契约",
       "path": "R01_施工循环与TopK/03_20级可视进度契约.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R01.02"
-      ]
+      ],
+      "next": "提交",
+      "evidence": [
+        "reports/revision/R01/chromium/units.png"
+      ],
+      "checkpoint": {
+        "stage": "R01",
+        "task": "R01.03",
+        "status": "verifying",
+        "step": "逐帧检查完成",
+        "done": "20级接触图、上下文重载、LOD",
+        "remaining": "提交",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/core/construction.ts",
+          " M src/core/game.ts",
+          " M src/render/materials.ts",
+          " M src/render/tower.ts",
+          " M tests/revision-work.test.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R01/chromium/",
+          "?? reports/revision/R01/webkit/",
+          "?? src/render/work-tile.ts",
+          "?? tests/revision-tiles.spec.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "b8ed8f70869e041aa6be1b6d4b07fcb1dc1cea94",
+        "tests": "3单测与双引擎通过",
+        "pendingTests": "无",
+        "issues": "远景仅四阶段",
+        "next": "提交",
+        "evidence": [
+          "reports/revision/R01/chromium/units.png"
+        ]
+      }
     },
     {
       "id": "R01.04",

@@ -26,3 +26,7 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 ## R01.02 在途迁移
 
 [Factorio 迁移文档](https://lua-api.factorio.com/latest/auxiliary/migrations.html) 记录已执行版本，配合 [SQLite 原子提交的中断测试方法](https://sqlite.org/atomiccommit.html) 和 [玩家旧档加载失败反馈](https://www.reddit.com/r/factorio/comments/1vxtlab/im_an_idiot_and_i_broke_my_save/) 采用按楼延迟切换。全局立即换算在途游标会改变每次收入与随机序列。schema 2、文件 revision 3 允许旧四项仅停在 up、down、land，待原判定结束再将每个高度复制五次，回弹先付旧奖励再转新制。主入口切换前用 fine=1 验证。保留原 v1/v2 读取、通道约束和 beforeWork20 备份。
+
+## R01.03 增量可视化
+
+[Pixi 重复纹理](https://pixijs.com/3d/guides/components/scene-objects/meshes/geometry)、[Factorio 制作阶段造型](https://direct.factorio.com/blog/post/fff-443) 和 [增量玩家对可见成长的讨论](https://www.reddit.com/r/incremental_games/comments/1nbjkg8) 用于选择施工物件递增。保留分区铺设，每区间一块。新图用 PixelCore 试样的整像素和冷钢暖橙逻辑，20 个共享 128×32 纹理合计 81920 像素，交付才通电。1–5 底板外柱、内柱、横梁、两斜撑；6–10 砌基、双壁、上沿、暗窗洞；11–15 管线、走线槽、三组玻璃；16–20 窗格、反射、窗台、封管、验收灯。远景延续 7/10px 滞回，仅显示四阶段，随机装饰沿用站点和楼层种子。
