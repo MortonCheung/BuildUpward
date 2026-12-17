@@ -422,3 +422,42 @@ it('P07.04 通行候选只在模拟实例生效', () => {
   expect(high.farmIncome).toBeGreaterThan(low.farmIncome!)
   expect(new Game().passPercent).toBe(10)
 })
+it('P08.04 次周目实验与待领奖组合按同一周目生成', () => {
+  const c = labConfig(new URLSearchParams('relic=watch&prize=1&pending=1&site=2'))
+  const r = prepareLab(new Game(undefined, undefined, c.seed, 'world'), c)
+  expect(r.rewardView()?.rewardId).toBe('2-1')
+  expect(r.debt.checkpoints).toEqual(['2/0'])
+})
+it('P08.04 深空楼手动末趟预约的停工计划在交付时失效', () => {
+  const g = prepareLab(
+    new Game(undefined, undefined, 41, 'world', false),
+    labConfig(new URLSearchParams('site=6')),
+  )
+  const b = g.current
+  for (let i = 0; i < 400 && !b.delivered; i++) {
+    expect(g.begin()).toBe(true)
+    g.drag(1)
+    g.release()
+    if (b.topK[0] === 87 && b.topK[1] === 88) {
+      expect(g.assign(6)).toBe(true)
+      expect(g.plan(6)).toBe(true)
+      expect(g.plannedStop).toBe(4)
+      g.tick(5)
+      expect(b.delivered).toBe(true)
+      expect(g.plannedStop).toBe(0)
+      const stale = JSON.parse(g.checkpoint())
+      stale.plannedStop = 4
+      const saved = Game.restore(JSON.stringify(stale), false)
+      expect(saved.crew).toBeNull()
+      expect(saved.plannedStop).toBe(0)
+      return
+    }
+    g.tick(4)
+  }
+  throw Error('未到达预期末趟')
+})
+it('P08.04 正式导入拒绝伪装成普通档的实验天赋', () => {
+  const g = new Game(undefined, undefined, 41, 'world', false)
+  g.rhythm.active = ['relay']
+  expect(() => decode(serialize(g, false), false, true)).toThrow()
+})

@@ -696,8 +696,10 @@ export class Game {
     }
     if (g.cooperationPaid && !g.authorized('cooperation')) throw Error('协作未解锁')
     g.plannedStop = data.plannedStop ?? 0
-    if (!natural(g.plannedStop) || g.plannedStop > 4 || (g.plannedStop && !g.teamAt(6)))
-      throw Error('停工计划无效')
+    if (!natural(g.plannedStop) || g.plannedStop > 4) throw Error('停工计划无效')
+    // Older saves could retain a stop after the final manual delivery.
+    if (g.buildings[6]?.delivered) g.plannedStop = 0
+    if (g.plannedStop && !g.teamAt(6)) throw Error('停工计划无效')
     if (data.investment && !g.invest(data.investment.skill, data.investment.keep, data.investment.backup))
       throw Error('投资配置无效')
     if (data.preparing && (!g.prepare() || !g.equip(data.preparing))) throw Error('准备状态无效')
@@ -854,7 +856,12 @@ export class Game {
           const t = this.teams[b.operator]
           t.ready = this.time + (b.autoHit && t.target === b.spec.id ? rules.reboundSeconds : this.delay)
         }
-      for (const t of this.teams) if (t.target !== null && this.buildings[t.target].delivered) t.target = null
+      for (const t of this.teams) {
+        if (t.target === null || !this.buildings[t.target].delivered) continue
+        // A manual delivery can finish before the assigned team takes control.
+        if (t.target === 6) this.plannedStop = 0
+        t.target = null
+      }
     }
   }
 }

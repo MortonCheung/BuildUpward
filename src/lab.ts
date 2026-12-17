@@ -29,6 +29,14 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
   g.cooperation = c.cooperation
   g.curve = c.curve
   if (g.buildings.length !== 7) throw Error('实验跳转仅适用于完整世界')
+  // Establish the run before creating debt milestones or committing a prize.
+  if (c.relic) {
+    const data = JSON.parse(g.checkpoint())
+    data.run = 2
+    data.collection = Array.from(new Set([...data.collection, c.relic]))
+    data.equipment = [c.relic]
+    g = Game.restore(JSON.stringify(data), g.labCrew)
+  }
   for (const b of g.buildings.slice(0, c.site)) {
     if (!g.select(b.spec.id)) throw Error('前置楼未开放')
     for (let i = 0; i < 3000 && !b.delivered; i++) {
@@ -48,13 +56,7 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
   if (c.prize) g.surprise.earn(0, c.prize / 4, c.site)
   if (c.pending && g.surprise.pending) g.openPrize()
   if (c.policy && g.teamCount) g.teams[0].policy = c.policy
-  const data = JSON.parse(g.checkpoint())
-  if (c.relic) {
-    data.run = 2
-    data.collection = Array.from(new Set([...data.collection, c.relic]))
-    data.equipment = [c.relic]
-  }
-  return Game.restore(JSON.stringify(data), g.labCrew)
+  return Game.restore(g.checkpoint(), g.labCrew)
 }
 
 export const presets = [

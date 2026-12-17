@@ -233,3 +233,7 @@ docs/program-performance.md 含前后实测与限制，P99 16.8ms。60次切换�
 起点 80cbd62，终点见 git log --grep=^program/P08.03。文件 README.md,tests/campaign.mjs,vite.config.ts。
 
 临时目录 npm ci --offline --ignore-scripts --no-audit --no-fund 成功93包。相对路径 build、5592 production storage.mjs 及完整 campaign.mjs 通过，未观察外部请求。README 说明本机启动、导出和限制。主包大于500kB。npm run typecheck、npm test 100 通过。下一 P08.04。
+
+## P08.04 综合回归与缺陷清单
+
+起点 8cf7036。src/core/game.ts、src/lab.ts、src/storage.ts、tests/program.test.ts 修复末趟预约坏档、周目实验生成顺序和正式导入隔离。复现 3 条失败后全部修复。npm run typecheck、npm test 103、build、模拟 50、生产存档和七栋周目通过。全量浏览器 89 通过 3 跳过，修复后相关 8 条通过。命令、未测设备、证据见 docs/program-regression.md 和 reports/program/{regression.txt,final.json,switch-final.json}。下一 P08.05。

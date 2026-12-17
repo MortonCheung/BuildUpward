@@ -9,6 +9,7 @@ export function decode(raw: string, lab: boolean, file = false) {
   if (
     !lab &&
     (d.draft ||
+      d.rhythm?.active?.length ||
       d.crewUnlocked ||
       d.cooperation ||
       (d.curve && d.curve !== 'base') ||
