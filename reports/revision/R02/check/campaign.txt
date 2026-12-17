@@ -1,0 +1,10 @@
+first 132
+1280 overflow 0
+1440 overflow 0
+seven buildings complete, paying debt
+production ok 2 [ 'helmet' ] {
+  principal: 10000,
+  paid: 10000,
+  due: 0,
+  checkpoints: [ '1/0', '1/1', '1/2', '1/3', '1/4' ]
+}

@@ -1,36 +1,26 @@
 {
   "stage": "R02",
   "task": "R02.05",
-  "status": "verifying",
-  "step": "核查边界回归",
-  "done": "AlphaFilter、连续权重与录像",
-  "remaining": "修正住宅边界后复测",
+  "status": "completed",
+  "step": "专项通过",
+  "done": "相邻区域按视距与时间混合",
+  "remaining": "无",
   "files": [
-    "M docs/revision-20261217/progress.json",
-    " M docs/revision-checkpoint.json",
-    " M src/render/environment.ts",
-    " M src/render/regions.ts",
-    " M src/scene.ts",
-    " M tests/world.spec.ts",
-    " M tests/world.test.ts",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
-    "?? docs/BuildUpward_Stage_Workpack/",
-    "?? reports/revision/R02/chromium/blend.csv",
-    "?? reports/revision/R02/chromium/blend.jpg",
-    "?? reports/revision/R02/chromium/blend.webm",
-    "?? reports/revision/R02/webkit/blend.csv",
-    "?? reports/revision/R02/webkit/blend.jpg",
-    "?? reports/revision/R02/webkit/blend.webm"
+    "?? docs/BuildUpward_Stage_Workpack/"
   ],
   "branch": "experiment/night-20261216",
-  "head": "ce7d7868b2806aa9353da0da28a2541b0732bda6",
-  "tests": "双向初测，旧往返失败",
-  "pendingTests": "旧往返与视频曲线",
-  "issues": "住宅商务站间距近",
-  "next": "看 /tmp/blo",
-  "evidence": []
+  "head": "f828f7ffe042c7e848fadfc6a6fe91f7d4d9baae",
+  "tests": "类型检查、6 单测、双引擎 4 过",
+  "pendingTests": "无",
+  "issues": "详见进度记录",
+  "next": "R02 阶段回归",
+  "evidence": [
+    "reports/revision/R02/chromium/blend.csv",
+    "reports/revision/R02/webkit/blend.webm"
+  ]
 }
