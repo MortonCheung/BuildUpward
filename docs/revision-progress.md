@@ -1,0 +1,11 @@
+# 20261217 修订记录
+
+## R00.01 · 五区基线、真实按键与复现录像
+
+基准 855c380，REV_BASELINE=1 npm run test:e2e -- tests/revision-baseline.spec.ts，独占 5192，1440×900、seed=41。reports/revision/R00 两引擎各十张截图、journey.webm、run.json，跨区 rAF Chromium 355 次 P95/99 16.8/16.8 ms，WebKit 364 次 29/33 ms，两者 >50 ms 均 0。录像含切换预设的加载间隔，非真实 Safari 或高刷证明。node tools/review-frames.mjs 录像路径 输出.png 起秒 步秒 帧数。
+- B01 stage=5 依次 focus 0/2/4/5/6，WebKit 11.36 秒起逐帧 8 帧，山在车右，src/core/config.ts summit +16，跨区镜头跳过中间景物，查 camera.ts 与 render/environment.ts。
+- B02 work=4 满力一趟覆盖四档，见 work.jpg 与 core/game.ts advance 覆盖逻辑、effects.ts 的 work 上限，后续验证拆分。
+- B03 Chromium 3.06 秒起 40ms 步长检查回弹与上行，井中仍暗，仅边缘亮，查 render/sweep.ts。
+- B04 pending=1&prize=1 与 final=1&draft=1，已有揭奖和三按钮选择，main.tsx 正常局未启用天赋。这里只复现。
+
+验证记录为 npm run typecheck 和双引擎 2/2 通过。下一步为读 R00.02 工具清查。

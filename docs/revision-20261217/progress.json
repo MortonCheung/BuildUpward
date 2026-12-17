@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
+  "currentTask": "R00.01",
+  "tasks": [
+    {
+      "id": "R00.01",
+      "stage": "R00",
+      "title": "基线与证据",
+      "path": "R00_接管与工具准备/01_基线与证据.md",
+      "status": "partial",
+      "state": "verifying",
+      "dependencies": [],
+      "next": "检查 /tmp/r00b 及 reports/revision/R00",
+      "evidence": [
+        "tests/revision-baseline.spec.ts"
+      ],
+      "checkpoint": {
+        "stage": "R00",
+        "task": "R00.01",
+        "status": "verifying",
+        "step": "双引擎录制",
+        "done": "类型检查、脚本、调研、真实按键",
+        "remaining": "检查录像帧与统计、记录复现、提交",
+        "files": [
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? docs/revision-20261217/",
+          "?? docs/revision-checkpoint.json",
+          "?? docs/revision-decisions.md",
+          "?? docs/revision-progress.md",
+          "?? reports/revision/",
+          "?? tests/revision-baseline.spec.ts",
+          "?? tools/review-frames.mjs",
+          "?? tools/revision.py"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
+        "tests": "typecheck通过，首次录制中止后更换轮询",
+        "pendingTests": "双引擎结果",
+        "issues": "待核实视频",
+        "next": "检查 /tmp/r00b 及 reports/revision/R00",
+        "evidence": [
+          "tests/revision-baseline.spec.ts"
+        ]
+      }
+    },
+    {
+      "id": "R00.02",
+      "stage": "R00",
+      "title": "工具清查与下载",
+      "path": "R00_接管与工具准备/02_工具清查与下载.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": []
+    },
+    {
+      "id": "R00.03",
+      "stage": "R00",
+      "title": "施工接管与追踪",
+      "path": "R00_接管与工具准备/03_施工接管与追踪.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R00.02"
+      ]
+    },
+    {
+      "id": "R01.01",
+      "stage": "R01",
+      "title": "施工状态与对照模型",
+      "path": "R01_施工循环与TopK/01_施工状态与对照模型.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R00.03"
+      ]
+    },
+    {
+      "id": "R01.02",
+      "stage": "R01",
+      "title": "存档与飞行迁移",
+      "path": "R01_施工循环与TopK/02_存档与飞行迁移.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R01.01"
+      ]
+    },
+    {
+      "id": "R01.03",
+      "stage": "R01",
+      "title": "20级可视进度契约",
+      "path": "R01_施工循环与TopK/03_20级可视进度契约.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R01.02"
+      ]
+    },
+    {
+      "id": "R01.04",
+      "stage": "R01",
+      "title": "效率与高度解耦",
+      "path": "R01_施工循环与TopK/04_效率与高度解耦.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R01.03"
+      ]
+    },
+    {
+      "id": "R01.05",
+      "stage": "R01",
+      "title": "收益归一与性能回归",
+      "path": "R01_施工循环与TopK/05_收益归一与性能回归.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R01.04"
+      ]
+    },
+    {
+      "id": "R02.01",
+      "stage": "R02",
+      "title": "珠峰方向与空间拓扑",
+      "path": "R02_世界空间与镜头/01_珠峰方向与空间拓扑.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R01.05"
+      ]
+    },
+    {
+      "id": "R02.02",
+      "stage": "R02",
+      "title": "镜头运动模型",
+      "path": "R02_世界空间与镜头/02_镜头运动模型.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R02.01"
+      ]
+    },
+    {
+      "id": "R02.03",
+      "stage": "R02",
+      "title": "镜头边界、构图与可见性",
+      "path": "R02_世界空间与镜头/03_镜头边界、构图与可见性.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R02.02"
+      ]
+    },
+    {
+      "id": "R02.04",
+      "stage": "R02",
+      "title": "三层视差几何",
+      "path": "R02_世界空间与镜头/04_三层视差几何.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R02.03"
+      ]
+    },
+    {
+      "id": "R02.05",
+      "stage": "R02",
+      "title": "区域渐变与快速导航",
+      "path": "R02_世界空间与镜头/05_区域渐变与快速导航.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R02.04"
+      ]
+    },
+    {
+      "id": "R03.01",
+      "stage": "R03",
+      "title": "升级注册与面板",
+      "path": "R03_升级经济与后期能力/01_升级注册与面板.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R02.05"
+      ]
+    },
+    {
+      "id": "R03.02",
+      "stage": "R03",
+      "title": "多维升级候选",
+      "path": "R03_升级经济与后期能力/02_多维升级候选.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R03.01"
+      ]
+    },
+    {
+      "id": "R03.03",
+      "stage": "R03",
+      "title": "经济软限制与购买力",
+      "path": "R03_升级经济与后期能力/03_经济软限制与购买力.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R03.02"
+      ]
+    },
+    {
+      "id": "R03.04",
+      "stage": "R03",
+      "title": "自动化与后期拓展",
+      "path": "R03_升级经济与后期能力/04_自动化与后期拓展.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R03.03"
+      ]
+    },
+    {
+      "id": "R03.05",
+      "stage": "R03",
+      "title": "成长回归与调参预设",
+      "path": "R03_升级经济与后期能力/05_成长回归与调参预设.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R03.04"
+      ]
+    },
+    {
+      "id": "R04.01",
+      "stage": "R04",
+      "title": "奖励契约与正式入口",
+      "path": "R04_三套奖励与构筑/01_奖励契约与正式入口.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R03.05"
+      ]
+    },
+    {
+      "id": "R04.02",
+      "stage": "R04",
+      "title": "天赋池与效果",
+      "path": "R04_三套奖励与构筑/02_天赋池与效果.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R04.01"
+      ]
+    },
+    {
+      "id": "R04.03",
+      "stage": "R04",
+      "title": "天赋抽卡交互",
+      "path": "R04_三套奖励与构筑/03_天赋抽卡交互.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R04.02"
+      ]
+    },
+    {
+      "id": "R04.04",
+      "stage": "R04",
+      "title": "遗物盲盒与三维收藏",
+      "path": "R04_三套奖励与构筑/04_遗物盲盒与三维收藏.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R04.03"
+      ]
+    },
+    {
+      "id": "R04.05",
+      "stage": "R04",
+      "title": "普通惊喜抽奖",
+      "path": "R04_三套奖励与构筑/05_普通惊喜抽奖.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R04.04"
+      ]
+    },
+    {
+      "id": "R04.06",
+      "stage": "R04",
+      "title": "收藏与奖励体验回归",
+      "path": "R04_三套奖励与构筑/06_收藏与奖励体验回归.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R04.05"
+      ]
+    },
+    {
+      "id": "R05.01",
+      "stage": "R05",
+      "title": "美术母版与像素规范",
+      "path": "R05_美术生产线与居民区切片/01_美术母版与像素规范.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R04.06"
+      ]
+    },
+    {
+      "id": "R05.02",
+      "stage": "R05",
+      "title": "资产契约、生成与清理",
+      "path": "R05_美术生产线与居民区切片/02_资产契约、生成与清理.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R05.01"
+      ]
+    },
+    {
+      "id": "R05.03",
+      "stage": "R05",
+      "title": "居民区20级建筑与设备",
+      "path": "R05_美术生产线与居民区切片/03_居民区20级建筑与设备.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R05.02"
+      ]
+    },
+    {
+      "id": "R05.04",
+      "stage": "R05",
+      "title": "角色动作与场景氛围",
+      "path": "R05_美术生产线与居民区切片/04_角色动作与场景氛围.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R05.03"
+      ]
+    },
+    {
+      "id": "R05.05",
+      "stage": "R05",
+      "title": "居民区美术切片自审",
+      "path": "R05_美术生产线与居民区切片/05_居民区美术切片自审.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R05.04"
+      ]
+    },
+    {
+      "id": "R06.01",
+      "stage": "R06",
+      "title": "扩展站点数据与迁移",
+      "path": "R06_五区内容与差异化美术/01_扩展站点数据与迁移.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R05.05"
+      ]
+    },
+    {
+      "id": "R06.02",
+      "stage": "R06",
+      "title": "CBD办公与商业设施",
+      "path": "R06_五区内容与差异化美术/02_CBD办公与商业设施.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R06.01"
+      ]
+    },
+    {
+      "id": "R06.03",
+      "stage": "R06",
+      "title": "珠峰工程",
+      "path": "R06_五区内容与差异化美术/03_珠峰工程.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R06.02"
+      ]
+    },
+    {
+      "id": "R06.04",
+      "stage": "R06",
+      "title": "月球工程",
+      "path": "R06_五区内容与差异化美术/04_月球工程.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R06.03"
+      ]
+    },
+    {
+      "id": "R06.05",
+      "stage": "R06",
+      "title": "深空工程",
+      "path": "R06_五区内容与差异化美术/05_深空工程.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R06.04"
+      ]
+    },
+    {
+      "id": "R06.06",
+      "stage": "R06",
+      "title": "全区内容审查与资产清单",
+      "path": "R06_五区内容与差异化美术/06_全区内容审查与资产清单.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R06.05"
+      ]
+    },
+    {
+      "id": "R07.01",
+      "stage": "R07",
+      "title": "全井宽能量扫光",
+      "path": "R07_像素光影与动态特效/01_全井宽能量扫光.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R06.06"
+      ]
+    },
+    {
+      "id": "R07.02",
+      "stage": "R07",
+      "title": "双向运动拖尾与动作流畅",
+      "path": "R07_像素光影与动态特效/02_双向运动拖尾与动作流畅.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R07.01"
+      ]
+    },
+    {
+      "id": "R07.03",
+      "stage": "R07",
+      "title": "2D像素照明原型",
+      "path": "R07_像素光影与动态特效/03_2D像素照明原型.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R07.02"
+      ]
+    },
+    {
+      "id": "R07.04",
+      "stage": "R07",
+      "title": "五区光影与环境动态",
+      "path": "R07_像素光影与动态特效/04_五区光影与环境动态.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R07.03"
+      ]
+    },
+    {
+      "id": "R07.05",
+      "stage": "R07",
+      "title": "施工、竣工、奖励统一反馈",
+      "path": "R07_像素光影与动态特效/05_施工、竣工、奖励统一反馈.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R07.04"
+      ]
+    },
+    {
+      "id": "R08.01",
+      "stage": "R08",
+      "title": "规则与存档长程回归",
+      "path": "R08_全流程验收与交接/01_规则与存档长程回归.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R07.05"
+      ]
+    },
+    {
+      "id": "R08.02",
+      "stage": "R08",
+      "title": "画面与交互审查",
+      "path": "R08_全流程验收与交接/02_画面与交互审查.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R08.01"
+      ]
+    },
+    {
+      "id": "R08.03",
+      "stage": "R08",
+      "title": "性能、资源与高刷新率",
+      "path": "R08_全流程验收与交接/03_性能、资源与高刷新率.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R08.02"
+      ]
+    },
+    {
+      "id": "R08.04",
+      "stage": "R08",
+      "title": "构建、发布预备与依赖许可",
+      "path": "R08_全流程验收与交接/04_构建、发布预备与依赖许可.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R08.03"
+      ]
+    },
+    {
+      "id": "R08.05",
+      "stage": "R08",
+      "title": "最终报告与资产交接",
+      "path": "R08_全流程验收与交接/05_最终报告与资产交接.md",
+      "status": "todo",
+      "state": "pending",
+      "dependencies": [
+        "R08.04"
+      ]
+    }
+  ],
+  "designReview": "docs/revision-decisions.md"
+}
