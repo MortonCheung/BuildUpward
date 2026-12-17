@@ -57,3 +57,7 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 
 ## R02.05 区域过渡
 [Bartosz 的预乘合成推导](https://ciechanow.ski/alpha-compositing/)、[Pixi 整组 AlphaFilter](https://pixijs.com/7.x/guides/components/containers) 与本地 Pixi 8 声明一致。[玩家对生物群系硬切的反馈](https://www.reddit.com/r/valheim/comments/1x9ut0h/ugly_biomes_waters/) 提醒检查实际边界。底层保持不透明，上层在视口内整组合成一次。区域序号按空间顺序连续化，限制单帧变化及每秒速度，只保留相邻权重。过渡半宽依视口调节，住宅和商务上限 4.8，残差小于 1/255 停止绘制。初版 WebKit 自由拖动余量 0.00274 触发回归，已修正。25fps 录像中明暗跨区红通道单步曾达 75，太空边界改用每秒 5 区、每帧 0.12 的实验上限，白天每秒 8 区。权重按渲染帧记录于 blend.csv，sky.csv 按录像 40ms 采样顶部小块，包含云和飞过的楼，二者采样频率不同。
+
+## R03.01 升级身份和报价
+
+参考 [Pecorella 增量成本分析](https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i)、[Antimatter Dimensions 的购买说明](https://github.com/alsora/AntimatterDimensions/blob/master/howto.html) 和 [增量游戏玩家对简洁数字界面的意见](https://www.reddit.com/r/incremental_games/comments/sv9gwg)。让玩家在点击前看到本次效果、当前价和下一级价格。左侧保留一个基础组，按建筑交付开放进阶，自动投资另折叠。正式存档继续沿用原数组契约，增加 upgradeIds 绑定。无标识的旧存档严格按三项映射，重排同时对齐技术适配及投资主备项，未知或重复标识拒绝读取。队伍路线与经济公式不变。自动购买保留债务和额外预留后仍进入相同买入事务。

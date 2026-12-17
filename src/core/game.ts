@@ -1,3 +1,4 @@
+import { upgrades, upgradeIds, quote, migrateUpgrades } from './upgrades'
 import { options } from './presentation'
 import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
@@ -398,7 +399,7 @@ export class Game {
       .sort((a, b) => score(a) - score(b) || a.spec.id - b.spec.id)[0]
     if (next) this.assign(next.spec.id, id)
   }
-  levels = [1, 1, 1]
+  levels = upgrades.map(() => 1)
   landingShare: number = rules.landingShare
   readonly buildings: Building[]
   selected = 0
@@ -466,7 +467,7 @@ export class Game {
     }
     return true
   }
-  tiers = [1, 1, 1]
+  tiers = upgrades.map(() => 1)
   private streams: number[] = []
   private externalRandom = false
   constructor(
@@ -540,6 +541,7 @@ export class Game {
       offers: this.offers,
       draftSeed: this.draftSeed,
       rhythm: this.rhythm,
+      upgradeIds,
       tiers: this.tiers,
       time,
       sequence,
@@ -562,6 +564,7 @@ export class Game {
       ![1, 2, 4, 7].includes(data.sites.length)
     )
       throw Error('无法读取存档版本')
+    migrateUpgrades(data)
     const n = data.sites.length === 1 ? data.sites[0].floors : undefined
     if (n !== undefined && (!natural(n) || !n || n > 1000000)) throw Error('非法压力场景')
     const g = new Game(
@@ -606,7 +609,7 @@ export class Game {
       time < 0 ||
       time > 1e10 ||
       !Array.isArray(levels) ||
-      levels.length !== 3 ||
+      levels.length !== upgrades.length ||
       !levels.every((v) => natural(v) && v >= 1 && v <= 100) ||
       !Array.isArray(streams) ||
       streams.length !== g.buildings.length ||
@@ -640,7 +643,7 @@ export class Game {
     const { rhythm: r, tiers } = data
     if (
       !Array.isArray(tiers) ||
-      tiers.length !== 3 ||
+      tiers.length !== upgrades.length ||
       !tiers.every(natural) ||
       !Array.isArray(r?.active) ||
       !r.active.every((v: unknown) => supported.some((t) => t === v)) ||
@@ -806,23 +809,15 @@ export class Game {
     return false
   }
   cost(i: number) {
-    return Math.ceil(
-      (this.fine && this.levels[i] === 1 ? workRules.firstCosts[i] : rules.baseCosts[i]) *
-        rules.costFactor ** Math.min(4, this.levels[i] - 1) *
-        this.prices.advancedPrice ** Math.max(0, this.levels[i] - 5),
-    )
+    return upgrades[i]?.price(this, this.levels[i]) ?? Infinity
   }
   cap(i: number): number {
-    if (i === 2) return workRules.perFlight
-    return this.buildings.some((b) => b.delivered && b.spec.branches.includes(i))
-      ? rules.branchCap
-      : rules.initialCap
+    return upgrades[i]?.limit(this) ?? 0
   }
   buy(i: number) {
-    if (this.notifying || !Number.isInteger(i) || i < 0 || i >= this.levels.length) return false
-    const price = this.cost(i)
-    if (!Number.isSafeInteger(price) || price <= 0) return false
-    if (!(price <= this.coins) || this.levels[i] >= this.cap(i)) return false
+    if (this.notifying || !Number.isInteger(i) || !upgrades[i]) return false
+    const { price, reason } = quote(this, i)
+    if (reason) return false
     this.coins -= price
     this.levels[i]++
     this.notify({ kind: 'upgrade', index: this.selected, floor: 0, amount: i })

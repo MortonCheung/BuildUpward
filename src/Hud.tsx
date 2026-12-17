@@ -1,11 +1,11 @@
-import { breakthroughs } from './core/config'
+import { ordered, quote, upgrades } from './core/upgrades'
 import { pool } from './core/surprise'
 import { relics } from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
 import type { Building, Game } from './core/game'
-import { rules, regions } from './core/config'
-import { createProfile } from './core/motion'
+import { regions } from './core/config'
+
 import { mix, type Sound } from './audio'
 import './hud.css'
 
@@ -72,7 +72,7 @@ type Props = {
   onAssign: (i: number | null, id?: number) => boolean
   onBuy: (i: number) => boolean
 }
-const names = ['弹射力度', '运行速度', '施工效率']
+const names = upgrades.map((u) => u.name)
 const digits = new Intl.NumberFormat('zh-CN')
 function compact(value: number) {
   if (value < 100000) return digits.format(value)
@@ -102,12 +102,6 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
     size.addEventListener('change', resize)
     return () => size.removeEventListener('change', resize)
   }, [])
-  const seconds = (level: number) => createProfile(g.current.maxHeight, level).duration.toFixed(2)
-  const details = [
-    `高度 +${breakthroughs[g.breakthrough].power} 层`,
-    `往返 → ${seconds(g.levels[1] + 1)} 秒`,
-    `每层施工 → ${g.levels[2] + 1} 次`,
-  ]
   return (
     <aside className="global">
       <ResourceReadout coins={g.coins} />
@@ -129,26 +123,25 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
             aria-expanded={open}
             onClick={() => set(!open)}
           >
-            技能
+            {ordered[0].group}技能
             <Icon name="arrow" />
           </button>
           <div id="skill-list" aria-hidden={!open} className={'skills' + (open ? ' expanded' : '')}>
             <div>
-              {(['power', 'speed', 'work'] as const).map((icon, i) => {
-                const price = g.cost(i),
-                  level = g.levels[i],
-                  full = level >= g.cap(i),
-                  disabled = full || g.coins < price
-                const detail = full
-                  ? '已达当前上限'
-                  : disabled && unavailable === i
-                    ? '还差 ' + compact(price - g.coins) + ' 金币'
-                    : details[i]
+              {ordered.map(({ icon, i, id, describe, scope }) => {
+                const { price, level, full, reason, next } = quote(g, i)
+                const disabled = !!reason
+                const detail =
+                  upgrades[i].prerequisite(g) || full || (unavailable === i && disabled)
+                    ? reason
+                    : describe(g, level)
                 return (
                   <button
                     className="skill"
                     data-testid={'upgrade-' + i}
-                    key={i}
+                    key={id}
+                    data-upgrade={id}
+                    aria-description={scope + (reason ? ' · ' + reason : '')}
                     aria-label={'升级' + names[i]}
                     disabled={!open}
                     aria-disabled={disabled}
@@ -169,15 +162,18 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
                           {detail}
                         </span>
                       </span>
-                      <span className="price">
-                        {full ? (
-                          '已满'
-                        ) : (
-                          <>
-                            <Icon name="coin" />
-                            {compact(price)}
-                          </>
-                        )}
+                      <span className="quote">
+                        <span className="price">
+                          {full ? (
+                            '已满'
+                          ) : (
+                            <>
+                              <Icon name="coin" />
+                              {compact(price)}
+                            </>
+                          )}
+                        </span>
+                        {!full && next !== null && <small className="next-price">下级 {compact(next)}</small>}
                       </span>
                     </span>
                   </button>
@@ -206,7 +202,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
             onChange={(e) => g.invest(Number(e.currentTarget.value), g.investment.keep)}
           >
             <option value={-1}>关闭</option>
-            {names.map((n, i) => (
+            {ordered.map(({ name: n, i }) => (
               <option key={i} value={i}>
                 {n}
               </option>
@@ -223,8 +219,8 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
                 }
               >
                 <option value={-1}>无</option>
-                {names.map(
-                  (n, i) =>
+                {ordered.map(
+                  ({ name: n, i }) =>
                     i !== g.investment.skill && (
                       <option key={i} value={i}>
                         {n}

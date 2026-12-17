@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R02.05",
+  "currentTask": "R03.01",
   "tasks": [
     {
       "id": "R00.01",
@@ -569,11 +569,49 @@
       "stage": "R03",
       "title": "升级注册与面板",
       "path": "R03_升级经济与后期能力/01_升级注册与面板.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R02.05"
-      ]
+      ],
+      "next": "核对商店录像",
+      "evidence": [
+        "tests/upgrades.test.ts"
+      ],
+      "checkpoint": {
+        "stage": "R03",
+        "task": "R03.01",
+        "status": "verifying",
+        "step": "旧档回归和界面检查",
+        "done": "统一报价、上限、升级ID及窄屏",
+        "remaining": "录屏、阶段分组",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/Hud.tsx",
+          " M src/core/game.ts",
+          " M src/hud.css",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R03/",
+          "?? src/core/upgrades.ts",
+          "?? tests/upgrades.spec.ts",
+          "?? tests/upgrades.test.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "a46f28647307c2cfe8042d969c34f7594dd44f54",
+        "tests": "42单测和两项浏览器",
+        "pendingTests": "分组后回归",
+        "issues": "无",
+        "next": "核对商店录像",
+        "evidence": [
+          "tests/upgrades.test.ts"
+        ]
+      }
     },
     {
       "id": "R03.02",

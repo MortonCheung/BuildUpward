@@ -1142,3 +1142,53 @@
     visibility: hidden;
   }
 }
+
+#hud .quote {
+  display: grid;
+  margin-left: auto;
+  justify-items: center;
+  gap: 4px;
+}
+#hud .quote .price {
+  margin: 0;
+  height: 1.9em;
+}
+#hud .next-price {
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 550;
+}
+@media (max-width: 850px), (max-height: 540px) {
+  #hud .skill-face {
+    gap: 4px;
+  }
+  #hud .skill-face > .icon {
+    display: none;
+  }
+  #hud .skill .detail {
+    display: block;
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  #hud .skill .label small {
+    display: inline;
+    font-size: 11px;
+    margin-left: 2px;
+  }
+  #hud .skill .label {
+    min-width: 0;
+    font-size: 12px;
+  }
+  #hud .skill .quote .price {
+    padding: 0 4px;
+    min-width: 40px;
+    font-size: 12px;
+  }
+  #hud .skill .quote .coin {
+    display: none;
+  }
+  #hud .global:has(.skills.expanded) {
+    width: clamp(146px, 38vw, 190px);
+  }
+}

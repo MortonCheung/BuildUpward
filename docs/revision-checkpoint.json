@@ -1,26 +1,34 @@
 {
-  "stage": "R02",
-  "task": "R02.05",
-  "status": "completed",
-  "step": "专项通过",
-  "done": "相邻区域按视距与时间混合",
-  "remaining": "无",
+  "stage": "R03",
+  "task": "R03.01",
+  "status": "verifying",
+  "step": "旧档回归和界面检查",
+  "done": "统一报价、上限、升级ID及窄屏",
+  "remaining": "录屏、阶段分组",
   "files": [
+    "M docs/revision-20261217/progress.json",
+    " M docs/revision-checkpoint.json",
+    " M src/Hud.tsx",
+    " M src/core/game.ts",
+    " M src/hud.css",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
-    "?? docs/BuildUpward_Stage_Workpack/"
+    "?? docs/BuildUpward_Stage_Workpack/",
+    "?? reports/revision/R03/",
+    "?? src/core/upgrades.ts",
+    "?? tests/upgrades.spec.ts",
+    "?? tests/upgrades.test.ts"
   ],
   "branch": "experiment/night-20261216",
-  "head": "f828f7ffe042c7e848fadfc6a6fe91f7d4d9baae",
-  "tests": "类型检查、6 单测、双引擎 4 过",
-  "pendingTests": "无",
-  "issues": "详见进度记录",
-  "next": "R02 阶段回归",
+  "head": "a46f28647307c2cfe8042d969c34f7594dd44f54",
+  "tests": "42单测和两项浏览器",
+  "pendingTests": "分组后回归",
+  "issues": "无",
+  "next": "核对商店录像",
   "evidence": [
-    "reports/revision/R02/chromium/blend.csv",
-    "reports/revision/R02/webkit/blend.webm"
+    "tests/upgrades.test.ts"
   ]
 }
