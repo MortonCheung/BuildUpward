@@ -1,30 +1,26 @@
 {
   "stage": "R00",
   "task": "R00.03",
-  "status": "verifying",
-  "step": "阶段测试",
-  "done": "锁及队列检查命令",
-  "remaining": "检查测试结果、报告",
+  "status": "completed",
+  "step": "专项通过",
+  "done": "恢复协议与故障注入验证",
+  "remaining": "无",
   "files": [
-    "M docs/revision-20261217/progress.json",
-    " M docs/revision-checkpoint.json",
-    " M tools/revision.py",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
-    "?? docs/BuildUpward_Stage_Workpack/",
-    "?? tests/revision-resume.py",
-    "?? tools/revision-lock.sh"
+    "?? docs/BuildUpward_Stage_Workpack/"
   ],
   "branch": "experiment/night-20261216",
-  "head": "24d0b6a4d7b3aa31cfe2457e9fbece3c55ca0565",
-  "tests": "拒绝第二写入者73",
-  "pendingTests": "typecheck/test/build",
-  "issues": "检查点时序",
-  "next": "查看 /tmp/rr00",
+  "head": "8322510aae4fd0a828a809d8e241af5faff2b9db",
+  "tests": "python3 tests/revision-resume.py、类型检查、104单测、构建通过",
+  "pendingTests": "无",
+  "issues": "详见进度记录",
+  "next": "读 R01 总控",
   "evidence": [
+    "docs/revision-20261217/R00-report.md",
     "tests/revision-resume.py"
   ]
 }
