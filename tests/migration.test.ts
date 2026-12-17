@@ -16,3 +16,15 @@ it('旧记录缺少周目字段时仍禁止首轮带装备', () => {
     ),
   ).toThrow('遗物无效')
 })
+
+import { decode, serialize } from '../src/storage'
+it('旧正式档可本地迁移并导出为同通道文件，恢复在途结算', () => {
+  const raw = JSON.stringify(legacy.save)
+  const file = serialize(decode(raw, false), false)
+  expect(JSON.parse(file)).toMatchObject({ channel: 'main', revision: 2 })
+  expect(() => decode(file, true, true)).toThrow('存档来源不匹配')
+  const restored = decode(file, false, true)
+  restored.tick(3)
+  expect(restored.coins).toBe(legacy.expected)
+  expect(restored.current.topK).toEqual(legacy.top)
+})

@@ -237,3 +237,7 @@ docs/program-performance.md 含前后实测与限制，P99 16.8ms。60次切换�
 ## P08.04 综合回归与缺陷清单
 
 起点 8cf7036。src/core/game.ts、src/lab.ts、src/storage.ts、tests/program.test.ts 修复末趟预约坏档、周目实验生成顺序和正式导入隔离。复现 3 条失败后全部修复。npm run typecheck、npm test 103、build、模拟 50、生产存档和七栋周目通过。全量浏览器 89 通过 3 跳过，修复后相关 8 条通过。命令、未测设备、证据见 docs/program-regression.md 和 reports/program/{regression.txt,final.json,switch-final.json}。下一 P08.05。
+
+## P08.05 最终交接与后续美术边界
+
+起点 4a5d53f，终点见下方索引。README.md 统一端口与天赋入口，tests/migration.test.ts 补旧档文件迁移。npm run typecheck 和 npm test 104 通过。docs/program-P08-report.md 汇总生产演练、存档、实验及资源替换要求。无后续阶段，等待真人验收。

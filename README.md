@@ -1,5 +1,7 @@
 # 向上施工 · Build Upward
 
+[程序交接与验收](docs/program-P08-report.md)
+
 五阶段七栋楼交互白模。生产构建保存在当前浏览器，开发版默认刷新重置，隐藏标签页暂停。建议使用近期 Node 22.12+ 或 24+。首次安装运行 `npm ci`，已有依赖直接运行以下命令。
 
 ```sh
@@ -74,7 +76,7 @@ BU_RECORD=1 npm run test:e2e -- --project chromium tests/fix.spec.ts
 [两阶段试玩](http://127.0.0.1:5191/?districts=2&draft=1&seed=41) 从住宅开始。两栋交付解锁商务区，可随时返回。用 [住宅末趟](http://127.0.0.1:5191/?districts=2&draft=1&final=pair&seed=41) 快速验证，给一栋派施工队，另一栋满蓄。待选天赋可切楼后再选，选择后该楼开始运营。
 
 - `districts=2` 和 `draft=1` 分别启用商务区与天赋候选，默认走五阶段。别和单楼压力参数混用。
-- `talent=finisher`、`talent=device`、`talent=insurance` 可重复传入不同候选。触发参数与技术适配见 src/core/effects.ts。只提供三种候选，可选数量随已获得天赋减少。
+- `talent=finisher`、`talent=momentum`、`talent=relay` 可重复传入不同候选。触发参数与技术适配见 src/core/effects.ts。只提供三种候选，可选数量随已获得天赋减少。
 - `node tools/night-replay.mjs` 用相同指令时点复放 8 组策略，核对步长、交付和金币。内核检查点通过 Game.checkpoint() 导出和 Game.restore(text) 还原。生产版自动写入本地 bu-main，开发版 campaign 按参数分库。
 - 无声实录包括 [A](reports/clips/A.webm)、[B](reports/clips/B.webm)、[通电](reports/clips/delivery.webm)、[并行建设](reports/clips/district.webm)、[解锁与返回](reports/clips/expansion.webm)。声音请直接在游戏中试听。
 
@@ -84,5 +86,5 @@ BU_RECORD=1 npm run test:e2e -- --project chromium tests/fix.spec.ts
 
 ```sh
 npm run build
-npm run preview -- --host 127.0.0.1 --port 5392 --strictPort --bypass-lock
+npm run preview -- --host 127.0.0.1 --port 5592 --strictPort
 ```
