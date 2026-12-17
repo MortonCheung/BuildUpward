@@ -13,6 +13,7 @@ it('R03.01 注册身份与旧数组对齐，保留施工队和投资备选', () 
   g.levels.splice(0, 3, 4, 3, 2)
   const old = JSON.parse(g.checkpoint())
   delete old.upgradeIds
+  old.levels = old.levels.slice(0, 3)
   const restored = Game.restore(JSON.stringify(old))
   expect(restored.checkpoint()).toBe(g.checkpoint())
   const order = [2, 0, 1]
@@ -33,6 +34,7 @@ it('R03.01 逐项买到上限，余额与预告一致，缺钱和越界无副作
   expect(g.buy(-1)).toBe(false)
   expect(g.buy(1.1)).toBe(false)
   for (let i = 0; i < upgrades.length; i++) {
+    if (i === 3) g.current.delivered = true
     while (g.levels[i] < g.cap(i)) {
       const q = quote(g, i)
       expect(q.reason).toContain('还差')
@@ -70,4 +72,77 @@ it('R03.01 回调不可嵌套买入，交付后续购仍保留原等级', () => 
   g.current.delivered = true
   expect(g.buy(0)).toBe(true)
   expect(g.levels[0]).toBe(6)
+})
+
+it('R03.02 单项对照、真实到站与调度', () => {
+  function route(id: string, enabled = true) {
+    const g = new Game(() => 0.22).enableFineWork()
+    g.coins = 5000
+    g.experimental = enabled
+    if (id) expect(g.buy(upgradeIds.indexOf(id))).toBe(enabled)
+    g.begin()
+    g.drag(1)
+    g.release()
+    const b = g.current
+    const launch = { height: b.flightTarget, duration: b.flightSeconds, work: b.snapshot().work, v: b.v }
+    g.tick(b.timeToLand)
+    expect(g.tap()).toBe(true)
+    const t = g.totals()
+    return { ...launch, normal: t.floor + t.descent + t.landing, combo: t.combo }
+  }
+  const control = route('')
+  expect(route('power').height).toBeGreaterThan(control.height)
+  expect(route('speed').duration).toBeLessThan(control.duration)
+  expect(route('speed').v).toBeGreaterThan(control.v)
+  expect(route('work').work).toBeGreaterThan(control.work)
+  for (const id of ['yield', 'luck', 'chain']) {
+    expect(route(id, false)).toEqual(control)
+    const result = route(id)
+    if (id === 'chain') {
+      expect(result.combo).toBe(control.combo + 2)
+      expect(result.normal).toBe(control.normal)
+    } else {
+      expect(result.normal).toBeGreaterThan(control.normal)
+      expect(result.combo).toBe(control.combo)
+    }
+  }
+  function passive(id: string) {
+    const g = new Game(undefined, undefined, 41, 'world')
+    g.coins = 5000
+    if (id) expect(g.buy(upgradeIds.indexOf(id))).toBe(false)
+    g.assign(0)
+    g.tick(300)
+    if (id) expect(g.buy(upgradeIds.indexOf(id))).toBe(true)
+    const before = g.totals().operation
+    g.assign(1)
+    const ready = g.teams[0].ready
+    g.tick(20)
+    return { ready, revenue: g.totals().operation - before, trip: g.current.service.trip }
+  }
+  const base = passive(''),
+    service = passive('service'),
+    fast = passive('dispatch')
+  expect(base.revenue).toBeGreaterThan(0)
+  expect(service.trip).toBe(base.trip)
+  expect(service.revenue).toBe(base.revenue * 2)
+  expect(fast.ready).toBeCloseTo(base.ready - 0.04)
+  expect(fast.revenue).toBe(base.revenue)
+})
+it('R03.02 途中新购不回写本次收益，旧快照补零', () => {
+  const g = new Game(undefined, undefined, 32).enableFineWork()
+  g.coins = 1000
+  g.begin()
+  g.drag(1)
+  g.release()
+  g.tick(0.1)
+  const legacy = JSON.parse(g.checkpoint())
+  for (const s of legacy.sites) delete s.bonusRanks
+  const old = Game.restore(JSON.stringify(legacy))
+  for (const id of ['yield', 'luck', 'chain']) expect(g.buy(upgradeIds.indexOf(id))).toBe(true)
+  const fresh = Game.restore(g.checkpoint())
+  for (const test of [old, fresh]) {
+    test.tick(test.current.timeToLand)
+    expect(test.tap()).toBe(true)
+  }
+  expect(fresh.totals()).toEqual(old.totals())
 })

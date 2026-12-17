@@ -1,3 +1,4 @@
+import { upgrades } from './core/upgrades'
 import type { Game, GameEvent } from './core/game'
 // Fixed cardinality: site × owner × channel × leg. Never retain event objects.
 export function analyze(g: Game) {
@@ -58,7 +59,7 @@ export function analyze(g: Game) {
         seconds ? (t.busy + (t.since === null ? 0 : g.time - t.since)) / seconds : null,
       ),
       waitSeconds: g.levels.map((lv, i) =>
-        lv >= g.cap(i)
+        upgrades[i].prerequisite(g) || lv >= g.cap(i)
           ? null
           : g.cost(i) <= g.coins
             ? 0

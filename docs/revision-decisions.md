@@ -61,3 +61,6 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 ## R03.01 升级身份和报价
 
 参考 [Pecorella 增量成本分析](https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i)、[Antimatter Dimensions 的购买说明](https://github.com/alsora/AntimatterDimensions/blob/master/howto.html) 和 [增量游戏玩家对简洁数字界面的意见](https://www.reddit.com/r/incremental_games/comments/sv9gwg)。让玩家在点击前看到本次效果、当前价和下一级价格。左侧保留一个基础组，按建筑交付开放进阶，自动投资另折叠。正式存档继续沿用原数组契约，增加 upgradeIds 绑定。无标识的旧存档严格按三项映射，重排同时对齐技术适配及投资主备项，未知或重复标识拒绝读取。队伍路线与经济公式不变。自动购买保留债务和额外预留后仍进入相同买入事务。
+
+## R03.02 多维升级
+沿用 [Pecorella 成本与产出框架](https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i)，参考 [Cookie Clicker 独立概率升级](https://cookieclicker.wiki.gg/wiki/Template%3AGolden_Cookie_upgrades) 和 [主动与放置玩家讨论](https://www.reddit.com/r/incremental_games/comments/1t2riio/do_people_prefer_more_passive_games_or_more/)。基础计件改变施工基数，额外收获只调原有抽样阈值，连击奖励只在施工 QTE 成功时生效。三项随起飞锁定，旧快照补零。首栋交付后解锁停站收益、缩短调度间隔。仍保留原来的速度剖面与施工预算。三个技术适配槽只对应原始技能。新增参数位于 src/core/upgrades.ts，默认启用，开发服 ?lab=1&extraSkills=0 可做对照。0.22 固定随机数可区分首级概率，另比较每站入账、相同停站数、预约时刻与独立连击账本。

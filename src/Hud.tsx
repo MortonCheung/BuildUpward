@@ -89,6 +89,10 @@ function ResourceReadout({ coins }: { coins: number }) {
 }
 
 function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
+  const [group, choose] = useState('基础')
+  const available = ordered.filter((u) => !u.prerequisite(g))
+  const groups = [...new Set(available.map((u) => u.group))]
+  const selected = groups.includes(group) ? group : groups[0]
   const [unavailable, notify] = useState<number | null>(null)
   useEffect(() => {
     if (unavailable === null) return
@@ -123,62 +127,80 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
             aria-expanded={open}
             onClick={() => set(!open)}
           >
-            {ordered[0].group}技能
+            技能
             <Icon name="arrow" />
           </button>
           <div id="skill-list" aria-hidden={!open} className={'skills' + (open ? ' expanded' : '')}>
             <div>
-              {ordered.map(({ icon, i, id, describe, scope }) => {
-                const { price, level, full, reason, next } = quote(g, i)
-                const disabled = !!reason
-                const detail =
-                  upgrades[i].prerequisite(g) || full || (unavailable === i && disabled)
-                    ? reason
-                    : describe(g, level)
-                return (
-                  <button
-                    className="skill"
-                    data-testid={'upgrade-' + i}
-                    key={id}
-                    data-upgrade={id}
-                    aria-description={scope + (reason ? ' · ' + reason : '')}
-                    aria-label={'升级' + names[i]}
-                    disabled={!open}
-                    aria-disabled={disabled}
-                    aria-describedby={'info-' + i}
-                    onClick={() => {
-                      if (disabled) notify(i)
-                      else if (open) onBuy(i)
-                    }}
-                  >
-                    <span className="skill-face">
-                      <Icon name={icon} />
-                      <span className="label">
-                        <span>
-                          {names[i]}
-                          <small key={level}>Lv.{level}</small>
+              {groups.length > 1 && (
+                <div className="skill-groups">
+                  {groups.map((name) => (
+                    <button
+                      key={name}
+                      disabled={!open}
+                      aria-pressed={name === selected}
+                      onClick={() => choose(name)}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {available
+                .filter((u) => u.group === selected)
+                .map(({ icon, i, id, describe, scope }) => {
+                  const { price, level, full, reason, next } = quote(g, i)
+                  const disabled = !!reason
+                  const detail =
+                    upgrades[i].prerequisite(g) || full || (unavailable === i && disabled)
+                      ? reason
+                      : describe(g, level)
+                  return (
+                    <button
+                      className="skill"
+                      data-testid={'upgrade-' + i}
+                      key={id}
+                      data-upgrade={id}
+                      aria-description={scope + (reason ? ' · ' + reason : '')}
+                      aria-label={'升级' + names[i]}
+                      disabled={!open}
+                      aria-disabled={disabled}
+                      aria-describedby={'info-' + i}
+                      onClick={() => {
+                        if (disabled) notify(i)
+                        else if (open) onBuy(i)
+                      }}
+                    >
+                      <span className="skill-face">
+                        <Icon name={icon} />
+                        <span className="label">
+                          <span>
+                            {names[i]}
+                            <small key={level}>Lv.{level}</small>
+                          </span>
+                          <span id={'info-' + i} className="detail">
+                            {detail}
+                          </span>
                         </span>
-                        <span id={'info-' + i} className="detail">
-                          {detail}
-                        </span>
-                      </span>
-                      <span className="quote">
-                        <span className="price">
-                          {full ? (
-                            '已满'
-                          ) : (
-                            <>
-                              <Icon name="coin" />
-                              {compact(price)}
-                            </>
+                        <span className="quote">
+                          <span className="price">
+                            {full ? (
+                              '已满'
+                            ) : (
+                              <>
+                                <Icon name="coin" />
+                                {compact(price)}
+                              </>
+                            )}
+                          </span>
+                          {!full && next !== null && (
+                            <small className="next-price">下级 {compact(next)}</small>
                           )}
                         </span>
-                        {!full && next !== null && <small className="next-price">下级 {compact(next)}</small>}
                       </span>
-                    </span>
-                  </button>
-                )
-              })}
+                    </button>
+                  )
+                })}
             </div>
           </div>
         </>
@@ -202,7 +224,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
             onChange={(e) => g.invest(Number(e.currentTarget.value), g.investment.keep)}
           >
             <option value={-1}>关闭</option>
-            {ordered.map(({ name: n, i }) => (
+            {available.map(({ name: n, i }) => (
               <option key={i} value={i}>
                 {n}
               </option>
@@ -219,7 +241,7 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
                 }
               >
                 <option value={-1}>无</option>
-                {ordered.map(
+                {available.map(
                   ({ name: n, i }) =>
                     i !== g.investment.skill && (
                       <option key={i} value={i}>

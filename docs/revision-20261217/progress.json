@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R03.01",
+  "currentTask": "R03.02",
   "tasks": [
     {
       "id": "R00.01",
@@ -569,60 +569,105 @@
       "stage": "R03",
       "title": "升级注册与面板",
       "path": "R03_升级经济与后期能力/01_升级注册与面板.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R02.05"
       ],
-      "next": "核对商店录像",
+      "next": "读 R03.02",
       "evidence": [
-        "tests/upgrades.test.ts"
+        "tests/upgrades.test.ts",
+        "reports/revision/R03/chromium/shop.webm"
       ],
       "checkpoint": {
         "stage": "R03",
         "task": "R03.01",
-        "status": "verifying",
-        "step": "旧档回归和界面检查",
-        "done": "统一报价、上限、升级ID及窄屏",
-        "remaining": "录屏、阶段分组",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "统一升级注册、旧档映射和购买报价",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M src/Hud.tsx",
-          " M src/core/game.ts",
-          " M src/hud.css",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R03/",
-          "?? src/core/upgrades.ts",
-          "?? tests/upgrades.spec.ts",
-          "?? tests/upgrades.test.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "a46f28647307c2cfe8042d969c34f7594dd44f54",
-        "tests": "42单测和两项浏览器",
-        "pendingTests": "分组后回归",
-        "issues": "无",
-        "next": "核对商店录像",
+        "head": "bf8e8f374d27b8ff807c9b25e308c647ae3dadfe",
+        "tests": "类型检查、43 单测、双引擎 6 过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R03.02",
         "evidence": [
-          "tests/upgrades.test.ts"
+          "tests/upgrades.test.ts",
+          "reports/revision/R03/chromium/shop.webm"
         ]
-      }
+      },
+      "commit": "bf8e8f374d27b8ff807c9b25e308c647ae3dadfe"
     },
     {
       "id": "R03.02",
       "stage": "R03",
       "title": "多维升级候选",
       "path": "R03_升级经济与后期能力/02_多维升级候选.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R03.01"
-      ]
+      ],
+      "next": "复核 /tmp/u3",
+      "evidence": [
+        "tests/upgrades.test.ts"
+      ],
+      "checkpoint": {
+        "stage": "R03",
+        "task": "R03.02",
+        "status": "verifying",
+        "step": "多维升级录屏与分组检查",
+        "done": "5项候选、旧档补位、锁定本趟收益",
+        "remaining": "录屏、观察并提交",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M reports/revision/R03/chromium/shop-bought.jpg",
+          " M reports/revision/R03/chromium/shop-poor.jpg",
+          " M reports/revision/R03/chromium/shop-small.jpg",
+          " M reports/revision/R03/chromium/shop.webm",
+          " M reports/revision/R03/webkit/shop-bought.jpg",
+          " M reports/revision/R03/webkit/shop-poor.jpg",
+          " M reports/revision/R03/webkit/shop-small.jpg",
+          " M reports/revision/R03/webkit/shop.webm",
+          " M src/Hud.tsx",
+          " M src/analysis.ts",
+          " M src/core/game.ts",
+          " M src/core/upgrades.ts",
+          " M src/hud.css",
+          " M src/main.tsx",
+          " M tests/upgrades.spec.ts",
+          " M tests/upgrades.test.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R03/chromium/extra-3.jpg",
+          "?? reports/revision/R03/chromium/extra-6.jpg",
+          "?? reports/revision/R03/webkit/extra-3.jpg",
+          "?? reports/revision/R03/webkit/extra-6.jpg"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "bf8e8f374d27b8ff807c9b25e308c647ae3dadfe",
+        "tests": "60单测、两引擎4过",
+        "pendingTests": "录屏校验",
+        "issues": "实验数值",
+        "next": "复核 /tmp/u3",
+        "evidence": [
+          "tests/upgrades.test.ts"
+        ]
+      }
     },
     {
       "id": "R03.03",

@@ -46,3 +46,48 @@ test('R03.01 面板价格、缺款、窄屏与实购', async ({ browser, baseURL
     if (capture) await p.video()!.saveAs(dir + '/shop.webm')
   }
 })
+
+test('R03.02 收益与运营购买、存档恢复和对照开关', async ({ browser, baseURL, browserName }) => {
+  const record = !!process.env.REV_SHOP
+  const ctx = await browser.newContext({
+    baseURL,
+    viewport: { width: 1440, height: 900 },
+    recordVideo: record ? { dir: 'test-results/extra', size: { width: 1152, height: 720 } } : undefined,
+  })
+  const p = await ctx.newPage()
+  try {
+    const url = '/?lab=1&stage=4&seed=41&coins=5000&campaign=1'
+    await p.goto(url)
+    await expect(p.locator('meta[name=bu-head]')).toHaveAttribute(
+      'content',
+      execSync('git rev-parse HEAD').toString().trim(),
+    )
+    await expect(p.locator('meta[name=build-upward]')).toHaveAttribute(
+      'content',
+      'BU-night-02:' + process.cwd(),
+    )
+    const group = (name: string) => p.locator('.skill-groups').getByText(name, { exact: true })
+    for (const [name, ids] of [
+      ['收益', [3, 4, 5]],
+      ['运营', [6, 7]],
+    ] as const) {
+      await group(name).click()
+      for (const id of ids) {
+        const b = p.getByTestId('upgrade-' + id)
+        await b.click()
+        await expect(b).toContainText('Lv.2')
+      }
+      if (process.env.REV_SHOP)
+        await p.screenshot({ path: 'reports/revision/R03/' + browserName + '/extra-' + ids[0] + '.jpg' })
+    }
+    await p.reload()
+    await group('收益').click()
+    await expect(p.getByTestId('upgrade-3')).toContainText('Lv.2')
+    await p.goto(url + '&extraSkills=0')
+    await expect(p.getByTestId('upgrade-0')).toBeVisible()
+    await expect(group('收益')).toHaveCount(0)
+  } finally {
+    await ctx.close()
+    if (record) await p.video()!.saveAs('reports/revision/R03/' + browserName + '/extra.webm')
+  }
+})

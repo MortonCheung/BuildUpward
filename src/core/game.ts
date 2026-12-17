@@ -1,4 +1,4 @@
-import { upgrades, upgradeIds, quote, migrateUpgrades } from './upgrades'
+import { rank, effect, candidateLimit, delta, upgrades, upgradeIds, quote, migrateUpgrades } from './upgrades'
 import { options } from './presentation'
 import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
@@ -215,6 +215,7 @@ export class Game {
       this.labCrew,
     )
     if (this.fineWork) next.enableFineWork()
+    next.experimental = this.experimental
     next.passPercent = this.passPercent
     next.breakthrough = this.breakthrough
     next.cooperation = this.cooperation
@@ -298,7 +299,10 @@ export class Game {
     return this.authorized('dispatch') ? 2 : this.crewUnlocked ? 1 : 0
   }
   get delay() {
-    return this.completions >= automation.fast ? automation.fastDelay : rules.crewDelay
+    return (
+      (this.completions >= automation.fast ? automation.fastDelay : rules.crewDelay) -
+      effect(this, 'dispatch')
+    )
   }
   teamAt(index: number) {
     return this.teams.find((t) => t.target === index)
@@ -467,7 +471,8 @@ export class Game {
     }
     return true
   }
-  tiers = upgrades.map(() => 1)
+  tiers = [1, 1, 1]
+  experimental = true
   private streams: number[] = []
   private externalRandom = false
   constructor(
@@ -610,7 +615,7 @@ export class Game {
       time > 1e10 ||
       !Array.isArray(levels) ||
       levels.length !== upgrades.length ||
-      !levels.every((v) => natural(v) && v >= 1 && v <= 100) ||
+      !levels.every((v, i) => natural(v) && v >= 1 && v <= (i < 3 ? 100 : candidateLimit)) ||
       !Array.isArray(streams) ||
       streams.length !== g.buildings.length ||
       !streams.every((v) => natural(v) && v < 2 ** 32) ||
@@ -643,7 +648,7 @@ export class Game {
     const { rhythm: r, tiers } = data
     if (
       !Array.isArray(tiers) ||
-      tiers.length !== upgrades.length ||
+      tiers.length !== 3 ||
       !tiers.every(natural) ||
       !Array.isArray(r?.active) ||
       !r.active.every((v: unknown) => supported.some((t) => t === v)) ||
@@ -946,6 +951,7 @@ export class Building {
     return this.profile?.duration ?? 0
   }
   private gain = 0
+  private bonusRanks = [0, 0, 0]
   private unit = 1
   get region() {
     return siteGeometry[this.spec.id].regionId
@@ -1073,6 +1079,7 @@ export class Building {
       workCarry: this.workCarry,
       work: this.work,
       service: this.service,
+      bonusRanks: this.bonusRanks,
       unit: this.unit,
       transit: this.transit,
       reserve: this.reserve,
@@ -1142,6 +1149,13 @@ export class Building {
       typeof d.service.manual !== 'boolean'
     )
       throw Error('非法运营计划')
+    d.bonusRanks ??= [0, 0, 0]
+    if (
+      !Array.isArray(d.bonusRanks) ||
+      d.bonusRanks.length !== 3 ||
+      d.bonusRanks.some((v) => !natural(v) || v >= candidateLimit)
+    )
+      throw Error('飞行技能快照非法')
     d.unit ??= 1
     if (d.unit !== 1 && d.unit !== this.game.prices.construction[this.region]) throw Error('阶段倍率无效')
     d.transit ??= this.transit
@@ -1394,6 +1408,7 @@ export class Building {
       this.autoRate = plan.rate
     }
     this.work = workBudget(this.topK.length, plan?.work ?? this.stats.work)
+    this.bonusRanks = (['yield', 'luck', 'chain'] as const).map((id) => rank(this.game, id))
     this.speedLevel = this.stats.speed
     this.profile = createProfile(this.flightTarget, this.speedLevel)
     this.flightId++
@@ -1501,7 +1516,9 @@ export class Building {
       'combo',
       this.delivered
         ? rules.deliveredComboCoins
-        : rules.bonusCoins * Math.min(this.combo, economy.comboCap) * this.unit,
+        : (rules.bonusCoins + delta('chain', this.bonusRanks[2])) *
+            Math.min(this.combo, economy.comboCap) *
+            this.unit,
     )
   }
 
@@ -1518,7 +1535,9 @@ export class Building {
       while (this.cursor < k && this.baseline[this.cursor] < first) this.cursor++
       const last = this.spec.floors > 4096 ? Math.min(covered, this.baseline[this.cursor] ?? covered) : first
       for (let pass = 0; pass < Math.min(this.work, this.cursor); pass++) {
-        const base = Math.ceil((rules.coinsPerFloor * (this.cursor - pass)) / k)
+        const base = Math.ceil(
+          ((rules.coinsPerFloor + delta('yield', this.bonusRanks[0])) * (this.cursor - pass)) / k,
+        )
         const previous = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
         const scale = k / workRules.stages
         const fixed =
@@ -1529,7 +1548,8 @@ export class Building {
         // boundary per floor per new flight, preserving traversal order under batching.
         if ((this.cursor - pass) % scale === 0)
           for (let f = first; f <= last; f++)
-            this.gross += Number(this.random() < rules.extraChance) * this.unit
+            this.gross +=
+              Number(this.random() < rules.extraChance + delta('luck', this.bonusRanks[1])) * this.unit
         const total = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
         const amount = this.descending(total) - this.descending(previous)
         if (amount && this.spec.floors <= 4096) this.reserve.push({ floor: last, amount })
@@ -1665,7 +1685,7 @@ export class Building {
       s.trip++
       const bonus = this.spec.id === 6 && !this.game.cooperationPaid && this.game.authorized('cooperation')
       if (bonus) this.game.cooperationPaid = true
-      this.credit('operation', bonus ? 2 : 1, s.from)
+      this.credit('operation', (bonus ? 2 : 1) + effect(this.game, 'service'), s.from)
     }
   }
 

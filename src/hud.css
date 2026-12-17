@@ -1192,3 +1192,24 @@
     width: clamp(146px, 38vw, 190px);
   }
 }
+#hud .skill-groups {
+  display: flex;
+  gap: 4px;
+  margin: 2px 0 5px;
+}
+#hud .skill-groups button {
+  font-size: var(--caption);
+  min-width: 40px;
+  min-height: 32px;
+  padding: 0 6px;
+}
+#hud .skill-groups button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--paper);
+  border-radius: var(--radius);
+}
+#hud .next-price {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  padding-inline: 3px;
+  border-radius: 3px;
+}
