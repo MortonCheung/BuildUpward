@@ -89,11 +89,15 @@ it('两次住宅交付解锁商务区，旧楼与在途状态可恢复', () => {
 })
 
 it('两栋商务楼同时待选最后一张，选定后均运营并可恢复', () => {
-  const g = new Game(undefined, undefined, 41, true)
+  let g = new Game(undefined, undefined, 41, true)
   g.draft = true
   for (const id of [0, 1, 2, 3]) {
     expect(g.assign(id)).toBe(true)
     g.tick(600)
+    // Reproduce the three-entry legacy save, including both outstanding last-card snapshots.
+    const old = JSON.parse(g.checkpoint())
+    old.offers[id] = ['momentum', 'relay', 'finisher'].filter((t) => !old.rhythm.active.includes(t))
+    g = Game.restore(JSON.stringify(old))
     expect(g.buildings[id].pendingChoice).toBe(true)
     if (id < 2) {
       expect(g.select(id)).toBe(true)

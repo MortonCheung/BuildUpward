@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R04.01",
+  "currentTask": "R04.02",
   "tasks": [
     {
       "id": "R00.01",
@@ -784,59 +784,92 @@
       "stage": "R04",
       "title": "奖励契约与正式入口",
       "path": "R04_三套奖励与构筑/01_奖励契约与正式入口.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R03.05"
       ],
-      "next": "检查画面",
+      "next": "读 R04.02",
       "evidence": [
-        "tests/revision-rewards.test.ts"
+        "tests/revision-rewards.test.ts",
+        "reports/revision/R04/production.webm",
+        "reports/revision/R04/offer.jpg"
       ],
       "checkpoint": {
         "stage": "R04",
         "task": "R04.01",
-        "status": "verifying",
-        "step": "生产录屏复查",
-        "done": "正式档与三类领取记录",
-        "remaining": "检查帧",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "启用正式交付天赋与分类领取记录",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M src/core/game.ts",
-          " M src/main.tsx",
-          " M src/storage.ts",
-          " M tests/campaign.mjs",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R04/",
-          "?? tests/revision-rewards.test.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "3d5e19a8cbeae7ba3d0a2cfd7c3da11e476b5a8d",
-        "tests": "35单测及生产七楼通过",
-        "pendingTests": "录屏",
-        "issues": "无",
-        "next": "检查画面",
+        "head": "8d91f14073025c58a6fb0ed92cca71fa4674fbd1",
+        "tests": "typecheck、构建、35 项单测、三种坏档保护、Chromium 首楼 132 趟，刷新、放弃、七楼与第二周目装备通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R04.02",
         "evidence": [
-          "tests/revision-rewards.test.ts"
+          "tests/revision-rewards.test.ts",
+          "reports/revision/R04/production.webm",
+          "reports/revision/R04/offer.jpg"
         ]
-      }
+      },
+      "commit": "8d91f14073025c58a6fb0ed92cca71fa4674fbd1"
     },
     {
       "id": "R04.02",
       "stage": "R04",
       "title": "天赋池与效果",
       "path": "R04_三套奖励与构筑/02_天赋池与效果.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R04.01"
-      ]
+      ],
+      "next": "运行真实交付",
+      "evidence": [
+        "tests/revision-rewards.test.ts"
+      ],
+      "checkpoint": {
+        "stage": "R04",
+        "task": "R04.02",
+        "status": "verifying",
+        "step": "实机选择与跨楼检查",
+        "done": "扩池和24种子验证",
+        "remaining": "浏览器",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/core/effects.ts",
+          " M src/core/game.ts",
+          " M src/core/presentation.ts",
+          " M tests/effects.test.ts",
+          " M tests/revision-rewards.test.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "8d91f14073025c58a6fb0ed92cca71fa4674fbd1",
+        "tests": "44单测通过",
+        "pendingTests": "双端与生产",
+        "issues": "检查文案遮挡",
+        "next": "运行真实交付",
+        "evidence": [
+          "tests/revision-rewards.test.ts"
+        ]
+      }
     },
     {
       "id": "R04.03",

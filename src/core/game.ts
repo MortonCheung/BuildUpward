@@ -6,7 +6,17 @@ import { Surprise } from './surprise'
 import { automation, regions, frontier, siteGeometry } from './config'
 import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
-import { applyGear, resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
+import {
+  applyGear,
+  compatible,
+  effectSet,
+  resolveStats,
+  Rhythm,
+  candidates,
+  supported,
+  talentTuning,
+  type Talent,
+} from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
 import { countAt, insertTopK, progress, workState, workBudget, workRules } from './construction'
 import { servicePosition, createProfile, sample, crossingTime, type MotionProfile } from './motion'
@@ -464,7 +474,7 @@ export class Game {
     return this.draftSeed
   }
   get draftAvailable() {
-    return candidates.some((key) => !this.rhythm.active.includes(key))
+    return candidates.some((key) => compatible(key, this.rhythm.active))
   }
   private offers: Record<number, Talent[]> = {}
   decline(index: number) {
@@ -479,8 +489,16 @@ export class Game {
   choices(index: number): Talent[] {
     const b = this.buildings[index]
     if (!b?.pendingChoice) return []
-    if (this.offers[index]) return this.offers[index].filter((k) => !this.rhythm.active.includes(k))
-    const pool = candidates.filter((t) => !this.rhythm.active.includes(t))
+    if (this.offers[index]) return this.offers[index].filter((k) => compatible(k, this.rhythm.active))
+    const unfinished = this.buildings.filter((site) => !site.delivered && !site.delivering).length
+    const pool = candidates.filter((t) => {
+      if (!compatible(t, this.rhythm.active)) return false
+      if (this.buildings.length === 1) return ['momentum', 'finisher', 'relay'].includes(t)
+      if (t === 'relay') return unfinished >= 2
+      if (t === 'tandem') return this.crewUnlocked && unfinished > 0
+      if (t === 'momentum' || t === 'finisher') return unfinished > 0
+      return true
+    })
     let seed = (this.draftSeed + index) >>> 0
     for (let i = pool.length - 1; i > 0; i--) {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
@@ -489,8 +507,16 @@ export class Game {
       pool[j] = pool[i]
       pool[i] = temp
     }
+    // Keep one manual option on the introductory delivery.
+    if (this.completions === 1 && pool.includes('momentum'))
+      pool.unshift(...pool.splice(pool.indexOf('momentum'), 1))
     this.offers[index] = pool.slice(0, 3)
     return this.offers[index].slice()
+  }
+  prepareOffer(index: number) {
+    if (this.choices(index).length) return true
+    delete this.offers[index]
+    return false
   }
   choose(index: number, talent: Talent) {
     if (
@@ -505,14 +531,13 @@ export class Game {
     delete this.offers[index]
     this.buildings[index].pendingChoice = false
     this.buildings[index].landingAge = 0
-    // Two off-screen sites may have been waiting for the last unique candidate.
-    if (!this.draftAvailable) {
-      this.offers = {}
-      for (const site of this.buildings)
-        if (site.pendingChoice) {
-          site.pendingChoice = false
-          site.landingAge = 0
-        }
+    // Resolve only exhausted snapshots. A later delivery can still draw from the rest of the pool.
+    for (const site of this.buildings) {
+      if (site.pendingChoice && !this.choices(site.spec.id).length) {
+        site.pendingChoice = false
+        site.landingAge = 0
+        delete this.offers[site.spec.id]
+      }
     }
     return true
   }
@@ -703,7 +728,7 @@ export class Game {
       !tiers.every(natural) ||
       !Array.isArray(r?.active) ||
       !r.active.every((v: unknown) => supported.some((t) => t === v)) ||
-      new Set(r.active).size !== r.active.length ||
+      effectSet(r.active).length !== r.active.length ||
       !natural(r.successes) ||
       !natural(r.stream) ||
       typeof r.insured !== 'boolean'
@@ -770,7 +795,7 @@ export class Game {
           list.length > 3 ||
           new Set(list).size !== list.length ||
           !list.every((t) => candidates.includes(t)) ||
-          !list.some((t) => !g.rhythm.active.includes(t))
+          !list.some((t) => compatible(t, g.rhythm.active))
         )
           throw Error('非法候选')
         g.offers[+id] = list
@@ -1406,7 +1431,8 @@ export class Building {
         this.stats.gain *
           rules.crewGrowth *
           (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1)) +
-        (support ? automation.supportGrowth : 0),
+        (support ? automation.supportGrowth : 0) +
+        this.game.rhythm.amount('tandem', 'dispatch'),
     }
   }
   get autoHeight() {
@@ -1746,7 +1772,7 @@ export class Building {
       this.delivered = true
       if (this.game.businessOpen) this.game.tiers = this.game.tiers.map((t) => Math.max(t, 2))
       this.pendingChoice = this.game.draft && this.game.draftAvailable
-      if (this.pendingChoice) this.game.choices(this.spec.id)
+      if (this.pendingChoice) this.pendingChoice = this.game.prepareOffer(this.spec.id)
       this.phase = 'idle'
       this.combo = 0
       this.credit('delivery', this.spec.deliveryReward * this.unit - this.swept)
@@ -1789,7 +1815,9 @@ export class Building {
         const x = Math.imul(this.decorationSeed ^ Math.imul(s.trip + 1, 2654435761), 0x45d9f3b) >>> 0
         s.to = s.manual || s.trip % 4 === 3 ? 0 : 1 + (x % Math.max(1, n - 1))
         if (s.to === s.from) s.to = s.from ? 0 : 1
-        s.wait = s.manual ? 0.15 : 1.7 + ((x >>> 16) / 65536) * 1.9
+        s.wait = s.manual
+          ? 0.15
+          : 1.7 + ((x >>> 16) / 65536) * 1.9 - this.game.rhythm.amount('express', 'dwell')
         s.duration = s.manual ? 1.05 : 1.4 + 1.8 * Math.sqrt(Math.abs(s.to - s.from) / n)
       }
       const left = s.wait + s.duration - this.operationAge
@@ -1812,7 +1840,8 @@ export class Building {
         this.game.supply = true
       const bonus = this.spec.id === 6 && !this.game.cooperationPaid && this.game.authorized('cooperation')
       if (bonus) this.game.cooperationPaid = true
-      this.credit('operation', (bonus ? 2 : 1) + effect(this.game, 'service'), s.from)
+      const arrival = !s.manual && s.from === 0 ? this.game.rhythm.amount('depot', 'return') : 0
+      this.credit('operation', (bonus ? 2 : 1) + effect(this.game, 'service') + arrival, s.from)
     }
   }
 

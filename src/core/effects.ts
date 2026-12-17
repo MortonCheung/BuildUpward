@@ -3,9 +3,9 @@ import { rules, type BuildingSpec } from './config'
 
 // Tier values and trigger rates are test fixtures, not a progression table.
 export const rhythm = { finisherEvery: 3, deviceChance: 0.25 } as const
-export const candidates = ['momentum', 'finisher', 'relay'] as const
+export const candidates = ['momentum', 'finisher', 'relay', 'tandem', 'express', 'depot'] as const
 export const supported = [...candidates, 'insurance', 'device'] as const
-export const talentTuning = { chain: 2, extra: 1, handover: 2 }
+export const talentTuning = { chain: 2, extra: 1, handover: 2, tandem: 0.25, express: 0.6, depot: 2 }
 export type Talent = (typeof supported)[number]
 export function resolveStats(
   spec: BuildingSpec,
@@ -25,7 +25,7 @@ export function resolveStats(
 type EffectId = Talent | Relic
 type Rule = {
   scope: 'equipment' | 'talent'
-  trigger: 'launch' | 'hit' | 'miss' | 'delivery'
+  trigger: 'launch' | 'hit' | 'miss' | 'delivery' | 'dispatch' | 'dwell' | 'return'
   group?: string
   max: 1
   op: 'add' | 'multiply' | 'override' | 'extra'
@@ -51,6 +51,9 @@ export const effects: Record<EffectId, Rule> = {
   helmet: gear('power'),
   watch: gear('speed'),
   plan: gear('gain'),
+  tandem: talent('dispatch', talentTuning.tandem),
+  express: { ...talent('dwell', talentTuning.express), group: 'service' },
+  depot: { ...talent('return', talentTuning.depot), group: 'service' },
   momentum: talent('hit', talentTuning.extra),
   finisher: talent('hit'),
   device: talent('hit'),
@@ -77,6 +80,10 @@ export function applyGear(stats: ReturnType<typeof resolveStats>, ids: readonly 
           op === 'add' ? stats[r.stat] + r.value : op === 'multiply' ? stats[r.stat] * r.value : r.value
     }
   return stats
+}
+export function compatible(id: Talent, active: readonly Talent[]) {
+  const group = effects[id].group
+  return !active.includes(id) && (!group || !active.some((t) => effects[t].group === group))
 }
 export class Rhythm {
   active: Talent[] = []

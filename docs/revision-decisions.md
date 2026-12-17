@@ -92,3 +92,9 @@ sh tools/sim.sh purchasing 输出见 reports/revision/R03/purchasing.json。固�
 原先 main 仅允许调试开关触发天赋，storage 拒绝所有天赋。保留 Game.choices 快照和 Surprise 状态机，正式环境恢复后开启未来交付，旧楼不回放。放弃即结束这次选择并运营，切楼保留待选。按周目、楼号和类型生成机会 ID，天赋存结果或明确放弃，遗物按原三处固定来源给付，独立派生每盒随机值，不改变原保底。正式读档校验天赋与记录一一对应。旧藏品原样保留，历史无收据不补造。交付当帧写档，存储失败沿用屏幕告警。
 
 参考 [AWS 幂等请求](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) 的稳定标识、[Unity 领取持久化顺序](https://docs.unity.com/en-us/iap/ai-skill-introduction) 的发奖后保存，未接入付费服务。[玩家重载讨论](https://www.reddit.com/r/slaythespire/comments/14wyd0h) 用于设计领取前后两次刷新。现有 Playwright Chromium 用 REV_REWARD=reports/revision/R04 node tests/campaign.mjs 生成无参数生产录像，推进模拟时钟，9.10–9.38 秒连续帧可见待选与交付并存，右侧较挤，留给抽卡交互专项。
+
+### R04.02 小池实验
+
+原池三项，旧档最后一张通过冻结旧候选复现，保留原断言。沿用 effects.ts 的单层规则，新增协同校准、快进快出和归仓。后两项互斥，协同成长在自动发射锁定，缩短等待从新站生效，归仓只计自动回底。首楼保留动能，未完工少于两楼不发新接力；最终只发可用运营项。不足三项按实际数量，空池直接运营，其他楼的已发快照只过滤，不补抽。单楼压力夹具固定旧池。效果值均属实验。
+
+采用 [Mega Crit 指标设计分享](https://www.gdcvault.com/play/1025731) 的多局复查思路，按 [Factorio 模块适用边界](https://wiki.factorio.com/index.php?title=Productivity+module) 区分调度、停站与归仓。参考 [玩家关于先决条件和候选池的讨论](https://www.reddit.com/r/HadesTheGame/comments/1scvasy/how_does_fated_persuasion_work/) 过滤不可用机制。Chromium 实录 /tmp/r42/production.webm 9.24–9.52 秒，现有侧栏长描述拥挤，R04.03 处理。
