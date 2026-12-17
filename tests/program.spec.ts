@@ -78,3 +78,27 @@ test('P08.02 打开实验面板取消蓄力，空格松开不穿透', async ({ p
   await expect(p.locator('main')).toHaveAttribute('data-flight', '0', { timeout: 600 })
   await expect(p.locator('main')).toHaveAttribute('data-phase', 'idle')
 })
+
+import oldFlight from './fixtures/ff18181.json' with { type: 'json' }
+test('R01.02 四格上升旧档续飞并只迁移一次', async ({ page: p }) => {
+  const suffix = '&lab=1&campaign=1&fine=1'
+  const key = 'bu-lab:?seed=41' + suffix
+  const raw = JSON.stringify(oldFlight.save)
+  await start(p)
+  await p.evaluate(([k, text]) => localStorage.setItem(k, text), [key, raw])
+  await start(p, suffix)
+  await p.reload()
+  await p.waitForSelector('main[data-phase=idle]')
+  const saved = await p.evaluate(
+    (k) => [localStorage.getItem(k), localStorage.getItem(k + '.beforeWork20')],
+    key,
+  )
+  expect(saved[1]).toBe(raw)
+  const s = JSON.parse(saved[0]!)
+  expect(s.revision).toBe(3)
+  expect(s.sites[0].topK).toEqual(oldFlight.top.flatMap((h) => Array(5).fill(h)))
+  expect(s.coins).toBe(oldFlight.expected)
+  await p.reload()
+  await p.waitForSelector('main[data-phase=idle]')
+  expect(await p.evaluate((k) => JSON.parse(localStorage.getItem(k)!).coins, key)).toBe(oldFlight.expected)
+})

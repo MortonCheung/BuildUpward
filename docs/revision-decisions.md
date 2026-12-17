@@ -22,3 +22,7 @@
 [fast-check 对照模型](https://fast-check.dev/docs/guides/model-based-testing/) 的简化模型方法用于独立逐层数组，不引入新包。[Kongregate 指标说明](https://blog.kongregate.com/hc/en-us/articles/45163064122381-GAME-DASHBOARD-Understanding-the-performance-metrics) 只用于区分成长趋势与玩家留存，未推断留存率。[玩家关于跳过学习阶段的反馈](https://www.reddit.com/r/incremental_games/comments/1wm1va4/removed/) 对照本地满效率录像，选择保留每级可察觉的趟数差。game-loop 方法沿用先试玩旧版、单变量试验、保留存档及再次验证。
 
 sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5 趟，缓升 20/20/10/7 首次升级无效。采用 K20 线性实验，共享 QTE 上限 4。前缀更新 O(K) 一次移动，升序同高保留，预览只读出发前快照。奖励按实际有效楼层和单位另计。Uint32 有效载荷 80 B，Node 26 arm64 --expose-gc 下每组 10 万个 Array(k).fill(i) 扣除预分配外层槽位，20 项约 208 B，不含另一份在途基线。见 reports/revision/R01/model.txt。旧 4 项暂留到迁移专项。
+
+## R01.02 在途迁移
+
+[Factorio 迁移文档](https://lua-api.factorio.com/latest/auxiliary/migrations.html) 记录已执行版本，配合 [SQLite 原子提交的中断测试方法](https://sqlite.org/atomiccommit.html) 和 [玩家旧档加载失败反馈](https://www.reddit.com/r/factorio/comments/1vxtlab/im_an_idiot_and_i_broke_my_save/) 采用按楼延迟切换。全局立即换算在途游标会改变每次收入与随机序列。schema 2、文件 revision 3 允许旧四项仅停在 up、down、land，待原判定结束再将每个高度复制五次，回弹先付旧奖励再转新制。主入口切换前用 fine=1 验证。保留原 v1/v2 读取、通道约束和 beforeWork20 备份。

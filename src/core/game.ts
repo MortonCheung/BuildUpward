@@ -7,7 +7,7 @@ import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
 import { applyGear, resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
-import { countAt, insertTopK, progress, workBudget } from './construction'
+import { countAt, insertTopK, progress, workBudget, workRules } from './construction'
 import { servicePosition, createProfile, sample, crossingTime, type MotionProfile } from './motion'
 
 // 仅消除跨帧累加在时间边界上的浮点误差。
@@ -213,6 +213,7 @@ export class Game {
       this.buildings.length === 7 ? 'world' : this.buildings.length >= 4,
       this.labCrew,
     )
+    if (this.fineWork) next.enableFineWork()
     next.passPercent = this.passPercent
     next.breakthrough = this.breakthrough
     next.cooperation = this.cooperation
@@ -500,12 +501,23 @@ export class Game {
     this.buildings = specs.map((s) => new Building(s, this, () => (random ?? draw)(s.id)))
   }
 
+  private fine = false
+  get fineWork() {
+    return this.fine
+  }
+  enableFineWork() {
+    if (this.notifying) throw Error('不能在结算回调中迁移')
+    this.fine = true
+    for (const b of this.buildings) b.migrateWork()
+    return this
+  }
+
   // Kernel checkpoint only. No wall clock, DOM, callbacks or externally supplied RNG.
   checkpoint() {
     if (this.externalRandom || this.notifying) throw Error('不可在外部随机源或结算回调中保存')
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
-      schemaVersion: 1,
+      schemaVersion: this.fine ? 2 : 1,
       curve: this.curve,
       breakthrough: this.breakthrough,
       income: this.income,
@@ -542,7 +554,11 @@ export class Game {
   }
   static restore(text: string, allowCrew = true) {
     const data = JSON.parse(text)
-    if (data?.schemaVersion !== 1 || !Array.isArray(data.sites) || ![1, 2, 4, 7].includes(data.sites.length))
+    if (
+      ![1, 2].includes(data?.schemaVersion) ||
+      !Array.isArray(data.sites) ||
+      ![1, 2, 4, 7].includes(data.sites.length)
+    )
       throw Error('无法读取存档版本')
     const n = data.sites.length === 1 ? data.sites[0].floors : undefined
     if (n !== undefined && (!natural(n) || !n || n > 1000000)) throw Error('非法压力场景')
@@ -642,7 +658,13 @@ export class Game {
       successes: r.successes,
       stream: r.stream,
     })
-    g.buildings.forEach((b, i) => b.restoreState(data.sites[i]))
+    g.fine = data.schemaVersion === 2
+    g.buildings.forEach((b, i) => {
+      const site = data.sites[i]
+      if (g.fine && site?.topK?.length === workRules.units) b.migrateWork()
+      else if (g.fine && !['up', 'down', 'land'].includes(site?.phase)) throw Error('施工版本不匹配')
+      b.restoreState(site)
+    })
     if (data.offers !== undefined) {
       if (!data.offers || typeof data.offers !== 'object' || Array.isArray(data.offers))
         throw Error('非法天赋快照')
@@ -791,7 +813,7 @@ export class Game {
     )
   }
   cap(i: number): number {
-    if (i === 2) return Math.max(...this.buildings.map((b) => b.topK.length))
+    if (i === 2) return workRules.perFlight
     return this.buildings.some((b) => b.delivered && b.spec.branches.includes(i))
       ? rules.branchCap
       : rules.initialCap
@@ -986,6 +1008,23 @@ export class Building {
     this.topK = [...spec.initialTopK]
     this.baseline = this.topK
   }
+  // Keep a legacy flight intact through descent and its single QTE decision.
+  // At a transaction boundary, expanding each prefix preserves every floor ratio.
+  migrateWork() {
+    if (
+      !this.game.fineWork ||
+      this.topK.length === workRules.units ||
+      this.phase === 'up' ||
+      this.phase === 'down' ||
+      this.phase === 'land'
+    )
+      return
+    const repeats = workRules.units / this.topK.length
+    const expand = (v: number[]) => v.flatMap((h) => Array<number>(repeats).fill(h))
+    this.topK = expand(this.topK)
+    this.baseline = expand(this.baseline)
+    this.cursor *= repeats
+  }
   private work = 1
   private speedLevel = 1
   snapshot() {
@@ -1081,7 +1120,7 @@ export class Building {
     d.autoRate ??= rules.crewRate
     if (![0, 1].includes(d.operator) || d.autoRate >= 1) throw Error('非法队伍参数')
     d.work ??= 1
-    if (!natural(d.work) || !d.work || d.work > this.topK.length) throw Error('非法施工量')
+    if (!natural(d.work) || !d.work || d.work > workRules.perFlight) throw Error('非法施工量')
     if (!d.service) {
       d.service = this.service
       d.operationAge = (d.operationAge / rules.operationSeconds) * 3
@@ -1442,6 +1481,7 @@ export class Building {
     // saturated roof receives its sweep on the guaranteed rebound descent.
     const extra = workBudget(this.topK.length, this.game.rhythm.hit(), this.work)
     if (extra && !this.delivered) this.topK = insertTopK(this.topK, this.flightTarget, extra)
+    this.migrateWork()
     this.emit('combo', 0, this.combo)
     this.credit(
       'combo',
@@ -1561,6 +1601,7 @@ export class Building {
       this.phase = 'idle'
       this.combo = 0
     }
+    this.migrateWork()
   }
 
   private light(y = this.y) {
@@ -1632,6 +1673,7 @@ export class Building {
         if (this.phase === 'land' && this.landingAge > this.window[4] + epsilon) {
           if (this.attempt === 'ready') this.fail('expired')
           this.phase = 'idle'
+          this.migrateWork()
         }
         return
       }

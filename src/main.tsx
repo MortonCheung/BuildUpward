@@ -75,6 +75,7 @@ try {
   throw error
 }
 if (dev && lab && saved === null) game = prepareLab(game, lab)
+if (dev && params.has('fine')) game.enableFineWork()
 let resetting = false
 const warning = document.createElement('output')
 warning.style.cssText = 'position:fixed;bottom:0;left:20%;background:#fff;color:#922;z-index:80'
@@ -114,6 +115,7 @@ function transfer(action: string, file?: File) {
         .then((text) => {
           if (disposed || resetting) return
           const next = decode(text, dev, true)
+          if (game.fineWork) next.enableFineWork()
           if (confirm('用导入的进度替换当前存档？')) replace(serialize(next, dev))
         })
         .catch((err) => {

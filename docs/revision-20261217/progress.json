@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R01.01",
+  "currentTask": "R01.02",
   "tasks": [
     {
       "id": "R00.01",
@@ -137,59 +137,91 @@
       "stage": "R01",
       "title": "施工状态与对照模型",
       "path": "R01_施工循环与TopK/01_施工状态与对照模型.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R00.03"
       ],
-      "next": "核对证据提交",
+      "next": "读 R01.02",
       "evidence": [
+        "tests/revision-work.test.ts",
         "reports/revision/R01/model.txt"
       ],
       "checkpoint": {
         "stage": "R01",
         "task": "R01.01",
-        "status": "verifying",
-        "step": "对照通过",
-        "done": "参数化前缀合并、预算、剖析",
-        "remaining": "提交",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "施工预算与多单位前缀对照",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/core/construction.ts",
-          " M src/core/game.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R01/",
-          "?? tests/revision-work.test.ts",
-          "?? tools/work-profile.cjs"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "e58588ad9047349ecdf0e8172633d371baa5e808",
-        "tests": "21项通过",
+        "head": "4191805652886c8842ee86cf3a190518f2c1eeef",
+        "tests": "typecheck、21 项、sh tools/program.sh work-profile",
         "pendingTests": "无",
-        "issues": "下一项接存档",
-        "next": "核对证据提交",
+        "issues": "详见进度记录",
+        "next": "读 R01.02",
         "evidence": [
+          "tests/revision-work.test.ts",
           "reports/revision/R01/model.txt"
         ]
-      }
+      },
+      "commit": "4191805652886c8842ee86cf3a190518f2c1eeef"
     },
     {
       "id": "R01.02",
       "stage": "R01",
       "title": "存档与飞行迁移",
       "path": "R01_施工循环与TopK/02_存档与飞行迁移.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R01.01"
-      ]
+      ],
+      "next": "核查 /tmp/rr12c",
+      "evidence": [
+        "tests/revision-migration.test.ts"
+      ],
+      "checkpoint": {
+        "stage": "R01",
+        "task": "R01.02",
+        "status": "verifying",
+        "step": "浏览器迁移",
+        "done": "迁移与恢复、在途旧档、备份、37项单测",
+        "remaining": "浏览器实际重载",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/core/game.ts",
+          " M src/main.tsx",
+          " M src/storage.ts",
+          " M tests/program.spec.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? tests/revision-migration.test.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "4191805652886c8842ee86cf3a190518f2c1eeef",
+        "tests": "单测通过，首次浏览器脚本JSON导入缺属性已修",
+        "pendingTests": "双浏览器",
+        "issues": "检查旧档写入",
+        "next": "核查 /tmp/rr12c",
+        "evidence": [
+          "tests/revision-migration.test.ts"
+        ]
+      }
     },
     {
       "id": "R01.03",
