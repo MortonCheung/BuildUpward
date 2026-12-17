@@ -775,7 +775,7 @@ export function Hud({
       {reward && !g.preparing && (
         <div className="parcel">
           {award?.state === 'committed' && skipped !== award.rewardId && (
-            <PrizeCard
+            <PrizeDrum
               key={award.rewardId}
               id={award.rewardId}
               rarity={award.rarity}
@@ -786,7 +786,13 @@ export function Hud({
             <small>
               {reward.description}
               <br />
-              {pool.map((p, i) => p.coins + ' 金 ' + (p.end - (pool[i - 1]?.end ?? 0)) + '%').join(' · ')}
+              {g.buildings[reward.site]?.spec.name ?? '施工奖励'}
+              <br />
+              {pool.map((p, i) => (
+                <div key={p.end}>
+                  {p.label} · {p.coins} 金 · {p.end - (pool[i - 1]?.end ?? 0)}%
+                </div>
+              ))}
             </small>
           )}
           {award?.state === 'claimed' && award.rarity === 2 && (
@@ -805,7 +811,7 @@ export function Hud({
             }}
           >
             {award ? (
-              <b className="reveal">
+              <b className="reveal" data-tier={award.rarity}>
                 +{award.coins} 金 · {award.state === 'claimed' ? '已领取 ×' : '领取'}
               </b>
             ) : (
@@ -923,12 +929,18 @@ export function Hud({
 }
 
 type PrizeVisual = { id: string; rarity: number; onSkip: () => void }
-function PrizeCard({ id, rarity, onSkip, model }: PrizeVisual & { model?: (id: string) => React.ReactNode }) {
+function PrizeDrum({ id, rarity, onSkip }: PrizeVisual) {
   return (
     <button className="capsule" data-reward={id} data-tier={rarity} aria-label="跳过演出" onClick={onSkip}>
-      <i aria-hidden="true" />
-      <i aria-hidden="true" />
-      <b>{model?.(id) ?? <Icon name="coin" />}</b>
+      <span aria-hidden="true" className="drum">
+        {Array.from({ length: 6 }, (_, i) => (
+          <i key={i} style={{ transform: 'rotate(' + i * 60 + 'deg) translateY(-23px)' }} />
+        ))}
+      </span>
+      <b>
+        <Icon name="coin" />
+        {pool[rarity].label}
+      </b>
     </button>
   )
 }

@@ -299,7 +299,7 @@ export function bindInput(
         if (!e.repeat) held.add(e.code)
         return
       }
-      if (e.code === 'Space' && (game.preparing || game.surprise.award)) {
+      if (e.code === 'Space' && game.preparing) {
         e.preventDefault()
         return
       }

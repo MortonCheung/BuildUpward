@@ -112,3 +112,36 @@ it('多种子七楼选择与耗尽均可结束，无重复、互斥或无选项�
     expect(g.finished).toBe(true)
   }
 })
+
+import { Surprise } from '../src/core/surprise'
+it('100000 次固定流抽样接近公示概率，资格耗尽不能透支', () => {
+  const s = new Surprise(41)
+  const counts = [0, 0, 0]
+  for (let i = 0; i < 100000; i++) {
+    s.earn(0, 0.25, 1)
+    expect(s.commit(1)).toBe(true)
+    counts[s.award!.index]++
+    s.award = null
+  }
+  console.log('seed 41', counts)
+  for (const [i, rate] of [0.75, 0.23, 0.02].entries())
+    expect(Math.abs(counts[i] / 100000 - rate)).toBeLessThan(0.005)
+  expect(s.commit(1)).toBe(false)
+})
+it('同一里程碑只承诺一次，退出与连击不重领', () => {
+  const g = new Game()
+  g.surprise.earn(0, 0.5, 1)
+  const id = g.rewardView()!.rewardId
+  expect(g.respond(id, 'open')).toBe(true)
+  expect(g.respond(id, 'open')).toBe(false)
+  const b = Game.restore(g.checkpoint())
+  const a = b.rewardView()!
+  expect(a.site).toBe(1)
+  expect(b.respond(a.rewardId, 'claim')).toBe(true)
+  const c = Game.restore(b.checkpoint())
+  expect(c.respond(a.rewardId, 'claim')).toBe(false)
+  expect(c.respond(a.rewardId, 'close')).toBe(true)
+  expect(c.respond(a.rewardId, 'close')).toBe(false)
+  expect(c.coins - g.coins).toBe(a.coins)
+  expect(c.surprise.pending).toBe(1)
+})

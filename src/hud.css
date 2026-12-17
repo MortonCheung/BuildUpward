@@ -903,85 +903,88 @@
   box-shadow: inset 4px 0 var(--gold-edge);
 }
 
-/* Lab card proportions and foil, independent of the claim transaction. */
+/* A short local spin. The drum reads the already committed tier. */
 #hud .parcel .capsule {
+  --tier: #ffce62;
   position: absolute;
   top: 52px;
   left: 50%;
   transform: translateX(-50%);
-  width: 68px;
-  height: 96px;
-  background: none;
-  perspective: 600px;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  background: var(--edge);
+  border: 4px solid #405368;
+  border-radius: 50%;
+  box-shadow: 0 4px #102030;
+  overflow: hidden;
 }
-#hud .capsule b {
-  display: grid;
-  place-items: center;
+#hud .capsule[data-tier='1'] {
+  --tier: #91ebe2;
+}
+#hud .capsule[data-tier='2'] {
+  --tier: #edb4ff;
+}
+#hud .capsule .drum {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  background: linear-gradient(140deg, #fff4ce 42%, #ffbd33);
-  border: 4px solid #1e2d41;
-  border-radius: 8px;
-  box-shadow:
-    inset 0 0 0 3px #fff4ce,
-    inset 0 0 0 5px #cd8433,
-    0 4px #1e2d41;
-}
-#hud .capsule[data-tier='1'] b {
-  background: #88e3d4;
-}
-#hud .capsule[data-tier='2'] b {
-  background: #e3aeff;
-}
-#hud .capsule .coin {
-  width: 34px;
-  height: 34px;
+  display: grid;
+  place-items: center;
+  opacity: 0.12;
 }
 #hud .capsule i {
-  position: absolute;
-  inset: 20px 5px 50%;
-  border-radius: 32px 32px 0 0;
-  background: #ed7240;
-  border: 3px solid var(--edge);
-  opacity: 0;
+  grid-area: 1/1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(white 48%, #223447 49% 55%, var(--gold) 56%);
 }
-#hud .capsule i + i {
-  inset: 50% 5px 20px;
-  border-radius: 0 0 32px 32px;
-  background: var(--paper);
+#hud .capsule i:nth-child(2n) {
+  background: linear-gradient(white 48%, #223447 49% 55%, #50c9b3 56%);
+}
+#hud .capsule b {
+  position: absolute;
+  inset: 9px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: var(--tier);
+  border: 2px solid white;
+  color: var(--edge);
+  border-radius: 50%;
+  font-size: 12px;
+}
+#hud .capsule .coin {
+  width: 28px;
+  height: 28px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #hud .capsule i {
-    animation: splitCap 350ms ease-out;
-  }
-  #hud .capsule i + i {
-    --dy: 22px;
+  #hud .capsule .drum {
+    animation: drumSpin 0.54s var(--ease) both;
   }
   #hud .capsule b {
-    animation: popCard 470ms 90ms both cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    animation: drumDrop 0.32s 0.31s cubic-bezier(0.25, 0.75, 0.28, 1.46) both;
   }
-  #hud .capsule b::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, transparent 34%, #ffffffb3 50%, transparent 66%);
-    animation: foil 550ms 320ms both;
+  #hud .parcel:has(.capsule) .reveal {
+    animation: drumShow 0.18s 0.36s both;
   }
 }
-@keyframes splitCap {
-  0%,
-  30% {
+@keyframes drumSpin {
+  0% {
+    opacity: 1;
+    transform: rotate(-458deg);
+  }
+  74% {
     opacity: 1;
   }
   100% {
-    transform: translateY(var(--dy, -22px));
-    opacity: 0;
+    opacity: 0.12;
+    transform: rotate(0);
   }
 }
-@keyframes popCard {
+@keyframes drumDrop {
   from {
-    transform: translateY(22px) scale(0.1) rotateY(-90deg);
+    transform: translateY(-110%) scale(0.3);
     opacity: 0;
   }
   to {
@@ -989,12 +992,12 @@
     opacity: 1;
   }
 }
-@keyframes foil {
+@keyframes drumShow {
   from {
-    transform: translateX(-110%);
+    opacity: 0;
   }
   to {
-    transform: translateX(110%);
+    opacity: 1;
   }
 }
 /* Keep the shaft and its apex clear when a prize is ready. */
@@ -1422,4 +1425,14 @@
 }
 #hud .talent-deck {
   overflow-x: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hud .parcel:has(.capsule) button[data-testid='prize']::before {
+    content: '开启中';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    animation: drumShow 0.12s 0.26s reverse both;
+  }
 }

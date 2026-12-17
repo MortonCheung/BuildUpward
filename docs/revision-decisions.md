@@ -110,3 +110,9 @@ sh tools/sim.sh purchasing 输出见 reports/revision/R03/purchasing.json。固�
 Git 分支、历史标题、Desktop 目录与资源索引未定位可核验的 relic-gacha。采用本项目原创箱盖分离与物品弹出。使用本机 MIT 软件 [RuiC-card-skill](https://github.com/HRuiCcc/RuiC-card-skill) 8f31e32 和 [holo-card-studio](https://github.com/EverettFish/holo-card-studio) cce9718 的 README 与 SKILL 分层规则，文字固定、底纹随角度偏移，主体独立投影。实际用 Chromium 查看 [Zeno](https://cards.zenojor.com/packs) 的收藏册和开包入口，仅借鉴分离查看与开启，不引入每日限制或外部资产。
 
 参照 [Scratchapixel 空间变换](https://www.scratchapixel.com/lessons/3d-basic-rendering/transforming-objects-using-matrices/using-4x4-matrices-transform-objects-3D.html)、[Three.js 资源生命周期](https://threejs.org/manual/pages/cleanup.html) 与 [社区查看器的拖动检查方式](https://developers.reddit.com/apps/echo-wiki)。src/relicMesh.ts 原创旋转体与棱柱，Y 向上，投影中心 110,110，SVG 220 方形，按用户输入更新，深度均值排序在相交面可能有小瑕疵。关闭即卸载，未新增 GPU 上下文、计时器或常驻帧循环。卡面主题在 relic.css。开盒只标记已看，收藏由真实交付发放，稀有度为实验展示。原先未展开的旧收藏不重发。SHELF_FILM=reports/revision/R04/shelf npm run test:e2e -- tests/revision-shelf.spec.ts。检查 Chromium 3.03–3.47 秒相邻帧及 WebKit 4–4.84 秒旋转，安全帽可见正背差异。
+
+### R04.05 普通惊喜暂代
+
+核查工具清单、资源索引、Downloads 文件名、Git 远端与分支，未恢复音乐盒准确来源或许可。按专项回退为本项目扭蛋转盘，实验权重沿用 75/23/2，每栋每跨 25% 仅一次。显示资格来源、各档金币和概率，先保存承诺再转动，支持跳过，普通档局部表现，仅特大奖使用旧有金币雨。移除 input.ts 把待领奖项当成空格操作禁止条件的分支。连续帧发现短时间空按钮，补上开启中文案。
+
+采用 [Unity 领取示例](https://docs.unity.com/en-us/services/solutions/loot-boxes-with-cooldown) 的资格和奖池拆分，[Apple 概率披露示例](https://developer.apple.com/app-store/review/guidelines/) 作为透明度参考，不引入付费或冷却。[玩家对重复抽取动画的讨论](https://www.reddit.com/r/honkaiimpact3/comments/12j7out) 支持缩短到约 630ms 并允许跳过。DRUM_FILM=reports/revision/R04/drum npm run test:e2e -- tests/revision-drum.spec.ts。

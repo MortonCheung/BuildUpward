@@ -1,8 +1,8 @@
 // Experimental cumulative thresholds, independent of construction RNG.
 export const pool = [
-  { end: 75, coins: 12 },
-  { end: 98, coins: 36 },
-  { end: 100, coins: 160 },
+  { end: 75, coins: 12, label: '普通' },
+  { end: 98, coins: 36, label: '稀有' },
+  { end: 100, coins: 160, label: '特大' },
 ]
 export class Surprise {
   origins: number[] = []
