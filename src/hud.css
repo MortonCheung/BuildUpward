@@ -1213,3 +1213,46 @@
   padding-inline: 3px;
   border-radius: 3px;
 }
+#hud .dispatch-control label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 5px;
+}
+#hud .invest button {
+  font-size: inherit;
+  min-height: 32px;
+}
+#hud .invest button[aria-pressed='true'] {
+  color: var(--sub);
+  text-decoration: underline;
+}
+#hud .global:has(.invest[open]) {
+  max-height: calc(100dvh - 118px);
+  overflow: auto;
+  pointer-events: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+#hud .global:has(.invest[open]) {
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  padding: 6px;
+  overflow-x: hidden;
+}
+#hud .invest {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#hud .invest select {
+  max-width: 100%;
+}
+#hud .dispatch small {
+  background: var(--paper);
+  width: fit-content;
+}
+@media (max-width: 799px) {
+  #hud .global:has(.invest[open]) {
+    max-height: calc(100dvh - 212px);
+  }
+}

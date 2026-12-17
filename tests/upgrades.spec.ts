@@ -128,3 +128,54 @@ test('R03.03 实验统计区分施工与通行，列出购买力', async ({ brow
     if (capture) await p.video()!.saveAs(dir + '/meter.webm')
   }
 })
+
+test('R03.04 双队接班、支援与投资保护', async ({ browser, baseURL, browserName }) => {
+  const record = !!process.env.REV_CREW
+  const dir = 'reports/revision/R03/' + browserName
+  const c = await browser.newContext({
+    baseURL,
+    viewport: { width: 1440, height: 900 },
+    recordVideo: record ? { dir: 'test-results/crew', size: { width: 960, height: 600 } } : undefined,
+  })
+  const p = await c.newPage()
+  const open = async (n: number) => {
+    await p.goto('/?lab=1&seed=41&stage=' + n)
+    await expect(p.locator('meta[name=bu-head]')).toHaveAttribute(
+      'content',
+      execSync('git rev-parse HEAD').toString().trim(),
+    )
+    await expect(p.locator('meta[name=build-upward]')).toHaveAttribute(
+      'content',
+      'BU-night-02:' + process.cwd(),
+    )
+    await p.locator('.dispatch-control summary').click()
+  }
+  try {
+    await open(2)
+    await p.getByLabel('1队接班区域').selectOption('1')
+    await p.getByTestId('policy').click()
+    await expect(p.locator('main')).toHaveAttribute('data-auto', 'true')
+    await p.getByTestId('focus-3').click()
+    await p.getByTestId('team').click()
+    await p.getByTestId('crew').click()
+    await expect(p.locator('.dispatch-control summary')).toContainText('2/2')
+    await p.waitForTimeout(1000)
+    if (record) await p.screenshot({ path: dir + '/parallel.jpg' })
+    await open(5)
+    await p.getByText('自动突破 · 开').click()
+    await p.getByText('停站支援 · 关').click()
+    await p.getByTestId('crew').click()
+    await p.getByText('自动投资 · 关闭').click()
+    await p.getByText('预留到期债务').click()
+    await expect(p.getByText('预留全部债务')).toBeVisible()
+    await expect(p.locator('.dispatch-control')).toContainText(/已用 [1-9]/, { timeout: 10000 })
+    const summary = p.locator('.dispatch-control small').last()
+    expect(await summary.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true)
+    if (record) await p.screenshot({ path: dir + '/support.jpg' })
+    await p.getByText('停站支援 · 开').click()
+    await expect(p.getByText('停站支援 · 关')).toBeVisible()
+  } finally {
+    await c.close()
+    if (record) await p.video()!.saveAs(dir + '/crew.webm')
+  }
+})

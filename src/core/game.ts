@@ -218,6 +218,7 @@ export class Game {
     next.experimental = this.experimental
     next.passPercent = this.passPercent
     next.breakthrough = this.breakthrough
+    next.controls = { ...this.controls }
     next.cooperation = this.cooperation
     next.curve = this.curve
     next.run = this.run + 1
@@ -234,6 +235,31 @@ export class Game {
     if (this.notifying || amount > this.coins || !this.debt.pay(amount)) return false
     this.coins -= amount
     return true
+  }
+  // A completed stop can supply one subsequent flight. No stockpiling and
+  // no extra random rolls. The legacy one-time final payout stays separate.
+  controls = { breakthrough: true, reserve: false, support: false }
+  supply = false
+  assisted = 0
+  toggleControl(key: keyof Game['controls']) {
+    if (
+      this.notifying ||
+      !this.authorized(({ breakthrough: 'autoBreak', reserve: 'invest', support: 'support' } as const)[key])
+    )
+      return false
+    this.controls[key] = !this.controls[key]
+    if (!this.controls.support) this.supply = false
+    return true
+  }
+  get protectedCoins() {
+    return (this.controls.reserve ? this.debt.outstanding : this.debt.due) + this.investment.keep
+  }
+  get coverage() {
+    return this.routes.map((r) => r?.zone ?? null)
+  }
+  localOnly(id: number, zone: number | null) {
+    if (!this.parallel) return false
+    return this.route(id, this.routes[id]?.queue ?? null, zone)
   }
   cooperation = false
   cooperationPaid = false
@@ -529,6 +555,9 @@ export class Game {
       curve: this.curve,
       breakthrough: this.breakthrough,
       income: this.income,
+      controls: this.controls,
+      supply: this.supply,
+      assisted: this.assisted,
       plannedStop: this.plannedStop,
       cooperation: this.cooperation,
       cooperationPaid: this.cooperationPaid,
@@ -727,6 +756,21 @@ export class Game {
       g[key] = data[key] ?? false
     }
     if (g.cooperationPaid && !g.authorized('cooperation')) throw Error('协作未解锁')
+    if (data.controls !== undefined) {
+      for (const key of Object.keys(g.controls) as (keyof Game['controls'])[]) {
+        const value = data.controls?.[key]
+        if (typeof value !== 'boolean') throw Error('调度开关无效')
+        g.controls[key] = value
+      }
+      if (
+        typeof data.supply !== 'boolean' ||
+        !natural(data.assisted) ||
+        (data.supply && (!g.controls.support || !g.authorized('support')))
+      )
+        throw Error('支援记录无效')
+      g.supply = data.supply
+      g.assisted = data.assisted
+    }
     g.plannedStop = data.plannedStop ?? 0
     if (!natural(g.plannedStop) || g.plannedStop > 4) throw Error('停工计划无效')
     // Older saves could retain a stop after the final manual delivery.
@@ -801,12 +845,12 @@ export class Game {
     return true
   }
   settleInvestment() {
-    const { skill, keep, backup } = this.investment
+    const { skill, backup } = this.investment
     if (skill < 0 || !this.canInvest) return false
     for (const i of [skill, backup]) {
       if (i < 0) continue
       const price = this.cost(i)
-      if (this.coins - this.debt.due - keep >= price && this.buy(i)) {
+      if (this.coins - this.protectedCoins >= price && this.buy(i)) {
         this.lastPurchase = { skill: i, price, at: this.time }
         return true
       }
@@ -1296,13 +1340,18 @@ export class Building {
   }
   get crewPlan() {
     const done = this.game.completions
+    const support = this.game.controls.support && this.game.supply && this.game.authorized('support')
     return {
+      support,
       delay: this.game.delay,
       target: this.autoHeight,
       work: workBudget(this.topK.length, this.stats.work + Number(done >= automation.work)),
       rate: done >= automation.rate ? automation.advancedRate : rules.crewRate,
       growth:
-        this.stats.gain * rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1)),
+        this.stats.gain *
+          rules.crewGrowth *
+          (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1)) +
+        (support ? automation.supportGrowth : 0),
     }
   }
   get autoHeight() {
@@ -1407,6 +1456,10 @@ export class Building {
     this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
     const plan = this.autoFlight ? this.crewPlan : null
     if (plan) {
+      if (plan.support) {
+        this.game.supply = false
+        this.game.assisted++
+      }
       this.flightTarget = plan.target
       this.autoRate = plan.rate
     }
@@ -1588,7 +1641,12 @@ export class Building {
       if (this.autoFlight) this.autoGrowth = Math.min(this.spec.floors, this.autoGrowth + this.gain)
       else this.growth += this.gain
       this.delivering = !this.delivered && this.topK[0] === this.spec.floors
-      if (this.autoFlight && !this.delivering && this.game.authorized('autoBreak')) {
+      if (
+        this.autoFlight &&
+        !this.delivering &&
+        this.game.controls.breakthrough &&
+        this.game.authorized('autoBreak')
+      ) {
         const roll = Math.imul(this.decorationSeed ^ Math.imul(this.flightId, 0x9e3779b9), 0x45d9f3b) >>> 0
         this.autoHit = roll / 2 ** 32 < automation.chance
         if (this.autoHit)
@@ -1686,6 +1744,13 @@ export class Building {
       s.from = s.to
       s.duration = 0
       s.trip++
+      if (
+        !s.manual &&
+        this.game.controls.support &&
+        this.game.authorized('support') &&
+        !this.game.buildings[6]?.delivered
+      )
+        this.game.supply = true
       const bonus = this.spec.id === 6 && !this.game.cooperationPaid && this.game.authorized('cooperation')
       if (bonus) this.game.cooperationPaid = true
       this.credit('operation', (bonus ? 2 : 1) + effect(this.game, 'service'), s.from)

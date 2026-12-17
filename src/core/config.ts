@@ -145,6 +145,7 @@ export const automation = {
   qte: 4,
   chance: 0.52,
   autoBreakthrough: 0.5,
+  supportGrowth: 0.35,
   investmentAfter: 5,
   investmentEnabled: true,
   cap: 1,
@@ -174,6 +175,7 @@ export const abilities = {
   dispatch: { region: 1, after: automation.second, label: '二队与跨区接班' },
   autoBreak: { region: 2, after: automation.qte, label: '珠峰 · 自动突破' },
   invest: { region: 3, after: automation.investmentAfter, label: '月球 · 可设自动投资' },
+  support: { region: 4, after: 6, label: '深空 · 停站支援与刻度停工' },
   stop: { region: 4, after: 6, label: '深空 · 可按进度停工' },
   cooperation: { region: 4, after: 7, label: '协作 · 下一次停站加 1 金' },
 } as const

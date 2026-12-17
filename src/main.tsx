@@ -295,6 +295,11 @@ async function run() {
     const next = [
       game.noticeEnd > game.time ? game.notice : null,
       game.plannedStop,
+      ...Object.values(game.controls),
+      game.supply,
+      game.assisted,
+      ...game.coverage,
+      b.autoHit,
       game.investment.skill,
       game.investment.keep,
       game.investment.backup,

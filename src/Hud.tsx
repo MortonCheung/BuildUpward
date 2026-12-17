@@ -4,7 +4,7 @@ import { relics } from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
 import type { Building, Game } from './core/game'
-import { regions } from './core/config'
+import { automation, regions } from './core/config'
 
 import { mix, type Sound } from './audio'
 import './hud.css'
@@ -205,6 +205,50 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
           </div>
         </>
       )}
+      {g.parallel && g.view === 'L1' && (
+        <details className="invest dispatch-control">
+          <summary>
+            调度 · {g.teams.filter((t) => t.target !== null).length}/{g.teamCount} 队
+          </summary>
+          {g.teams.map((t, i) => (
+            <label key={i}>
+              {i + 1}队 · {t.target === null ? '待命' : g.buildings[t.target].spec.name}
+              <select
+                aria-label={i + 1 + '队接班区域'}
+                value={g.coverage[i] ?? -1}
+                onChange={(e) => g.localOnly(i, e.target.value === '-1' ? null : Number(e.target.value))}
+              >
+                <option value={-1}>跨区接班</option>
+                {regions.map(
+                  (r, j) =>
+                    g.buildings[r.sites[0]] && (
+                      <option key={j} value={j}>
+                        {r.name}
+                      </option>
+                    ),
+                )}
+              </select>
+            </label>
+          ))}
+          <small>开启接班后生效，不打断当前行程。</small>
+          {g.authorized('autoBreak') && (
+            <button aria-pressed={g.controls.breakthrough} onClick={() => g.toggleControl('breakthrough')}>
+              自动突破 · {g.controls.breakthrough ? '开' : '关'}
+            </button>
+          )}
+          {g.authorized('support') && (
+            <>
+              <button aria-pressed={g.controls.support} onClick={() => g.toggleControl('support')}>
+                停站支援 · {g.controls.support ? '开' : '关'}
+              </button>
+              <small>
+                运营到站为下趟自动成长 +{automation.supportGrowth} 层，最多存一次。已用 {g.assisted} 次
+                {g.supply ? ' · 就绪' : ''}
+              </small>
+            </>
+          )}
+        </details>
+      )}
       {g.canInvest && g.view === 'L1' && (
         <details className="invest">
           <summary>自动投资 · {names[g.investment.skill] ?? '关闭'}</summary>
@@ -257,7 +301,10 @@ function Skills({ g, onBuy }: Pick<Props, 'g' | 'onBuy'>) {
               上次 {names[g.lastPurchase.skill]} −{g.lastPurchase.price}
             </small>
           )}
-          <small>施工队落地时最多买一级，另保留到期债务。</small>
+          <button aria-pressed={g.controls.reserve} onClick={() => g.toggleControl('reserve')}>
+            预留{g.controls.reserve ? '全部债务' : '到期债务'}
+          </button>
+          <small>共保留 {g.protectedCoins} 金，落地最多买一级。</small>
         </details>
       )}
     </aside>
@@ -380,6 +427,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
             </button>
           )}
           <small>
+            {b.autoFlight && b.autoHit ? '突破成功 · ' : ''}
             {g.intent(team.id) === 'release'
               ? '落地撤回'
               : team.target === null
