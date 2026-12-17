@@ -742,12 +742,10 @@ export class Game {
     return this.buildings.length >= 4 && this.buildings[0].delivered && this.buildings[1].delivered
   }
   get district() {
-    return this.selected >= 4 ? this.selected : this.selected < 2 ? 0 : 2
+    return regions[siteGeometry[this.selected].regionId].sites[0]
   }
   get sites() {
-    return this.buildings.length >= 4
-      ? this.buildings.slice(this.district, this.district + (this.district >= 4 ? 1 : 2))
-      : this.buildings
+    return regions[siteGeometry[this.selected].regionId].sites.map((id) => this.buildings[id]).filter(Boolean)
   }
   // In-flight, crew-owned, pending choice and operating sites each have a free handover.
   canActivelyProgress() {

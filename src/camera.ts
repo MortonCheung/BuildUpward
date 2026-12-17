@@ -1,4 +1,4 @@
-import { elevations, positions, bounds, buildingWidth } from './core/config'
+import { elevations, positions, bounds, buildingWidth, mountain, siteGeometry, regions } from './core/config'
 import type { Building, Game } from './core/game'
 export const layout = {
   center: 0.5275,
@@ -47,17 +47,32 @@ export const inverse = (p: Projection, x: number, y: number) => ({
 export const siteX = (index: number) => positions[index]
 export function fit(w: number, h: number, index: number, height: number, group = false): Projection {
   const ground = h * L.ground
+  const ids = group ? regions[siteGeometry[index].regionId].sites : [index]
+  const base = Math.min(...ids.map((i) => elevations[i]))
+  let left = Math.min(...ids.map((i) => siteX(i))) - L.building / 2
+  let right = Math.max(...ids.map((i) => siteX(i))) + L.building / 2
+  if (group && ids.includes(4)) left = mountain.left
+  if (group && ids.includes(5)) left = siteX(5) - 15
+  if (group && ids.includes(6)) right = siteX(6) + 9
+  const top = group ? Math.max(height, index === 4 ? mountain.peak.y - base : 0) : height
+  const upper = group ? Math.max(0.18 * h, Math.min(124, h * 0.32)) : h * 0.033
   const floor = Math.min(
-    (ground - h * (group ? 0.18 : 0.033)) / (Math.max(height, 6) + 1.12),
-    w * (group ? 0.56 / (L.spacing + 6) : 0.31 / L.building),
+    (ground - upper) / (Math.max(top, 6) + 1.12),
+    w * (group ? (w < 570 ? 0.76 : 0.56) / (right - left + 1.8) : 0.31 / L.building),
     (h - ground - h * 0.026) / L.pit,
+    // Keep the summit below the left HUD when it projects behind the skill controls.
+    index === 4 && !group && w < 810 ? Math.max(ground * 0.45, ground - 218) / mountain.peak.y : Infinity,
   )
-  return {
-    ground: ground + elevations[index] * floor,
-    floor,
-    originX:
-      w * L.center - (group && index < 4 ? (siteX(index & ~1) + siteX(index | 1)) / 2 : siteX(index)) * floor,
-  }
+  return { ground: ground + base * floor, floor, originX: w * L.center - (left + right) * 0.5 * floor }
+}
+
+function worldFit(w: number, h: number, top: number): Projection {
+  const ground = Math.min(h * 0.8, Math.max(h * 0.51, h - (w <= 800 || h <= 850 ? 136 : 168)))
+  const floor = Math.min(
+    (ground - h * 0.055) / top,
+    (w * (w <= 800 ? 0.88 : 0.59)) / (bounds.right - bounds.left),
+  )
+  return { floor, ground, originX: w * 0.5 - (bounds.right + bounds.left) * 0.5 * floor }
 }
 export const contact = (v: View) => ({
   x: v.x,
@@ -242,16 +257,16 @@ export class DistrictCamera {
     this.ceiling = Math.max(bounds.top, g.current.spec.floors)
     const reach = (b: Building) =>
       Math.max(b.height, b.phase === 'up' || b.phase === 'down' ? b.flightTarget : 0)
-    const height = group ? Math.max(...g.sites.filter((b) => b.unlocked).map(reach)) : reach(g.current)
-    const mapScale = Math.min((h * 0.78) / bounds.top, (w * 0.62) / (bounds.right - bounds.left))
-    const goal =
-      g.view === 'L3'
-        ? {
-            floor: mapScale,
-            ground: h * 0.86,
-            originX: w * 0.5 - ((bounds.right + bounds.left) / 2) * mapScale,
-          }
-        : fit(w, h, g.selected, height, group)
+    const map = g.view === 'L3'
+    const height = map
+      ? Math.max(
+          mountain.peak.y,
+          ...g.buildings.map((b) => elevations[b.spec.id] + Math.max(6, reach(b)) + 4),
+        )
+      : group
+        ? Math.max(...g.sites.filter((b) => b.unlocked).map(reach), 0)
+        : reach(g.current)
+    const goal = map ? worldFit(w, h, height) : fit(w, h, g.selected, height, group)
     if (size !== this.size || key !== this.target) {
       this.manual = false
       this.to(goal, size !== this.size ? 0 : L.focusTime)

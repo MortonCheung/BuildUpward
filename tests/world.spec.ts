@@ -156,3 +156,65 @@ test('R02.02 双指缩放保持质心，结束不误选建筑', async ({ page: p
   await expect(p.locator('main')).toHaveAttribute('data-flight', '0')
   await touch.detach()
 })
+
+test('R02.03 高 DPR 地图目标命中与区域复位', async ({ browser, browserName, baseURL }) => {
+  const dir = 'reports/revision/R02/' + browserName
+  const capture = !!process.env.REV_SAFE
+  const ctx = await browser.newContext({
+    baseURL,
+    deviceScaleFactor: 2,
+    viewport: { width: 390, height: 844 },
+    recordVideo: capture ? { dir: 'test-results/safe', size: { width: 900, height: 600 } } : undefined,
+  })
+  const p = await ctx.newPage()
+  const settle = async () => {
+    await p.waitForTimeout(100)
+    await expect(p.locator('main')).toHaveAttribute('data-moving', 'false')
+    await p.waitForTimeout(180)
+  }
+  const shot = async (name: string) => {
+    if (capture) await p.screenshot({ path: dir + '/safe-' + name + '.jpg', scale: 'css', quality: 85 })
+  }
+  try {
+    await start(p, '&lab=1&stage=5')
+    await p.getByTestId('world').click()
+    await settle()
+    for (const [width, height] of [
+      [390, 844],
+      [960, 540],
+      [1440, 900],
+    ]) {
+      await p.setViewportSize({ width, height })
+      await settle()
+      await shot(String(width))
+      const hits = await p.locator('.map-site').evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect()
+          return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+        }),
+      )
+      expect(hits).toEqual(Array(7).fill(true))
+    }
+    await p.setViewportSize({ width: 390, height: 844 })
+    await settle()
+    await p.locator('.map-site').nth(4).click()
+    await settle()
+    await shot('mountain')
+    await p.getByTestId('overview').click()
+    await settle()
+    await shot('district')
+    const pose = (await stats(p)).pose
+    await p.keyboard.down('ArrowRight')
+    await p.waitForTimeout(160)
+    await p.keyboard.up('ArrowRight')
+    expect((await stats(p)).pose.originX).not.toEqual(pose.originX)
+    await p.keyboard.press('0')
+    await settle()
+    expect((await stats(p)).pose).toEqual(pose)
+    await p.getByTestId('site-4').click({ timeout: 3000 })
+    await expect(p.locator('main')).toHaveAttribute('data-selected', '4')
+  } finally {
+    await ctx.close()
+    if (capture) await p.video()!.saveAs(dir + '/safe.webm')
+  }
+})

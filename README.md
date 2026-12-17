@@ -88,3 +88,5 @@ BU_RECORD=1 npm run test:e2e -- --project chromium tests/fix.spec.ts
 npm run build
 npm run preview -- --host 127.0.0.1 --port 5592 --strictPort
 ```
+
+镜头可用 R、数字 0 或「复位」恢复当前视图。方向键平移不切换操作目标。

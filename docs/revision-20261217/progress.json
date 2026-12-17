@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R02.02",
+  "currentTask": "R02.03",
   "tasks": [
     {
       "id": "R00.01",
@@ -397,72 +397,93 @@
       "stage": "R02",
       "title": "镜头运动模型",
       "path": "R02_世界空间与镜头/02_镜头运动模型.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R02.01"
       ],
-      "next": "增加双指派发用例",
+      "next": "读 R02.03",
       "evidence": [
-        "tests/camera.test.ts"
+        "tests/camera.test.ts",
+        "reports/revision/R02/chromium/peak-motion.webm"
       ],
       "checkpoint": {
         "stage": "R02",
         "task": "R02.02",
-        "status": "verifying",
-        "step": "双指实测与录像检查",
-        "done": "键盘指数速度、拖拽、滚轮、双指、自动阻尼，9单测和9浏览器通过1跳过",
-        "remaining": "多点输入复验、逐帧、提交",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "分离镜头输入响应与自动聚焦",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M reports/revision/R02/chromium/map.jpg",
-          " M reports/revision/R02/chromium/peak-1440.jpg",
-          " M reports/revision/R02/chromium/peak-390.jpg",
-          " M reports/revision/R02/chromium/peak.jpg",
-          " M reports/revision/R02/chromium/return.jpg",
-          " M reports/revision/R02/chromium/revisit.jpg",
-          " M reports/revision/R02/webkit/map.jpg",
-          " M reports/revision/R02/webkit/peak-1440.jpg",
-          " M reports/revision/R02/webkit/peak-390.jpg",
-          " M reports/revision/R02/webkit/peak.jpg",
-          " M reports/revision/R02/webkit/return.jpg",
-          " M reports/revision/R02/webkit/revisit.jpg",
-          " M src/camera.ts",
-          " M src/input.ts",
-          " M src/main.tsx",
-          " M tests/camera.test.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R02/chromium/keys.png",
-          "?? reports/revision/R02/chromium/peak-motion.webm",
-          "?? reports/revision/R02/webkit/peak-motion.webm"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "455486c7345f7a2032dac653ba073e8ffdb8a216",
-        "tests": "日志/tmp/r022",
-        "pendingTests": "双指",
-        "issues": "CDP非真机",
-        "next": "增加双指派发用例",
+        "head": "e3c728b524a33265ce2428697db2826f416eb1df",
+        "tests": "类型检查、9 单测、双引擎 9 过 1 跳过、额外 Chromium 双指通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R02.03",
         "evidence": [
-          "tests/camera.test.ts"
+          "tests/camera.test.ts",
+          "reports/revision/R02/chromium/peak-motion.webm"
         ]
-      }
+      },
+      "commit": "e3c728b524a33265ce2428697db2826f416eb1df"
     },
     {
       "id": "R02.03",
       "stage": "R02",
       "title": "镜头边界、构图与可见性",
       "path": "R02_世界空间与镜头/03_镜头边界、构图与可见性.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R02.02"
-      ]
+      ],
+      "next": "看 /tmp/safe2",
+      "evidence": [],
+      "checkpoint": {
+        "stage": "R02",
+        "task": "R02.03",
+        "status": "verifying",
+        "step": "验证地图点击和区域构图",
+        "done": "按区域投影，修复首轮390入口遮挡与未解锁夹具",
+        "remaining": "双引擎复测逐帧",
+        "files": [
+          "M README.md",
+          " M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/Hud.tsx",
+          " M src/camera.ts",
+          " M src/core/game.ts",
+          " M src/hud.css",
+          " M src/input.ts",
+          " M tests/camera.test.ts",
+          " M tests/world.spec.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R02/chromium/safe-390.jpg",
+          "?? reports/revision/R02/chromium/safe.webm",
+          "?? reports/revision/R02/webkit/safe-390.jpg",
+          "?? reports/revision/R02/webkit/safe.webm"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "e3c728b524a33265ce2428697db2826f416eb1df",
+        "tests": "离屏弹射与跨区4过",
+        "pendingTests": "新地图和区域",
+        "issues": "首轮地图惊喜挡住5",
+        "next": "看 /tmp/safe2",
+        "evidence": []
+      }
     },
     {
       "id": "R02.04",

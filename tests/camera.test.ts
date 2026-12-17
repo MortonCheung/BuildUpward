@@ -93,3 +93,45 @@ it('R02.02 高频滚轮保持当前光标，双指平移保留中点', () => {
   expect(b.x).toBeCloseTo(492)
   expect(b.y).toBeCloseTo(332)
 })
+
+it('R02.03 各区独立构图，离屏施工不抢镜头', () => {
+  const g = new Game(undefined, undefined, 42, 'world')
+  for (const b of g.buildings) {
+    b.topK.fill(b.spec.floors)
+    b.delivered = true
+  }
+  for (const [w, h] of [
+    [390, 844],
+    [960, 540],
+    [2560, 1080],
+  ]) {
+    const c = new DistrictCamera()
+    for (const b of g.buildings) {
+      g.selected = b.spec.id
+      for (const mode of ['L1', 'L2', 'L3'] as const) {
+        g.view = mode
+        c.tick(1, w, h, g)
+        for (const t of mode === 'L3' ? g.buildings : mode === 'L2' ? g.sites : [b]) {
+          const v = c.frame(t, w, h, g.selected, mode !== 'L1')
+          expect(v.x - v.width / 2).toBeGreaterThan(0)
+          expect(v.x + v.width / 2).toBeLessThan(w)
+          expect(v.ground - v.floor * t.height).toBeGreaterThan(0)
+          expect(v.ground + v.pit).toBeLessThan(h)
+        }
+      }
+    }
+  }
+  const c = new DistrictCamera()
+  g.selected = 0
+  g.overview()
+  c.tick(1, 1280, 720, g)
+  const p = { ...c.pose }
+  g.buildings[6].topK.fill(1)
+  c.tick(1, 1280, 720, g)
+  expect(c.pose).toEqual(p)
+  c.pan(120, 20)
+  const free = { ...c.pose }
+  g.buildings[6].topK.fill(88)
+  c.tick(1, 1280, 720, g)
+  expect(c.pose).toEqual(free)
+})

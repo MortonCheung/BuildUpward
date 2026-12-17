@@ -709,22 +709,7 @@
 #hud .map-site .map-number {
   display: none;
 }
-@media (max-height: 850px), (max-width: 800px) {
-  #hud .map-site {
-    min-width: 28px;
-    min-height: 28px;
-    font-size: 12px;
-  }
-  #hud .map-site .map-name {
-    display: none;
-  }
-  #hud .map-site .map-number {
-    display: inline;
-  }
-  #hud .map-site:nth-of-type(even) {
-    transform: translate(-50%, 36px);
-  }
-}
+
 #hud .dispatch {
   display: flex;
   flex-wrap: wrap;
@@ -1103,5 +1088,57 @@
     background: var(--paper);
     z-index: 5;
     scrollbar-width: thin;
+  }
+}
+
+/* Dense central stations share two rows. Give adjacent targets a minimum gap. */
+#hud .map-site[data-site='0'],
+#hud .map-site[data-site='1'] {
+  margin-left: min(0px, calc((var(--mx2) - var(--mx0) - 90px) / 2));
+}
+#hud .map-site[data-site='2'],
+#hud .map-site[data-site='3'] {
+  margin-left: max(0px, calc((90px - var(--mx2) + var(--mx0)) / 2));
+}
+#hud .site:only-child {
+  left: clamp(25%, var(--cx0), 75%);
+}
+@media (max-width: 1050px), (max-height: 850px) {
+  #hud .map-site {
+    min-width: 30px;
+    min-height: 28px;
+    font-size: 12px;
+  }
+  #hud .map-site .map-name {
+    display: none;
+  }
+  #hud .map-site .map-number {
+    display: inline;
+  }
+  #hud .map-site:nth-of-type(even) {
+    transform: translate(-50%, 36px);
+  }
+  #hud .map-site[data-site='0'],
+  #hud .map-site[data-site='1'] {
+    margin-left: min(0px, calc((var(--mx2) - var(--mx0) - 34px) / 2));
+  }
+  #hud .map-site[data-site='2'],
+  #hud .map-site[data-site='3'] {
+    margin-left: max(0px, calc((34px - var(--mx2) + var(--mx0)) / 2));
+  }
+}
+@media (max-width: 800px) {
+  #hud [data-view='L3'] .parcel {
+    top: var(--top);
+    bottom: auto;
+    --slot: 50vw;
+  }
+  #hud [data-view='L3'] .parcel .capsule {
+    top: 52px;
+    bottom: auto;
+  }
+  #hud [data-view='L3'] :is(.global, .site-rail),
+  #hud [data-view='L2'] .global {
+    visibility: hidden;
   }
 }

@@ -47,3 +47,6 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 
 ## R02.02 镜头输入与聚焦
 采用 [Ryan Juckett 的解析弹簧](https://www.ryanjuckett.com/damped-springs/) 保存速度，参考 [Keren 的镜头设计](https://www.youtube.com/watch?v=pdvCO97jOQk) 分离目标与构图。结合 [Godot Camera2D](https://docs.godotengine.org/en/4.5/classes/class_camera2d.html) 的实际中心和目标区别及 [社区平滑讨论](https://www.reddit.com/r/godot/comments/1tyyqev/using_lerp_to_move_the_camera_beats_by_a_lot_the/)，直接拖动及双指优先跟手，键盘对速度积分，滚轮沿对数尺度逐帧还原锚点。应用 camera-systems、input-systems 的输入接管和多刷新率检查。Chromium 录像 0.65–1.25 秒起移、1.51–1.95 秒稳定，跨区移动快，未见停稳漂移。CDP 双指只覆盖 Chromium。
+
+## R02.03 区域构图
+延用 [Itay Keren 的构图分析](https://www.youtube.com/watch?v=pdvCO97jOQk)，对照 [Cinemachine 组取景](https://docs.unity3d.com/ja/Packages/com.unity.cinemachine%402.6/api/Cinemachine.CinemachineFramingTransposer.m_GroupFramingSize.html) 和 [玩家对 HUD 安全区的反馈](https://www.reddit.com/r/Helldivers/comments/1am955g)。原 g.sites 已局部过滤，改为共用 regions。L1 锚在井，L2 含地形，L3 使用地形边界及动态实际高度。窄屏总览收起侧栏，惊喜移顶，保证地图点击。源代码仅绑定 R，补普通数字 0 和小键盘 0，保留组合键拦截。首轮地图入口被惊喜覆盖，另有测试未解锁与过早取帧，修复后复测。Chromium 2.48–2.92 秒逐帧由地图进珠峰，窄屏山尖可见。DPR 2 为模拟。

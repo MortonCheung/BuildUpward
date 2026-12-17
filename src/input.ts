@@ -313,7 +313,7 @@ export function bindInput(
         locked = !locked
         if (!locked) target = lastTarget
       }
-      if (e.code === 'KeyR' && !e.repeat) {
+      if ((e.code === 'KeyR' || e.code === 'Digit0' || e.code === 'Numpad0') && !e.repeat) {
         held.clear()
         reset()
       }

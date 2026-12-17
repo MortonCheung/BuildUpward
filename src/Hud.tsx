@@ -581,6 +581,7 @@ export function Hud({
   return (
     <div
       className="interface"
+      data-view={g.view}
       data-skin={skin}
       onClickCapture={(e) => {
         // Return mouse play to the game without taking focus from keyboard activation.
@@ -685,6 +686,7 @@ export function Hud({
           {g.buildings.map((b, i) => (
             <button
               className="map-site"
+              data-site={i}
               aria-label={b.spec.name}
               key={i}
               style={{ left: 'var(--mx' + i + ')', top: 'var(--my' + i + ')' }}
