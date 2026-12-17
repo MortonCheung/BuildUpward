@@ -83,7 +83,8 @@ export type View = Projection & {
 const copy = (p: Projection) => ({ originX: p.originX, ground: p.ground, floor: p.floor })
 export class DistrictCamera {
   pose = fit(1280, 760, 0, 6)
-  private start = copy(this.pose)
+  private momentum = [0, 0, 0]
+  private keys = { x: 0, y: 0 }
   private goal = copy(this.pose)
   private elapsed = 0
   private duration = 0
@@ -109,30 +110,105 @@ export class DistrictCamera {
     )
     return p
   }
-  pan(dx: number, dy: number) {
+  stopKeys() {
+    this.keys.x = this.keys.y = 0
+  }
+  // Integrate an exponential velocity ramp exactly, including deceleration after key-up.
+  keyboard(x: number, y: number, dt: number) {
+    if (!(dt > 0)) return
+    const travel = (axis: 'x' | 'y', target: number) => {
+      const rate = target ? 20 : 32
+      const old = this.keys[axis]
+      const diff = (old - target) * -Math.expm1(-rate * dt)
+      this.keys[axis] = old - diff
+      if (!target && Math.abs(this.keys[axis]) < 0.5) this.keys[axis] = 0
+      return target * dt + diff / rate
+    }
+    const dx = travel('x', x),
+      dy = travel('y', y)
+    if (dx || dy) this.translate(dx, dy)
+  }
+  private translate(dx: number, dy: number) {
     this.manual = true
     this.to(this.bound({ ...this.pose, originX: this.pose.originX + dx, ground: this.pose.ground + dy }), 0)
+  }
+  pan(dx: number, dy: number) {
+    this.stopKeys()
+    this.translate(dx, dy)
+  }
+  pinch(x: number, y: number, ratio: number, dx: number, dy: number) {
+    if (!(ratio > 0 && Number.isFinite(ratio))) return
+    const a = inverse(this.pose, x, y)
+    const floor = Math.max(
+      Math.min(this.pose.floor, this.h / 250, this.w / 160),
+      Math.min(this.h * 0.26, this.pose.floor * ratio),
+    )
+    this.stopKeys()
+    this.manual = true
+    this.to(this.bound({ floor, originX: x + dx - a.x * floor, ground: y + dy + a.y * floor }), 0)
   }
   constructor(readonly smooth = true) {}
   get moving() {
     return this.elapsed < this.duration
   }
   reset() {
+    this.stopKeys()
     this.target = ''
     this.manual = false
   }
   private to(p: Projection, time: number) {
-    this.start = copy(this.pose)
     this.goal = p
-    const distance = Math.min(
-      1,
-      Math.abs(Math.log(p.floor / this.pose.floor)) + Math.abs(p.originX - this.pose.originX) / 1280,
-    )
-    this.duration = time === L.wheelTime ? time : time * (0.8 + 0.2 * distance)
+    this.duration = time
     this.elapsed = 0
-    if (!time) this.pose = copy(p)
+    if (!time) {
+      this.pose = copy(p)
+      this.momentum.fill(0)
+    }
+  }
+  private advance(dt: number, w: number, h: number) {
+    const p = this.pose,
+      q = this.goal
+    this.elapsed += dt
+    if (this.elapsed >= this.duration) {
+      this.pose = copy(q)
+      this.momentum.fill(0)
+      return
+    }
+    if (this.manual) {
+      // Both projections share the cursor anchor. Blend positions by the
+      // resulting scale fraction, including when the cursor itself moved.
+      const floor = p.floor * Math.exp(Math.log(q.floor / p.floor) * -Math.expm1((-7 * dt) / L.wheelTime))
+      const mix = q.floor === p.floor ? 1 : (floor - p.floor) / (q.floor - p.floor)
+      this.pose = {
+        floor,
+        originX: p.originX + (q.originX - p.originX) * mix,
+        ground: p.ground + (q.ground - p.ground) * mix,
+      }
+      return
+    }
+    const rate = 14 / this.duration,
+      decay = Math.exp(-rate * dt)
+    const damp = (i: number, from: number, to: number) => {
+      const delta = from - to,
+        v = this.momentum[i],
+        c = v + rate * delta
+      this.momentum[i] = (v - rate * c * dt) * decay
+      return to + (delta + c * dt) * decay
+    }
+    const x = w * L.center,
+      y = h * L.ground
+    const from = inverse(p, x, y),
+      to = inverse(q, x, y)
+    const floor = Math.exp(damp(2, Math.log(p.floor), Math.log(q.floor)))
+    this.pose = {
+      floor,
+      originX: x - damp(0, from.x, to.x) * floor,
+      ground: y + damp(1, from.y, to.y) * floor,
+    }
   }
   wheel(x: number, y: number, delta: number, w: number, h: number, _index?: number) {
+    this.stopKeys()
+    this.momentum.fill(0)
     const anchor = inverse(this.pose, x, y)
     const reverse = (this.goal.floor - this.pose.floor) * delta > 0
     const base = this.manual && !reverse ? this.goal.floor : this.pose.floor
@@ -186,14 +262,7 @@ export class DistrictCamera {
       this.planned = height
       this.to(goal, L.growthTime)
     }
-    if (this.moving) {
-      this.elapsed = Math.min(this.duration, this.elapsed + dt)
-      const u = this.elapsed / this.duration
-      const t = this.manual ? 1 - (1 - u) ** 2 : u * u * (3 - 2 * u)
-      for (const k of ['originX', 'floor', 'ground'] as const)
-        this.pose[k] = this.start[k] + (this.goal[k] - this.start[k]) * t
-      if (!this.moving) this.pose = copy(this.goal)
-    }
+    if (this.moving) this.advance(Math.max(0, dt), w, h)
   }
   frame(b: Building, w: number, h: number, selected: number, overview: boolean): View {
     const p = this.pose,

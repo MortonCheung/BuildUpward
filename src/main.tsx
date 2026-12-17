@@ -197,6 +197,7 @@ async function run() {
       if (dx || dy || camera.moving) camera.pan(dx, dy)
     },
     multi,
+    camera,
   )
   let savedOpportunities = game.surprise.pending
   function frame() {

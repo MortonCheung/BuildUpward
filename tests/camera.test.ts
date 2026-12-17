@@ -47,3 +47,49 @@ it('滚轮中途反向从当前投影起算', () => {
   camera.tick(0.016, 1280, 760, game)
   expect(camera.pose.floor).toBeGreaterThan(small)
 })
+it('R02.02 同时间键盘反向与自动聚焦匹配，拖拽即停', () => {
+  function path(hz: number) {
+    const c = new DistrictCamera(),
+      g = new Game()
+    c.tick(0, 1280, 760, g)
+    const trace = []
+    for (const speed of [660, -660, 0]) {
+      for (let i = 0; i < hz / 3; i++) c.keyboard(speed, 0, 1 / hz)
+      trace.push(c.pose.originX)
+    }
+    c.pan(57, 11)
+    const x = c.pose.originX
+    c.keyboard(0, 0, 0.1)
+    expect(c.pose.originX).toBe(x)
+    g.select(1)
+    for (let i = 0; i < hz / 6; i++) c.tick(1 / hz, 1280, 760, g)
+    trace.push(c.pose.originX)
+    g.select(0)
+    for (let i = 0; i < hz / 6; i++) c.tick(1 / hz, 1280, 760, g)
+    trace.push(c.pose.originX)
+    c.tick(1, 1280, 760, g)
+    expect(c.moving).toBe(false)
+    return trace
+  }
+  const baseline = path(60)
+  for (const hz of [120, 144]) path(hz).forEach((x, i) => expect(Math.abs(x - baseline[i])).toBeLessThan(0.1))
+})
+it('R02.02 高频滚轮保持当前光标，双指平移保留中点', () => {
+  const c = new DistrictCamera(),
+    g = new Game()
+  c.tick(0, 1280, 760, g)
+  for (let i = 0; i < 100; i++) {
+    const x = 450 + i,
+      y = 315
+    const a = inverse(c.pose, x, y)
+    c.wheel(x, y, i < 50 ? 8 : -8, 1280, 760)
+    c.tick(1 / 144, 1280, 760, g)
+    const b = project(c.pose, a.x, a.y)
+    expect(Math.hypot(x - b.x, y - b.y)).toBeLessThan(0.01)
+  }
+  const m = inverse(c.pose, 480, 350)
+  c.pinch(480, 350, 1.25, 12, -18)
+  const b = project(c.pose, m.x, m.y)
+  expect(b.x).toBeCloseTo(492)
+  expect(b.y).toBeCloseTo(332)
+})

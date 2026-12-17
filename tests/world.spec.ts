@@ -131,3 +131,28 @@ test('R02.01 居民区到珠峰、世界与返程', async ({ browser, browserNam
     if (capture) await p.video()!.saveAs(dir + '/peak.webm')
   }
 })
+
+test('R02.02 双指缩放保持质心，结束不误选建筑', async ({ page: p, browserName }) => {
+  test.skip(browserName !== 'chromium', 'CDP 多指注入')
+  await start(p)
+  const before = (await stats(p)).pose
+  const touch = await p.context().newCDPSession(p)
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', xs: number[]) =>
+    touch.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: xs.map((x, i) => ({ x, y: 320, id: i + 1 })),
+    })
+  await send('touchStart', [410])
+  await send('touchStart', [410, 510])
+  for (let i = 1; i <= 5; i++) await send('touchMove', [410 - i * 4, 510 + i * 4])
+  await send('touchEnd', [])
+  await expect.poll(async () => (await stats(p)).pose.floor / before.floor).toBeCloseTo(1.4, 2)
+  const after = (await stats(p)).pose
+  const x = after.originX + ((460 - before.originX) * after.floor) / before.floor
+  const y = after.ground + ((320 - before.ground) * after.floor) / before.floor
+  expect(Math.hypot(x - 460, y - 320)).toBeLessThan(2)
+  await p.waitForTimeout(200)
+  expect((await stats(p)).pose).toEqual(after)
+  await expect(p.locator('main')).toHaveAttribute('data-flight', '0')
+  await touch.detach()
+})

@@ -37,6 +37,7 @@ export function bindInput(
   reset: () => void,
   pan: (dx: number, dy: number) => void,
   multi = false,
+  motion?: Pick<import('./camera').DistrictCamera, 'keyboard' | 'stopKeys' | 'pinch'>,
 ) {
   const handlers = new AbortController()
   const opt = { signal: handlers.signal, passive: false }
@@ -49,6 +50,7 @@ export function bindInput(
   let owner: Owner | null = null,
     space = false
   let cameraDrag: { id: number; x: number; y: number; drag: boolean; middle: boolean } | null = null
+  let pinch: { id: number; x: number; y: number } | null = null
   const held = new Set<string>()
   const blocked = () =>
     game.preparing !== null ||
@@ -63,6 +65,10 @@ export function bindInput(
     opt,
   )
   function cancel() {
+    motion?.stopKeys()
+    const other = pinch
+    pinch = null
+    if (other && host.hasPointerCapture(other.id)) host.releasePointerCapture(other.id)
     held.clear()
     const drag = cameraDrag
     cameraDrag = null
@@ -206,6 +212,25 @@ export function bindInput(
   }
   function move(e: PointerEvent) {
     const d = cameraDrag
+    if (d && pinch && (e.pointerId === d.id || e.pointerId === pinch.id)) {
+      const x = (d.x + pinch.x) / 2,
+        y = (d.y + pinch.y) / 2,
+        span = Math.hypot(d.x - pinch.x, d.y - pinch.y)
+      const point = e.pointerId === d.id ? d : pinch
+      point.x = e.clientX
+      point.y = e.clientY
+      const bounds = host.getBoundingClientRect()
+      const next = Math.hypot(d.x - pinch.x, d.y - pinch.y)
+      if (span > 4 && next > 4)
+        motion?.pinch(
+          x - bounds.left,
+          y - bounds.top,
+          next / span,
+          (d.x + pinch.x) / 2 - x,
+          (d.y + pinch.y) / 2 - y,
+        )
+      return
+    }
     if (d?.id === e.pointerId) {
       const dx = e.clientX - d.x,
         dy = e.clientY - d.y
@@ -225,6 +250,10 @@ export function bindInput(
   window.addEventListener(
     'pointerup',
     (e) => {
+      if (pinch && (cameraDrag?.id === e.pointerId || pinch.id === e.pointerId)) {
+        cancel()
+        return
+      }
       if (cameraDrag?.id === e.pointerId) {
         move(e)
         const d = cameraDrag
@@ -243,11 +272,14 @@ export function bindInput(
     opt,
   )
   function update(dt = 0) {
-    if (held.size && dt > 0 && !cameraDrag) {
-      if (blocked()) held.clear()
-      else {
-        const { dx, dy } = keyboardPan(held, dt)
-        if (dx || dy) pan(dx, dy)
+    if (dt > 0 && !cameraDrag) {
+      if (blocked()) {
+        held.clear()
+        motion?.stopKeys()
+      } else {
+        const { dx, dy } = keyboardPan(held, 1)
+        if (motion) motion.keyboard(dx, dy, dt)
+        else if (dx || dy) pan(dx * dt, dy * dt)
       }
     }
     if (owner?.id === 'key') pull(owner, (game.time - owner.start) / chargeSeconds)
@@ -309,6 +341,17 @@ export function bindInput(
   host.addEventListener(
     'pointerdown',
     (e) => {
+      if (motion && cameraDrag && !owner && !pinch && e.pointerType === 'touch' && !e.isPrimary && !ui(e)) {
+        e.preventDefault()
+        try {
+          host.setPointerCapture(e.pointerId)
+        } catch {
+          return
+        }
+        cameraDrag.drag = true
+        pinch = { id: e.pointerId, x: e.clientX, y: e.clientY }
+        return
+      }
       if (owner || cameraDrag || ![0, 1].includes(e.button) || !e.isPrimary || ui(e) || e.defaultPrevented)
         return
       e.preventDefault()
@@ -320,6 +363,7 @@ export function bindInput(
         cameraDrag = null
         return
       }
+      motion?.stopKeys()
       pan(0, 0)
     },
     opt,
@@ -341,14 +385,14 @@ export function bindInput(
   host.addEventListener(
     'lostpointercapture',
     (e) => {
-      if (owner?.id === e.pointerId || cameraDrag?.id === e.pointerId) cancel()
+      if (owner?.id === e.pointerId || cameraDrag?.id === e.pointerId || pinch?.id === e.pointerId) cancel()
     },
     opt,
   )
   window.addEventListener(
     'pointercancel',
     (e) => {
-      if (owner?.id === e.pointerId || cameraDrag?.id === e.pointerId) cancel()
+      if (owner?.id === e.pointerId || cameraDrag?.id === e.pointerId || pinch?.id === e.pointerId) cancel()
     },
     opt,
   )

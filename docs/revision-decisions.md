@@ -44,3 +44,6 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 ## R02.01 珠峰几何
 
 [Itay Keren 的镜头设计分享](https://www.youtube.com/watch?v=pdvCO97jOQk)、[Godot Camera2D 边界](https://docs.godotengine.org/en/stable/classes/class_camera2d.html) 和 [社区关于预判与眩晕的反馈](https://www.reddit.com/r/godot/comments/habqpj) 支持以操作目标为中心。按 camera-systems 的边界与投影检查，地形改为世界坐标，地图纳入月面、峰底及深空平台。保留建筑 ID 与原井位，峰顶在井左 16 层，山脚外缘留 0.6 层。替换旧方向断言并新增右界、地形范围与站点区域断言。窄屏 390×844 上方 HUD 掩住部分峰尖，楼井清楚，镜头构图专项待处理。
+
+## R02.02 镜头输入与聚焦
+采用 [Ryan Juckett 的解析弹簧](https://www.ryanjuckett.com/damped-springs/) 保存速度，参考 [Keren 的镜头设计](https://www.youtube.com/watch?v=pdvCO97jOQk) 分离目标与构图。结合 [Godot Camera2D](https://docs.godotengine.org/en/4.5/classes/class_camera2d.html) 的实际中心和目标区别及 [社区平滑讨论](https://www.reddit.com/r/godot/comments/1tyyqev/using_lerp_to_move_the_camera_beats_by_a_lot_the/)，直接拖动及双指优先跟手，键盘对速度积分，滚轮沿对数尺度逐帧还原锚点。应用 camera-systems、input-systems 的输入接管和多刷新率检查。Chromium 录像 0.65–1.25 秒起移、1.51–1.95 秒稳定，跨区移动快，未见停稳漂移。CDP 双指只覆盖 Chromium。
