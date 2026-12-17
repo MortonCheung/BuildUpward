@@ -1007,53 +1007,45 @@
       "stage": "R04",
       "title": "收藏与奖励体验回归",
       "path": "R04_三套奖励与构筑/06_收藏与奖励体验回归.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R04.05"
       ],
-      "next": "检查 Playwright 退出结果",
+      "next": "读 R05 阶段总控",
       "evidence": [
+        "docs/revision-20261217/R04-report.md",
         "reports/revision/R04/check/production.webm",
         "reports/revision/R04/check/profile.json"
       ],
       "checkpoint": {
         "stage": "R04",
         "task": "R04.06",
-        "status": "verifying",
-        "step": "WebKit 全量执行中",
-        "done": "生产七楼、坏档、Chromium 和采样",
-        "remaining": "等待 WebKit 与阶段总结",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "奖励记录、待领角标与阶段全量回归",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/Hud.tsx",
-          " M src/core/game.ts",
-          " M src/core/surprise.ts",
-          " M src/main.tsx",
-          " M src/relic.css",
-          " M tests/revision-drum.spec.ts",
-          " M tests/revision-rewards.test.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R04/check/"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "04c8b5af69e19f4263d9290abfaa0a3b6f1f7f53",
-        "tests": "148 单测、生产、类型构建通过",
-        "pendingTests": "核对 /tmp/all46 尾部",
-        "issues": "长期内存收敛未证实",
-        "next": "检查 Playwright 退出结果",
+        "head": "cfc24461567ed68613f5849d7f10a47cf29d457d",
+        "tests": "148 单测，双端 120 通过 4 跳过，类型、构建和生产回归通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R05 阶段总控",
         "evidence": [
+          "docs/revision-20261217/R04-report.md",
           "reports/revision/R04/check/production.webm",
           "reports/revision/R04/check/profile.json"
         ]
-      }
+      },
+      "commit": "cfc24461567ed68613f5849d7f10a47cf29d457d"
     },
     {
       "id": "R05.01",
