@@ -1,0 +1,65 @@
+name,origin,commit,license,localPath,status,usage,artifact,blockedReason
+CutePixel-Font,https://github.com/ASMALLSHELL/CutePixel-Font,cc2e76a5ee34b42e04c539a9ff48391bf8ffce03,OFL-1.1 (font only),/Users/mortoncheung/Desktop/Skills/gamedev/pixel/CutePixel-Font,reference-only,TTF 中文字形覆盖，保留 OFL,,
+pixel-loom,https://github.com/yangsir2077/pixel-loom,b505805a255bab153199df6142d9b08d21312316,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/pixel-loom,smoke-tested,Python≥3.11 Pillow NumPy MCP，pywin32 仅 Windows；分层像素编辑,reports/revision/tools/loom/cab.pixloom,
+pixelfx,https://github.com/patch-gg/pixelfx,5294518ce7c72e48b6100a744596e0acf57f2826,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/vfx/pixelfx,smoke-tested,Node≥18，序列特效,reports/revision/tools/fx/weld.png,
+Scallop-OpenSource,https://github.com/ASMALLSHELL/Scallop-OpenSource,7e568b95674d90f67180b3acf974d49474774ed9,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/references/Scallop-OpenSource,reference-only,Unity URP 法线与脏区思路，不迁移引擎,,
+xprite-lighter,https://github.com/rhinoc/xprite-lighter,9324f3fd657086f8d0b01e144a52a015c864d929,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/xprite-lighter,smoke-tested,Node TypeScript 法线与重光照，另查 LICENSES,reports/revision/tools/fx/normal.png,
+FrameRonin,https://github.com/systemchester/FrameRonin,,unverified,,blocked,拼接动画，不能用同名 MCP 冒充,,R00.02 GitHub API license=null，不克隆，仅观察
+FrameRonin-MCP,https://github.com/GOODDAYDAY/FrameRonin-MCP,dc31d2baf9ae32cb3faee6bf84d3456b37993cf7,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/FrameRonin-MCP,reference-only,Python≥3.11 Pillow NumPy OpenCV rembg，拼接备选,,
+holo-card-studio,https://github.com/EverettFish/holo-card-studio,cce97187874f8aac53ab8374ed1d4decaa6c0116,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/references/holo-card-studio,reference-only,Blender 多层卡面，禁止自动下载便携包,,
+shapeshift-labs-ink-studio,https://github.com/siliconjungle/shapeshift-labs-ink-studio,33b7fbe0971fc57982abc59318156e38bba6a4d4,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/references/shapeshift-labs-ink-studio,reference-only,Web 高斯泼溅，非核心，不引入重依赖,,
+unfold,https://github.com/Dksie09/unfold,7b6cea4375a1419826ee3e15fdd924669969c00f,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/references/unfold,reference-only,Web 翻页结构,,
+sprite-stacking,https://github.com/danielwh2/sprite-stacking,4293acec55c96c79c74c641f3bde5e8e6d07bf4c,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/sprite-stacking,reference-only,Python Pillow NumPy，四向物体切片,,
+threejs-game-skills,https://github.com/majidmanzarpour/threejs-game-skills,def2d5b2525bde4cfc1a4f4be33049f7a09c60c9,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/references/threejs-game-skills,reference-only,五拍动效设计，不安装全局 Skill,,
+Effekseer,https://github.com/effekseer/Effekseer,b5700082b49bc5f919610880dafddc90211a9a4e,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/vfx/Effekseer,reference-only,CMake 编辑器，独立输出粒子序列；工具与后端另查,,
+material-maker,https://github.com/RodZill4/material-maker,8ab66fa760e241a125cfcacf54a204778d349f51,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/art-lab/material-maker,cloned,Godot 离线材质,,仅 sparse 顶层文档，未构建
+FastNoise2,https://github.com/Auburn/FastNoise2,c35d6041ce7efc05bc84e26d762f6a38d2dcc71e,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/reserve/FastNoise2,reference-only,CMake C++ 噪声，不嵌入浏览器,,
+littlecity.io,https://github.com/yaoderek/littlecity.io,ce03545a37e2cc2ece357552384a8bebf402a53e,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/references/littlecity.io,reference-only,Web 建筑选择反馈,,
+OpenGame,https://github.com/leigest519/OpenGame,c9bea37786af524bf3bbe802f2b67d23816fa5c0,Apache-2.0,/Users/mortoncheung/Desktop/Skills/gamedev/references/OpenGame,reference-only,Web 试玩工程参考,,
+meshoptimizer,https://github.com/zeux/meshoptimizer,67a14bf4845963b35b67f857234ab3baf62260d9,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/modeling/meshoptimizer,reference-only,C++ 网格压缩，待实际模型需求,,
+sprite-gen,https://github.com/aldegad/sprite-gen,42a5a497358b1647b2ac6d5b1a80d3dffdcaacf4,Apache-2.0,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/sprite-gen,reference-only,Python≥3.11 透明边缘与图集，本地源图，不启用付费 API,,
+spritecast,https://github.com/Sunghwan0112/spritecast,7f40a7e6bcf4b68ee58791a9bd5e30ba1115bdd3,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/reserve/spritecast,reference-only,精灵生成，API 密钥与计费未授权,,授权未核实或需外部服务，仅限观察
+img2threejs,https://github.com/img2threejs/img2threejs,fe2b55080d5413cfd7adfa46168e8afca69e493a,Apache-2.0,/Users/mortoncheung/Desktop/Skills/gamedev/reserve/img2threejs,reference-only,Web 3D，仅图鉴可能需要,,
+Claude-Code-Game-Studios,https://github.com/Donchitos/Claude-Code-Game-Studios,abc0de79d6ceb0b5d7aa693945849b3937afbe6a,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/reserve/Claude-Code-Game-Studios,reference-only,开发流程文档，不安装全局插件,,
+recastnavigation,https://github.com/recastnavigation/recastnavigation,9f4ce64458dfae86e1239c525ddc219c4e9e06f1,Zlib,/Users/mortoncheung/Desktop/Skills/gamedev/reserve/recastnavigation,reference-only,C++ 导航，二维电梯无需求,,
+JoltPhysics,https://github.com/jrouwe/JoltPhysics,7eeabd2c0e95f018d55d0c73f4a03027ff1b7949,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/reserve/JoltPhysics,reference-only,C++ 物理，保留原运动模型,,
+pixelcore,https://github.com/xikhar/pixelcore,d6ed15e496217985402e6ef0f6c37bb6d35d7b42,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/art-lab/pixelcore,smoke-tested,独立 WebGL2 像素分层与光照,reports/revision/tools/pixelcore/final.png,
+Pixelorama,https://github.com/Orama-Interactive/Pixelorama,9d32193cbfd523b8f57b2b21640ed47e7e48ba10,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/Pixelorama,reference-only,Godot 像素编辑，源码不代表已安装应用,,
+LibreSprite,https://github.com/LibreSprite/LibreSprite,c8009f7046958bd316b6a9432049d9426e235f2b,GPL-2.0,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/LibreSprite,reference-only,CMake 像素编辑备选,,
+PixiEditor,https://github.com/PixiEditor/PixiEditor,14e9caadfa5fb0ee05c4a1d127bbea55372dcbab,LGPL-3.0,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/PixiEditor,reference-only,.NET 桌面编辑备选，未验证 Mac 二进制,,
+unfake.js,https://github.com/jenissimo/unfake.js,663686899e8394dfda25efd7f2a947f008c6f676,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/unfake.js,smoke-tested,Rust WASM Bun，假像素校准,reports/revision/tools/loom/calibrated.png,
+rembg,https://github.com/danielgatis/rembg,525eb5431c6a893f951e9b22c2642ca5dd579e47,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/rembg,reference-only,Python ONNX 抠图，无预置模型不拉权重,,
+free-tex-packer,https://github.com/odrick/free-tex-packer,ce72fe90c5bd16400ab7da75d17c4894e2f86d6a,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/pixel/free-tex-packer,reference-only,Node 图集与帧元数据,,
+tiled,https://github.com/mapeditor/tiled,e165dd459355c40c0448ce7e0bcc0160ea4b4383,GPL / BSD / Apache (see COPYING),/Users/mortoncheung/Desktop/Skills/gamedev/pixel/Tiled,reference-only,Qt 地图编辑备选,,
+laigter,https://github.com/azagaya/laigter,017467047d0ebcb95f957a44560d88e00bedbc4e,GPL-3.0,/Users/mortoncheung/Desktop/Skills/gamedev/vfx/laigter,reference-only,Qt 法线编辑备选,,
+EffekseerForWeb,https://github.com/effekseer/EffekseerForWeb,a6a0758cfb4e273a14a1c8c1860a017be6d949a9,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/vfx/EffekseerForWeb,reference-only,WebAssembly 粒子运行时备选,,
+filters,https://github.com/pixijs/filters,bbad64db7384b166315612aa7babdf27afc891b0,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/vfx/pixijs-filters,reference-only,PixiJS ≥8.5，适配现有 v8，限局部滤镜,,
+FancyLighting,https://github.com/RandomComputerUser/FancyLighting,0168269a499775934baffd0e50b108e0ce81dd22,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/art-lab/FancyLighting,cloned,Terraria tModLoader 光照算法，不装入游戏,,
+tModLoader,https://github.com/tModLoader/tModLoader,146cd003eb432670903e30e53ecc6bcbc9afc874,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/art-lab/tModLoader,cloned,Terraria 分层与过渡原理，未移植引擎,,仅 sparse 顶层文档，未构建
+Dynamic-Lights-Terraria,https://github.com/BMagnu/Dynamic-Lights-Terraria,,unverified,,blocked,Terraria tModLoader 局部光源，不装入游戏,,R00.02 GitHub API license=null，不克隆，仅观察
+anormal-vfx-pix,https://github.com/AlanUncommon/anormal-vfx-pix,c9909c657d92f8e4acdb09f4ed66c0a05f48e386,MIT,/Users/mortoncheung/Desktop/Skills/gamedev/vfx/anormal-vfx-pix,reference-only,Web 轨迹特效，未认定为原文同名工作台,,
+Pixel-art-3D-to-2D-rendering-in-Godot,https://github.com/YouhuaUncle/Pixel-art-3D-to-2D-rendering-in-Godot,4200990a048fc47847d631257f6d088a5c8a7285,Apache-2.0,/Users/mortoncheung/Desktop/Skills/gamedev/references/Pixel-art-3D-to-2D-rendering-in-Godot,reference-only,Godot 动作烘焙,,
+holo-reverse,https://github.com/xxbb11122/holo-reverse,,unverified,,blocked,恢复仓库，仅观察拆封交互；禁复制代码与素材,,R00.02 GitHub API license=null，不克隆，仅观察
+RuiC-card-skill,https://github.com/HRuiCcc/RuiC-card-skill,8f31e323ccab637671ee5553772873d448868dd4,MIT (software only),/Users/mortoncheung/Desktop/Skills/gamedev/art-lab/RuiC-card-skill,cloned,全息卡材质，生成图权利另查,,
+awesome-gamedev-agent-skills,https://github.com/gamedev-skills/awesome-gamedev-agent-skills,407d4b2a92df62e9889654669cf273b309ed979f,Apache-2.0,/Users/mortoncheung/Desktop/Skills/gamedev/references/awesome-gamedev-agent-skills,used,web-game-playtest，真实按键与截图,tests/revision-baseline.spec.ts,
+Lights And Shadows,https://steamcommunity.com/workshop/filedetails/?id=2670628346,,unverified,,reference-only,仅观察，不安装或复制,,
+Zeno’s Cards,https://cards.zenojor.com/packs,,unverified,,reference-only,仅观察，不安装或复制,,
+See-through,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+Pocket City,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+Forma/Fulma,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+Vork,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+Anormalmath 特效工作台,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+Unity-MCP,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+UI术语Skill,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+音乐盒抽奖,,,unverified,,blocked,,,本机未匹配确切来源或许可，不安装
+DDL Pixel Studio Pro,,,unverified,,blocked,,,商业或费用及许可未确认，不登录、不购买
+Tripo,,,unverified,,blocked,,,商业或费用及许可未确认，不登录、不购买
+Nano Banana,,,unverified,,blocked,,,商业或费用及许可未确认，不登录、不购买
+Rodin,,,unverified,,blocked,,,商业或费用及许可未确认，不登录、不购买
+Mixamo,,,unverified,,blocked,,,商业或费用及许可未确认，不登录、不购买
+Auto-Rig Pro,,,unverified,,blocked,,,商业或费用及许可未确认，不登录、不购买
+Terrain3D,,,unverified,,not-applicable,,,不属本轮二维生产链或为不同项目
+VoxelTools,,,unverified,,not-applicable,,,不属本轮二维生产链或为不同项目
+ozz-animation,,,unverified,,not-applicable,,,不属本轮二维生产链或为不同项目
+The Forge,,,unverified,,not-applicable,,,不属本轮二维生产链或为不同项目
+kkjang/sprite-gen,,,unverified,,not-applicable,,,不属本轮二维生产链或为不同项目

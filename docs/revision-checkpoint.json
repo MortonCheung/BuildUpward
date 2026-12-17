@@ -1,33 +1,35 @@
 {
   "stage": "R00",
-  "task": "R00.01",
+  "task": "R00.02",
   "status": "verifying",
-  "step": "双引擎录制",
-  "done": "类型检查、脚本、调研、真实按键",
-  "remaining": "检查录像帧与统计、记录复现、提交",
+  "step": "复验清单及输出",
+  "done": "五工具已输出，核查64项",
+  "remaining": "复验、提交",
   "files": [
+    "M docs/revision-20261217/progress.json",
+    " M docs/revision-checkpoint.json",
+    " M docs/revision-decisions.md",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
     "?? docs/BuildUpward_Stage_Workpack/",
-    "?? docs/revision-20261217/",
-    "?? docs/revision-checkpoint.json",
-    "?? docs/revision-decisions.md",
-    "?? docs/revision-progress.md",
-    "?? reports/revision/",
-    "?? tests/revision-baseline.spec.ts",
-    "?? tools/review-frames.mjs",
-    "?? tools/revision.py"
+    "?? docs/revision-20261217/tools-inventory.csv",
+    "?? reports/revision/tools/",
+    "?? tools/fx-smoke.mjs",
+    "?? tools/inventory.py",
+    "?? tools/loom-smoke.mjs",
+    "?? tools/loom-smoke.py",
+    "?? tools/pixelcore-smoke.mjs"
   ],
   "branch": "experiment/night-20261216",
-  "head": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "tests": "typecheck通过，首次录制中止后更换轮询",
-  "pendingTests": "双引擎结果",
-  "issues": "待核实视频",
-  "next": "检查 /tmp/r00b 及 reports/revision/R00",
+  "head": "828e0ff043f83b2925b3e7167a8e98318bcc01f2",
+  "tests": "导出成功",
+  "pendingTests": "typecheck、散列",
+  "issues": "未知许可仅观察",
+  "next": "核对哈希并提交",
   "evidence": [
-    "tests/revision-baseline.spec.ts"
+    "docs/revision-20261217/tools-inventory.csv"
   ]
 }

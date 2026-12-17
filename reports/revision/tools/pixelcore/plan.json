@@ -1,0 +1,428 @@
+{
+  "version": 1,
+  "size": [
+    128,
+    96
+  ],
+  "scene": [
+    128,
+    96
+  ],
+  "seed": 41,
+  "tones": "local",
+  "source": {
+    "kind": "brief"
+  },
+  "palette": {
+    "ramps": {
+      "iron": [
+        726564,
+        1978438,
+        4414832,
+        7705508,
+        12773867
+      ],
+      "amber": [
+        5514260,
+        11355673,
+        16092705,
+        16762693,
+        16775357
+      ]
+    },
+    "colors": [
+      726564,
+      1978438,
+      4414832,
+      7705508,
+      12773867,
+      5514260,
+      11355673,
+      16092705,
+      16762693,
+      16775357
+    ]
+  },
+  "planes": [
+    {
+      "name": "play",
+      "depth": 0,
+      "value": [
+        52,
+        68
+      ]
+    },
+    {
+      "name": "bg1",
+      "depth": 0.33,
+      "value": [
+        20,
+        60
+      ]
+    },
+    {
+      "name": "bg2",
+      "depth": 0.67,
+      "value": [
+        20,
+        60
+      ]
+    },
+    {
+      "name": "bg3",
+      "depth": 1,
+      "value": [
+        20,
+        60
+      ]
+    },
+    {
+      "name": "sky",
+      "depth": 1,
+      "value": [
+        20,
+        60
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "id": "wall",
+      "plane": "bg1",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 0,
+        "cast": "none"
+      },
+      "tone": 726564
+    },
+    {
+      "id": "rail19",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.1484375,
+          0,
+          0.046875,
+          1
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 2,
+        "cast": "none"
+      },
+      "tone": 4414832
+    },
+    {
+      "id": "rail103",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.8046875,
+          0,
+          0.046875,
+          1
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 2,
+        "cast": "none"
+      },
+      "tone": 4414832
+    },
+    {
+      "id": "frame",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.2265625,
+          0.21875,
+          0.546875,
+          0.5833333333333334
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 1,
+        "cast": "none"
+      },
+      "tone": 1978438
+    },
+    {
+      "id": "steel",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.25,
+          0.25,
+          0.5,
+          0.5
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "amber",
+        "body": 2,
+        "cast": "none"
+      },
+      "tone": 16092705
+    },
+    {
+      "id": "door",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.2890625,
+          0.3229166666666667,
+          0.421875,
+          0.4270833333333333
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 0,
+        "cast": "none"
+      },
+      "tone": 726564
+    },
+    {
+      "id": "leaf39",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.3046875,
+          0.34375,
+          0.1875,
+          0.40625
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 2,
+        "cast": "none"
+      },
+      "tone": 4414832
+    },
+    {
+      "id": "window39",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.3359375,
+          0.3854166666666667,
+          0.125,
+          0.16666666666666666
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 0,
+        "cast": "none"
+      },
+      "tone": 726564
+    },
+    {
+      "id": "bar39",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.3359375,
+          0.6041666666666666,
+          0.125,
+          0.020833333333333332
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 3,
+        "cast": "none"
+      },
+      "tone": 7705508
+    },
+    {
+      "id": "leaf65",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.5078125,
+          0.34375,
+          0.1875,
+          0.40625
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 2,
+        "cast": "none"
+      },
+      "tone": 4414832
+    },
+    {
+      "id": "window65",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.5390625,
+          0.3854166666666667,
+          0.125,
+          0.16666666666666666
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 0,
+        "cast": "none"
+      },
+      "tone": 726564
+    },
+    {
+      "id": "bar65",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.5390625,
+          0.6041666666666666,
+          0.125,
+          0.020833333333333332
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 3,
+        "cast": "none"
+      },
+      "tone": 7705508
+    },
+    {
+      "id": "ledge",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.203125,
+          0.75,
+          0.59375,
+          0.07291666666666667
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "iron",
+        "body": 3,
+        "cast": "none"
+      },
+      "tone": 7705508
+    },
+    {
+      "id": "lamp",
+      "plane": "play",
+      "role": "light",
+      "shape": {
+        "box": [
+          0.4375,
+          0.2604166666666667,
+          0.125,
+          0.041666666666666664
+        ]
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "amber",
+        "body": 4,
+        "cast": "none"
+      },
+      "tone": 16775357
+    }
+  ],
+  "light": {
+    "key": {
+      "azimuth": 120,
+      "elevation": 45,
+      "behind": false,
+      "color": 16777215,
+      "intensity": 1
+    },
+    "fill": {
+      "near": 0.4,
+      "far": 0.5
+    },
+    "haze": {
+      "color": 8423568,
+      "from": 0.2,
+      "to": 0.6
+    },
+    "lamps": [
+      {
+        "plane": "play",
+        "x": 0.5,
+        "y": 0.28125,
+        "color": 16760920,
+        "radius": 0.44
+      }
+    ],
+    "mirrors": []
+  },
+  "motion": [],
+  "regions": []
+}
