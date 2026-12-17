@@ -1,0 +1,161 @@
+#hud .relic-key {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(var(--bottom) + 60px);
+  padding: 0 12px;
+  background: var(--edge);
+  color: var(--gold-light);
+  font-size: var(--caption);
+  box-shadow: 0 3px var(--gold);
+}
+#hud .interface:has(.next-run) .relic-key {
+  bottom: calc(var(--bottom) + 122px);
+}
+#hud .relic-case {
+  pointer-events: auto;
+  position: absolute;
+  top: var(--top);
+  left: var(--gutter);
+  z-index: 14;
+  color: var(--paper);
+  background: #102a3c;
+  border: 2px solid #30516b;
+  width: min(320px, 90vw);
+  max-height: calc(100dvh - 2 * var(--top));
+  overflow: auto;
+  border-radius: 12px;
+  box-shadow: 0 15px 42px #07182466;
+  padding: 0 14px 18px;
+  text-align: center;
+  font-size: 14px;
+}
+#hud .relic-case :is(header, nav, .relic-controls) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#hud .relic-case header {
+  font-size: 17px;
+  letter-spacing: 0.13em;
+  color: var(--gold-light);
+}
+#hud .relic-case nav button {
+  font-size: 13px;
+  padding: 0 5px;
+}
+#hud .relic-case nav button:disabled {
+  opacity: 0.48;
+}
+#hud .relic-case nav button[aria-pressed='true'] {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#hud .specimen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  padding: 8px 0 19px;
+  width: 82%;
+  gap: 4px;
+}
+#hud .specimen strong {
+  font-size: 17px;
+  color: #fff1af;
+}
+#hud .foil-paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid #f3ca71;
+  outline: 1px solid #ffd99699;
+  outline-offset: -7px;
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(30deg, transparent 0 7px, #fff1 7px 8px),
+    linear-gradient(120deg, #133650, #155363, #8dbfb9, #483651, #192c46) 50%/235% 100%;
+  transition:
+    opacity 0.35s,
+    transform 0.4s;
+}
+#hud .specimen svg {
+  width: 92%;
+  height: min(35vh, 222px);
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 10px 9px #07192479);
+  transition: transform 0.44s var(--ease);
+}
+#hud .specimen svg:active {
+  cursor: grabbing;
+}
+#hud .specimen[data-model='true'] svg {
+  transform: scale(1.23);
+}
+#hud .specimen[data-model='true'] .foil-paper {
+  opacity: 0;
+  transform: perspective(500px) rotateY(76deg) scale(0.6);
+}
+#hud .crate {
+  position: absolute;
+  top: 155px;
+  left: calc(50% - 80px);
+  width: 160px;
+  height: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+#hud .crate i {
+  display: block;
+  height: 36%;
+  background: repeating-linear-gradient(110deg, #a46621 0 12px, #f5bf55 12px 24px);
+  border: 5px solid #4c321e;
+  border-radius: 7px;
+  animation: lid 0.66s ease-in forwards;
+}
+#hud .crate i + i {
+  height: 64%;
+  background: linear-gradient(90deg, #da8527 40%, #583820 40% 60%, #da8527 60%);
+  animation-name: binDrop;
+}
+#hud .crate + .specimen {
+  animation: emerge 0.76s var(--ease);
+}
+@keyframes lid {
+  30% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translate(-34px, -133px) rotate(-26deg);
+    opacity: 0;
+  }
+}
+@keyframes binDrop {
+  40% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+}
+@keyframes emerge {
+  0%,
+  30% {
+    transform: translateY(60px) scale(0.18);
+    opacity: 0;
+  }
+  75% {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .crate {
+    display: none;
+  }
+  #hud .crate + .specimen {
+    animation: none;
+  }
+}

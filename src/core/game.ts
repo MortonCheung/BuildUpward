@@ -177,7 +177,7 @@ export class Game {
   }
   collection: Relic[] = []
   readonly talentClaims: { id: string; site: number; result: Talent | null }[] = []
-  readonly relicClaims: { id: string; site: number; result: Relic; roll: number }[] = []
+  readonly relicClaims: { id: string; site: number; result: Relic; roll: number; seen?: boolean }[] = []
   private relicRoll(site: number) {
     // Domain-separated roll for this box. The initial sources each guarantee one item.
     return (Math.imul((this.draftSeed ^ 0xbe53c7 ^ 0xf4a923) + site, 1664525) + 1013904223) >>> 0
@@ -754,12 +754,12 @@ export class Game {
     // Old saves have no receipts. Never generate new opportunities from delivered sites on restore.
     for (const key of ['talentClaims', 'relicClaims'] as const) {
       const records = data[key] === undefined ? [] : data[key]
-      const seen = new Set<number>()
+      const visitedSites = new Set<number>()
       if (!Array.isArray(records) || records.length > g.buildings.length) throw Error('非法奖励记录')
-      for (const { id, site, result, roll } of records) {
+      for (const { id, site, result, roll, seen } of records) {
         const b = g.buildings[site]
-        if (!natural(site) || !b?.delivered || seen.has(site)) throw Error('非法奖励来源')
-        seen.add(site)
+        if (!natural(site) || !b?.delivered || visitedSites.has(site)) throw Error('非法奖励来源')
+        visitedSites.add(site)
         if (key === 'talentClaims') {
           if (
             !g.draft ||
@@ -780,7 +780,8 @@ export class Game {
             !g.collection.includes(result)
           )
             throw Error('非法遗物领取')
-          g.relicClaims.push({ id, site, result, roll })
+          if (seen !== undefined && typeof seen !== 'boolean') throw Error('非法开盒记录')
+          g.relicClaims.push({ id, site, result, roll, seen })
         }
       }
     }

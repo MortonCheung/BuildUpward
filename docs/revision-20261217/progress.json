@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R04.03",
+  "currentTask": "R04.04",
   "tasks": [
     {
       "id": "R00.01",
@@ -872,55 +872,91 @@
       "stage": "R04",
       "title": "天赋抽卡交互",
       "path": "R04_三套奖励与构筑/03_天赋抽卡交互.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R04.02"
       ],
-      "next": "查看录像",
-      "evidence": [],
+      "next": "读 R04.04",
+      "evidence": [
+        "tests/revision-pack.spec.ts",
+        "reports/revision/R04/pack/chromium.webm",
+        "reports/revision/R04/pack/webkit.webm"
+      ],
       "checkpoint": {
         "stage": "R04",
         "task": "R04.03",
-        "status": "verifying",
-        "step": "横拉、键盘与触摸",
-        "done": "实现封套及选牌",
-        "remaining": "视觉与行为回归",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "横拉拆封、三卡揭晓与键盘翻阅",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M src/Hud.tsx",
-          " M src/hud.css",
-          " M tests/campaign.mjs",
-          " M tests/input.spec.ts",
-          " M tests/revision-baseline.spec.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? tests/revision-pack.spec.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "9b8267cd9b9178349e6a337f71876dd1526b4865",
-        "tests": "初版类型检查通过",
-        "pendingTests": "两浏览器",
-        "issues": "检查窄屏",
-        "next": "查看录像",
-        "evidence": []
-      }
+        "head": "d5961f283faad557ebfa394e3903b0bc29fc8030",
+        "tests": "类型检查、构建、双端四项、生产七楼与重载通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R04.04",
+        "evidence": [
+          "tests/revision-pack.spec.ts",
+          "reports/revision/R04/pack/chromium.webm",
+          "reports/revision/R04/pack/webkit.webm"
+        ]
+      },
+      "commit": "d5961f283faad557ebfa394e3903b0bc29fc8030"
     },
     {
       "id": "R04.04",
       "stage": "R04",
       "title": "遗物盲盒与三维收藏",
       "path": "R04_三套奖励与构筑/04_遗物盲盒与三维收藏.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R04.03"
-      ]
+      ],
+      "next": "核查画面",
+      "evidence": [],
+      "checkpoint": {
+        "stage": "R04",
+        "task": "R04.04",
+        "status": "verifying",
+        "step": "核对模型与预装备",
+        "done": "原创网格、开盒和收藏",
+        "remaining": "双端测试",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/Hud.tsx",
+          " M src/core/game.ts",
+          " M src/main.tsx",
+          " M tests/campaign.mjs",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? src/RelicShelf.tsx",
+          "?? src/relic.css",
+          "?? src/relicMesh.ts",
+          "?? tests/revision-shelf.spec.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "d5961f283faad557ebfa394e3903b0bc29fc8030",
+        "tests": "类型检查",
+        "pendingTests": "实机录像",
+        "issues": "检查入口位置",
+        "next": "核查画面",
+        "evidence": []
+      }
     },
     {
       "id": "R04.05",

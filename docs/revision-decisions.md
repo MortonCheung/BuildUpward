@@ -104,3 +104,9 @@ sh tools/sim.sh purchasing 输出见 reports/revision/R03/purchasing.json。固�
 本机 tools-inventory.csv 中 holo-reverse 无可核实授权，只观察拆封动作，不引用任何文件。使用自写 CSS 斜纹封条和原有 HUD 矢量图标，随横向指针位移揭条，松手或点击、Enter 一次揭晓，55ms 错峰弹出，方向键切换焦点，Esc 收起，快开和减少动态偏好跳过过场。收起或切换不动账本，选择只交给原 choose。右侧临时让出目录空间，窄屏按需覆盖楼体上半部，保留底座。
 
 参考 [MDN 指针捕获](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) 保持跨出封套的拖动，[Chrome 动画建议](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling?hl=en) 只动画变换与透明度，以及[玩家对重复开包的意见](https://www.reddit.com/r/PTCGP/comments/1p4nc8g/why_are_there_so_many_unnecessary_animations/) 保留快开。用 PACK_FILM=reports/revision/R04/pack npm run test:e2e -- tests/revision-pack.spec.ts 重放。
+
+### R04.04 遗物盲盒与模型
+
+Git 分支、历史标题、Desktop 目录与资源索引未定位可核验的 relic-gacha。采用本项目原创箱盖分离与物品弹出。使用本机 MIT 软件 [RuiC-card-skill](https://github.com/HRuiCcc/RuiC-card-skill) 8f31e32 和 [holo-card-studio](https://github.com/EverettFish/holo-card-studio) cce9718 的 README 与 SKILL 分层规则，文字固定、底纹随角度偏移，主体独立投影。实际用 Chromium 查看 [Zeno](https://cards.zenojor.com/packs) 的收藏册和开包入口，仅借鉴分离查看与开启，不引入每日限制或外部资产。
+
+参照 [Scratchapixel 空间变换](https://www.scratchapixel.com/lessons/3d-basic-rendering/transforming-objects-using-matrices/using-4x4-matrices-transform-objects-3D.html)、[Three.js 资源生命周期](https://threejs.org/manual/pages/cleanup.html) 与 [社区查看器的拖动检查方式](https://developers.reddit.com/apps/echo-wiki)。src/relicMesh.ts 原创旋转体与棱柱，Y 向上，投影中心 110,110，SVG 220 方形，按用户输入更新，深度均值排序在相交面可能有小瑕疵。关闭即卸载，未新增 GPU 上下文、计时器或常驻帧循环。卡面主题在 relic.css。开盒只标记已看，收藏由真实交付发放，稀有度为实验展示。原先未展开的旧收藏不重发。SHELF_FILM=reports/revision/R04/shelf npm run test:e2e -- tests/revision-shelf.spec.ts。检查 Chromium 3.03–3.47 秒相邻帧及 WebKit 4–4.84 秒旋转，安全帽可见正背差异。

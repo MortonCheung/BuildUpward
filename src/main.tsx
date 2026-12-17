@@ -335,6 +335,14 @@ async function run() {
       hud++
       root.render(
         <Hud
+          inspect={(id) => {
+            const record = game.relicClaims.find((c) => c.id === id)
+            if (record && !record.seen) {
+              record.seen = true
+              save()
+              sound.ui()
+            }
+          }}
           prize={(id, action) => {
             sync()
             if (game.respond(id, action)) {

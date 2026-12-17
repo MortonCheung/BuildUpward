@@ -1,5 +1,6 @@
 import { ordered, quote, upgrades } from './core/upgrades'
 import { pool } from './core/surprise'
+import { RelicShelf } from './RelicShelf'
 import { relics } from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
@@ -60,6 +61,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
   )
 }
 type Props = {
+  inspect: (id: string) => void
   prize: (id: string, action: 'open' | 'claim' | 'close') => void
   transfer: (action: string, file?: File) => void
   restart: () => void
@@ -733,6 +735,7 @@ function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
   )
 }
 export function Hud({
+  inspect,
   prize,
   transfer,
   restart,
@@ -849,6 +852,9 @@ export function Hud({
 
       {g.noticeEnd > g.time && <output className="ability">{g.notice}</output>}
       <Skills g={g} onBuy={onBuy} />
+      {!g.preparing && g.collection.length > 0 && g.view === 'L1' && (
+        <RelicShelf game={g} inspect={inspect} />
+      )}
       <div className={g.buildings.length === 7 ? 'site-rail' : undefined}>
         {g.view === 'L1' && <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />}
         {g.buildings.length === 7 && <Directory g={g} navigate={navigate} />}
