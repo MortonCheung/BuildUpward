@@ -122,3 +122,9 @@ Git 分支、历史标题、Desktop 目录与资源索引未定位可核验的 r
 沿用分类收据汇总天赋和遗物，惊喜只在已入账时追加，最多保存当局七栋共 28 项，旧档缺失字段不反推。待处理数量包括未开的遗物、待选天赋、未开及已揭晓未领取惊喜。新周目清空当局记录，继承遗物收藏与已确认装备。记录不触发再次结算，打开未看的遗物前隐去名称。天赋选择与放弃走原有 UI 音效事件。新组件在减少动态偏好下取消转场。
 
 参考 [WAI 披露交互](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) 保持按钮展开状态和焦点，[MDN 动态偏好](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion) 配合 Playwright 检查减少动画。复用 R04.03 [玩家对重复动效的反馈](https://www.reddit.com/r/PTCGP/comments/1p4nc8g/why_are_there_so_many_unnecessary_animations/)，保留快开和非阻塞收起。浏览器用原生按钮和键盘，三种交互分别调用已有的交付、装备和里程碑结算。
+
+### R05.01 海港晨光母版
+
+从本项目 PixelCore 试作 plan.json 的铁灰与琥珀色阶、Pixel Loom 的 cab.pixloom 双扇门分层以及扭蛋的珐琅亮边重新绘制。使用 src/render/home-study.ts 参数化程序生成，开发模式临时覆盖中后段立面以便看组团对比。STUDY_DIR=reports/revision/R05/study npm run test:e2e -- tests/home-study.spec.ts 产出两引擎横竖屏和三种网格。检查 Chromium 2.24–2.52 秒连续弹射，使用原投影，网格选择与候选理由见 home-style.md。
+
+[动作转像素的制作分析](https://pixor.art/learn/dead-cells-3d-pipeline/) 用于分离动作与输出网格，[景深分层案例](https://kingdomtwocrowns.org/pixel-art/) 对应远景收窄明度区间，[像素社区对比度意见](https://www.reddit.com/r/PixelArt/comments/1vrd6vp/feedback_on_ui/) 用于复查竖屏前景和标记。光影取景只借鉴层次和光向，所有样件由项目源码生成。

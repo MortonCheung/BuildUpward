@@ -1,3 +1,4 @@
+import { study, studyCab, facade } from './home-study'
 import { paintWork } from './work-tile'
 import { workRules } from '../core/construction'
 import { visual, floors, decor } from './catalog'
@@ -127,8 +128,11 @@ export function materials() {
     { length: 11 },
     (_, i) => new Texture({ source: symbols.source, frame: new Rectangle(i * 32, 0, 32, 48) }),
   )
+  const sample = study()
   const workTiles = Array.from({ length: workRules.units }, (_, i) =>
-    paint(128, 32, (c) => paintWork(c, i + 1)),
+    sample && i >= 9
+      ? paint(Math.round(sample.px * 4.2), sample.px, (c) => facade(c, sample))
+      : paint(128, 32, (c) => paintWork(c, i + 1)),
   )
   const tiles = floors.map((key, i) => visual(key, storey(i)))
   // Prevent thin crossbars from aliasing when storeys shrink into a distant skyline.
@@ -166,7 +170,10 @@ export function materials() {
     rect(c, ink, 0, 44, 256, 20)
     rect(c, '#f7ad38', 0, 45, 256, 4)
   })
-  const car = visual('elevator.car', machine()),
+  const car = visual(
+      'elevator.car',
+      sample ? paint(sample.px, sample.px * 0.75, (c) => studyCab(c, sample)) : machine(),
+    ),
     stripe = visual('equipment.stripe', warning())
   return {
     homes: decor.map((key, i) =>

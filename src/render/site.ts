@@ -1,3 +1,4 @@
+import { study, palettes } from './home-study'
 import { workerTexture } from './providers'
 import { visual } from './catalog'
 import { paint, rect, line, amber, ink, dark } from './brush'
@@ -6,9 +7,11 @@ import { paint, rect, line, amber, ink, dark } from './brush'
 export function skyGradient() {
   return paint(8, 512, (c) => {
     const sky = c.createLinearGradient(0, 0, 0, 512)
-    sky.addColorStop(0, '#70becf')
-    sky.addColorStop(0.56, '#ffedc3')
-    sky.addColorStop(1, '#ffc680')
+    const t = study(),
+      colors = t && palettes[t.key].sky
+    sky.addColorStop(0, colors?.[0] ?? '#70becf')
+    sky.addColorStop(0.56, colors?.[1] ?? '#ffedc3')
+    sky.addColorStop(1, colors?.[2] ?? '#ffc680')
     c.fillStyle = sky
     c.fillRect(0, 0, 8, 512)
   })

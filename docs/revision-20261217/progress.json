@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R04.06",
+  "currentTask": "R05.01",
   "tasks": [
     {
       "id": "R00.01",
@@ -1052,11 +1052,42 @@
       "stage": "R05",
       "title": "美术母版与像素规范",
       "path": "R05_美术生产线与居民区切片/01_美术母版与像素规范.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R04.06"
-      ]
+      ],
+      "next": "比较截图",
+      "evidence": [],
+      "checkpoint": {
+        "stage": "R05",
+        "task": "R05.01",
+        "status": "verifying",
+        "step": "两套现场对照",
+        "done": "海港与窑城门窗和轿厢，三档网格",
+        "remaining": "比较清晰度",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/render/materials.ts",
+          " M src/render/site.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? src/render/home-study.ts",
+          "?? tests/home-study.spec.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "e8000765f81fc9d7fbad1b96f5e91c4dbeabc5b7",
+        "tests": "TypeScript",
+        "pendingTests": "横竖屏",
+        "issues": "尚未确定母版",
+        "next": "比较截图",
+        "evidence": []
+      }
     },
     {
       "id": "R05.02",
