@@ -1,5 +1,5 @@
 import { visual } from './render/catalog'
-import { positions, elevations, summit } from './core/config'
+import { positions, elevations, mountain } from './core/config'
 import { environment } from './render/environment'
 import { earth } from './render/site'
 import { Application, Graphics, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
@@ -79,24 +79,29 @@ export async function scene(host: HTMLElement) {
   const textures = [...Object.values(owned).flat(), terrain, ...env.textures]
   const texturePixels = textures.reduce((n, t) => n + t.width * t.height, 0)
   const land = app.stage.addChild(new Graphics())
-  const { x: peak, y: top } = summit
-  const foot = positions[4] + 2.1
-  land.poly([foot, 0, peak - 5, -top * 0.74, peak, -top, peak + 10, -top * 0.58, peak + 32, 0]).fill(0x8395a2)
-  land.poly([peak, -top, peak + 10, -top * 0.58, peak + 32, 0, peak + 2, 0]).fill(0x576a82)
+  const {
+    left,
+    right,
+    peak: { x: peak, y: top },
+  } = mountain
+  // From home the station is encountered before the cliff. The snow cap and
+  // both faces end west of the outermost building column.
+  land.poly([left, 0, peak - 10, -top * 0.58, peak, -top, peak + 5, -top * 0.74, right, 0]).fill(0x8395a2)
+  land.poly([peak, -top, peak + 5, -top * 0.74, right, 0, peak - 2, 0]).fill(0x576a82)
   land
     .poly([
-      peak - 5,
-      -top * 0.74,
+      peak - 6,
+      -top * 0.75,
       peak,
       -top,
-      peak + 6,
-      -top * 0.75,
-      peak + 1,
-      -top * 0.83,
-      peak - 1,
-      -top * 0.78,
-      peak - 2,
+      peak + 5,
+      -top * 0.74,
+      peak + 2,
       -top * 0.84,
+      peak + 1,
+      -top * 0.78,
+      peak - 1,
+      -top * 0.83,
     ])
     .fill(0xf7fbff)
   const moon = positions[5],

@@ -1,9 +1,9 @@
-import { elevations, positions, bounds } from './core/config'
+import { elevations, positions, bounds, buildingWidth } from './core/config'
 import type { Building, Game } from './core/game'
 export const layout = {
   center: 0.5275,
   ground: 0.766,
-  building: 4.2,
+  building: buildingWidth,
   cab: 1.02,
   ch: 0.76,
   pit: 1.85,

@@ -26,8 +26,16 @@ it('珠峰从山脚起，解锁顺序独立于横向位置', () => {
   expect(siteX(4)).toBeLessThan(siteX(0))
   expect(resolveRegion(siteX(4))).toEqual([{ id: 'peak', weight: 1 }])
 })
-import { summit } from '../src/core/config'
+import { summit, siteGeometry, mountain, buildingWidth, bounds, regions } from '../src/core/config'
 it('施工终点与峰顶等高且侧向分开', () => {
   expect(summit.y).toBe(elevations[4] + frontier[0].floors)
-  expect(summit.x - siteX(4)).toBeGreaterThan(3)
+  expect(siteX(4) - summit.x).toBeGreaterThan(3)
+  expect(mountain.right).toBeLessThan(siteX(4) - buildingWidth / 2)
+  expect(mountain.left).toBeGreaterThan(bounds.left)
+  expect(mountain.left).toBeLessThan(summit.x)
+  expect(summit.y).toBeLessThan(bounds.top)
+  for (const [i, s] of siteGeometry.entries()) {
+    expect(s.id).toBe(i)
+    expect(regions[s.regionId].sites).toContain(i)
+  }
 })

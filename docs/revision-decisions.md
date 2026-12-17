@@ -40,3 +40,7 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 参考 [确定性输入复放](https://gafferongames.com/post/deterministic_lockstep/)、[最小单位记账](https://docs.stripe.com/currencies) 和 [增量试玩者对初期等待的讨论](https://www.reddit.com/r/incremental_games/comments/r3550c)。原来每单位四档，由每楼每五单位一次的随机机会替代逐微级重复抽取，掷骰仍使用独立序列。每楼每档第一次施工时判定随机，QTE 额外只覆盖。普通收益用五分之一跨趟累计，每楼初次向上取整总误差小于一币。65/35 在整数金额上分配，通行另计。自动折扣仍按当趟累计整数取整。等覆盖基础对照排除倍率、通行和运营，实际新路线总收益因趟数不同会变化。
 
 初次满力基础收入20调整至4，首个升级价格相应缩小至4/4/6，后续成本保留。入口、导入、次周目均用20单位。保留旧内核作迁移和成本对照，grid 显式使用20。原自动时间上限下，月面仅47/80，首惊喜超过20秒。生产流程用真实收益购买升级再派队，B07 从零产出后购买第二单位，保留原时间上限；无升级无判定路线另跑。四分点单测初始误按25%，实际压力楼从50%开始，故只剩两次机会。
+
+## R02.01 珠峰几何
+
+[Itay Keren 的镜头设计分享](https://www.youtube.com/watch?v=pdvCO97jOQk)、[Godot Camera2D 边界](https://docs.godotengine.org/en/stable/classes/class_camera2d.html) 和 [社区关于预判与眩晕的反馈](https://www.reddit.com/r/godot/comments/habqpj) 支持以操作目标为中心。按 camera-systems 的边界与投影检查，地形改为世界坐标，地图纳入月面、峰底及深空平台。保留建筑 ID 与原井位，峰顶在井左 16 层，山脚外缘留 0.6 层。替换旧方向断言并新增右界、地形范围与站点区域断言。窄屏 390×844 上方 HUD 掩住部分峰尖，楼井清楚，镜头构图专项待处理。

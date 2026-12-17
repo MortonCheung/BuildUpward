@@ -2,7 +2,7 @@ import { options } from './presentation'
 import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
 import { Surprise } from './surprise'
-import { automation, regions, frontier } from './config'
+import { automation, regions, frontier, siteGeometry } from './config'
 import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
 import { applyGear, resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
@@ -955,7 +955,7 @@ export class Building {
   private gain = 0
   private unit = 1
   get region() {
-    return regions.findIndex((r) => r.sites.includes(this.spec.id))
+    return siteGeometry[this.spec.id].regionId
   }
   private multiplier = 1
   private baseline: number[]

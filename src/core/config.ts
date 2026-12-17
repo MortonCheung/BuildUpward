@@ -109,13 +109,31 @@ export const regions = [
   { name: '深空', sites: [6], key: '信标回执' },
 ]
 // Experimental world units. Index is the durable building ID, not spatial order.
-export const positions = [0, 12.8, 25.6, 38.4, -112, -168, 112]
-export const elevations = [0, 0, 0, 0, 0, 76, 126]
-export const summit = { x: positions[4] + 16, y: elevations[4] + frontier[0].floors }
+export const buildingWidth = 4.2
+export const siteGeometry = [
+  { id: 0, regionId: 0, x: 0, y: 0 },
+  { id: 1, regionId: 0, x: 12.8, y: 0 },
+  { id: 2, regionId: 1, x: 25.6, y: 0 },
+  { id: 3, regionId: 1, x: 38.4, y: 0 },
+  { id: 4, regionId: 2, x: -112, y: 0 },
+  { id: 5, regionId: 3, x: -168, y: 76 },
+  { id: 6, regionId: 4, x: 112, y: 126 },
+] as const
+export const positions = siteGeometry.map((s) => s.x)
+export const elevations = siteGeometry.map((s) => s.y)
+const station = siteGeometry[4]
+export const summit = { x: station.x - 16, y: station.y + frontier[0].floors }
+export const mountain = {
+  left: summit.x - 32,
+  right: station.x - buildingWidth / 2 - 0.6,
+  peak: summit,
+}
 export const bounds = {
-  left: Math.min(...positions) - 16,
-  right: Math.max(...positions) + 16,
-  top: Math.max(...[...residences, ...business, ...frontier].map((b) => elevations[b.id] + b.floors)) + 4,
+  left: Math.min(...positions, mountain.left, positions[5] - 15) - 16,
+  right: Math.max(...positions, positions[6] + 9, mountain.right) + 16,
+  top:
+    Math.max(summit.y, ...[...residences, ...business, ...frontier].map((b) => elevations[b.id] + b.floors)) +
+    4,
 }
 // Experimental unlocks by number of completed sites.
 export const automation = {

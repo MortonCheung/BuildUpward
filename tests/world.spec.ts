@@ -86,3 +86,48 @@ test('02.04 资源替换不改变命中与运动', async ({ page: p }) => {
   }
   expect(runs[0]).toEqual(runs[1])
 })
+test('R02.01 居民区到珠峰、世界与返程', async ({ browser, browserName, baseURL }) => {
+  const dir = 'reports/revision/R02/' + browserName
+  const capture = !!process.env.REV_PEAK
+  const context = await browser.newContext({
+    baseURL,
+    viewport: { width: 1440, height: 900 },
+    recordVideo: capture ? { dir: 'test-results/peak', size: { width: 960, height: 600 } } : undefined,
+  })
+  const p = await context.newPage()
+  async function frame(id: number, name: string) {
+    await expect(p.locator('main')).toHaveAttribute('data-selected', String(id))
+    await expect(p.locator('main')).toHaveAttribute('data-moving', 'false')
+    await p.waitForTimeout(180)
+    if (capture) await p.screenshot({ path: dir + '/' + name + '.jpg', quality: 87 })
+  }
+  try {
+    await start(p, '&lab=1&stage=5')
+    await p.getByTestId('focus-0').click()
+    await frame(0, 'home')
+    await p.getByTestId('focus-4').click()
+    await frame(4, 'peak')
+    const pose = (await stats(p)).pose
+    expect(pose.originX - 112 * pose.floor).toBeCloseTo(1440 * 0.5275, 1)
+    await p.getByTestId('world').click()
+    await expect(p.locator('.map-site')).toHaveCount(7)
+    await frame(4, 'map')
+    await p.locator('.map-site').nth(4).click()
+    await frame(4, 'revisit')
+    for (const [width, height] of [
+      [1024, 600],
+      [390, 844],
+      [1440, 900],
+    ]) {
+      await p.setViewportSize({ width, height })
+      await frame(4, 'peak-' + width)
+      const t = (await stats(p)).pose
+      expect(t.originX - 112 * t.floor).toBeCloseTo(width * 0.5275, 1)
+    }
+    await p.getByTestId('focus-0').click()
+    await frame(0, 'return')
+  } finally {
+    await context.close()
+    if (capture) await p.video()!.saveAs(dir + '/peak.webm')
+  }
+})
