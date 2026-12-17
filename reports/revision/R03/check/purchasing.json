@@ -1,0 +1,1162 @@
+{
+  "seed": 41,
+  "hz": 60,
+  "rows": [
+    {
+      "zone": "住宅区",
+      "normal": {
+        "seconds": 60,
+        "ordinary": 163,
+        "perMinute": 163,
+        "flights": 32,
+        "cycle": 1.694,
+        "cost": 0,
+        "channels": {
+          "floor": 73,
+          "descent": 23,
+          "passUp": 53,
+          "passDown": 14
+        },
+        "pass": 67,
+        "work": 96,
+        "affordable": 6
+      },
+      "full": [
+        {
+          "seconds": 394.767,
+          "ordinary": 198.65,
+          "perMinute": 213.85,
+          "flights": 132,
+          "cycle": 1.73,
+          "cost": 0,
+          "channels": {
+            "floor": 255,
+            "descent": 65,
+            "passUp": 702,
+            "passDown": 285,
+            "sweep": 80,
+            "delivery": 20
+          },
+          "pass": 987,
+          "work": 320,
+          "affordable": 8
+        },
+        {
+          "seconds": 562.767,
+          "ordinary": 240.95,
+          "perMinute": 256.94,
+          "flights": 188,
+          "cycle": 1.733,
+          "cost": 0,
+          "channels": {
+            "floor": 383,
+            "descent": 97,
+            "passUp": 1240,
+            "passDown": 540,
+            "sweep": 120,
+            "delivery": 30
+          },
+          "pass": 1780,
+          "work": 480,
+          "affordable": 8
+        }
+      ],
+      "paced": {
+        "seconds": 60,
+        "ordinary": 90,
+        "perMinute": 90,
+        "flights": 20,
+        "cycle": 1.684,
+        "cost": 0,
+        "channels": {
+          "floor": 49,
+          "descent": 17,
+          "passUp": 22,
+          "passDown": 2
+        },
+        "pass": 24,
+        "work": 66,
+        "affordable": 6
+      },
+      "crew": {
+        "seconds": 60,
+        "ordinary": 155,
+        "perMinute": 155,
+        "flights": 28,
+        "cycle": 1.721,
+        "cost": 0,
+        "channels": {
+          "floor": 92,
+          "descent": 26,
+          "passUp": 32,
+          "passDown": 5
+        },
+        "pass": 37,
+        "work": 118,
+        "affordable": 6
+      },
+      "lucky": {
+        "seconds": 60,
+        "ordinary": 205,
+        "perMinute": 205,
+        "flights": 32,
+        "cycle": 1.694,
+        "cost": 0,
+        "channels": {
+          "floor": 99,
+          "descent": 39,
+          "passUp": 53,
+          "passDown": 14
+        },
+        "pass": 67,
+        "work": 138,
+        "affordable": 6
+      },
+      "chain": {
+        "seconds": 60,
+        "ordinary": 714,
+        "perMinute": 1629,
+        "flights": 34,
+        "cycle": 1.734,
+        "cost": 0,
+        "channels": {
+          "floor": 407,
+          "descent": 198,
+          "combo": 915,
+          "passUp": 85,
+          "passDown": 24
+        },
+        "pass": 109,
+        "work": 605,
+        "affordable": 6
+      },
+      "routes": [
+        {
+          "skill": "power",
+          "cost": 4,
+          "gain": 43,
+          "wait": 1.47,
+          "payback": 5.58
+        },
+        {
+          "skill": "speed",
+          "cost": 4,
+          "gain": 7,
+          "wait": 1.47,
+          "payback": 34.29
+        },
+        {
+          "skill": "work",
+          "cost": 6,
+          "gain": 43,
+          "wait": 2.21,
+          "payback": 8.37
+        },
+        {
+          "skill": "yield",
+          "cost": 38,
+          "gain": 20,
+          "wait": 13.99,
+          "payback": 114
+        }
+      ],
+      "previousMax": 0,
+      "old": [
+        {
+          "id": 0,
+          "chain": {
+            "seconds": 60,
+            "ordinary": 522,
+            "perMinute": 558,
+            "flights": 37,
+            "cycle": 1.619,
+            "cost": 10319,
+            "channels": {
+              "passUp": 364,
+              "passDown": 158,
+              "combo": 36
+            },
+            "pass": 522,
+            "work": 0,
+            "affordable": 0
+          },
+          "manual": {
+            "seconds": 60,
+            "ordinary": 484,
+            "perMinute": 484,
+            "flights": 34,
+            "cycle": 1.619,
+            "cost": 10319,
+            "channels": {
+              "passUp": 339,
+              "passDown": 145
+            },
+            "pass": 484,
+            "work": 0,
+            "affordable": 0
+          },
+          "service": {
+            "seconds": 60,
+            "ordinary": 0,
+            "perMinute": 0,
+            "flights": 0,
+            "cycle": null,
+            "cost": 10319,
+            "channels": {},
+            "pass": 0,
+            "work": 0,
+            "affordable": 0
+          }
+        },
+        {
+          "id": 1,
+          "chain": {
+            "seconds": 60,
+            "ordinary": 705,
+            "perMinute": 741,
+            "flights": 37,
+            "cycle": 1.598,
+            "cost": 16565,
+            "channels": {
+              "passUp": 481,
+              "passDown": 224,
+              "combo": 36
+            },
+            "pass": 705,
+            "work": 0,
+            "affordable": 0
+          },
+          "manual": {
+            "seconds": 60,
+            "ordinary": 648,
+            "perMinute": 648,
+            "flights": 34,
+            "cycle": 1.598,
+            "cost": 16565,
+            "channels": {
+              "passUp": 442,
+              "passDown": 206
+            },
+            "pass": 648,
+            "work": 0,
+            "affordable": 0
+          },
+          "service": {
+            "seconds": 60,
+            "ordinary": 0,
+            "perMinute": 0,
+            "flights": 0,
+            "cycle": null,
+            "cost": 16565,
+            "channels": {},
+            "pass": 0,
+            "work": 0,
+            "affordable": 0
+          }
+        }
+      ]
+    },
+    {
+      "zone": "商务区",
+      "normal": {
+        "seconds": 60,
+        "ordinary": 1117,
+        "perMinute": 1117,
+        "flights": 32,
+        "cycle": 1.701,
+        "cost": 0,
+        "channels": {
+          "floor": 677,
+          "descent": 345,
+          "passUp": 68,
+          "passDown": 27
+        },
+        "pass": 95,
+        "work": 1022,
+        "affordable": 8
+      },
+      "full": [
+        {
+          "seconds": 622.767,
+          "ordinary": 841.28,
+          "perMinute": 962.67,
+          "flights": 208,
+          "cycle": 1.743,
+          "cost": 0,
+          "channels": {
+            "floor": 2629,
+            "descent": 1291,
+            "passUp": 3218,
+            "passDown": 1594,
+            "sweep": 1008,
+            "delivery": 252
+          },
+          "pass": 4812,
+          "work": 3920,
+          "affordable": 8
+        },
+        {
+          "seconds": 706.767,
+          "ordinary": 915.75,
+          "perMinute": 1034.6,
+          "flights": 236,
+          "cycle": 1.747,
+          "cost": 0,
+          "channels": {
+            "floor": 3006,
+            "descent": 1474,
+            "passUp": 4202,
+            "passDown": 2105,
+            "sweep": 1120,
+            "delivery": 280
+          },
+          "pass": 6307,
+          "work": 4480,
+          "affordable": 8
+        }
+      ],
+      "paced": {
+        "seconds": 60,
+        "ordinary": 812,
+        "perMinute": 812,
+        "flights": 20,
+        "cycle": 1.692,
+        "cost": 0,
+        "channels": {
+          "floor": 536,
+          "descent": 276
+        },
+        "pass": 0,
+        "work": 812,
+        "affordable": 8
+      },
+      "crew": {
+        "seconds": 60,
+        "ordinary": 1294,
+        "perMinute": 1294,
+        "flights": 31,
+        "cycle": 1.727,
+        "cost": 0,
+        "channels": {
+          "floor": 817,
+          "descent": 406,
+          "passUp": 53,
+          "passDown": 18
+        },
+        "pass": 71,
+        "work": 1223,
+        "affordable": 8
+      },
+      "lucky": {
+        "seconds": 60,
+        "ordinary": 1523,
+        "perMinute": 1523,
+        "flights": 32,
+        "cycle": 1.701,
+        "cost": 0,
+        "channels": {
+          "floor": 944,
+          "descent": 484,
+          "passUp": 68,
+          "passDown": 27
+        },
+        "pass": 95,
+        "work": 1428,
+        "affordable": 8
+      },
+      "chain": {
+        "seconds": 60,
+        "ordinary": 5689,
+        "perMinute": 12094,
+        "flights": 34,
+        "cycle": 1.738,
+        "cost": 0,
+        "channels": {
+          "floor": 3617,
+          "descent": 1891,
+          "combo": 6405,
+          "passUp": 129,
+          "passDown": 52
+        },
+        "pass": 181,
+        "work": 5508,
+        "affordable": 8
+      },
+      "routes": [
+        {
+          "skill": "power",
+          "cost": 4,
+          "gain": 231,
+          "wait": 0.21,
+          "payback": 1.04
+        },
+        {
+          "skill": "speed",
+          "cost": 4,
+          "gain": 28,
+          "wait": 0.21,
+          "payback": 8.57
+        },
+        {
+          "skill": "work",
+          "cost": 6,
+          "gain": 165,
+          "wait": 0.32,
+          "payback": 2.18
+        },
+        {
+          "skill": "yield",
+          "cost": 38,
+          "gain": 210,
+          "wait": 2.04,
+          "payback": 10.86
+        }
+      ],
+      "previousMax": 741,
+      "old": [
+        {
+          "id": 2,
+          "chain": {
+            "seconds": 60,
+            "ordinary": 1642,
+            "perMinute": 1678,
+            "flights": 37,
+            "cycle": 1.6,
+            "cost": 16565,
+            "channels": {
+              "passUp": 1102,
+              "passDown": 540,
+              "combo": 36
+            },
+            "pass": 1642,
+            "work": 0,
+            "affordable": 0
+          },
+          "manual": {
+            "seconds": 60,
+            "ordinary": 1511,
+            "perMinute": 1511,
+            "flights": 34,
+            "cycle": 1.6,
+            "cost": 16565,
+            "channels": {
+              "passUp": 1013,
+              "passDown": 498
+            },
+            "pass": 1511,
+            "work": 0,
+            "affordable": 0
+          },
+          "service": {
+            "seconds": 60,
+            "ordinary": 0,
+            "perMinute": 0,
+            "flights": 0,
+            "cycle": null,
+            "cost": 16565,
+            "channels": {},
+            "pass": 0,
+            "work": 0,
+            "affordable": 0
+          }
+        },
+        {
+          "id": 3,
+          "chain": {
+            "seconds": 60,
+            "ordinary": 1877,
+            "perMinute": 1913,
+            "flights": 37,
+            "cycle": 1.601,
+            "cost": 16565,
+            "channels": {
+              "passUp": 1258,
+              "passDown": 619,
+              "combo": 36
+            },
+            "pass": 1877,
+            "work": 0,
+            "affordable": 0
+          },
+          "manual": {
+            "seconds": 60,
+            "ordinary": 1726,
+            "perMinute": 1726,
+            "flights": 34,
+            "cycle": 1.601,
+            "cost": 16565,
+            "channels": {
+              "passUp": 1156,
+              "passDown": 570
+            },
+            "pass": 1726,
+            "work": 0,
+            "affordable": 0
+          },
+          "service": {
+            "seconds": 60,
+            "ordinary": 0,
+            "perMinute": 0,
+            "flights": 0,
+            "cycle": null,
+            "cost": 16565,
+            "channels": {},
+            "pass": 0,
+            "work": 0,
+            "affordable": 0
+          }
+        }
+      ]
+    },
+    {
+      "zone": "珠峰",
+      "normal": {
+        "seconds": 60,
+        "ordinary": 3046,
+        "perMinute": 3046,
+        "flights": 32,
+        "cycle": 1.716,
+        "cost": 0,
+        "channels": {
+          "floor": 1848,
+          "descent": 956,
+          "passUp": 168,
+          "passDown": 74
+        },
+        "pass": 242,
+        "work": 2804,
+        "affordable": 8
+      },
+      "full": [
+        {
+          "seconds": 778.767,
+          "ordinary": 2115.34,
+          "perMinute": 2411.2,
+          "flights": 260,
+          "cycle": 1.751,
+          "cost": 0,
+          "channels": {
+            "floor": 7616,
+            "descent": 3904,
+            "passUp": 10472,
+            "passDown": 5464,
+            "sweep": 3072,
+            "delivery": 768
+          },
+          "pass": 15936,
+          "work": 11520,
+          "affordable": 8
+        }
+      ],
+      "paced": {
+        "seconds": 60,
+        "ordinary": 2336,
+        "perMinute": 2336,
+        "flights": 20,
+        "cycle": 1.71,
+        "cost": 0,
+        "channels": {
+          "floor": 1530,
+          "descent": 806
+        },
+        "pass": 0,
+        "work": 2336,
+        "affordable": 8
+      },
+      "crew": {
+        "seconds": 60,
+        "ordinary": 7076,
+        "perMinute": 7076,
+        "flights": 33,
+        "cycle": 1.74,
+        "cost": 0,
+        "channels": {
+          "floor": 4117,
+          "descent": 2190,
+          "passUp": 515,
+          "passDown": 254
+        },
+        "pass": 769,
+        "work": 6307,
+        "affordable": 8
+      },
+      "lucky": {
+        "seconds": 60,
+        "ordinary": 4161,
+        "perMinute": 4161,
+        "flights": 32,
+        "cycle": 1.716,
+        "cost": 0,
+        "channels": {
+          "floor": 2577,
+          "descent": 1342,
+          "passUp": 168,
+          "passDown": 74
+        },
+        "pass": 242,
+        "work": 3919,
+        "affordable": 8
+      },
+      "chain": {
+        "seconds": 60,
+        "ordinary": 13764,
+        "perMinute": 28404,
+        "flights": 34,
+        "cycle": 1.743,
+        "cost": 0,
+        "channels": {
+          "floor": 8759,
+          "descent": 4577,
+          "combo": 14640,
+          "passUp": 294,
+          "passDown": 134
+        },
+        "pass": 428,
+        "work": 13336,
+        "affordable": 8
+      },
+      "routes": [
+        {
+          "skill": "power",
+          "cost": 4,
+          "gain": 528,
+          "wait": 0.08,
+          "payback": 0.45
+        },
+        {
+          "skill": "speed",
+          "cost": 4,
+          "gain": 65,
+          "wait": 0.08,
+          "payback": 3.69
+        },
+        {
+          "skill": "work",
+          "cost": 6,
+          "gain": 398,
+          "wait": 0.12,
+          "payback": 0.9
+        },
+        {
+          "skill": "yield",
+          "cost": 38,
+          "gain": 572,
+          "wait": 0.75,
+          "payback": 3.99
+        }
+      ],
+      "previousMax": 1913,
+      "old": [
+        {
+          "id": 4,
+          "chain": {
+            "seconds": 60,
+            "ordinary": 4223,
+            "perMinute": 4259,
+            "flights": 37,
+            "cycle": 1.603,
+            "cost": 16565,
+            "channels": {
+              "passUp": 2783,
+              "passDown": 1440,
+              "combo": 36
+            },
+            "pass": 4223,
+            "work": 0,
+            "affordable": 0
+          },
+          "manual": {
+            "seconds": 60,
+            "ordinary": 3886,
+            "perMinute": 3886,
+            "flights": 34,
+            "cycle": 1.603,
+            "cost": 16565,
+            "channels": {
+              "passUp": 2557,
+              "passDown": 1329
+            },
+            "pass": 3886,
+            "work": 0,
+            "affordable": 0
+          },
+          "service": {
+            "seconds": 60,
+            "ordinary": 0,
+            "perMinute": 0,
+            "flights": 0,
+            "cycle": null,
+            "cost": 16565,
+            "channels": {},
+            "pass": 0,
+            "work": 0,
+            "affordable": 0
+          }
+        }
+      ]
+    },
+    {
+      "zone": "月球",
+      "normal": {
+        "seconds": 60,
+        "ordinary": 13020,
+        "perMinute": 13020,
+        "flights": 32,
+        "cycle": 1.723,
+        "cost": 0,
+        "channels": {
+          "floor": 8135,
+          "descent": 4327,
+          "passUp": 383,
+          "passDown": 175
+        },
+        "pass": 558,
+        "work": 12462,
+        "affordable": 8
+      },
+      "full": [
+        {
+          "seconds": 850.783,
+          "ordinary": 6381.15,
+          "perMinute": 7735.2,
+          "flights": 284,
+          "cycle": 1.754,
+          "cost": 0,
+          "channels": {
+            "floor": 33363,
+            "descent": 17837,
+            "passUp": 25660,
+            "passDown": 13623,
+            "sweep": 15360,
+            "delivery": 3840
+          },
+          "pass": 39283,
+          "work": 51200,
+          "affordable": 8
+        }
+      ],
+      "paced": {
+        "seconds": 60,
+        "ordinary": 10624,
+        "perMinute": 10624,
+        "flights": 20,
+        "cycle": 1.719,
+        "cost": 0,
+        "channels": {
+          "floor": 6917,
+          "descent": 3707
+        },
+        "pass": 0,
+        "work": 10624,
+        "affordable": 8
+      },
+      "crew": {
+        "seconds": 60,
+        "ordinary": 26403,
+        "perMinute": 26403,
+        "flights": 32,
+        "cycle": 1.742,
+        "cost": 0,
+        "channels": {
+          "floor": 16300,
+          "descent": 8529,
+          "passUp": 1057,
+          "passDown": 517
+        },
+        "pass": 1574,
+        "work": 24829,
+        "affordable": 8
+      },
+      "lucky": {
+        "seconds": 60,
+        "ordinary": 17990,
+        "perMinute": 17990,
+        "flights": 32,
+        "cycle": 1.723,
+        "cost": 0,
+        "channels": {
+          "floor": 11382,
+          "descent": 6050,
+          "passUp": 383,
+          "passDown": 175
+        },
+        "pass": 558,
+        "work": 17432,
+        "affordable": 8
+      },
+      "chain": {
+        "seconds": 60,
+        "ordinary": 56390,
+        "perMinute": 114950,
+        "flights": 34,
+        "cycle": 1.746,
+        "cost": 0,
+        "channels": {
+          "floor": 36397,
+          "descent": 19050,
+          "combo": 58560,
+          "passUp": 641,
+          "passDown": 302
+        },
+        "pass": 943,
+        "work": 55447,
+        "affordable": 8
+      },
+      "routes": [
+        {
+          "skill": "power",
+          "cost": 4,
+          "gain": 1970,
+          "wait": 0.02,
+          "payback": 0.12
+        },
+        {
+          "skill": "speed",
+          "cost": 4,
+          "gain": 220,
+          "wait": 0.02,
+          "payback": 1.09
+        },
+        {
+          "skill": "work",
+          "cost": 6,
+          "gain": 1135,
+          "wait": 0.03,
+          "payback": 0.32
+        },
+        {
+          "skill": "yield",
+          "cost": 38,
+          "gain": 2534,
+          "wait": 0.18,
+          "payback": 0.9
+        }
+      ],
+      "previousMax": 4259,
+      "old": [
+        {
+          "id": 5,
+          "chain": {
+            "seconds": 60,
+            "ordinary": 9380,
+            "perMinute": 9416,
+            "flights": 37,
+            "cycle": 1.604,
+            "cost": 16565,
+            "channels": {
+              "passUp": 6176,
+              "passDown": 3204,
+              "combo": 36
+            },
+            "pass": 9380,
+            "work": 0,
+            "affordable": 0
+          },
+          "manual": {
+            "seconds": 60,
+            "ordinary": 8604,
+            "perMinute": 8604,
+            "flights": 34,
+            "cycle": 1.604,
+            "cost": 16565,
+            "channels": {
+              "passUp": 5667,
+              "passDown": 2937
+            },
+            "pass": 8604,
+            "work": 0,
+            "affordable": 0
+          },
+          "service": {
+            "seconds": 60,
+            "ordinary": 0,
+            "perMinute": 0,
+            "flights": 0,
+            "cycle": null,
+            "cost": 16565,
+            "channels": {},
+            "pass": 0,
+            "work": 0,
+            "affordable": 0
+          }
+        }
+      ]
+    },
+    {
+      "zone": "深空",
+      "normal": {
+        "seconds": 60,
+        "ordinary": 56065,
+        "perMinute": 56065,
+        "flights": 32,
+        "cycle": 1.729,
+        "cost": 0,
+        "channels": {
+          "floor": 35663,
+          "descent": 19137,
+          "passUp": 853,
+          "passDown": 412
+        },
+        "pass": 1265,
+        "work": 54800,
+        "affordable": 8
+      },
+      "full": [
+        {
+          "seconds": 922.783,
+          "ordinary": 20819.88,
+          "perMinute": 26812.19,
+          "flights": 308,
+          "cycle": 1.757,
+          "cost": 0,
+          "channels": {
+            "floor": 146591,
+            "descent": 78689,
+            "passUp": 61837,
+            "passDown": 33087,
+            "sweep": 73728,
+            "delivery": 18432
+          },
+          "pass": 94924,
+          "work": 225280,
+          "affordable": 8
+        }
+      ],
+      "paced": {
+        "seconds": 60,
+        "ordinary": 47616,
+        "perMinute": 47616,
+        "flights": 20,
+        "cycle": 1.725,
+        "cost": 0,
+        "channels": {
+          "floor": 30964,
+          "descent": 16652
+        },
+        "pass": 0,
+        "work": 47616,
+        "affordable": 8
+      },
+      "crew": {
+        "seconds": 60,
+        "ordinary": 111654,
+        "perMinute": 111654,
+        "flights": 32,
+        "cycle": 1.746,
+        "cost": 0,
+        "channels": {
+          "floor": 70299,
+          "descent": 37831,
+          "passUp": 2345,
+          "passDown": 1179
+        },
+        "pass": 3524,
+        "work": 108130,
+        "affordable": 8
+      },
+      "lucky": {
+        "seconds": 60,
+        "ordinary": 77992,
+        "perMinute": 77992,
+        "flights": 32,
+        "cycle": 1.729,
+        "cost": 0,
+        "channels": {
+          "floor": 49972,
+          "descent": 26755,
+          "passUp": 853,
+          "passDown": 412
+        },
+        "pass": 1265,
+        "work": 76727,
+        "affordable": 8
+      },
+      "chain": {
+        "seconds": 60,
+        "ordinary": 232405,
+        "perMinute": 466645,
+        "flights": 34,
+        "cycle": 1.748,
+        "cost": 0,
+        "channels": {
+          "floor": 151207,
+          "descent": 79138,
+          "combo": 234240,
+          "passUp": 1392,
+          "passDown": 668
+        },
+        "pass": 2060,
+        "work": 230345,
+        "affordable": 8
+      },
+      "routes": [
+        {
+          "skill": "power",
+          "cost": 4,
+          "gain": 7808,
+          "wait": 0,
+          "payback": 0.03
+        },
+        {
+          "skill": "speed",
+          "cost": 4,
+          "gain": 650,
+          "wait": 0,
+          "payback": 0.37
+        },
+        {
+          "skill": "work",
+          "cost": 6,
+          "gain": 3597,
+          "wait": 0.01,
+          "payback": 0.1
+        },
+        {
+          "skill": "yield",
+          "cost": 38,
+          "gain": 11093,
+          "wait": 0.04,
+          "payback": 0.21
+        }
+      ],
+      "previousMax": 9416,
+      "old": [
+        {
+          "id": 6,
+          "chain": {
+            "seconds": 60,
+            "ordinary": 20638,
+            "perMinute": 20674,
+            "flights": 37,
+            "cycle": 1.605,
+            "cost": 16565,
+            "channels": {
+              "passUp": 13546,
+              "passDown": 7092,
+              "combo": 36
+            },
+            "pass": 20638,
+            "work": 0,
+            "affordable": 0
+          },
+          "manual": {
+            "seconds": 60,
+            "ordinary": 18932,
+            "perMinute": 18932,
+            "flights": 34,
+            "cycle": 1.605,
+            "cost": 16565,
+            "channels": {
+              "passUp": 12431,
+              "passDown": 6501
+            },
+            "pass": 18932,
+            "work": 0,
+            "affordable": 0
+          },
+          "service": {
+            "seconds": 60,
+            "ordinary": 0,
+            "perMinute": 0,
+            "flights": 0,
+            "cycle": null,
+            "cost": 16565,
+            "channels": {},
+            "pass": 0,
+            "work": 0,
+            "affordable": 0
+          }
+        }
+      ]
+    }
+  ],
+  "zero": {
+    "seconds": 4848,
+    "coins": 572611,
+    "channels": {
+      "passUp": 107331,
+      "passDown": 56698,
+      "recovery": 0,
+      "descent": 103357,
+      "sweep": 94488,
+      "floor": 193843,
+      "landing": 0,
+      "combo": 0,
+      "delivery": 23622,
+      "operation": 3272,
+      "surprise": 0
+    }
+  },
+  "plain": [
+    {
+      "wait": 0,
+      "due": 0,
+      "earned": 1433,
+      "run": 1,
+      "site": 0,
+      "seconds": 394.7667,
+      "coins": 1433,
+      "flights": 132
+    },
+    {
+      "wait": 0,
+      "due": 1000,
+      "earned": 2452,
+      "run": 1,
+      "site": 1,
+      "seconds": 562.7667,
+      "coins": 3994,
+      "flights": 188
+    },
+    {
+      "wait": 0,
+      "due": 1000,
+      "earned": 10265,
+      "run": 1,
+      "site": 2,
+      "seconds": 622.7667,
+      "coins": 14501,
+      "flights": 208
+    },
+    {
+      "wait": 0,
+      "due": 2500,
+      "earned": 12565,
+      "run": 1,
+      "site": 3,
+      "seconds": 706.7667,
+      "coins": 27475,
+      "flights": 236
+    },
+    {
+      "wait": 0,
+      "due": 4500,
+      "earned": 32048,
+      "run": 1,
+      "site": 4,
+      "seconds": 778.7667,
+      "coins": 60125,
+      "flights": 260
+    },
+    {
+      "wait": 0,
+      "due": 7000,
+      "earned": 114035,
+      "run": 1,
+      "site": 5,
+      "seconds": 850.7833,
+      "coins": 174985,
+      "flights": 284
+    },
+    {
+      "wait": 0,
+      "due": 10000,
+      "earned": 428748,
+      "run": 1,
+      "site": 6,
+      "seconds": 922.7833,
+      "coins": 604814,
+      "flights": 308
+    }
+  ]
+}

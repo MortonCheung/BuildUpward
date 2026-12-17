@@ -1,0 +1,482 @@
+[
+  {
+    "switches": 5,
+    "heap": 10920220,
+    "renders": 220,
+    "rangeUpdates": 8,
+    "staticBuilds": 9,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 16,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 10,
+    "heap": 11253500,
+    "renders": 465,
+    "rangeUpdates": 15,
+    "staticBuilds": 16,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 30,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 15,
+    "heap": 11532996,
+    "renders": 702,
+    "rangeUpdates": 22,
+    "staticBuilds": 23,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 46,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 20,
+    "heap": 11801452,
+    "renders": 973,
+    "rangeUpdates": 29,
+    "staticBuilds": 30,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 61,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 25,
+    "heap": 11898116,
+    "renders": 1245,
+    "rangeUpdates": 36,
+    "staticBuilds": 37,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 76,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 30,
+    "heap": 12012272,
+    "renders": 1516,
+    "rangeUpdates": 43,
+    "staticBuilds": 44,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 91,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 35,
+    "heap": 12105576,
+    "renders": 1788,
+    "rangeUpdates": 50,
+    "staticBuilds": 51,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 108,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 40,
+    "heap": 12185944,
+    "renders": 2059,
+    "rangeUpdates": 57,
+    "staticBuilds": 58,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 124,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 45,
+    "heap": 12273708,
+    "renders": 2331,
+    "rangeUpdates": 64,
+    "staticBuilds": 65,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 140,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 50,
+    "heap": 12344996,
+    "renders": 2602,
+    "rangeUpdates": 71,
+    "staticBuilds": 72,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 155,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 55,
+    "heap": 12409372,
+    "renders": 2853,
+    "rangeUpdates": 78,
+    "staticBuilds": 79,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 170,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  },
+  {
+    "switches": 60,
+    "heap": 12430760,
+    "renders": 3069,
+    "rangeUpdates": 85,
+    "staticBuilds": 86,
+    "peakParticles": 0,
+    "objects": 148,
+    "ranges": 0,
+    "resolution": 1,
+    "textures": 67,
+    "texturePixels": 2746408,
+    "towers": 1,
+    "trailPx": 0,
+    "particles": 0,
+    "lod": 0,
+    "groundOrigin": -9617.703370786516,
+    "groundPeriod": 1185.9775280898875,
+    "cityOffset": -830.6555056179773,
+    "environment": [
+      {
+        "id": "deep",
+        "weight": 1
+      }
+    ],
+    "offsets": [
+      {
+        "id": "deep",
+        "mid": -132.42841675178738,
+        "far": 258.95270064205465
+      }
+    ],
+    "hud": 185,
+    "visible": 1,
+    "pose": {
+      "originX": -9617.703370786516,
+      "ground": 12363.86629213483,
+      "floor": 92.65449438202246
+    }
+  }
+]
