@@ -5,6 +5,7 @@
   "type": "module",
   "description": "向上施工 · 双楼施工灰盒",
   "scripts": {
+    "art:home": "node tools/home-art.mjs",
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview",

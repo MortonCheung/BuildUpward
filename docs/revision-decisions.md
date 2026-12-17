@@ -128,3 +128,9 @@ Git 分支、历史标题、Desktop 目录与资源索引未定位可核验的 r
 从本项目 PixelCore 试作 plan.json 的铁灰与琥珀色阶、Pixel Loom 的 cab.pixloom 双扇门分层以及扭蛋的珐琅亮边重新绘制。使用 src/render/home-study.ts 参数化程序生成，开发模式临时覆盖中后段立面以便看组团对比。STUDY_DIR=reports/revision/R05/study npm run test:e2e -- tests/home-study.spec.ts 产出两引擎横竖屏和三种网格。检查 Chromium 2.24–2.52 秒连续弹射，使用原投影，网格选择与候选理由见 home-style.md。
 
 [动作转像素的制作分析](https://pixor.art/learn/dead-cells-3d-pipeline/) 用于分离动作与输出网格，[景深分层案例](https://kingdomtwocrowns.org/pixel-art/) 对应远景收窄明度区间，[像素社区对比度意见](https://www.reddit.com/r/PixelArt/comments/1vrd6vp/feedback_on_ui/) 用于复查竖屏前景和标记。光影取景只借鉴层次和光向，所有样件由项目源码生成。
+
+### R05.02 可替换独立图块
+
+Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium 离线绘制。首次生成透明图块，以后默认不覆盖已有 PNG，修改程序母版后可显式 npm run art:home -- --replace。Node 的 stripTypeScriptTypes 显示实验 API 提示。reports/revision/R05/assets/catalog.json 由 slots.ts 生成，含资产键、候选源、预览、尺寸、归一化锚点、材质和版本。旧图层按独立画布记录，密度空值表示独立比例。图鉴外的主 HUD 手绘矢量保持原入口。新槽在开发服 ?study=files 验证，暗亮底对照见 edges.png。未新增依赖。
+
+参考 [PixiJS 性能建议](https://pixijs.com/8.x/guides/production/performance-tips/) 小纹理复用，[Canvas 采样](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingEnabled) 在生成中禁平滑，[玩家开发社区边线问题](https://www.reddit.com/r/godot/comments/1ioefi4) 检查透明边缘。用 BU_UNFAKE=1 调用本机已核验 unfake.js 1.4 WASM，轿厢 7 色、样板层 12 色，4 倍往返逐字节相等。丢图用同槽程序绘制，栅格尺寸错误不拉伸，保留 SVG 的 viewBox 兼容。异步完成令场景失效一次。实录 4.50–4.78 秒检查弹簧和轿厢无白边。

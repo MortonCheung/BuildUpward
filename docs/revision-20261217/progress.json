@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R05.01",
+  "currentTask": "R05.02",
   "tasks": [
     {
       "id": "R00.01",
@@ -1052,53 +1052,92 @@
       "stage": "R05",
       "title": "美术母版与像素规范",
       "path": "R05_美术生产线与居民区切片/01_美术母版与像素规范.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R04.06"
       ],
-      "next": "比较截图",
-      "evidence": [],
+      "next": "读 R05.02",
+      "evidence": [
+        "docs/revision-20261217/home-style.md",
+        "reports/revision/R05/study/chromium/study.webm",
+        "reports/revision/R05/study/webkit/study.webm"
+      ],
       "checkpoint": {
         "stage": "R05",
         "task": "R05.01",
-        "status": "verifying",
-        "step": "两套现场对照",
-        "done": "海港与窑城门窗和轿厢，三档网格",
-        "remaining": "比较清晰度",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "海港与窑城两套实机母版、三档网格对照",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M src/render/materials.ts",
-          " M src/render/site.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? src/render/home-study.ts",
-          "?? tests/home-study.spec.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "e8000765f81fc9d7fbad1b96f5e91c4dbeabc5b7",
-        "tests": "TypeScript",
-        "pendingTests": "横竖屏",
-        "issues": "尚未确定母版",
-        "next": "比较截图",
-        "evidence": []
-      }
+        "head": "ac078f5d8df3aa106f78c8864ba7d76e02a8605e",
+        "tests": "类型检查、双浏览器两项、真实六组命中与横竖屏实录通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R05.02",
+        "evidence": [
+          "docs/revision-20261217/home-style.md",
+          "reports/revision/R05/study/chromium/study.webm",
+          "reports/revision/R05/study/webkit/study.webm"
+        ]
+      },
+      "commit": "ac078f5d8df3aa106f78c8864ba7d76e02a8605e"
     },
     {
       "id": "R05.02",
       "stage": "R05",
       "title": "资产契约、生成与清理",
       "path": "R05_美术生产线与居民区切片/02_资产契约、生成与清理.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R05.01"
-      ]
+      ],
+      "next": "查看结果",
+      "evidence": [],
+      "checkpoint": {
+        "stage": "R05",
+        "task": "R05.02",
+        "status": "verifying",
+        "step": "离线资源与替换回归",
+        "done": "两图块、契约、校准和缺图回退",
+        "remaining": "检查双端与生成",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M package.json",
+          " M src/render/catalog.ts",
+          " M src/render/materials.ts",
+          " M src/scene.ts",
+          " M tests/home-study.spec.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R05/assets/",
+          "?? src/render/skins/quarry/",
+          "?? src/render/slots.ts",
+          "?? tools/home-art.mjs"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "ac078f5d8df3aa106f78c8864ba7d76e02a8605e",
+        "tests": "4倍校准一致",
+        "pendingTests": "真实命中对比",
+        "issues": "保留原 SVG 适配",
+        "next": "查看结果",
+        "evidence": []
+      }
     },
     {
       "id": "R05.03",

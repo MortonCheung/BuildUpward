@@ -1,4 +1,4 @@
-import { visual } from './render/catalog'
+import { visual, assetRevision } from './render/catalog'
 import { positions, elevations, mountain } from './core/config'
 import { environment } from './render/environment'
 import { earth } from './render/site'
@@ -136,7 +136,7 @@ export async function scene(host: HTMLElement) {
     if (!focus) return
     const { w, h, worldGround: b, originX, floor } = focus
     const d = resolution(w, h, quality)
-    const signature = [w, h, d].join('/')
+    const signature = [w, h, d, assetRevision()].join('/')
     let dirty = signature !== viewport
     if (dirty) {
       viewport = signature
