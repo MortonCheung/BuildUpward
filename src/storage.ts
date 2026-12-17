@@ -12,9 +12,7 @@ export function decode(raw: string, lab: boolean, file = false) {
   if (d.revision !== undefined && d.revision !== (d.schemaVersion === 2 ? 3 : 2)) throw Error('未知存档修订')
   if (
     !lab &&
-    (d.draft ||
-      d.rhythm?.active?.length ||
-      d.crewUnlocked ||
+    (d.crewUnlocked ||
       d.cooperation ||
       (d.curve && d.curve !== 'base') ||
       (d.breakthrough && d.breakthrough !== 'A') ||
@@ -22,7 +20,10 @@ export function decode(raw: string, lab: boolean, file = false) {
       d.sites?.length === 1)
   )
     throw Error('正式环境不能导入实验档')
-  return Game.restore(raw, lab)
+  const restored = Game.restore(raw, lab)
+  if (!lab && restored.rhythm.active.length !== restored.talentClaims.filter((c) => c.result !== null).length)
+    throw Error('天赋缺少交付记录')
+  return restored
 }
 function isUpgrade(old: string, next: string) {
   if (!next.startsWith('{"schemaVersion":2,')) return false

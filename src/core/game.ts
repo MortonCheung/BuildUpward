@@ -94,6 +94,7 @@ export class Game {
     if (this.current.pendingChoice)
       return Object.freeze({
         kind: 'talent',
+        site: this.selected,
         name: '竣工天赋',
         description: '本周目生效',
         asset: 'ui.talent',
@@ -165,6 +166,12 @@ export class Game {
     }
   }
   collection: Relic[] = []
+  readonly talentClaims: { id: string; site: number; result: Talent | null }[] = []
+  readonly relicClaims: { id: string; site: number; result: Relic; roll: number }[] = []
+  private relicRoll(site: number) {
+    // Domain-separated roll for this box. The initial sources each guarantee one item.
+    return (Math.imul((this.draftSeed ^ 0xbe53c7 ^ 0xf4a923) + site, 1664525) + 1013904223) >>> 0
+  }
   private equipment: readonly Relic[] = []
   get equipped() {
     return this.equipment
@@ -303,7 +310,15 @@ export class Game {
     }
 
     const reward = relicSource[spec.id]
-    if (reward && !this.collection.includes(reward)) this.collection.push(reward)
+    if (reward && !this.collection.includes(reward)) {
+      this.collection.push(reward)
+      this.relicClaims.push({
+        id: 'relic/' + this.run + '/' + spec.id,
+        site: spec.id,
+        result: reward,
+        roll: this.relicRoll(spec.id),
+      })
+    }
     const stage = regions.findIndex((r) => r.sites.includes(spec.id))
     if (this.stageDone(stage)) this.debt.mark(this.run, stage)
     this.notifying = true
@@ -318,7 +333,7 @@ export class Game {
     return this.teams[0].target
   }
   get completions() {
-    return this.buildings.filter((b) => b.delivered).length
+    return this.buildings.reduce((count, b) => count + Number(b.delivered), 0)
   }
   get crewUnlocked() {
     return this.authorized('crew')
@@ -455,6 +470,7 @@ export class Game {
   decline(index: number) {
     if (this.notifying || this.view !== 'L1' || this.selected !== index || !this.current.pendingChoice)
       return false
+    this.talentClaims.push({ id: 'choice/' + this.run + '/' + index, site: index, result: null })
     this.current.pendingChoice = false
     this.current.landingAge = 0
     delete this.offers[index]
@@ -484,6 +500,7 @@ export class Game {
       !this.choices(index).includes(talent)
     )
       return false
+    this.talentClaims.push({ id: 'choice/' + this.run + '/' + index, site: index, result: talent })
     this.rhythm.active.push(talent)
     delete this.offers[index]
     this.buildings[index].pendingChoice = false
@@ -576,6 +593,8 @@ export class Game {
       routes: this.routes,
       draft: this.draft,
       offers: this.offers,
+      talentClaims: this.talentClaims,
+      relicClaims: this.relicClaims,
       draftSeed: this.draftSeed,
       rhythm: this.rhythm,
       upgradeIds,
@@ -707,6 +726,39 @@ export class Game {
       else if (g.fine && !['up', 'down', 'land'].includes(site?.phase)) throw Error('施工版本不匹配')
       b.restoreState(site)
     })
+    // Old saves have no receipts. Never generate new opportunities from delivered sites on restore.
+    for (const key of ['talentClaims', 'relicClaims'] as const) {
+      const records = data[key] === undefined ? [] : data[key]
+      const seen = new Set<number>()
+      if (!Array.isArray(records) || records.length > g.buildings.length) throw Error('非法奖励记录')
+      for (const { id, site, result, roll } of records) {
+        const b = g.buildings[site]
+        if (!natural(site) || !b?.delivered || seen.has(site)) throw Error('非法奖励来源')
+        seen.add(site)
+        if (key === 'talentClaims') {
+          if (
+            !g.draft ||
+            b.pendingChoice ||
+            id !== 'choice/' + g.run + '/' + site ||
+            (result !== null &&
+              (!candidates.includes(result) ||
+                !g.rhythm.active.includes(result) ||
+                g.talentClaims.some((r) => r.result === result)))
+          )
+            throw Error('非法天赋领取')
+          g.talentClaims.push({ id, site, result })
+        } else {
+          if (
+            id !== 'relic/' + g.run + '/' + site ||
+            roll !== g.relicRoll(site) ||
+            relicSource[site] !== result ||
+            !g.collection.includes(result)
+          )
+            throw Error('非法遗物领取')
+          g.relicClaims.push({ id, site, result, roll })
+        }
+      }
+    }
     if (data.offers !== undefined) {
       if (!data.offers || typeof data.offers !== 'object' || Array.isArray(data.offers))
         throw Error('非法天赋快照')

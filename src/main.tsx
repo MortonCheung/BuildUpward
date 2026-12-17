@@ -80,6 +80,7 @@ if (dev && lab) {
   game.experimental = lab.extraSkills
   game.manualQte = lab.manualQte
 }
+if (!dev || !location.search) game.draft = true
 let resetting = false
 const warning = document.createElement('output')
 warning.style.cssText = 'position:fixed;bottom:0;left:20%;background:#fff;color:#922;z-index:80'
@@ -203,7 +204,8 @@ async function run() {
     multi,
     camera,
   )
-  let savedOpportunities = game.surprise.pending
+  let savedOpportunities = game.surprise.pending,
+    deliveries = game.completions
   function frame() {
     raf = requestAnimationFrame(frame)
     if (document.hidden || labPaused) return
@@ -212,10 +214,10 @@ async function run() {
     last = now
     sync()
     input.update(dt)
-    if (game.surprise.pending !== savedOpportunities) {
-      if (game.surprise.pending > savedOpportunities) save()
-      savedOpportunities = game.surprise.pending
-    }
+    const completed = game.completions
+    if (completed !== deliveries || game.surprise.pending > savedOpportunities) save()
+    deliveries = completed
+    savedOpportunities = game.surprise.pending
     const { w, h } = ui.fit(),
       b = game.current,
       overview = game.view !== 'L1'

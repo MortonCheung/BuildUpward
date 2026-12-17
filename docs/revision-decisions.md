@@ -86,3 +86,9 @@ sh tools/sim.sh purchasing 输出见 reports/revision/R03/purchasing.json。固�
 
 ## R03.05 实验与重放
 参考 [Fiedler 固定输入重放](https://gafferongames.com/post/deterministic_lockstep/)、[Godot 构建特性分离](https://docs.godotengine.org/en/3.0/getting_started/workflow/export/feature_tags.html) 和 [增量玩家丢档反馈](https://www.reddit.com/r/incremental_games/comments/yr2b8v)。保留生产入口忽略查询参数、实验键隔离与导入渠道校验。正式区域限制可保存，队列白名单继续只允许实验。生产回归新增购买基础计件、设置二队接班区并刷新。面板按注册表生成实验等级，真实交易事件记录扣款；模拟器可选 purchases 按稳定 ID 顺序，每模拟秒尝试队首，记录成功项目、楼号、价格、时间。未传 units 的旧模拟仍按原四格回放，当前测试指定 20。无判定预设真正关闭手动判定，深空支援和自动投资预设自动派工。实验结果不直接用于正式平衡。
+
+### R04.01 正式奖励入口
+
+原先 main 仅允许调试开关触发天赋，storage 拒绝所有天赋。保留 Game.choices 快照和 Surprise 状态机，正式环境恢复后开启未来交付，旧楼不回放。放弃即结束这次选择并运营，切楼保留待选。按周目、楼号和类型生成机会 ID，天赋存结果或明确放弃，遗物按原三处固定来源给付，独立派生每盒随机值，不改变原保底。正式读档校验天赋与记录一一对应。旧藏品原样保留，历史无收据不补造。交付当帧写档，存储失败沿用屏幕告警。
+
+参考 [AWS 幂等请求](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) 的稳定标识、[Unity 领取持久化顺序](https://docs.unity.com/en-us/iap/ai-skill-introduction) 的发奖后保存，未接入付费服务。[玩家重载讨论](https://www.reddit.com/r/slaythespire/comments/14wyd0h) 用于设计领取前后两次刷新。现有 Playwright Chromium 用 REV_REWARD=reports/revision/R04 node tests/campaign.mjs 生成无参数生产录像，推进模拟时钟，9.10–9.38 秒连续帧可见待选与交付并存，右侧较挤，留给抽卡交互专项。

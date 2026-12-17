@@ -3,9 +3,11 @@ import { chromium } from '@playwright/test'
 import { execSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 const browser = await chromium.launch({ channel: 'chromium' })
+const captureRewards = process.env.REV_REWARD
 const film = process.env.HOME_FILM
 const p = await browser.newPage({
-  recordVideo: film ? { dir: 'test-results/film', size: { width: 1152, height: 720 } } : undefined,
+  recordVideo:
+    film || captureRewards ? { dir: 'test-results/film', size: { width: 1152, height: 720 } } : undefined,
   viewport: { width: 1440, height: 900 },
 })
 const errors = []
@@ -57,6 +59,24 @@ try {
   }
   assert.equal(await main.getAttribute('data-delivered'), 'true')
   console.log('first', await main.getAttribute('data-flight'))
+  const choice = p.locator('[data-testid^="choice-"]')
+  await choice.first().waitFor()
+  const offers = await choice.allTextContents()
+  assert.equal(offers.length, 3)
+  if (captureRewards) {
+    await p.waitForTimeout(800)
+    await p.screenshot({ path: captureRewards + '/offer.jpg' })
+  }
+  await p.reload()
+  await choice.first().waitFor()
+  assert.deepEqual(await choice.allTextContents(), offers)
+  await choice.first().click()
+  await p.reload()
+  await p.waitForSelector('main[data-delivered=true]')
+  assert.equal(await choice.count(), 0)
+  const stored = () => p.evaluate(() => JSON.parse(localStorage.getItem('bu-main')))
+  assert.equal((await stored()).rhythm.active.length, 1)
+  assert.equal((await stored()).relicClaims.length, 1)
   await by('prize').click()
   if (film) {
     await p.waitForTimeout(720)
@@ -99,7 +119,15 @@ try {
     assert.equal(await main.getAttribute('data-auto'), 'false')
     assert.equal(await main.getAttribute('data-delivered'), 'false')
     await by('crew').click()
-    for (let i = 0; i < 100 && !(await p.locator('.next-run').isVisible()); i++) await advance(15000)
+    for (let i = 0; i < 100 && !(await stored()).sites.every((b) => b.delivered); i++) await advance(15000)
+    for (const [i, b] of (await stored()).sites.entries()) {
+      if (!b.pendingChoice) continue
+      await by('focus-' + i).click()
+      await p.getByText('放弃本次天赋', { exact: true }).click()
+      await p.getByText('召回电梯', { exact: true }).first().waitFor()
+    }
+    await p.locator('.next-run').waitFor()
+    await by('focus-6').click()
     await p.locator('summary').filter({ hasText: '自动投资' }).click()
     await p.getByLabel('保留金币').fill('500')
     await p.getByLabel('自动投资', { exact: true }).selectOption('0')
@@ -205,5 +233,9 @@ try {
   console.error(e.message, errors, await p.locator('body').innerText())
   process.exitCode = 1
 } finally {
+  if (captureRewards) {
+    await p.close()
+    await p.video().saveAs(captureRewards + '/production.webm')
+  }
   await browser.close()
 }
