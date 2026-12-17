@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R00.03",
+  "currentTask": "R01.01",
   "tasks": [
     {
       "id": "R00.01",
@@ -137,11 +137,48 @@
       "stage": "R01",
       "title": "施工状态与对照模型",
       "path": "R01_施工循环与TopK/01_施工状态与对照模型.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R00.03"
-      ]
+      ],
+      "next": "核对证据提交",
+      "evidence": [
+        "reports/revision/R01/model.txt"
+      ],
+      "checkpoint": {
+        "stage": "R01",
+        "task": "R01.01",
+        "status": "verifying",
+        "step": "对照通过",
+        "done": "参数化前缀合并、预算、剖析",
+        "remaining": "提交",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/core/construction.ts",
+          " M src/core/game.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R01/",
+          "?? tests/revision-work.test.ts",
+          "?? tools/work-profile.cjs"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "e58588ad9047349ecdf0e8172633d371baa5e808",
+        "tests": "21项通过",
+        "pendingTests": "无",
+        "issues": "下一项接存档",
+        "next": "核对证据提交",
+        "evidence": [
+          "reports/revision/R01/model.txt"
+        ]
+      }
     },
     {
       "id": "R01.02",

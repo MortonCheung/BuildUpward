@@ -7,7 +7,7 @@ import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
 import { applyGear, resolveStats, Rhythm, candidates, supported, talentTuning, type Talent } from './effects'
 import { type BuildingSpec, residences, rules, business, districtKeys } from './config'
-import { countAt, insertTopK, progress } from './construction'
+import { countAt, insertTopK, progress, workBudget } from './construction'
 import { servicePosition, createProfile, sample, crossingTime, type MotionProfile } from './motion'
 
 // 仅消除跨帧累加在时间边界上的浮点误差。
@@ -1344,7 +1344,7 @@ export class Building {
       this.flightTarget = plan.target
       this.autoRate = plan.rate
     }
-    this.work = plan?.work ?? this.stats.work
+    this.work = workBudget(this.topK.length, plan?.work ?? this.stats.work)
     this.speedLevel = this.stats.speed
     this.profile = createProfile(this.flightTarget, this.speedLevel)
     this.flightId++
@@ -1440,8 +1440,8 @@ export class Building {
     if (!this.delivered && this.flightTarget > 1) this.growth += rules.breakthrough
     // Extra prefixes have neither a coin roll nor recursive triggers. A newly
     // saturated roof receives its sweep on the guaranteed rebound descent.
-    const extra = this.game.rhythm.hit()
-    for (let i = 0; i < extra && !this.delivered; i++) this.topK = insertTopK(this.topK, this.flightTarget)
+    const extra = workBudget(this.topK.length, this.game.rhythm.hit(), this.work)
+    if (extra && !this.delivered) this.topK = insertTopK(this.topK, this.flightTarget, extra)
     this.emit('combo', 0, this.combo)
     this.credit(
       'combo',
@@ -1455,11 +1455,7 @@ export class Building {
     if (covered <= this.reached) return
     this.passage(covered, false)
     // 上升中的施工快照总从发射前的 Top-K 推导，不会累计同一趟的预览。
-    let below = 0
-    while (below < this.baseline.length && this.baseline[below] < covered) below++
-    this.topK = this.baseline.map((h, i) =>
-      i >= below ? h : i + this.work >= below ? covered : this.baseline[i + this.work],
-    )
+    this.topK = insertTopK(this.baseline, covered, this.work)
     const k = this.baseline.length
     // 饱和层整段跳过。游标跨越每个边界至多一次，每个有效楼层仍独立抽取额外金币。
     let first = Math.max(this.reached, this.baseline[0]) + 1

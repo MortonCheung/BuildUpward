@@ -1,26 +1,33 @@
 {
-  "stage": "R00",
-  "task": "R00.03",
-  "status": "completed",
-  "step": "专项通过",
-  "done": "恢复协议与故障注入验证",
-  "remaining": "无",
+  "stage": "R01",
+  "task": "R01.01",
+  "status": "verifying",
+  "step": "对照通过",
+  "done": "参数化前缀合并、预算、剖析",
+  "remaining": "提交",
   "files": [
+    "M docs/revision-20261217/progress.json",
+    " M docs/revision-checkpoint.json",
+    " M docs/revision-decisions.md",
+    " M src/core/construction.ts",
+    " M src/core/game.ts",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
-    "?? docs/BuildUpward_Stage_Workpack/"
+    "?? docs/BuildUpward_Stage_Workpack/",
+    "?? reports/revision/R01/",
+    "?? tests/revision-work.test.ts",
+    "?? tools/work-profile.cjs"
   ],
   "branch": "experiment/night-20261216",
-  "head": "8322510aae4fd0a828a809d8e241af5faff2b9db",
-  "tests": "python3 tests/revision-resume.py、类型检查、104单测、构建通过",
+  "head": "e58588ad9047349ecdf0e8172633d371baa5e808",
+  "tests": "21项通过",
   "pendingTests": "无",
-  "issues": "详见进度记录",
-  "next": "读 R01 总控",
+  "issues": "下一项接存档",
+  "next": "核对证据提交",
   "evidence": [
-    "docs/revision-20261217/R00-report.md",
-    "tests/revision-resume.py"
+    "reports/revision/R01/model.txt"
   ]
 }

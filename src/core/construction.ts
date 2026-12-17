@@ -1,15 +1,20 @@
-// 复用旧 MVP 的升序 Top-K 口径。一次弹射恰好给 (0, height] 各加一次。
-// 仅替换最小元素并移动前缀，保留相同高度，时间和空间均为 O(K)。
-export function insertTopK(topK: readonly number[], height: number): number[] {
-  const next = [...topK]
-  if (height <= next[0]) return next
-  let i = 0
-  while (i + 1 < next.length && next[i + 1] < height) {
-    next[i] = next[i + 1]
-    i++
-  }
-  next[i] = height
-  return next
+// Experimental. A legacy four-slot flight keeps its original semantics until landing.
+export const workRules = { units: 20, stages: 4, perFlight: 4 } as const
+
+export function workBudget(k: number, requested: number, spent = 0) {
+  if (![k, requested, spent].every(Number.isSafeInteger) || k < 1 || requested < 0 || spent < 0)
+    throw new RangeError('非法施工预算')
+  return Math.min(requested, Math.max(0, Math.min(k, workRules.perFlight) - spent))
+}
+
+// Merge equal-height prefixes in one O(K) pass. Always preview from the launch snapshot.
+// The suffix >= height remains untouched, including ties at the boundary.
+export function insertTopK(topK: readonly number[], height: number, units = 1): number[] {
+  if (!Number.isSafeInteger(height) || height < 0 || !Number.isSafeInteger(units) || units < 0)
+    throw new RangeError('非法施工前缀')
+  let below = 0
+  while (below < topK.length && topK[below] < height) below++
+  return topK.map((h, i) => (i >= below ? h : i + units >= below ? height : topK[i + units]))
 }
 
 export function countAt(topK: readonly number[], floor: number): number {

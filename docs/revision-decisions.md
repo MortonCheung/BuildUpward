@@ -16,3 +16,9 @@
 ## R00.03 恢复
 
 [SQLite 故障注入](https://sqlite.org/atomiccommit.html) 启发了临时仓库中断测试。[Git common-dir](https://git-scm.com/docs/git-rev-parse) 让多个 worktree 共用同一把锁。[玩家关于中断丢进度的讨论](https://www.reddit.com/r/gaming/comments/1c0ve3q) 提示保留任务内步骤。相较两个独立真相源，progress.json 内嵌完整检查点，临时文件 fsync 后原子替换，revision-checkpoint.json 为可重建镜像。仍须核实未提交工作与实际测试，不能保证断电耐久性。
+
+## R01.01 前缀工作量
+
+[fast-check 对照模型](https://fast-check.dev/docs/guides/model-based-testing/) 的简化模型方法用于独立逐层数组，不引入新包。[Kongregate 指标说明](https://blog.kongregate.com/hc/en-us/articles/45163064122381-GAME-DASHBOARD-Understanding-the-performance-metrics) 只用于区分成长趋势与玩家留存，未推断留存率。[玩家关于跳过学习阶段的反馈](https://www.reddit.com/r/incremental_games/comments/1wm1va4/removed/) 对照本地满效率录像，选择保留每级可察觉的趟数差。game-loop 方法沿用先试玩旧版、单变量试验、保留存档及再次验证。
+
+sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5 趟，缓升 20/20/10/7 首次升级无效。采用 K20 线性实验，共享 QTE 上限 4。前缀更新 O(K) 一次移动，升序同高保留，预览只读出发前快照。奖励按实际有效楼层和单位另计。Uint32 有效载荷 80 B，Node 26 arm64 --expose-gc 下每组 10 万个 Array(k).fill(i) 扣除预分配外层槽位，20 项约 208 B，不含另一份在途基线。见 reports/revision/R01/model.txt。旧 4 项暂留到迁移专项。

@@ -21,3 +21,9 @@
 补充原子锁、提交和证据核对、损坏镜像恢复。详见 R00-report.md。
 
 验证记录为 python3 tests/revision-resume.py、类型检查、104单测、构建通过。下一步为读 R01 总控。
+
+## R01.01 · 施工预算与多单位前缀对照
+
+src/core/construction.ts 与 game.ts 共用多单位更新，随机80栋4800事件。现有4项入口尚未切换。
+
+验证记录为 typecheck、21 项、sh tools/program.sh work-profile。下一步为读 R01.02。

@@ -1,0 +1,5 @@
+[{"k":16,"curve":[1,2,3,4],"passes":[16,8,6,4]},{"k":16,"curve":[1,1,2,3],"passes":[16,16,8,6]},{"k":20,"curve":[1,2,3,4],"passes":[20,10,7,5]},{"k":20,"curve":[1,1,2,3],"passes":[20,20,10,7]}]
+v26.14.0 arm64 heap bytes per dense array, excluding outer array slots
+0 32.07464 0
+16 176.054 16
+20 208.09072 20
