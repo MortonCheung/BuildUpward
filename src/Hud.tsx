@@ -1,4 +1,5 @@
 import { ordered, quote, upgrades } from './core/upgrades'
+import { item } from './core/presentation'
 import { pool } from './core/surprise'
 import { RelicShelf } from './RelicShelf'
 import { relics } from './core/relics'
@@ -772,6 +773,9 @@ export function Hud({
         if (e.target instanceof HTMLInputElement && e.target.type === 'range') e.target.blur()
       }}
     >
+      {!g.preparing && g.view === 'L1' && (g.surprise.history.length > 0 || g.collection.length > 0) && (
+        <AwardLog game={g} />
+      )}
       {reward && !g.preparing && (
         <div className="parcel">
           {award?.state === 'committed' && skipped !== award.rewardId && (
@@ -804,7 +808,7 @@ export function Hud({
           )}
           <button
             data-testid="prize"
-            key={award?.state ?? 'preview'}
+            aria-live="polite"
             onClick={() => {
               show(false)
               prize(reward.rewardId, !award ? 'open' : award.state === 'claimed' ? 'close' : 'claim')
@@ -942,5 +946,60 @@ function PrizeDrum({ id, rarity, onSkip }: PrizeVisual) {
         {pool[rarity].label}
       </b>
     </button>
+  )
+}
+
+function AwardLog({ game: g }: { game: Game }) {
+  const [open, set] = useState(false)
+  const ref = useRef<HTMLButtonElement>(null)
+  const count =
+    g.buildings.filter((b) => b.pendingChoice).length +
+    g.relicClaims.filter((r) => !r.seen).length +
+    g.surprise.pending +
+    Number(g.surprise.award?.state === 'committed')
+  function close() {
+    set(false)
+    ref.current?.focus()
+  }
+  const site = (n: number) => g.buildings[n]?.spec.name ?? '施工'
+  return (
+    <div
+      className="award-log"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') close()
+      }}
+    >
+      <button ref={ref} aria-expanded={open} aria-label="奖励记录" onClick={() => set(!open)}>
+        记录{count > 0 && <b>{count}</b>}
+      </button>
+      {open && (
+        <section role="region" aria-label="本周目奖励" tabIndex={0}>
+          <header>
+            本周目奖励<button onClick={close}>返回</button>
+          </header>
+          {g.buildings
+            .filter((b) => b.pendingChoice)
+            .map((b) => (
+              <p key={b.spec.id}>{b.spec.name} · 天赋待选</p>
+            ))}
+          {g.talentClaims.map((c) => (
+            <p key={c.id}>
+              {site(c.site)} · {c.result ? item(c.result).name : '已放弃天赋'}
+            </p>
+          ))}
+          {g.relicClaims.map((c) => (
+            <p key={c.id}>
+              {site(c.site)} · {c.seen ? item(c.result).name : '遗物待开盒'}
+            </p>
+          ))}
+          {g.surprise.history.map((h, i) => (
+            <p key={i}>
+              {site(h.site)} · {pool[h.index].label}惊喜 +{h.coins} 金
+            </p>
+          ))}
+          {!g.completions && !g.surprise.history.length && <p>本周目暂无领取记录</p>}
+        </section>
+      )}
+    </div>
   )
 }

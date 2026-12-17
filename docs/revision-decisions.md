@@ -116,3 +116,9 @@ Git 分支、历史标题、Desktop 目录与资源索引未定位可核验的 r
 核查工具清单、资源索引、Downloads 文件名、Git 远端与分支，未恢复音乐盒准确来源或许可。按专项回退为本项目扭蛋转盘，实验权重沿用 75/23/2，每栋每跨 25% 仅一次。显示资格来源、各档金币和概率，先保存承诺再转动，支持跳过，普通档局部表现，仅特大奖使用旧有金币雨。移除 input.ts 把待领奖项当成空格操作禁止条件的分支。连续帧发现短时间空按钮，补上开启中文案。
 
 采用 [Unity 领取示例](https://docs.unity.com/en-us/services/solutions/loot-boxes-with-cooldown) 的资格和奖池拆分，[Apple 概率披露示例](https://developer.apple.com/app-store/review/guidelines/) 作为透明度参考，不引入付费或冷却。[玩家对重复抽取动画的讨论](https://www.reddit.com/r/honkaiimpact3/comments/12j7out) 支持缩短到约 630ms 并允许跳过。DRUM_FILM=reports/revision/R04/drum npm run test:e2e -- tests/revision-drum.spec.ts。
+
+### R04.06 当局奖励记录及交互回归
+
+沿用分类收据汇总天赋和遗物，惊喜只在已入账时追加，最多保存当局七栋共 28 项，旧档缺失字段不反推。待处理数量包括未开的遗物、待选天赋、未开及已揭晓未领取惊喜。新周目清空当局记录，继承遗物收藏与已确认装备。记录不触发再次结算，打开未看的遗物前隐去名称。天赋选择与放弃走原有 UI 音效事件。新组件在减少动态偏好下取消转场。
+
+参考 [WAI 披露交互](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) 保持按钮展开状态和焦点，[MDN 动态偏好](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40media/prefers-reduced-motion) 配合 Playwright 检查减少动画。复用 R04.03 [玩家对重复动效的反馈](https://www.reddit.com/r/PTCGP/comments/1p4nc8g/why_are_there_so_many_unnecessary_animations/)，保留快开和非阻塞收起。浏览器用原生按钮和键盘，三种交互分别调用已有的交付、装备和里程碑结算。

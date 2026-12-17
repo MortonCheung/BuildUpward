@@ -1,17 +1,20 @@
 {
   "stage": "R04",
-  "task": "R04.05",
+  "task": "R04.06",
   "status": "verifying",
-  "step": "扭蛋与飞行并行",
-  "done": "本机无音乐盒项目，已做独立扭蛋暂代",
-  "remaining": "录屏与回归",
+  "step": "WebKit 全量执行中",
+  "done": "生产七楼、坏档、Chromium 和采样",
+  "remaining": "等待 WebKit 与阶段总结",
   "files": [
     "M docs/revision-20261217/progress.json",
     " M docs/revision-checkpoint.json",
+    " M docs/revision-decisions.md",
     " M src/Hud.tsx",
+    " M src/core/game.ts",
     " M src/core/surprise.ts",
-    " M src/hud.css",
-    " M src/input.ts",
+    " M src/main.tsx",
+    " M src/relic.css",
+    " M tests/revision-drum.spec.ts",
     " M tests/revision-rewards.test.ts",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
@@ -19,13 +22,16 @@
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
     "?? docs/BuildUpward_Stage_Workpack/",
-    "?? tests/revision-drum.spec.ts"
+    "?? reports/revision/R04/check/"
   ],
   "branch": "experiment/night-20261216",
-  "head": "b5d152864f77f65350e4fe29a034c2de0d96ba1d",
-  "tests": "55项单测",
-  "pendingTests": "揭晓与退出",
-  "issues": "检查恢复",
-  "next": "运行双端",
-  "evidence": []
+  "head": "04c8b5af69e19f4263d9290abfaa0a3b6f1f7f53",
+  "tests": "148 单测、生产、类型构建通过",
+  "pendingTests": "核对 /tmp/all46 尾部",
+  "issues": "长期内存收敛未证实",
+  "next": "检查 Playwright 退出结果",
+  "evidence": [
+    "reports/revision/R04/check/production.webm",
+    "reports/revision/R04/check/profile.json"
+  ]
 }

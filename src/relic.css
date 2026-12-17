@@ -159,3 +159,66 @@
     animation: none;
   }
 }
+#hud .award-log {
+  position: absolute;
+  left: calc(var(--gutter) + 100px);
+  bottom: calc(var(--bottom) + 60px);
+  z-index: 7;
+  font-size: var(--caption);
+}
+#hud .interface:has(.next-run) .award-log {
+  bottom: calc(var(--bottom) + 122px);
+}
+#hud .award-log > button {
+  padding: 0 9px;
+  background: var(--paper);
+  color: var(--edge);
+}
+#hud .award-log b {
+  background: var(--gold);
+  border-radius: 20px;
+  padding: 3px 6px;
+}
+#hud .award-log section {
+  position: absolute;
+  bottom: 48px;
+  left: -100px;
+  width: min(300px, 88vw);
+  max-height: 55vh;
+  overflow: auto;
+  touch-action: pan-y;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  white-space: normal;
+  background: var(--edge);
+  color: var(--paper);
+  padding: 0 14px 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 14px #1234;
+}
+#hud .award-log header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--gold-light);
+  position: sticky;
+  top: 0;
+  background: var(--edge);
+}
+#hud .award-log p {
+  margin: 0.5em 0;
+}
+#hud .interface:has(.relic-case) .award-log {
+  display: none;
+}
+@media (max-width: 799px) {
+  #hud .interface:has(.next-run) :is(.award-log, .relic-key) {
+    bottom: calc(var(--bottom) + 198px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud :is(.relic-case, .talent-deck, .talent-wrap, .parcel) * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

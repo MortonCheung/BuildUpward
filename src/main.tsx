@@ -362,7 +362,10 @@ async function run() {
           }}
           onChoose={(index, t) => {
             sync()
-            if (t === null ? game.decline(index) : game.choose(index, t)) save()
+            if (t === null ? game.decline(index) : game.choose(index, t)) {
+              save()
+              sound.ui()
+            }
           }}
           onAssign={(i, id) => {
             sync()

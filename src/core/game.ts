@@ -130,6 +130,7 @@ export class Game {
     if (a.state === 'committed') {
       const amount = a.coins
       this.deposit('surprise', amount)
+      s.record()
       a.state = 'claimed'
       this.notify({ kind: 'coin', index: a.site, amount, source: 'surprise', floor: 0 })
     } else s.award = null

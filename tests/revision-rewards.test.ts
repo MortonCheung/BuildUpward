@@ -145,3 +145,20 @@ it('同一里程碑只承诺一次，退出与连击不重领', () => {
   expect(c.coins - g.coins).toBe(a.coins)
   expect(c.surprise.pending).toBe(1)
 })
+
+it('历史只在真实领取时写入，旧档不补造，坏历史不能导入', () => {
+  const g = new Game()
+  g.surprise.earn(0, 1, 0)
+  g.openPrize()
+  expect(g.surprise.history).toEqual([])
+  g.openPrize()
+  g.openPrize()
+  const saved = JSON.parse(g.checkpoint())
+  expect(Game.restore(g.checkpoint()).surprise.history).toEqual([
+    { site: 0, index: g.surprise.history[0].index, coins: g.coins },
+  ])
+  saved.surprise.history[0].site = 20
+  expect(() => Game.restore(JSON.stringify(saved))).toThrow()
+  delete saved.surprise.history
+  expect(Game.restore(JSON.stringify(saved)).surprise.history).toEqual([])
+})

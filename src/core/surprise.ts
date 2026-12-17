@@ -5,6 +5,13 @@ export const pool = [
   { end: 100, coins: 160, label: '特大' },
 ]
 export class Surprise {
+  history: { site: number; coins: number; index: number }[] = []
+  record() {
+    const a = this.award
+    if (!a || a.state !== 'committed') return
+    this.history.unshift({ site: a.site, coins: a.coins, index: a.index })
+    if (this.history.length > 28) this.history.pop()
+  }
   origins: number[] = []
   pending = 0
   sequence = 0
@@ -58,6 +65,23 @@ export class Surprise {
           !['committed', 'claimed'].includes(a.state)))
     )
       throw Error('惊喜记录无效')
+    const history = data.history === undefined ? [] : data.history
+    if (
+      !Array.isArray(history) ||
+      history.length > Math.min(28, data.sequence) ||
+      history.some(
+        (h) =>
+          !h ||
+          !valid(h.site) ||
+          !Number.isInteger(h.index) ||
+          !pool[h.index] ||
+          !Number.isSafeInteger(h.coins) ||
+          h.coins <= 0 ||
+          h.coins > 1000000,
+      )
+    )
+      throw Error('非法惊喜历史')
+    this.history = history.map(({ site, coins, index }) => ({ site, coins, index }))
     this.pending = data.pending
     this.sequence = data.sequence
     this.seed = data.seed
