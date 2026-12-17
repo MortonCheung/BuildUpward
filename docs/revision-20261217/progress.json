@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R00.02",
+  "currentTask": "R00.03",
   "tasks": [
     {
       "id": "R00.01",
@@ -49,59 +49,90 @@
       "stage": "R00",
       "title": "工具清查与下载",
       "path": "R00_接管与工具准备/02_工具清查与下载.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [],
-      "next": "核对哈希并提交",
+      "next": "读 R00.03",
       "evidence": [
-        "docs/revision-20261217/tools-inventory.csv"
+        "docs/revision-20261217/tools-inventory.csv",
+        "reports/revision/tools/pixelcore/final.png",
+        "reports/revision/tools/loom/cab.pixloom",
+        "reports/revision/tools/fx/weld.png"
       ],
       "checkpoint": {
         "stage": "R00",
         "task": "R00.02",
-        "status": "verifying",
-        "step": "复验清单及输出",
-        "done": "五工具已输出，核查64项",
-        "remaining": "复验、提交",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "清单及试跑",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? docs/revision-20261217/tools-inventory.csv",
-          "?? reports/revision/tools/",
-          "?? tools/fx-smoke.mjs",
-          "?? tools/inventory.py",
-          "?? tools/loom-smoke.mjs",
-          "?? tools/loom-smoke.py",
-          "?? tools/pixelcore-smoke.mjs"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "828e0ff043f83b2925b3e7167a8e98318bcc01f2",
-        "tests": "导出成功",
-        "pendingTests": "typecheck、散列",
-        "issues": "未知许可仅观察",
-        "next": "核对哈希并提交",
+        "head": "24d0b6a4d7b3aa31cfe2457e9fbece3c55ca0565",
+        "tests": "typecheck、哈希及工具输出通过",
+        "pendingTests": "无",
+        "issues": "未知许可见 CSV",
+        "next": "读 R00.03",
         "evidence": [
-          "docs/revision-20261217/tools-inventory.csv"
+          "docs/revision-20261217/tools-inventory.csv",
+          "reports/revision/tools/pixelcore/final.png",
+          "reports/revision/tools/loom/cab.pixloom",
+          "reports/revision/tools/fx/weld.png"
         ]
-      }
+      },
+      "commit": "24d0b6a4d7b3aa31cfe2457e9fbece3c55ca0565"
     },
     {
       "id": "R00.03",
       "stage": "R00",
       "title": "施工接管与追踪",
       "path": "R00_接管与工具准备/03_施工接管与追踪.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R00.02"
-      ]
+      ],
+      "next": "查看 /tmp/rr00",
+      "evidence": [
+        "tests/revision-resume.py"
+      ],
+      "checkpoint": {
+        "stage": "R00",
+        "task": "R00.03",
+        "status": "verifying",
+        "step": "阶段测试",
+        "done": "锁及队列检查命令",
+        "remaining": "检查测试结果、报告",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M tools/revision.py",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? tests/revision-resume.py",
+          "?? tools/revision-lock.sh"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "24d0b6a4d7b3aa31cfe2457e9fbece3c55ca0565",
+        "tests": "拒绝第二写入者73",
+        "pendingTests": "typecheck/test/build",
+        "issues": "检查点时序",
+        "next": "查看 /tmp/rr00",
+        "evidence": [
+          "tests/revision-resume.py"
+        ]
+      }
     },
     {
       "id": "R01.01",

@@ -12,3 +12,7 @@
 - [PixelCore d6ed15e](https://github.com/xikhar/pixelcore) 的 WebGL2 独立场景可区分几何、材料、光照。[Godot 光照文档](https://docs.godotengine.org/en/latest/tutorials/2d/2d_lights_and_shadows.html) 提示法线对材质深度的作用，[像素开发者讨论](https://www.reddit.com/r/gamedev/comments/1tk1nvm/how_do_you_handle_dynamic_lighting_and_shading/) 提醒连续渐变可能损伤像素边界。对比引入第二运行时，选择离线试跑，游戏仍由 Pixi 渲染。
 - node tools/pixelcore-smoke.mjs 在临时目录用 still 模板生成原创 128×96 双门轿厢，后墙、轨道、门体分层，冷钢暖橙两组五阶色带，顶部灯体投光，4 倍整数输出 final/light/albedo。重复载入画面相同。只验证材料和管线，门体明暗较平，未作为正式资产。浏览器仅访问内存拦截的本地模块。
 - Pixel Loom、unfake.js、PixelFX、Xprite Lighter 运行方法与结果见 reports/revision/tools 下 loom 和 fx。MIT 软件许可不意味着附带素材可用。art-lab 中 material-maker 和 tModLoader 仅稀疏检出说明与许可，未运行。未确认音乐盒仓库，暂不使用。远端 FrameRonin 无明确许可，与本机 FrameRonin-MCP 区分，拼帧试验采用 PixelFX。
+
+## R00.03 恢复
+
+[SQLite 故障注入](https://sqlite.org/atomiccommit.html) 启发了临时仓库中断测试。[Git common-dir](https://git-scm.com/docs/git-rev-parse) 让多个 worktree 共用同一把锁。[玩家关于中断丢进度的讨论](https://www.reddit.com/r/gaming/comments/1c0ve3q) 提示保留任务内步骤。相较两个独立真相源，progress.json 内嵌完整检查点，临时文件 fsync 后原子替换，revision-checkpoint.json 为可重建镜像。仍须核实未提交工作与实际测试，不能保证断电耐久性。
