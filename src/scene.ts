@@ -164,6 +164,7 @@ export async function scene(host: HTMLElement) {
       earthFill.setSize(w, Math.max(0, h - b))
       dirty = true
     }
+    if (!reduce.matches && quality !== 'low' && env.breeze(focus)) dirty = true
     for (const [id, t] of towers) {
       if (!frames.some((f) => f.id === id)) {
         t.destroy({ children: true, style: true })

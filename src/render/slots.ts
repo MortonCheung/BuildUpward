@@ -18,7 +18,12 @@ const units = Object.fromEntries(courses.map((key) => [key, slot(202, 48)])) as 
   (typeof courses)[number],
   ReturnType<typeof slot>
 >
+export const poses = Array.from(
+  { length: 16 },
+  (_, i) => ('actor.' + ['walk', 'carry', 'strike', 'resident'][i >> 2] + '.' + (i % 4)) as `actor.${string}`,
+)
 export const assets = {
+  ...Object.fromEntries(poses.map((k) => [k, slot(24, 24, 0.5, 1)])),
   ...units,
   'home.footing': slot(74, 7),
   'home.car': slot(48, 36, 0.5, 1),
@@ -62,7 +67,7 @@ export const assets = {
   'worker.walk': { pivot: [0.5, 1], width: 64, height: 96 },
   'fx.coin': { pivot: [0.5, 0.5], width: 64, height: 64 },
 } as const
-export type AssetKey = keyof typeof assets | (typeof courses)[number]
+export type AssetKey = keyof typeof assets | (typeof poses)[number] | (typeof courses)[number]
 
 const harbor = ['home.course', 'home.car']
 export const catalog = Object.entries(assets).map(([id, slot]) => {
@@ -77,29 +82,32 @@ export const catalog = Object.entries(assets).map(([id, slot]) => {
       'elevator.pit',
       'elevator.rails',
     ].includes(id)
-  const source = construction
-    ? 'harbor.ts'
-    : home
-      ? 'home-study.ts'
-      : id === 'ui.team'
-        ? '../Hud.tsx'
-        : ['home.tree', 'home.sun'].includes(id)
-          ? 'environment.ts'
-          : ['home.cloud', 'worker.walk'].includes(id)
-            ? 'providers.ts'
-            : id.startsWith('home.') ||
-                id === 'fx.coin' ||
-                (id.startsWith('equipment.') && id !== 'equipment.stripe')
-              ? 'site.ts'
-              : 'materials.ts'
+  const actor = id.startsWith('actor.')
+  const source = actor
+    ? 'actors.ts'
+    : construction
+      ? 'harbor.ts'
+      : home
+        ? 'home-study.ts'
+        : id === 'ui.team'
+          ? '../Hud.tsx'
+          : ['home.tree', 'home.sun'].includes(id)
+            ? 'environment.ts'
+            : ['home.cloud', 'worker.walk'].includes(id)
+              ? 'providers.ts'
+              : id.startsWith('home.') ||
+                  id === 'fx.coin' ||
+                  (id.startsWith('equipment.') && id !== 'equipment.stripe')
+                ? 'site.ts'
+                : 'materials.ts'
   return {
     id,
     ...slot,
     version: 1,
-    pxPerFloor: home || construction ? 48 : null,
+    pxPerFloor: home || construction || actor ? 48 : null,
     material: id === 'home.car' ? 'enamel' : id === 'home.course' ? 'brick-glass' : 'rgba',
     frames: 1,
-    fps: 0,
+    fps: actor ? (id.includes('resident') ? 2 : 8) : 0,
     source: 'src/render/' + source,
     command: home ? 'npm run art:home' : 'npm run dev',
     replacement: id === 'ui.team' ? 'src/Hud.tsx' : 'src/render/skins/quarry/' + id + '.png',

@@ -1,3 +1,4 @@
+import { actorFrames } from './actors'
 import { courses } from './slots'
 import { harborFloor, ironwork } from './harbor'
 import { study, studyCab, facade } from './home-study'
@@ -168,6 +169,7 @@ export function materials() {
         ),
     stripe = visual('equipment.stripe', warning())
   return {
+    poses: actorFrames(),
     homes: decor.map((key, i) =>
       visual(
         key,

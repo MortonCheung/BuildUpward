@@ -13,11 +13,14 @@ export class FeedbackLayer extends Container {
     return this.rewards.particles
   }
   private last = -1
+  private workingUntil = 0
+  private jib = -10
+  private paused = 0
+  private strikeAt = -10
   private crane = this.addChild(new Sprite())
   private trolley = this.addChild(new Sprite(Texture.WHITE))
   private rope = this.addChild(new Sprite(Texture.WHITE))
   private hook = this.addChild(new Sprite())
-  private packageSprite = this.addChild(new Sprite())
   private runner = this.addChild(new Sprite())
   private crate = this.addChild(new Sprite())
   private crew = this.addChild(new Sprite())
@@ -28,7 +31,6 @@ export class FeedbackLayer extends Container {
     this.crane.texture = mat.crane
     this.hook.texture = mat.hook
     this.trolley.tint = this.rope.tint = 0x303336
-    this.packageSprite.texture = mat.pallet
     this.runner.texture = this.crew.texture = mat.worker
     this.crate.texture = this.goods.texture = mat.pallet
     this.marker.texture = mat.cone
@@ -42,10 +44,24 @@ export class FeedbackLayer extends Container {
     const dirty = this.rewards.step(frame, dt, mode, events)
     const fps = mode === 'B' ? 24 : 12
     const tick = Math.floor((performance.now() * fps) / 1000)
+    const now = tick / fps
+    if (!g.delivered)
+      for (const e of events) {
+        if (e.index !== frame.id) continue
+        if (e.kind === 'launch') {
+          this.workingUntil = now + 4.6
+          if (now - this.jib >= 8) this.jib = now
+        }
+        if (e.kind === 'apex') {
+          this.paused += Math.min(1, now - this.strikeAt)
+          this.strikeAt = now
+          this.workingUntil = now + 3.1
+        }
+      }
     const active = !g.delivered && v.floor > 7
     if (!changed && (!active || tick === this.last)) return dirty
     this.last = tick
-    const t = tick / fps + frame.id * 3.7
+    const t = Math.min(8, now - this.jib)
     const w = v.width,
       u = w / 420,
       b = v.ground
@@ -73,23 +89,27 @@ export class FeedbackLayer extends Container {
     this.crate.alpha = ramp(cycle * 4) - ramp((cycle - 4.8) * 2)
     // Each route owns a separate lane, clear of the shaft and crane.
     const near = active && v.floor > 12
-    const worker = (sprite: Sprite, start: number, span: number, y: number, phase: number) => {
+    const age = now - this.strikeAt
+    const route = (sprite: Sprite, start: number, length: number, y: number, offset: number) => {
       sprite.visible = near
-      const travel = ramp((phase - 0.6) / 1.7) - ramp((phase - 4) / 1.7)
-      const walk = Math.abs(Math.sin(5 * Math.PI * travel))
-      const bend = (ramp((phase - 2.4) * 4) - ramp((phase - 3.7) * 4)) * (0.6 + 0.4 * Math.cos(12 * phase))
-      sprite.position.set((start + span * travel) * u, y - (sprite === this.crew ? 5 : 0) * u)
-      sprite.setSize(30 * u, (49 + 3 * walk - 5 * bend) * u)
-      sprite.scale.x = Math.abs(sprite.scale.x) * (phase > 4 ? -1 : 1)
-      sprite.rotation = 0.21 * bend + 0.05 * walk
-      return travel
+      if (!near) return
+      const roof = sprite === this.crew
+      const strikes = roof && age >= 0 && age < 1
+      const clock = roof ? now - this.paused - Math.max(0, Math.min(age, 1)) : now
+      const cycle = (clock + offset + frame.id * 1.73) % 6
+      const back = cycle >= 3
+      const step = Math.round((((length * (back ? 6 - cycle : cycle)) / 3) * 24) / 100)
+      const distance = (step * 100) / 24
+      const carry = !roof && now < this.workingUntil
+      const stride = (back ? 4 - (step % 4) : step) % 4
+      const frameIndex = strikes ? 8 + (Math.floor(age * 8) % 4) : (carry ? 4 : 0) + stride
+      sprite.texture = this.mat.poses[frameIndex]
+      sprite.position.set((start + distance) * u, y - (roof ? 5 : 0) * u)
+      sprite.setSize(50 * u, 50 * u)
+      sprite.scale.x = Math.abs(sprite.scale.x) * (back ? -1 : 1)
     }
-    worker(this.crew, 98, 74, top, (t + 2) % 7.1)
-    const phase = t % 6.3
-    worker(this.runner, 248, 52, b, phase)
-    this.packageSprite.visible = near && phase >= 3.6 && phase < 6
-    this.packageSprite.position.set(this.runner.x + (phase > 4 ? -36 : 12) * u, b - 30 * u)
-    this.packageSprite.setSize(24 * u, 12 * u)
+    route(this.crew, 100, 70, top, 1.26)
+    route(this.runner, 248, 52, b, 0)
     this.goods.visible = this.marker.visible = near
     this.goods.position.set(317 * u, b - 34 * u)
     this.goods.setSize(67 * u, 34 * u)

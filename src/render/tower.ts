@@ -48,6 +48,8 @@ export class Tower extends Container {
   private beams = [-1, 1].map(() => this.structure.addChild(new Sprite(Texture.WHITE)))
   private stripes = [-1, 1].map(() => this.structure.addChild(new Sprite()))
   private fences = [-1, 1].map(() => this.structure.addChild(new Sprite()))
+  private residents: { s: Sprite; offset: number }[] = []
+  private beat = -1
   private decorated = ''
   private homes: Sprite[] = []
   private labels: Text[] = []
@@ -129,7 +131,14 @@ export class Tower extends Container {
     ].join('/')
     const motion = this.impulse.step(frame, dt, mode, events, key !== this.key)
     const active = this.feedbackLayer.step(frame, dt, mode, events, key !== this.key)
-    if (key === this.key && !motion) return active
+    let residentChanged = false
+    const beat = Math.floor(performance.now() / 500)
+    if (beat !== this.beat && this.residents.length) {
+      this.beat = beat
+      for (const { s, offset } of this.residents) s.texture = this.mat.poses[12 + ((beat + offset) % 4)]
+      residentChanged = true
+    }
+    if (key === this.key && !motion) return active || residentChanged
     this.key = key
     this.position.set(v.x, 0)
     this.structure.scale.set(f / U)
@@ -213,6 +222,7 @@ export class Tower extends Container {
     const decorationKey = [g.delivered, g.decorationSeed, w, f, v.ground, v.h, g.height].join('/')
     if (this.decorated !== decorationKey) {
       this.decorated = decorationKey
+      this.residents.length = 0
       let used = 0
       if (g.delivered && f >= 12) {
         const low = Math.max(1, Math.floor((v.ground - v.h) / f) + 1)
@@ -226,6 +236,11 @@ export class Tower extends Container {
             const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
             s.visible = true
             s.texture = this.mat.homes[index % this.mat.homes.length]
+            if (f >= 24 && index % this.mat.homes.length === 4) {
+              const offset = (index >>> 12) % 4
+              this.residents.push({ s, offset })
+              s.texture = this.mat.poses[12 + ((beat + offset) % 4)]
+            }
             s.tint = [0xfff3d6, 0xffceae, 0xc6eeff, 0xffffff][(index >>> 8) % 4]
             place(s, side * w * (0.3 + ((index >>> 6) % 3) * 0.03) - 26, -floor * U + 20, 52, 61)
             used++

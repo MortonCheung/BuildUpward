@@ -140,3 +140,9 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 复用 Top-K 区间和既有屋面吊臂搬运、工人路线、托盘与锥桶，替换两栋住宅各工况与竣工通电面，轿厢、底座、井、导轨、弹簧和屋顶使用 48 网格。弹簧高度仍由真实受力位移决定，钢架初稿首级悬空，实机复查后补上细支架并镜像右侧早期立柱。居民作为独立窗内剪影，仅交付后按原有确定性种子分布。图谱检查 20 种像素互异且 66px 中缝全透明。录屏使用空地开发夹具、手动首飞、施工队和加速时钟；检查 9.18–9.46 秒相邻帧与运营段。命令 HARBOR_FILM=reports/revision/R05/harbor npm run test:e2e -- tests/harbor.spec.ts。
 
 [模块化图块绘制介绍](https://www.youtube.com/watch?v=gij7lpQv-qo) 用于对齐导线，[Tiled 图层设计](https://docs.mapeditor.org/en/stable/manual/introduction/) 用于分离楼层和自由定位叠加件，[社区对重复纹理的讨论](https://www.reddit.com/r/PixelArt/comments/1ygyew4/critique_my_first_tileset/) 用于交付后窗内变化。新图层按需程序生成，不扩大整栋纹理，保留远景 LOD。
+
+### R05.04 角色与氛围
+
+自写 actors.ts 生成 24×24 行走、搬运、敲击、住户四组各四帧，底部中心锚定。身体有上下错位，支撑脚始终落在第 24 行，触地帧后移两像素抵消角色前进。施工队搬运与吊臂由实际 launch 启动，屋顶敲击由 apex 触发，暂停巡逻时钟防止复位跳动。非同楼事件不触发。住户仅交付后近景 2Hz 分窗错相，远景保留静态剪影或隐藏。背景只在近景 4Hz 平移云层，远景地面城市不漂，沿用既有施工扬尘。没有引入额外逻辑 tick 或第三方素材。
+
+[动画师触地示例](https://www.animationmentor.com/blog/tutorial-adapting-four-legged-walk-to-uneven-terrain/) 用于脚底约束，[Godot 分帧动画](https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html) 用于区分帧序和速率，[像素社区滑步反馈](https://www.reddit.com/r/PixelArt/comments/1yd6yte/japan_snowy_level_how_does_it_look/) 促成按步幅取样。ACTOR_FILM=reports/revision/R05/actors npm run test:e2e -- tests/actors.spec.ts 生成四行动作表及实机视频。

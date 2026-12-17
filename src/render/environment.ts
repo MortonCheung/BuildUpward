@@ -160,12 +160,28 @@ export function environment(stage: Container) {
   const blend = new RegionBlend()
   const fade = new AlphaFilter({ alpha: 1, resolution: 'inherit' })
   const screen = new Rectangle()
+  let wind = 0
+  function moveClouds(clouds: Sprite[], x: number, w: number, h: number) {
+    const span = w + h * 0.36
+    clouds.forEach((s, i) => {
+      const phase = x + ((i - 1) * span) / 3 + h * 0.18 + wind * (1 + i * 0.28)
+      s.x = phase - Math.floor(phase / span) * span - h * 0.18
+    })
+  }
   let overlay: Container | undefined
   let active: ReturnType<RegionBlend['sample']> = []
   return {
     front,
     textures: [sky, district, wash, cloud, tree, sunTex, blocks, ...Object.values(bands)],
     stats: () => active,
+    breeze(v: View) {
+      const next = Math.floor(performance.now() / 250)
+      if (v.floor < 12 || wind === next || !active.some((a) => a.id === 'home')) return false
+      wind = next
+      const layer = layerPose(v.w, v.h, v.originX, v.worldGround, v.floor, skyLayers.depth, anchors.home)
+      moveClouds(cache.get('home')!.clouds, layer.x, v.w, v.h)
+      return true
+    },
     get moving() {
       return blend.moving
     },
@@ -214,13 +230,9 @@ export function environment(stage: Container) {
         const scale = h * skyLayers.coverage + floor * skyLayers.zoom
         const midSize = id === 'home' ? scale : middle.scale * 38
         const line = distant.y
+        moveClouds(c.clouds, distant.x, w, h)
         c.clouds.forEach((s, i) => {
-          const span = w + h * 0.36
-          const phase = distant.x + ((i - 1) * span) / 3 + h * 0.18
-          s.position.set(
-            phase - Math.floor(phase / span) * span - h * 0.18,
-            line - h * (0.48 + (i % 2) * 0.14),
-          )
+          s.y = line - h * (0.48 + (i % 2) * 0.14)
           s.setSize(h * 0.29, h * 0.0725)
         })
         if (sun) {
