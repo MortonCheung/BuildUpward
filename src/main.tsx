@@ -27,6 +27,7 @@ let game = new Game(
   params.get('districts') === '2' ? true : 'world',
   import.meta.env.DEV && params.get('crew') !== 'locked',
 )
+game.enableFineWork()
 if (import.meta.env.DEV && params.has('empty')) {
   const b = game.current,
     topK = b.topK.map(() => 0)
@@ -61,7 +62,7 @@ try {
   storage = persistent ? localStorage : sessionStorage
   saved = storage.getItem(saveKey)
   if (saved !== null) {
-    game = decode(saved, dev)
+    game = decode(saved, dev).enableFineWork()
     if (!persistent) storage.removeItem(saveKey)
   }
 } catch (error) {
@@ -75,7 +76,6 @@ try {
   throw error
 }
 if (dev && lab && saved === null) game = prepareLab(game, lab)
-if (dev && params.has('fine')) game.enableFineWork()
 let resetting = false
 const warning = document.createElement('output')
 warning.style.cssText = 'position:fixed;bottom:0;left:20%;background:#fff;color:#922;z-index:80'

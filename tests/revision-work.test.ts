@@ -99,3 +99,85 @@ it('R01.04 同趟压轴、装置共用预算，后续自动计划不溢出', () 
     expect(g.current.crewPlan.work).toBeLessThanOrEqual(4)
   }
 })
+it('R01.05 同覆盖的总普通预算和随机抽取次数不随 K 和效率放大', () => {
+  const measure = (fine: boolean, work: number, hz: number) => {
+    let rolls = 0
+    const g = new Game(() => (++rolls % 5 === 0 ? 0 : 1), 36, 41)
+    if (fine) g.enableFineWork()
+    g.levels[2] = work
+    const b = g.current
+    let earned = 0,
+      pass = 0
+    g.onEvent = (e) => {
+      if (e.kind !== 'coin') return
+      if (e.source === 'floor' || e.source === 'descent' || e.source === 'landing') earned += e.amount
+      if (e.source === 'passUp' || e.source === 'passDown') pass += e.amount
+    }
+    for (let i = 0; i < 20 && !b.delivered; i++) {
+      g.begin()
+      g.drag(1)
+      g.release()
+      for (let j = 0; j < 4 * hz; j++) g.tick(1 / hz)
+    }
+    expect(b.delivered).toBe(true)
+    const budget = earned
+    b.requestBase()
+    g.tick(7)
+    expect(g.begin()).toBe(true)
+    g.drag(1)
+    g.release()
+    g.tick(4)
+    expect(earned).toBe(budget)
+    expect(pass).toBeGreaterThan(0)
+    return { earned, rolls }
+  }
+  const target = measure(false, 1, 30)
+  for (const work of [1, 2, 3, 4])
+    for (const hz of [0.25, 30, 144]) expect(measure(true, work, hz)).toEqual(target)
+})
+it('R01.05 同种子每趟分账、四分点和随机流跨步长一致', () => {
+  function run(hz: number) {
+    let g = new Game(undefined, 36, 41).enableFineWork()
+    g.levels[2] = 3
+    const results = []
+    for (let t = 0; t < 7; t++) {
+      g.begin()
+      g.drag(1)
+      g.release()
+      for (let i = 0; i < 4 * hz; i++) g.tick(1 / hz)
+      g = Game.restore(g.checkpoint())
+      results.push([g.totals(), g.coins, g.surprise.pending, JSON.parse(g.checkpoint()).streams])
+    }
+    expect(g.surprise.pending).toBe(2) // 36层压力预设从50%起，只跨75%和100%
+    return results
+  }
+  expect(run(0.25)).toEqual(run(144))
+})
+it('R01.05 180币严格按117与63分账，缺失余数不能重置', () => {
+  const g = new Game(undefined, 128, 2).enableFineWork()
+  g.levels[2] = 3
+  g.begin()
+  g.drag(1)
+  g.release()
+  g.tick(g.current.profile!.upTime)
+  const d = g.current.snapshot()
+  expect(d.gross).toBe(180)
+  expect(d.earnedCoins).toBe(117)
+  expect(d.reserve.reduce((sum, r) => sum + r.amount, 0)).toBe(63)
+  const r = Game.restore(g.checkpoint())
+  r.tick(4)
+  expect(r.current.earnedCoins).toBe(180)
+})
+it('R01.05 新档施工余数缺失、空值、越界一律拒绝', () => {
+  const g = new Game(undefined, undefined, 41).enableFineWork()
+  g.begin()
+  g.drag(0.25)
+  g.release()
+  g.tick(4)
+  expect(g.current.snapshot().workCarry).toBe(1)
+  for (const v of [undefined, null, -1, 5, 0.1]) {
+    const d = JSON.parse(g.checkpoint())
+    d.sites[0].workCarry = v
+    expect(() => Game.restore(JSON.stringify(d))).toThrow()
+  }
+})

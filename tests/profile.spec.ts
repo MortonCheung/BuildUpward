@@ -93,7 +93,7 @@ test('P08.01 运行采样', async ({ page: p, browser, browserName }) => {
     await dev.detach()
   }
   ;(await import('node:fs')).writeFileSync(
-    'reports/program/' + process.env.PROFILE + '.json',
+    (process.env.PROFILE_DIR ?? 'reports/program') + '/' + process.env.PROFILE + '.json',
     JSON.stringify(report, null, 2),
   )
 })
@@ -117,5 +117,8 @@ test('P08.01 重复切楼资源趋势', async ({ page: p, browserName }) => {
   }
   expect(new Set(samples.map((s) => s.texturePixels)).size).toBe(1)
   expect(samples.every((s) => s.towers <= 7)).toBe(true)
-  ;(await import('node:fs')).writeFileSync('reports/program/switch.json', JSON.stringify(samples, null, 2))
+  ;(await import('node:fs')).writeFileSync(
+    (process.env.PROFILE_DIR ?? 'reports/program') + '/switch.json',
+    JSON.stringify(samples, null, 2),
+  )
 })

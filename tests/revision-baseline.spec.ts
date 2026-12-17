@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 test('R00.01 固定种子视觉基线', async ({ browser, browserName, baseURL }) => {
   test.skip(!process.env.REV_BASELINE)
   test.setTimeout(95000)
-  const dir = 'reports/revision/R00/' + browserName
+  const dir = (process.env.PROFILE_DIR ?? 'reports/revision/R00') + '/' + browserName
   mkdirSync(dir, { recursive: true })
   const c = await browser.newContext({
     baseURL,

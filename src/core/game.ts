@@ -372,11 +372,13 @@ export class Game {
       if (route?.queue) return route.queue.indexOf(b.spec.id)
       const seconds = createProfile(b.autoHeight, this.levels[1]).duration + this.delay
       if (team.policy === 2)
-        return (((1 - b.progress) * b.spec.floors * b.topK.length) / b.autoHeight) * seconds
+        return (
+          (((1 - b.progress) * b.spec.floors * b.topK.length) / (b.autoHeight * b.crewPlan.work)) * seconds
+        )
       if (team.policy === 3)
         return (
           (-this.prices.construction[b.region] *
-            b.topK.reduce((s, n) => s + Math.max(0, b.autoHeight - n), 0)) /
+            (b.topK.reduce((s, n) => s + Math.max(0, b.autoHeight - n), 0) / b.topK.length)) /
           seconds
         )
       return b.spec.id
@@ -807,7 +809,7 @@ export class Game {
   }
   cost(i: number) {
     return Math.ceil(
-      rules.baseCosts[i] *
+      (this.fine && this.levels[i] === 1 ? workRules.firstCosts[i] : rules.baseCosts[i]) *
         rules.costFactor ** Math.min(4, this.levels[i] - 1) *
         this.prices.advancedPrice ** Math.max(0, this.levels[i] - 5),
     )
@@ -961,6 +963,12 @@ export class Building {
   private cursor = 0
   // A prefix of saturated floors. Derive both passes from one fixed-point sum.
   private transit = { carry: 0, start: 0, rate: 0, limit: 0, up: 0, down: 0 }
+  // Whole percentages use integer products, without changing legacy in-flight rounding.
+  private descending(total: number) {
+    if (this.topK.length === workRules.units && this.share === 0.35)
+      return Math.floor(total / 20) * 7 + Math.floor(((total % 20) * 7) / 20)
+    return Math.floor(total * this.share)
+  }
   private passage(y: number, down: boolean) {
     const t = this.transit
     if (!t.limit) return
@@ -971,7 +979,7 @@ export class Building {
       const i = down ? t.down : t.up + 1
       if (down ? y > boundary(i - 1) + epsilon : y < boundary(i)) break
       const total = sum(i) - sum(i - 1)
-      const reserved = Math.floor(sum(i) * this.share) - Math.floor(sum(i - 1) * this.share)
+      const reserved = this.descending(sum(i)) - this.descending(sum(i - 1))
       const amount = down ? reserved : total - reserved
       const floor = down ? boundary(i - 1) + 1 : boundary(i)
       if (down) {
@@ -1025,6 +1033,9 @@ export class Building {
     this.baseline = expand(this.baseline)
     this.cursor *= repeats
   }
+  // Cumulative ceiling in fifths. A first partial payment advances <1 coin;
+  // the next work units repay it. Never reset at a flight or a frame boundary.
+  private workCarry = 4
   private work = 1
   private speedLevel = 1
   snapshot() {
@@ -1066,6 +1077,7 @@ export class Building {
       autoHit: this.autoHit,
       autoGrowth: this.autoGrowth,
       autoRate: this.autoRate,
+      workCarry: this.workCarry,
       work: this.work,
       service: this.service,
       unit: this.unit,
@@ -1119,6 +1131,8 @@ export class Building {
     d.autoGrowth ??= d.growth
     d.autoRate ??= rules.crewRate
     if (![0, 1].includes(d.operator) || d.autoRate >= 1) throw Error('非法队伍参数')
+    if (d.workCarry === undefined && this.topK.length === 4) d.workCarry = 4
+    if (!natural(d.workCarry) || d.workCarry >= 5) throw Error('非法施工余数')
     d.work ??= 1
     if (!natural(d.work) || !d.work || d.work > workRules.perFlight) throw Error('非法施工量')
     if (!d.service) {
@@ -1483,7 +1497,11 @@ export class Building {
     // Extra prefixes have neither a coin roll nor recursive triggers. A newly
     // saturated roof receives its sweep on the guaranteed rebound descent.
     const extra = workBudget(this.topK.length, this.game.rhythm.hit(), this.work)
-    if (extra && !this.delivered) this.topK = insertTopK(this.topK, this.flightTarget, extra)
+    if (extra && !this.delivered) {
+      const before = this.progress
+      this.topK = insertTopK(this.topK, this.flightTarget, extra)
+      this.game.surprise.earn(before, this.progress, this.spec.id)
+    }
     this.migrateWork()
     this.emit('combo', 0, this.combo)
     this.credit(
@@ -1509,13 +1527,20 @@ export class Building {
       for (let pass = 0; pass < Math.min(this.work, this.cursor); pass++) {
         const base = Math.ceil((rules.coinsPerFloor * (this.cursor - pass)) / k)
         const previous = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
-        this.gross += (last - first + 1) * Math.round(base * this.multiplier) * this.unit
-        for (let f = first; f <= last; f++)
-          this.gross += Number(this.random() < rules.extraChance) * this.unit
+        const scale = k / workRules.stages
+        const fixed =
+          (this.workCarry % scale) + (last - first + 1) * Math.round(base * this.multiplier) * this.unit
+        this.gross += Math.floor(fixed / scale)
+        if (scale > 1) this.workCarry = fixed % scale
+        // One original roll on entering each fifth-unit block. At most one such
+        // boundary per floor per new flight, preserving traversal order under batching.
+        if ((this.cursor - pass) % scale === 0)
+          for (let f = first; f <= last; f++)
+            this.gross += Number(this.random() < rules.extraChance) * this.unit
         const total = this.autoFlight ? Math.floor(this.gross * this.autoRate) : this.gross
-        const amount = Math.floor(total * this.share) - Math.floor(previous * this.share)
+        const amount = this.descending(total) - this.descending(previous)
         if (amount && this.spec.floors <= 4096) this.reserve.push({ floor: last, amount })
-        this.credit('floor', total - Math.floor(total * this.share) - this.earnedCoins, last)
+        this.credit('floor', total - this.descending(total) - this.earnedCoins, last)
       }
       first = last + 1
     }

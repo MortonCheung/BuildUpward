@@ -10,7 +10,7 @@ for (const seed of [41, 217])
       ['A', 'steep', 10],
       ['A', 'base', 15],
     ]) {
-      const result = simulate({ seed, strategy, growth, curve, passPercent, hz: 30 })
+      const result = simulate({ units: 20, seed, strategy, growth, curve, passPercent, hz: 30 })
       const seconds = [0, 0, 0, 0, 0]
       for (const t of result.timeline) seconds[[0, 0, 1, 1, 2, 3, 4][t.site]] += t.seconds
       rows.push({

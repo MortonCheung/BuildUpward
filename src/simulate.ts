@@ -1,5 +1,6 @@
 import { Game } from './core/game'
 export interface Simulation {
+  units?: 4 | 20
   seed: number
   strategy: 'plain' | 'upgrade' | 'qte' | 'farm' | 'auto'
   runs?: number
@@ -11,6 +12,7 @@ export interface Simulation {
 }
 export function simulate(input: Simulation) {
   const {
+    units = 4,
     passPercent = 10,
     seed,
     strategy,
@@ -21,6 +23,7 @@ export function simulate(input: Simulation) {
     limit = 12000,
   } = input
   if (
+    ![4, 20].includes(units) ||
     ![5, 10, 15].includes(passPercent) ||
     !Number.isSafeInteger(seed) ||
     seed < 0 ||
@@ -38,6 +41,7 @@ export function simulate(input: Simulation) {
   )
     throw Error('模拟参数无效')
   let g = new Game(undefined, undefined, seed, 'world', false)
+  if (units === 20) g.enableFineWork()
   g.breakthrough = growth
   g.curve = curve
   g.passPercent = passPercent
@@ -51,7 +55,7 @@ export function simulate(input: Simulation) {
     coins: number
     flights: number
   }[] = []
-  const replay = { ...input, passPercent, hz, runs, growth, curve, limit }
+  const replay = { ...input, units, passPercent, hz, runs, growth, curve, limit }
   let steps = 0
   const fail = (reason: string) => ({ reason, replay, timeline, checkpoint: g.checkpoint(), steps })
   try {

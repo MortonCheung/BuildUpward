@@ -70,6 +70,9 @@ try {
     await p.video().saveAs(film + '/home.webm')
     console.log('home filmed')
   } else {
+    // Use the first delivery's real proceeds before dispatching the crew.
+    for (const index of [2, 2, 2, 1, 0]) await by('upgrade-' + index).click()
+    assert.match(await by('upgrade-2').innerText(), /Lv\.4/)
     await by('focus-1').click()
     await by('crew').click()
     for (let i = 0; i < 32 && !(await by('focus-2').isVisible()); i++) await advance(6000)

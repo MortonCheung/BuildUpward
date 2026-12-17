@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R01.04",
+  "currentTask": "R01.05",
   "tasks": [
     {
       "id": "R00.01",
@@ -266,58 +266,124 @@
       "stage": "R01",
       "title": "效率与高度解耦",
       "path": "R01_施工循环与TopK/04_效率与高度解耦.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R01.03"
       ],
-      "next": "提交",
+      "next": "读 R01.05",
       "evidence": [
-        "reports/revision/R01/routes.json"
+        "reports/revision/R01/routes.json",
+        "tests/revision-work.test.ts"
       ],
       "checkpoint": {
         "stage": "R01",
         "task": "R01.04",
-        "status": "verifying",
-        "step": "路线验证结束",
-        "done": "七种七楼全通",
-        "remaining": "提交",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "效率与高度分离及七条路线验证",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/core/game.ts",
-          " M tests/revision-work.test.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R01/routes.json",
-          "?? tools/work-routes.cjs"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "e3a37ca85b3fdb7b948292d41b5e711e611e7855",
-        "tests": "38项",
+        "head": "92663ad55f1db23e80926a266d2292ed81d0e002",
+        "tests": "typecheck、38 项、七路线",
         "pendingTests": "无",
-        "issues": "付费B进度偏快",
-        "next": "提交",
+        "issues": "详见进度记录",
+        "next": "读 R01.05",
         "evidence": [
-          "reports/revision/R01/routes.json"
+          "reports/revision/R01/routes.json",
+          "tests/revision-work.test.ts"
         ]
-      }
+      },
+      "commit": "92663ad55f1db23e80926a266d2292ed81d0e002"
     },
     {
       "id": "R01.05",
       "stage": "R01",
       "title": "收益归一与性能回归",
       "path": "R01_施工循环与TopK/05_收益归一与性能回归.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R01.04"
-      ]
+      ],
+      "next": "看 /tmp/rr15last",
+      "evidence": [
+        "tests/revision-work.test.ts"
+      ],
+      "checkpoint": {
+        "stage": "R01",
+        "task": "R01.05",
+        "status": "verifying",
+        "step": "已合入独立审查修复，定向复测",
+        "done": "全量95过3跳过、修复分账和损坏档",
+        "remaining": "定向复测，报告、提交",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/core/construction.ts",
+          " M src/core/game.ts",
+          " M src/main.tsx",
+          " M src/simulate.ts",
+          " M tests/campaign.mjs",
+          " M tests/integration.spec.ts",
+          " M tests/profile.spec.ts",
+          " M tests/revision-baseline.spec.ts",
+          " M tests/revision-work.test.ts",
+          " M tools/grid.cjs",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R01/chromium/burst.jpg",
+          "?? reports/revision/R01/chromium/cbd.jpg",
+          "?? reports/revision/R01/chromium/deep.jpg",
+          "?? reports/revision/R01/chromium/draft.jpg",
+          "?? reports/revision/R01/chromium/home.jpg",
+          "?? reports/revision/R01/chromium/journey.webm",
+          "?? reports/revision/R01/chromium/moon.jpg",
+          "?? reports/revision/R01/chromium/peak.jpg",
+          "?? reports/revision/R01/chromium/prize.jpg",
+          "?? reports/revision/R01/chromium/return.jpg",
+          "?? reports/revision/R01/chromium/run.json",
+          "?? reports/revision/R01/chromium/work.jpg",
+          "?? reports/revision/R01/grid.json",
+          "?? reports/revision/R01/profile.json",
+          "?? reports/revision/R01/routes-final.json",
+          "?? reports/revision/R01/switch.json",
+          "?? reports/revision/R01/webkit/burst.jpg",
+          "?? reports/revision/R01/webkit/cbd.jpg",
+          "?? reports/revision/R01/webkit/deep.jpg",
+          "?? reports/revision/R01/webkit/draft.jpg",
+          "?? reports/revision/R01/webkit/home.jpg",
+          "?? reports/revision/R01/webkit/journey.webm",
+          "?? reports/revision/R01/webkit/moon.jpg",
+          "?? reports/revision/R01/webkit/peak.jpg",
+          "?? reports/revision/R01/webkit/prize.jpg",
+          "?? reports/revision/R01/webkit/return.jpg",
+          "?? reports/revision/R01/webkit/run.json",
+          "?? reports/revision/R01/webkit/work.jpg"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "92663ad55f1db23e80926a266d2292ed81d0e002",
+        "tests": "第一次全量见 /tmp/rr15all",
+        "pendingTests": "117单测、grid、生产、双引擎",
+        "issues": "主包警告",
+        "next": "看 /tmp/rr15last",
+        "evidence": [
+          "tests/revision-work.test.ts"
+        ]
+      }
     },
     {
       "id": "R02.01",

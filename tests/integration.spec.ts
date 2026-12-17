@@ -67,6 +67,11 @@ test('B06 筛选不切换操作对象', async ({ page: p }) => {
 test('B07 翻牌刷新', async ({ page: p }) => {
   await p.goto('/?campaign=1&seed=41')
   await p.getByTestId('crew').click()
+  // Start from zero and spend actual construction income on the second work unit.
+  const work = p.getByTestId('upgrade-2')
+  await expect(work).toHaveAttribute('aria-disabled', 'false', { timeout: 9000 })
+  await work.click()
+  await expect(work).toContainText('Lv.2')
   const btn = p.getByTestId('prize')
   await btn.click({ timeout: 20000 })
   await expect(btn).toContainText('领取')

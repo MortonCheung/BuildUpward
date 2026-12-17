@@ -34,3 +34,9 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 ## R01.04 高度与施工
 
 参考 [Pecorella 的 GDC 增量设计](https://media.gdcvault.com/gdc2015/presentations/Pecorella_Anthony_Idle_Games_The.pdf)、[Factorio 技术阶段的区分](https://direct.factorio.com/blog/post/fff-443) 和 [主动与挂机节奏的争议](https://www.reddit.com/r/incremental_games/comments/1wtvw6c/incrementals_stuck_in_the_middle_too_active_to_be/)。比较 A 四次、B 付费力度或连击、C 八次。保留 A 作高度步进，零币时可主动成长，B 后区满力度首趟就到顶，C 首楼到顶需225趟。工作量和奖励分别核算，自动计划也截断到 4。满力不购物的保守测试与实际购买策略需要分开评价。
+
+## R01.05 收益与工作量
+
+参考 [确定性输入复放](https://gafferongames.com/post/deterministic_lockstep/)、[最小单位记账](https://docs.stripe.com/currencies) 和 [增量试玩者对初期等待的讨论](https://www.reddit.com/r/incremental_games/comments/r3550c)。原来每单位四档，由每楼每五单位一次的随机机会替代逐微级重复抽取，掷骰仍使用独立序列。每楼每档第一次施工时判定随机，QTE 额外只覆盖。普通收益用五分之一跨趟累计，每楼初次向上取整总误差小于一币。65/35 在整数金额上分配，通行另计。自动折扣仍按当趟累计整数取整。等覆盖基础对照排除倍率、通行和运营，实际新路线总收益因趟数不同会变化。
+
+初次满力基础收入20调整至4，首个升级价格相应缩小至4/4/6，后续成本保留。入口、导入、次周目均用20单位。保留旧内核作迁移和成本对照，grid 显式使用20。原自动时间上限下，月面仅47/80，首惊喜超过20秒。生产流程用真实收益购买升级再派队，B07 从零产出后购买第二单位，保留原时间上限；无升级无判定路线另跑。四分点单测初始误按25%，实际压力楼从50%开始，故只剩两次机会。

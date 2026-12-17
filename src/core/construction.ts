@@ -1,5 +1,5 @@
 // Experimental. A legacy four-slot flight keeps its original semantics until landing.
-export const workRules = { units: 20, stages: 4, perFlight: 4 } as const
+export const workRules = { units: 20, stages: 4, perFlight: 4, firstCosts: [4, 4, 6] } as const
 
 export function workBudget(k: number, requested: number, spent = 0) {
   if (![k, requested, spent].every(Number.isSafeInteger) || k < 1 || requested < 0 || spent < 0)
