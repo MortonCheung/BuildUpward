@@ -30,3 +30,7 @@ sh tools/program.sh work-profile。K16 满级 4 趟过快，K20 线性 20/10/7/5
 ## R01.03 增量可视化
 
 [Pixi 重复纹理](https://pixijs.com/3d/guides/components/scene-objects/meshes/geometry)、[Factorio 制作阶段造型](https://direct.factorio.com/blog/post/fff-443) 和 [增量玩家对可见成长的讨论](https://www.reddit.com/r/incremental_games/comments/1nbjkg8) 用于选择施工物件递增。保留分区铺设，每区间一块。新图用 PixelCore 试样的整像素和冷钢暖橙逻辑，20 个共享 128×32 纹理合计 81920 像素，交付才通电。1–5 底板外柱、内柱、横梁、两斜撑；6–10 砌基、双壁、上沿、暗窗洞；11–15 管线、走线槽、三组玻璃；16–20 窗格、反射、窗台、封管、验收灯。远景延续 7/10px 滞回，仅显示四阶段，随机装饰沿用站点和楼层种子。
+
+## R01.04 高度与施工
+
+参考 [Pecorella 的 GDC 增量设计](https://media.gdcvault.com/gdc2015/presentations/Pecorella_Anthony_Idle_Games_The.pdf)、[Factorio 技术阶段的区分](https://direct.factorio.com/blog/post/fff-443) 和 [主动与挂机节奏的争议](https://www.reddit.com/r/incremental_games/comments/1wtvw6c/incrementals_stuck_in_the_middle_too_active_to_be/)。比较 A 四次、B 付费力度或连击、C 八次。保留 A 作高度步进，零币时可主动成长，B 后区满力度首趟就到顶，C 首楼到顶需225趟。工作量和奖励分别核算，自动计划也截断到 4。满力不购物的保守测试与实际购买策略需要分开评价。

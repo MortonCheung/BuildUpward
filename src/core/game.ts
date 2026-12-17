@@ -1275,7 +1275,7 @@ export class Building {
     return {
       delay: this.game.delay,
       target: this.autoHeight,
-      work: Math.min(this.topK.length, this.stats.work + Number(done >= automation.work)),
+      work: workBudget(this.topK.length, this.stats.work + Number(done >= automation.work)),
       rate: done >= automation.rate ? automation.advancedRate : rules.crewRate,
       growth:
         this.stats.gain * rules.crewGrowth * (1 + automation.growthPerPowerLevel * (this.game.levels[0] - 1)),

@@ -39,3 +39,9 @@ src/core/construction.ts 与 game.ts 共用多单位更新，随机80栋4800事�
 REV_TILES=1 npm run test:e2e -- -g R01.03。0至20共21个唯一输出，静止百万层采样一致。Chromium 1.50秒起40ms间隔8帧，电梯向上推进，井道无覆盖。
 
 验证记录为 typecheck，3 项单测及双引擎 2/2。下一步为读 R01.04。
+
+## R01.04 · 效率与高度分离及七条路线验证
+
+sh tools/program.sh work-routes，rows 为楼号、首次触顶趟、交付趟，均从零币起不按QTE，七路线均还清债务。A 首楼 113→132 和 113→117，自动按解锁接替。低力、连击双额外测试通过。
+
+验证记录为 typecheck、38 项、七路线。下一步为读 R01.05。

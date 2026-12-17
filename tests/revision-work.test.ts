@@ -60,3 +60,42 @@ it('R01.03 四阶段边界及旧楼等价', () => {
     if (i % 5 === 0) expect(workState(i / 5, 4)).toEqual(state)
   }
 })
+import { Game } from '../src/core/game'
+it('R01.04 满力与低力重复施工，高效率不增高，低层不优于满力', () => {
+  const play = (work: number, ratio: number) => {
+    const g = new Game(undefined, undefined, 41).enableFineWork()
+    g.levels[2] = work
+    const progression = []
+    for (let i = 0; i < 20; i++) {
+      g.begin()
+      g.drag(ratio)
+      g.release()
+      g.tick(4)
+      progression.push([g.current.maxHeight, g.current.floorState(7).progressUnits])
+    }
+    return { coins: g.coins, progression }
+  }
+  const base = play(1, 1),
+    fast = play(4, 1),
+    low = play(4, 0.25)
+  expect(fast.progression.map((r) => r[0])).toEqual(base.progression.map((r) => r[0]))
+  expect(fast.progression.slice(0, 5).map((r) => r[1])).toEqual([4, 8, 12, 16, 20])
+  expect(low.progression.every(([h, u]) => h === 8 && u === 0)).toBe(true)
+  expect(low.coins).toBeLessThan(fast.coins)
+})
+it('R01.04 同趟压轴、装置共用预算，后续自动计划不溢出', () => {
+  for (const level of [1, 3, 4]) {
+    const g = new Game(undefined, undefined, 41).enableFineWork()
+    g.levels[2] = level
+    g.rhythm.active = ['finisher', 'device']
+    g.rhythm.successes = 2
+    g.rhythm.stream = 0
+    g.begin()
+    g.drag(1)
+    g.release()
+    g.tick(g.current.timeToLand)
+    expect(g.tap()).toBe(true)
+    expect(g.current.floorState(8).progressUnits).toBe(Math.min(level + 2, 4))
+    expect(g.current.crewPlan.work).toBeLessThanOrEqual(4)
+  }
+})
