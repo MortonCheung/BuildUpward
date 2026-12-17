@@ -98,3 +98,9 @@ sh tools/sim.sh purchasing 输出见 reports/revision/R03/purchasing.json。固�
 原池三项，旧档最后一张通过冻结旧候选复现，保留原断言。沿用 effects.ts 的单层规则，新增协同校准、快进快出和归仓。后两项互斥，协同成长在自动发射锁定，缩短等待从新站生效，归仓只计自动回底。首楼保留动能，未完工少于两楼不发新接力；最终只发可用运营项。不足三项按实际数量，空池直接运营，其他楼的已发快照只过滤，不补抽。单楼压力夹具固定旧池。效果值均属实验。
 
 采用 [Mega Crit 指标设计分享](https://www.gdcvault.com/play/1025731) 的多局复查思路，按 [Factorio 模块适用边界](https://wiki.factorio.com/index.php?title=Productivity+module) 区分调度、停站与归仓。参考 [玩家关于先决条件和候选池的讨论](https://www.reddit.com/r/HadesTheGame/comments/1scvasy/how_does_fated_persuasion_work/) 过滤不可用机制。Chromium 实录 /tmp/r42/production.webm 9.24–9.52 秒，现有侧栏长描述拥挤，R04.03 处理。
+
+### R04.03 封套与翻阅
+
+本机 tools-inventory.csv 中 holo-reverse 无可核实授权，只观察拆封动作，不引用任何文件。使用自写 CSS 斜纹封条和原有 HUD 矢量图标，随横向指针位移揭条，松手或点击、Enter 一次揭晓，55ms 错峰弹出，方向键切换焦点，Esc 收起，快开和减少动态偏好跳过过场。收起或切换不动账本，选择只交给原 choose。右侧临时让出目录空间，窄屏按需覆盖楼体上半部，保留底座。
+
+参考 [MDN 指针捕获](https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture) 保持跨出封套的拖动，[Chrome 动画建议](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling?hl=en) 只动画变换与透明度，以及[玩家对重复开包的意见](https://www.reddit.com/r/PTCGP/comments/1p4nc8g/why_are_there_so_many_unnecessary_animations/) 保留快开。用 PACK_FILM=reports/revision/R04/pack npm run test:e2e -- tests/revision-pack.spec.ts 重放。

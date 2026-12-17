@@ -97,6 +97,7 @@ test('R00.01 固定种子视觉基线', async ({ browser, browserName, baseURL }
     await shot('prize')
     await start('final=1&draft=1')
     await launch()
+    await p.getByTestId('tear').click()
     await expect(p.locator('.choices button')).toHaveCount(3)
     await shot('draft')
     await p.getByTestId('choice-momentum').click()

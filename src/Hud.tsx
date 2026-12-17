@@ -328,6 +328,118 @@ function status(b: Building) {
                 ? '手动施工'
                 : '待开工'
 }
+const marks = {
+  tandem: 'team',
+  express: 'speed',
+  depot: 'building',
+  momentum: 'power',
+  relay: 'area',
+  finisher: 'work',
+  device: 'power',
+  insurance: 'team',
+} as const
+function TalentPack({
+  items,
+  choose,
+}: {
+  items: readonly { id: Talent; name: string; description: string }[]
+  choose: (t: Talent | null) => void
+}) {
+  const [opened, open] = useState(false)
+  const [fast, instant] = useState(false)
+  const grip = useRef<{ pointer: number; x: number } | null>(null)
+  const deck = useRef<HTMLDivElement>(null)
+  const seal = useRef<HTMLButtonElement>(null)
+  function reveal(quick: boolean) {
+    instant(quick)
+    open(true)
+  }
+  useEffect(() => {
+    if (opened) deck.current?.querySelector('button')?.focus({ preventScroll: true })
+  }, [opened])
+  function fold() {
+    open(false)
+    requestAnimationFrame(() => seal.current?.focus({ preventScroll: true }))
+  }
+  return opened ? (
+    <div
+      className="talent-deck"
+      role="region"
+      aria-label="本周目天赋"
+      data-fast={fast}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          fold()
+          return
+        }
+        const list = Array.from(deck.current!.querySelectorAll('button'))
+        const i = list.indexOf(e.target as HTMLButtonElement)
+        if (i < 0 || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return
+        e.preventDefault()
+        list[(i + (['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : -1) + list.length) % list.length].focus()
+      }}
+    >
+      <header>
+        竣工天赋 · 选一项<button onClick={fold}>收起</button>
+      </header>
+      <div className="choices" ref={deck}>
+        {items.map(({ id, name, description }, i) => (
+          <article key={id} style={{ animationDelay: i * 55 + 'ms' }}>
+            <button data-testid={'choice-' + id} onClick={() => choose(id)}>
+              <Icon name={marks[id]} />
+              <b>{name}</b>
+              <small>{description}</small>
+            </button>
+          </article>
+        ))}
+      </div>
+      <footer>
+        本周目生效<button onClick={() => choose(null)}>放弃本次天赋</button>
+      </footer>
+    </div>
+  ) : (
+    <div className="talent-wrap">
+      <button
+        data-testid="tear"
+        className="tear"
+        ref={seal}
+        onPointerDown={(e) => {
+          if (e.button !== 0 || !e.isPrimary) return
+          grip.current = { pointer: e.pointerId, x: e.clientX }
+          e.currentTarget.setPointerCapture(e.pointerId)
+        }}
+        onPointerMove={(e) => {
+          if (grip.current?.pointer !== e.pointerId) return
+          const d = Math.min(1, Math.abs(e.clientX - grip.current.x) / (e.currentTarget.clientWidth * 0.62))
+          e.currentTarget.style.setProperty('--pull', String(d))
+        }}
+        onPointerUp={(e) => {
+          if (
+            grip.current?.pointer === e.pointerId &&
+            Math.abs(e.clientX - grip.current.x) > e.currentTarget.clientWidth * 0.45
+          )
+            reveal(false)
+        }}
+        onLostPointerCapture={(e) => {
+          if (grip.current?.pointer === e.pointerId) {
+            grip.current = null
+            e.currentTarget.style.removeProperty('--pull')
+          }
+        }}
+        onClick={() => reveal(false)}
+      >
+        <i aria-hidden="true" />
+        <Icon name="work" />
+        <b>竣工天赋</b>
+        <small>点击或横拉拆封 ›</small>
+      </button>
+      <div>
+        <button onClick={() => reveal(true)}>快开</button>
+        <button onClick={() => choose(null)}>放弃本次天赋</button>
+      </div>
+    </div>
+  )
+}
 function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | 'onChoose'>) {
   const b = g.current
   const [busy, setBusy] = useState(false)
@@ -371,16 +483,10 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
         <i />
         {status(b)}
       </div>
-      {b.pendingChoice && <button onClick={() => onChoose(b.spec.id, null)}>放弃本次天赋</button>}
       {b.pendingChoice ? (
-        <div className="choices">
-          {(choices?.kind === 'talent' ? choices.options : []).map(({ id: t, name, description }) => (
-            <button key={t} data-testid={'choice-' + t} onClick={() => onChoose(b.spec.id, t)}>
-              <b>{name}</b>
-              <small>{description}</small>
-            </button>
-          ))}
-        </div>
+        choices?.kind === 'talent' && (
+          <TalentPack items={choices.options} choose={(t) => onChoose(b.spec.id, t)} />
+        )
       ) : b.delivered ? (
         <div className="unlocked">
           <button className="crew" disabled={b.service.manual} onClick={() => b.requestBase()}>

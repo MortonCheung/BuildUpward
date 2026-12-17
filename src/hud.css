@@ -573,23 +573,6 @@
   opacity: 0.45;
   cursor: default;
 }
-#hud .choices button {
-  display: grid;
-  width: 100%;
-  margin-top: 0.5em;
-  text-align: left;
-  padding: 0.45em 0.6em;
-  border-left: 3px solid var(--accent);
-  background: var(--paper);
-  color: var(--edge);
-}
-#hud .choices small {
-  font-size: 0.84em;
-  color: var(--sub);
-}
-#hud .choices button:hover {
-  background: var(--gold-light);
-}
 #hud .debt {
   font-size: 0.84em;
   margin: 0.6em 0;
@@ -1255,4 +1238,188 @@
   #hud .global:has(.invest[open]) {
     max-height: calc(100dvh - 212px);
   }
+}
+
+/* Die-cut work permit sleeve. Keep the shaft clear and allow the directory to return on fold. */
+#hud .talent-wrap {
+  font-size: var(--caption);
+  margin-top: 8px;
+}
+#hud .talent-wrap > div,
+#hud .talent-deck :is(header, footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#hud .talent-wrap > div {
+  background: var(--paper);
+  padding: 0 5px;
+}
+#hud .tear {
+  width: 100%;
+  height: 100px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  background: linear-gradient(130deg, #17445a, #132a40 65%, #23576a);
+  color: var(--paper);
+  touch-action: none;
+  overflow: hidden;
+  cursor: ew-resize;
+  box-shadow:
+    0 4px #112130,
+    0 8px 14px #15253535;
+}
+#hud .tear i {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 12px;
+  background: repeating-linear-gradient(115deg, #142938 0 6px, var(--gold) 6px 13px);
+  border-bottom: 2px dashed var(--paper);
+  transform: translateX(calc(var(--pull, 0) * 88%)) rotate(calc(var(--pull, 0) * 6deg));
+  transform-origin: left;
+  transition: transform 65ms linear;
+}
+#hud .tear b {
+  font-size: 1.24em;
+  letter-spacing: 0.1em;
+}
+#hud .tear small {
+  grid-column: 1/3;
+  color: var(--gold-light);
+  font-size: 1em;
+}
+#hud .site-rail:has(.talent-deck) .directory {
+  display: none;
+}
+#hud .talent-deck {
+  pointer-events: auto;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: min(345px, 34vw);
+  background: var(--edge);
+  padding: 0 10px 4px;
+  color: var(--paper);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #142b3f50;
+  font-size: var(--caption);
+  max-height: calc(100dvh - 205px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#hud .talent-deck header {
+  font-size: 1.1em;
+  font-weight: 750;
+  color: var(--gold-light);
+}
+#hud .talent-deck footer {
+  font-size: 12px;
+}
+#hud .choices article {
+  perspective: 650px;
+  animation: deal 0.46s cubic-bezier(0.18, 0.85, 0.24, 1.25) backwards;
+}
+#hud .choices article + article {
+  margin-top: 8px;
+}
+#hud .choices button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 3px 10px;
+  text-align: left;
+  white-space: normal;
+  min-height: 82px;
+  padding: 10px;
+  color: var(--edge);
+  background: linear-gradient(110deg, #f2d293, var(--paper) 35%);
+  transition:
+    transform 0.17s var(--ease),
+    background 0.14s;
+}
+#hud .choices button .icon {
+  grid-row: 1/3;
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+}
+#hud .choices b {
+  font-size: 1.18em;
+}
+#hud .choices small {
+  font-size: max(12px, 1em);
+  color: var(--sub);
+  font-weight: 550;
+}
+#hud .choices button:is(:hover, :focus-visible) {
+  transform: translateX(-4px) rotate(-0.7deg);
+  background: var(--gold-light);
+  outline: 2px solid var(--gold);
+}
+@keyframes deal {
+  0% {
+    transform: translateY(-32px) scale(0.67) perspective(400px) rotateX(-80deg);
+    opacity: 0;
+  }
+  68% {
+    transform: translateY(3px) scale(1.01);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+#hud [data-fast='true'] .choices article {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud .choices article {
+    animation: none;
+  }
+}
+@media (max-width: 740px) {
+  #hud .talent-deck {
+    width: min(280px, 80vw);
+    max-height: calc(100dvh - 180px);
+  }
+  #hud .choices button {
+    min-height: 68px;
+    padding: 6px;
+  }
+}
+/* Continue the torn strip into the deal even on keyboard or click activation. */
+@media (prefers-reduced-motion: no-preference) {
+  #hud .talent-deck[data-fast='false']::after {
+    content: '';
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 100%;
+    height: 15px;
+    pointer-events: none;
+    border-bottom: 2px dashed var(--paper);
+    background: repeating-linear-gradient(115deg, #142938 0 6px, var(--gold) 6px 13px);
+    animation: unseal 0.26s ease-out forwards;
+    transform-origin: right;
+  }
+}
+@keyframes unseal {
+  0% {
+    transform: translateX(0) skewY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(45%) skewY(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) skewY(12deg);
+    opacity: 0;
+  }
+}
+#hud .talent-deck {
+  overflow-x: hidden;
 }

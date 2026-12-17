@@ -60,6 +60,7 @@ try {
   assert.equal(await main.getAttribute('data-delivered'), 'true')
   console.log('first', await main.getAttribute('data-flight'))
   const choice = p.locator('[data-testid^="choice-"]')
+  await by('tear').click()
   await choice.first().waitFor()
   const offers = await choice.allTextContents()
   assert.equal(offers.length, 3)
@@ -68,6 +69,7 @@ try {
     await p.screenshot({ path: captureRewards + '/offer.jpg' })
   }
   await p.reload()
+  await by('tear').click()
   await choice.first().waitFor()
   assert.deepEqual(await choice.allTextContents(), offers)
   await choice.first().click()
