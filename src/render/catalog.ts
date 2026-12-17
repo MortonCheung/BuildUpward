@@ -20,7 +20,7 @@ export function visual(key: AssetKey, placeholder: Texture) {
   const file = Object.entries(files).find(([name]) => name.startsWith('./skins/' + skin + '/' + key + '.'))
   const source = file?.[1]
   if (!source && skin === 'quarry') return placeholder
-  const { width, height } = assets[key]
+  const { width, height } = (assets as Record<AssetKey, { width: number; height: number }>)[key]
   const texture = paint(width, height, (c) => {
     c.imageSmoothingEnabled = false
     if (skin === 'graphite')

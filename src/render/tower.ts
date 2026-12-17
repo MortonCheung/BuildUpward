@@ -76,7 +76,7 @@ export class Tower extends Container {
     this.pit.texture = mat.pit
     this.spring.texture = mat.spring
     this.lintel.tint = 0x343739
-    this.beams.forEach((s) => (s.tint = 0x343739))
+    this.beams.forEach((s) => (s.texture = mat.footing))
     this.stripes.forEach((s) => (s.texture = mat.stripe))
     this.fences.forEach((s) => (s.texture = mat.roof))
     this.impulse = this.addChild(new Impulse(mat))
@@ -91,6 +91,7 @@ export class Tower extends Container {
     events: readonly Cue[],
   ) {
     const { view: v, game: g } = frame
+    const residential = frame.id < 2 && this.mat.harbor.length > 0
     const f = v.floor
     const w = worldPixels(v.width, f),
       c = worldPixels(v.cab, f),
@@ -144,9 +145,11 @@ export class Tower extends Container {
           (this.body.children[i] as TilingSprite | undefined) ?? this.body.addChild(new TilingSprite())
         const height = (hi - lo) * U
         s.texture =
-          !this.coarse && !g.delivered && g.topK.length === workRules.units
-            ? this.mat.workTiles[units - 1]
-            : (this.coarse ? this.mat.coarse : this.mat.tiles)[g.delivered ? 4 : stage]
+          !this.coarse && residential && (g.delivered || g.topK.length === workRules.units)
+            ? this.mat.harbor[g.delivered ? 20 : units - 1]
+            : !this.coarse && !g.delivered && g.topK.length === workRules.units
+              ? this.mat.workTiles[units - 1]
+              : (this.coarse ? this.mat.coarse : this.mat.tiles)[g.delivered ? 4 : stage]
         s.tint = frame.id === 1 ? 0xcbedff : 0xffffff
         repeat(s, -w / 2, -hi * U, w, height, this.coarse ? height : U)
       })
@@ -170,7 +173,10 @@ export class Tower extends Container {
     const lit = (g.litCount ?? g.height - g.y) * U
     if (g.delivering && lit > 0) {
       this.lighting ??= this.structure.addChildAt(new TilingSprite(), 2)
-      this.lighting.texture = (this.coarse ? this.mat.coarse : this.mat.tiles)[4]
+      this.lighting.texture =
+        residential && !this.coarse
+          ? this.mat.harbor[20]
+          : (this.coarse ? this.mat.coarse : this.mat.tiles)[4]
       repeat(this.lighting, -w / 2, top, w, lit, this.coarse ? lit : U)
     } else if (this.lighting) {
       this.lighting.destroy()
@@ -216,10 +222,10 @@ export class Tower extends Container {
             let seed = (g.decorationSeed ?? 0) ^ Math.imul(floor, 0x9e3779b1) ^ side
             seed = Math.imul(seed ^ (seed >>> 16), 0x7feb352d)
             const index = (seed ^ (seed >>> 15)) >>> 0
-            if (index % 5 === 4) continue
+            if (index % 6 === 5) continue
             const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
             s.visible = true
-            s.texture = this.mat.homes[index % 4]
+            s.texture = this.mat.homes[index % this.mat.homes.length]
             s.tint = [0xfff3d6, 0xffceae, 0xc6eeff, 0xffffff][(index >>> 8) % 4]
             place(s, side * w * (0.3 + ((index >>> 6) % 3) * 0.03) - 26, -floor * U + 20, 52, 61)
             used++

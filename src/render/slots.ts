@@ -6,10 +6,23 @@ export const floors = [
   'building.closed',
   'building.lit',
 ] as const
-export const decor = ['decor.ac', 'decor.curtain', 'decor.grille', 'decor.plant'] as const
+export const decor = ['decor.ac', 'decor.curtain', 'decor.grille', 'decor.plant', 'decor.resident'] as const
+export const courses = Array.from({ length: 21 }, (_, n) =>
+  n === 19
+    ? 'home.course'
+    : n === 20
+      ? 'home.lit'
+      : (('building.work.' + (n + 1)) as `building.work.${number}`),
+)
+const units = Object.fromEntries(courses.map((key) => [key, slot(202, 48)])) as Record<
+  (typeof courses)[number],
+  ReturnType<typeof slot>
+>
 export const assets = {
+  ...units,
+  'home.footing': slot(74, 7),
   'home.car': slot(48, 36, 0.5, 1),
-  'home.course': slot(202, 48),
+
   'home.sun': slot(96, 96, 0.5, 0.5),
   'home.tree': slot(40, 64, 0.5, 1),
   'home.mid': slot(1536, 512),
@@ -22,10 +35,10 @@ export const assets = {
   'equipment.crane': slot(320, 160),
   'equipment.cone': slot(48, 56),
   'equipment.pallet': slot(128, 64),
-  'elevator.rails': slot(128, 64),
-  'elevator.spring': slot(128, 256),
-  'elevator.pit': slot(192, 256),
-  'building.roof': slot(256, 64),
+  'elevator.rails': slot(66, 24),
+  'elevator.spring': slot(36, 84),
+  'elevator.pit': slot(70, 90),
+  'building.roof': slot(70, 14),
   'building.frame': slot(512, 128),
   'building.wall': slot(512, 128),
   'building.glass': slot(512, 128),
@@ -35,6 +48,7 @@ export const assets = {
   'decor.curtain': slot(48, 64),
   'decor.grille': slot(48, 64),
   'decor.plant': slot(48, 64),
+  'decor.resident': slot(48, 64),
   'ui.team': slot(24, 24, 0.5, 0.5),
 
   'qte.path': slot(16, 128, 0.5, 1),
@@ -48,29 +62,41 @@ export const assets = {
   'worker.walk': { pivot: [0.5, 1], width: 64, height: 96 },
   'fx.coin': { pivot: [0.5, 0.5], width: 64, height: 64 },
 } as const
-export type AssetKey = keyof typeof assets
+export type AssetKey = keyof typeof assets | (typeof courses)[number]
 
 const harbor = ['home.course', 'home.car']
 export const catalog = Object.entries(assets).map(([id, slot]) => {
   const home = harbor.includes(id)
-  const source = home
-    ? 'home-study.ts'
-    : id === 'ui.team'
-      ? '../Hud.tsx'
-      : ['home.tree', 'home.sun'].includes(id)
-        ? 'environment.ts'
-        : ['home.cloud', 'worker.walk'].includes(id)
-          ? 'providers.ts'
-          : id.startsWith('home.') ||
-              id === 'fx.coin' ||
-              (id.startsWith('equipment.') && id !== 'equipment.stripe')
-            ? 'site.ts'
-            : 'materials.ts'
+  const construction =
+    id.startsWith('building.work.') ||
+    [
+      'home.footing',
+      'home.lit',
+      'building.roof',
+      'elevator.spring',
+      'elevator.pit',
+      'elevator.rails',
+    ].includes(id)
+  const source = construction
+    ? 'harbor.ts'
+    : home
+      ? 'home-study.ts'
+      : id === 'ui.team'
+        ? '../Hud.tsx'
+        : ['home.tree', 'home.sun'].includes(id)
+          ? 'environment.ts'
+          : ['home.cloud', 'worker.walk'].includes(id)
+            ? 'providers.ts'
+            : id.startsWith('home.') ||
+                id === 'fx.coin' ||
+                (id.startsWith('equipment.') && id !== 'equipment.stripe')
+              ? 'site.ts'
+              : 'materials.ts'
   return {
     id,
     ...slot,
     version: 1,
-    pxPerFloor: home ? 48 : null,
+    pxPerFloor: home || construction ? 48 : null,
     material: id === 'home.car' ? 'enamel' : id === 'home.course' ? 'brick-glass' : 'rgba',
     frames: 1,
     fps: 0,

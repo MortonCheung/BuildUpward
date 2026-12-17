@@ -1,3 +1,5 @@
+import { courses } from './slots'
+import { harborFloor, ironwork } from './harbor'
 import { study, studyCab, facade } from './home-study'
 import { paintWork } from './work-tile'
 import { workRules } from '../core/construction'
@@ -141,43 +143,21 @@ export function materials() {
         ? paint(Math.round(sample.px * 4.2), sample.px, (c) => facade(c, sample))
         : paint(128, 32, (c) => paintWork(c, i + 1)),
   )
+  const harbor =
+    sample || calibrated
+      ? []
+      : Array.from({ length: 21 }, (_, i) => {
+          const t = paint(202, 48, (c) => harborFloor(c, i + 1))
+          return visual(courses[i], t)
+        })
   const tiles = floors.map((key, i) => visual(key, storey(i)))
   // Prevent thin crossbars from aliasing when storeys shrink into a distant skyline.
-  for (const tile of [...tiles, ...workTiles]) {
+  for (const tile of [...tiles, ...workTiles, ...harbor]) {
     tile.source.autoGenerateMipmaps = true
     tile.source.style.maxAnisotropy = 4
   }
-  const rail = paint(128, 64, (c) => {
-    rect(c, dark, 0, 0, 128, 64)
-    for (const x of [7, 118]) {
-      rect(c, '#b3d7db', x, 0, 3, 64)
-      rect(c, '#537583', x - 3, 2, 9, 4)
-    }
-    for (const x of [47, 80]) rect(c, '#334862', x, 0, 2, 64)
-  })
-  const pit = paint(192, 256, (c) => {
-    rect(c, '#c38848', 0, 0, 192, 256)
-    rect(c, dark, 6, 0, 180, 248)
-    for (const x of [15, 174]) {
-      rect(c, '#5e615e', x, 0, 3, 248)
-      for (let i = 1; i < 10; i++) rect(c, '#9f9f94', x - 4, 25 * i, 11, 2)
-    }
-    rect(c, '#66665e', 46, 235, 100, 13)
-  })
-  const spring = paint(128, 256, (c) => {
-    for (let i = 0; i < 12; i++) {
-      const x = i % 2 ? 10 : 118,
-        y = i * 20 + 8
-      line(c, i % 2 ? '#568195' : '#e2ffff', 11, x, y, 128 - x, y + 20)
-    }
-  })
-  const roof = paint(256, 64, (c) => {
-    for (let j = 0; j <= 4; j++) rect(c, ink, 6 + j * 60, 3, 4, 42)
-    for (const y of [2, 22]) rect(c, ink, 5, y, 245, 4)
-    rect(c, ink, 0, 44, 256, 20)
-    rect(c, '#f7ad38', 0, 45, 256, 4)
-  })
-  const car = calibrated
+  const { rail, spring, pit, roof, footing } = ironwork()
+  const car = !sample
       ? visual(
           'home.car',
           paint(48, 36, (c) => studyCab(c, { key: 'harbor', px: 48 })),
@@ -208,6 +188,15 @@ export function materials() {
             for (let x = 3; x < 48; x += 10) rect(c, ink, x, 18, 3, 44)
             rect(c, ink, 0, 34, 48, 3)
           }
+          if (i === 4) {
+            rect(c, ink, 15, 16, 17, 21)
+            rect(c, '#e69867', 16, 21, 12, 12)
+            rect(c, ink, 18, 23, 3, 4)
+            rect(c, ink, 10, 36, 26, 16)
+            rect(c, '#398186', 12, 36, 20, 16)
+            rect(c, '#efac73', 8, 45, 11, 7)
+            rect(c, ink, 0, 52, 48, 5)
+          }
           if (i === 3) {
             rect(c, '#558956', 9, 28, 30, 19)
             rect(c, '#39694d', 18, 17, 12, 22)
@@ -221,6 +210,7 @@ export function materials() {
     ),
     tiles,
     workTiles,
+    harbor,
     symbols,
     digits,
     ring: visual('qte.ring', ring),
@@ -260,6 +250,7 @@ export function materials() {
     flash: visual('qte.burst', flash),
     coarse,
     coarseRail,
+    footing: visual('home.footing', footing),
     rail: visual('elevator.rails', rail),
     pit: visual('elevator.pit', pit),
     spring: visual('elevator.spring', spring),

@@ -134,3 +134,9 @@ Git 分支、历史标题、Desktop 目录与资源索引未定位可核验的 r
 Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium 离线绘制。首次生成透明图块，以后默认不覆盖已有 PNG，修改程序母版后可显式 npm run art:home -- --replace。Node 的 stripTypeScriptTypes 显示实验 API 提示。reports/revision/R05/assets/catalog.json 由 slots.ts 生成，含资产键、候选源、预览、尺寸、归一化锚点、材质和版本。旧图层按独立画布记录，密度空值表示独立比例。图鉴外的主 HUD 手绘矢量保持原入口。新槽在开发服 ?study=files 验证，暗亮底对照见 edges.png。未新增依赖。
 
 参考 [PixiJS 性能建议](https://pixijs.com/8.x/guides/production/performance-tips/) 小纹理复用，[Canvas 采样](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/imageSmoothingEnabled) 在生成中禁平滑，[玩家开发社区边线问题](https://www.reddit.com/r/godot/comments/1ioefi4) 检查透明边缘。用 BU_UNFAKE=1 调用本机已核验 unfake.js 1.4 WASM，轿厢 7 色、样板层 12 色，4 倍往返逐字节相等。丢图用同槽程序绘制，栅格尺寸错误不拉伸，保留 SVG 的 viewBox 兼容。异步完成令场景失效一次。实录 4.50–4.78 秒检查弹簧和轿厢无白边。
+
+### R05.03 钢架、砌筑、窗扇、收边
+
+复用 Top-K 区间和既有屋面吊臂搬运、工人路线、托盘与锥桶，替换两栋住宅各工况与竣工通电面，轿厢、底座、井、导轨、弹簧和屋顶使用 48 网格。弹簧高度仍由真实受力位移决定，钢架初稿首级悬空，实机复查后补上细支架并镜像右侧早期立柱。居民作为独立窗内剪影，仅交付后按原有确定性种子分布。图谱检查 20 种像素互异且 66px 中缝全透明。录屏使用空地开发夹具、手动首飞、施工队和加速时钟；检查 9.18–9.46 秒相邻帧与运营段。命令 HARBOR_FILM=reports/revision/R05/harbor npm run test:e2e -- tests/harbor.spec.ts。
+
+[模块化图块绘制介绍](https://www.youtube.com/watch?v=gij7lpQv-qo) 用于对齐导线，[Tiled 图层设计](https://docs.mapeditor.org/en/stable/manual/introduction/) 用于分离楼层和自由定位叠加件，[社区对重复纹理的讨论](https://www.reddit.com/r/PixelArt/comments/1ygyew4/critique_my_first_tileset/) 用于交付后窗内变化。新图层按需程序生成，不扩大整栋纹理，保留远景 LOD。
