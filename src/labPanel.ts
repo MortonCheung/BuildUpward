@@ -1,15 +1,21 @@
 import { download } from './storage'
 import { labConfig, presets } from './lab'
-const fields = {
+import { upgrades, candidateLimit } from './core/upgrades'
+const fields: Record<string, readonly [string, number, number, number]> = {
   seed: ['种子', 41, 0, 4294967295],
   site: ['站点编号', 0, 0, 6],
   coins: ['金币', 0, 0, 1e9],
-  speed: ['速度等级', 1, 1, 10],
-  work: ['每层施工次数', 1, 1, 4],
+  ...Object.fromEntries(
+    upgrades.map((u, i) => [u.id, [u.name + '等级', 1, 1, i === 2 ? 4 : i < 3 ? 10 : candidateLimit]]),
+  ),
   prize: ['额外惊喜次数', 0, 0, 28],
   policy: ['一队策略 0关 1主线 2竣工 3收益', 0, 0, 3],
 } as const
 const choices = {
+  qte: ['手动判定', '1', '0'],
+  extraSkills: ['收益与运营升级', '1', '0'],
+  support: ['停站支援', '0', '1'],
+  invest: ['自动投资目标', '', ...upgrades.map((u) => u.id)],
   growth: ['突破', 'A', 'B', 'C'],
   curve: ['经济', 'base', 'steep'],
   talent: ['天赋', '', 'relay', 'momentum', 'finisher'],
@@ -135,6 +141,15 @@ export function panel(
     const s = snapshot(),
       num = (v: number | null) => (v === null ? '—' : v.toFixed(1))
     info.querySelector('pre')!.textContent = [
+      'K=' +
+        s.units +
+        ' · ' +
+        s.regions +
+        ' 区 · 本页购买 ' +
+        s.purchases +
+        ' 次，花费 ' +
+        s.purchaseCost +
+        ' 金',
       '模拟秒 ' + num(s.seconds) + '  收入 ' + s.earned + '  支出 ' + s.spent + '  余额 ' + s.balance,
       '金币/分 ' + num(s.perMinute) + '  覆盖/分 ' + num(s.workPerMinute),
       '施工 ' + s.construction + ' · 通行 ' + s.passage + ' · 可买 ' + s.affordable + ' 项',

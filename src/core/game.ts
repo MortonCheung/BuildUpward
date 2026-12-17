@@ -43,6 +43,7 @@ export type GameEvent = {
   at?: number
   impact?: number
   balanceAfter?: number
+  price?: number
   kind: 'cross' | 'accepted' | 'miss' | 'launch' | 'coin' | 'apex' | 'land' | 'combo' | 'upgrade' | 'delivery'
   index: number
   floor: number
@@ -216,6 +217,7 @@ export class Game {
     )
     if (this.fineWork) next.enableFineWork()
     next.experimental = this.experimental
+    next.manualQte = this.manualQte
     next.passPercent = this.passPercent
     next.breakthrough = this.breakthrough
     next.controls = { ...this.controls }
@@ -499,6 +501,7 @@ export class Game {
   }
   tiers = [1, 1, 1]
   experimental = true
+  manualQte = true
   private streams: number[] = []
   private externalRandom = false
   constructor(
@@ -869,7 +872,7 @@ export class Game {
     if (reason) return false
     this.coins -= price
     this.levels[i]++
-    this.notify({ kind: 'upgrade', index: this.selected, floor: 0, amount: i })
+    this.notify({ kind: 'upgrade', index: this.selected, floor: 0, amount: i, price })
     return true
   }
   begin() {
@@ -1510,7 +1513,11 @@ export class Building {
   }
   get eligible() {
     return (
-      !this.auto && !this.autoFlight && !this.delivering && (this.phase === 'land' || this.phase === 'down')
+      this.game.manualQte &&
+      !this.auto &&
+      !this.autoFlight &&
+      !this.delivering &&
+      (this.phase === 'land' || this.phase === 'down')
     )
   }
   get armed() {

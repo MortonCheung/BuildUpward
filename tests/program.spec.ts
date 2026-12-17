@@ -55,7 +55,7 @@ test('P07.01 面板拒绝非法配置并应用新局', async ({ page: p }) => {
   await expect(p.locator('main')).toHaveAttribute('data-coins', '1234')
 })
 import { presets } from '../src/lab'
-test('P07.05 十组预设可恢复', async ({ page: p }) => {
+test('P07.05 十组预设可恢复及扩展预设', async ({ page: p }) => {
   test.setTimeout(65000)
   for (const { query } of presets) {
     await start(p, query.slice('?lab=1&seed=41'.length) + '&lab=1')

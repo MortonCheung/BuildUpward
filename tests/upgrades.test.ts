@@ -172,3 +172,45 @@ it('R03.03 商务区旧航次保留原单价，下一趟按本区配置', () => 
     expect(r.current.snapshot().unit).toBe(r.prices.construction[1])
   }
 })
+import { simulate } from '../src/simulate'
+import { prepareLab, labConfig } from '../src/lab'
+import { serialize, decode } from '../src/storage'
+import { analyze } from '../src/analysis'
+it('R03.05 正式区域派工可恢复，实验白名单不可导入', () => {
+  const g = new Game(undefined, undefined, 41, 'world', false).enableFineWork()
+  for (let i = 0; i < 2; i++) {
+    g.select(i)
+    for (let j = 0; !g.current.delivered && j < 400; j++) {
+      g.begin()
+      g.drag(1)
+      g.release()
+      g.tick(3)
+    }
+  }
+  expect(g.localOnly(0, 1)).toBe(true)
+  expect(decode(serialize(g, false), false, true).coverage).toEqual([1, null])
+  g.route(0, [3, 2], 1)
+  expect(() => decode(serialize(g, false), false, true)).toThrow()
+})
+it('R03.05 禁用判定、升级实验、支出和多阶段购买回放', () => {
+  const g = prepareLab(
+    new Game(undefined, undefined, 41, 'world').enableFineWork(),
+    labConfig(new URLSearchParams('qte=0&work=4&yield=3&coins=1000')),
+  )
+  expect(g.levels[2]).toBe(4)
+  expect(g.levels[3]).toBe(3)
+  const meter = analyze(g)
+  g.onEvent = meter.observe
+  const price = g.cost(3)
+  expect(g.buy(3)).toBe(true)
+  expect(meter.snapshot().purchaseCost).toBe(price)
+  g.begin()
+  g.drag(1)
+  g.release()
+  g.tick(g.current.timeToLand)
+  expect(g.tap()).toBe(false)
+  const a = simulate({ seed: 41, strategy: 'plain', units: 20, hz: 30, purchases: upgradeIds })
+  expect(a.reason).toBeNull()
+  expect(a.bought?.map((b) => b.id)).toEqual(upgradeIds)
+  expect(simulate(a.replay)).toEqual(a)
+})

@@ -83,3 +83,6 @@ sh tools/sim.sh purchasing 输出见 reports/revision/R03/purchasing.json。固�
 沿用 [Pecorella 放置节奏分析](https://media.gdcvault.com/gdc2015/presentations/Pecorella_Anthony_Idle_Games_The.pdf#page=27)，参考 [Factorio 调度条件](https://wiki.factorio.com/Railway) 与 [玩家希望关闭自动化的讨论](https://www.reddit.com/r/gamedev/comments/1v6be08/two_players_independently_asked_me_to_let_them/)。保留住宅交付派队、商务双队主备、珠峰自动突破、月球投资、深空停工。每队接班范围可改，继续和队列求交，手动派遣仍可以覆盖。增加突破开关与全债务保护选项，主备购买均保留至少到期债务。深空可选运营停站支援，只在自然到站存一份，下一趟自动成长加 0.35 层，受原上限约束。开关与次数随档保存，旧单次协作奖励独立。参数为实验配置。
 
 种子 41、60 Hz 商务区 60 秒比较，纯手动满判 34 趟 12322 金，混合 34+31 趟 13798 金，纯自动 31+31 趟 2883 金。手动与混合连击收入均 6405，自动为零。包含已交付住宅运营。同样零判定的首分钟纯手动与单队可参照 purchasing.json。整秒和 60Hz 停站支援账本、自动成长和趟数一致。
+
+## R03.05 实验与重放
+参考 [Fiedler 固定输入重放](https://gafferongames.com/post/deterministic_lockstep/)、[Godot 构建特性分离](https://docs.godotengine.org/en/3.0/getting_started/workflow/export/feature_tags.html) 和 [增量玩家丢档反馈](https://www.reddit.com/r/incremental_games/comments/yr2b8v)。保留生产入口忽略查询参数、实验键隔离与导入渠道校验。正式区域限制可保存，队列白名单继续只允许实验。生产回归新增购买基础计件、设置二队接班区并刷新。面板按注册表生成实验等级，真实交易事件记录扣款；模拟器可选 purchases 按稳定 ID 顺序，每模拟秒尝试队首，记录成功项目、楼号、价格、时间。未传 units 的旧模拟仍按原四格回放，当前测试指定 20。无判定预设真正关闭手动判定，深空支援和自动投资预设自动派工。实验结果不直接用于正式平衡。

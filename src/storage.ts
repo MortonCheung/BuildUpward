@@ -18,7 +18,7 @@ export function decode(raw: string, lab: boolean, file = false) {
       d.cooperation ||
       (d.curve && d.curve !== 'base') ||
       (d.breakthrough && d.breakthrough !== 'A') ||
-      d.routes?.some(Boolean) ||
+      d.routes?.some((r: { queue: unknown } | null) => r && r.queue !== null) ||
       d.sites?.length === 1)
   )
     throw Error('正式环境不能导入实验档')

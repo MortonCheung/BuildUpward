@@ -76,7 +76,10 @@ try {
   throw error
 }
 if (dev && lab && saved === null) game = prepareLab(game, lab)
-if (dev && lab && params.get('extraSkills') === '0') game.experimental = false
+if (dev && lab) {
+  game.experimental = lab.extraSkills
+  game.manualQte = lab.manualQte
+}
 let resetting = false
 const warning = document.createElement('output')
 warning.style.cssText = 'position:fixed;bottom:0;left:20%;background:#fff;color:#922;z-index:80'
@@ -375,7 +378,13 @@ async function run() {
       __bu: {
         ...(lab
           ? {
-              config: { ...lab, speed: game.levels[1], saveKey },
+              config: {
+                ...lab,
+                levels: game.levels,
+                units: game.current.topK.length,
+                speed: game.levels[1],
+                saveKey,
+              },
               reset: () => {
                 resetting = true
                 storage.removeItem(saveKey)

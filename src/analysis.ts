@@ -9,6 +9,8 @@ export function analyze(g: Game) {
     bins = new Map<string, number>()
   const teams = g.teams.map((t) => ({ busy: 0, since: g.running(t.id) ? start : (null as number | null) }))
   let earned = 0,
+    purchases = 0,
+    purchaseCost = 0,
     construction = 0,
     passage = 0,
     hits = 0,
@@ -29,6 +31,10 @@ export function analyze(g: Game) {
       if (e.source === 'passUp' || e.source === 'passDown') passage += e.amount
       earned += e.amount
     }
+    if (e.kind === 'upgrade') {
+      purchases++
+      purchaseCost += e.price ?? 0
+    }
     if (e.kind === 'launch') flights++
     if (e.kind === 'accepted') hits++
     if (e.kind === 'miss') miss++
@@ -47,6 +53,10 @@ export function analyze(g: Game) {
       perMinute = seconds >= 10 ? (earned * 60) / seconds : null
     return {
       clock: '本次页面模拟秒',
+      units: g.current.topK.length,
+      regions: new Set(g.buildings.map((b) => b.region)).size,
+      purchases,
+      purchaseCost,
       seconds,
       initial,
       earned,

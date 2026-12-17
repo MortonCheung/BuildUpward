@@ -1,5 +1,7 @@
+import { upgradeIds } from './core/upgrades'
 import { Game } from './core/game'
 export interface Simulation {
+  purchases?: string[]
   units?: 4 | 20
   seed: number
   strategy: 'plain' | 'upgrade' | 'qte' | 'farm' | 'auto'
@@ -12,6 +14,7 @@ export interface Simulation {
 }
 export function simulate(input: Simulation) {
   const {
+    purchases = [],
     units = 4,
     passPercent = 10,
     seed,
@@ -23,6 +26,9 @@ export function simulate(input: Simulation) {
     limit = 12000,
   } = input
   if (
+    !Array.isArray(purchases) ||
+    purchases.length > 100 ||
+    !purchases.every((id) => upgradeIds.includes(id)) ||
     ![4, 20].includes(units) ||
     ![5, 10, 15].includes(passPercent) ||
     !Number.isSafeInteger(seed) ||
@@ -56,11 +62,13 @@ export function simulate(input: Simulation) {
     flights: number
   }[] = []
   const replay = { ...input, units, passPercent, hz, runs, growth, curve, limit }
+  const bought: { run: number; site: number; at: number; id: string; price: number }[] = []
   let steps = 0
-  const fail = (reason: string) => ({ reason, replay, timeline, checkpoint: g.checkpoint(), steps })
+  const fail = (reason: string) => ({ reason, replay, timeline, bought, checkpoint: g.checkpoint(), steps })
   try {
     for (let round = 1; round <= runs; round++) {
-      let farmTime = 0
+      let farmTime = 0,
+        cursor = 0
       for (let site = 0; site < 7; site++) {
         if (!g.select(site)) return fail('locked')
         const b = g.current
@@ -74,6 +82,15 @@ export function simulate(input: Simulation) {
         }
         for (let n = 0; !b.delivered; n++) {
           if (++steps > Math.min(3e6, hz * limit) || g.coins > 1e12) return fail('limit')
+          if (cursor < purchases.length && n % hz === 0) {
+            const id = purchases[cursor],
+              i = upgradeIds.indexOf(id),
+              price = g.cost(i)
+            if (g.buy(i)) {
+              bought.push({ run: round, site, at: g.time, id, price })
+              cursor++
+            }
+          }
           if (!auto && n % (3 * hz) === 0 && b.phase === 'idle') {
             if ((strategy === 'upgrade' || growth === 'B') && g.levels[0] < g.cap(0) && !g.buy(0)) wait += 3
             if (!g.begin()) return fail('input')
@@ -118,6 +135,7 @@ export function simulate(input: Simulation) {
           coins: g.coins,
           channels: g.totals(),
           farmIncome: farmTime,
+          bought,
         }
       g.repay()
       if (!g.prepare()) return fail('prepare')

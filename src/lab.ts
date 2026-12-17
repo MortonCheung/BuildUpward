@@ -1,4 +1,5 @@
 import { Game } from './core/game'
+import { upgrades, candidateLimit } from './core/upgrades'
 import { regions } from './core/config'
 export function labConfig(q: URLSearchParams) {
   const bounded = (name: string, fallback: number, max: number) => {
@@ -18,6 +19,11 @@ export function labConfig(q: URLSearchParams) {
     pending: q.get('pending') === '1',
     prize: bounded('prize', 0, 28),
     policy: bounded('policy', 0, 3),
+    extraSkills: q.get('extraSkills') !== '0',
+    manualQte: q.get('qte') !== '0',
+    support: q.get('support') === '1',
+    invest: q.get('invest'),
+    levels: upgrades.map((u, i) => Math.max(1, bounded(u.id, 1, i === 2 ? 4 : i < 3 ? 10 : candidateLimit))),
     relic: q.get('relic'),
     stage,
     site,
@@ -52,11 +58,22 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
   if (!g.select(c.site)) throw Error('目标不可选')
   if ((c.local || c.queue) && !g.route(0, c.queue, c.local ? g.current.region : null))
     throw Error('实验队列无效')
+  for (const [i, lv] of c.levels.entries())
+    if (!upgrades[i].prerequisite(g)) g.levels[i] = Math.max(g.levels[i], Math.min(g.cap(i), lv))
+  if (c.support) g.toggleControl('support')
+  if (c.invest && g.canInvest)
+    g.invest(
+      upgrades.findIndex((u) => u.id === c.invest),
+      0,
+    )
   if (c.coins !== null) g.coins = c.coins
   if (c.prize) g.surprise.earn(0, c.prize / 4, c.site)
   if (c.pending && g.surprise.pending) g.openPrize()
   if (c.policy && g.teamCount) g.teams[0].policy = c.policy
-  return Game.restore(g.checkpoint(), g.labCrew)
+  const restored = Game.restore(g.checkpoint(), g.labCrew)
+  restored.experimental = c.extraSkills
+  restored.manualQte = c.manualQte
+  return restored
 }
 
 export const presets = [
@@ -65,9 +82,15 @@ export const presets = [
   ['珠峰', 'stage=3'],
   ['月球', 'stage=4'],
   ['深空', 'stage=5'],
-  ['无判定', 'growth=B&coins=0'],
+  ['无判定', 'growth=B&coins=0&qte=0'],
   ['饱和前缀', 'final=1'],
-  ['自动投资', 'stage=4&coins=20000'],
+  ['自动投资', 'stage=4&coins=20000&invest=yield&policy=1'],
+  ['满效率', 'work=4'],
+  ['金币过剩', 'stage=4&coins=10000000'],
+  ['零币', 'coins=0'],
+  ['深空支援', 'stage=5&policy=1&support=1'],
+  ['纯基础对照', 'extraSkills=0'],
+  ['收益满级', 'yield=4&luck=4&chain=4'],
   ['奖励待领', 'prize=1&pending=1'],
   ['次周目', 'relic=helmet'],
 ].map(([label, suffix]) => ({ label, query: '?lab=1&seed=41&campaign=1&' + suffix }))

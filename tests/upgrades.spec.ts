@@ -179,3 +179,47 @@ test('R03.04 双队接班、支援与投资保护', async ({ browser, baseURL, b
     if (record) await p.video()!.saveAs(dir + '/crew.webm')
   }
 })
+
+test('R03.05 预设对照和正式存档隔离', async ({ browser, baseURL, browserName }) => {
+  const record = !!process.env.REV_PRESET
+  const dir = 'reports/revision/R03/' + browserName
+  const c = await browser.newContext({
+    baseURL,
+    viewport: { width: 1280, height: 760 },
+    recordVideo: record ? { dir: 'test-results/lab', size: { width: 960, height: 570 } } : undefined,
+  })
+  const p = await c.newPage()
+  try {
+    await p.goto('/?lab=1&seed=41')
+    await expect(p.locator('meta[name=bu-head]')).toHaveAttribute(
+      'content',
+      execSync('git rev-parse HEAD').toString().trim(),
+    )
+    await expect(p.locator('meta[name=build-upward]')).toHaveAttribute(
+      'content',
+      'BU-night-02:' + process.cwd(),
+    )
+    await p.evaluate(() => localStorage.setItem('bu-main', 'sentinel'))
+    await p.getByText('实验', { exact: true }).click()
+    await p.getByText('收益满级', { exact: true }).click()
+    await p.locator('.skill-groups').getByText('收益').click()
+    await expect(p.getByTestId('upgrade-3')).toContainText('已满')
+    await p.getByText('实验', { exact: true }).click()
+    await p.getByLabel('基础计件等级').fill('2')
+    await p.getByLabel('金币', { exact: true }).fill('2000')
+    await p.getByText('应用', { exact: true }).click()
+    await p.locator('.skill-groups').getByText('收益').click()
+    await p.getByTestId('upgrade-3').click()
+    await expect(p.getByTestId('upgrade-3')).toContainText('Lv.3')
+    await p.getByText('实验', { exact: true }).click()
+    await p.locator('dialog details summary').click()
+    const info = p.locator('dialog pre')
+    await expect(info).toContainText('K=20 · 5 区 · 本页购买 1 次，花费 80 金')
+    await info.scrollIntoViewIfNeeded()
+    expect(await p.evaluate(() => localStorage.getItem('bu-main'))).toBe('sentinel')
+    if (record) await p.screenshot({ path: dir + '/presets.jpg', quality: 88 })
+  } finally {
+    await c.close()
+    if (record) await p.video()!.saveAs(dir + '/presets.webm')
+  }
+})
