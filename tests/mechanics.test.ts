@@ -184,3 +184,21 @@ it('03.09 只读载荷和刷新重复回调', () => {
   expect(b.respond(view.rewardId, 'close')).toBe(false)
   expect(b.surprise.pending).toBe(3)
 })
+
+it('R06.02 商业往返公共层，办公避开设备层，运行时门关闭', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  for (const b of g.buildings.slice(0, 4)) {
+    b.delivered = true
+    b.topK.fill(b.spec.floors)
+  }
+  for (let i = 0; i < 1200; i++) {
+    g.tick(0.05)
+    const [, , office, commerce] = g.buildings
+    const s = commerce.service
+    expect(!s.from || !s.to).toBe(true)
+    if (s.to) expect(s.to % 5).toBe(1)
+    if (office.service.to) expect(office.service.to % 8).not.toBe(0)
+    for (const b of [office, commerce]) if (b.doorsOpen) expect(b.serviceY).toBe(b.service.from)
+  }
+  expect(g.buildings[3].service.trip).toBeGreaterThan(6)
+})

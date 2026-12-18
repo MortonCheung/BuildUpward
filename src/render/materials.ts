@@ -1,3 +1,4 @@
+import { cbdSet } from './cbd'
 import { actorFrames } from './actors'
 import { courses } from './slots'
 import { harborFloor, ironwork } from './harbor'
@@ -151,9 +152,11 @@ export function materials() {
           const t = paint(202, 48, (c) => harborFloor(c, i + 1))
           return visual(courses[i], t)
         })
+  const office = cbdSet(false),
+    commerce = cbdSet(true)
   const tiles = floors.map((key, i) => visual(key, storey(i)))
   // Prevent thin crossbars from aliasing when storeys shrink into a distant skyline.
-  for (const tile of [...tiles, ...workTiles, ...harbor]) {
+  for (const tile of [...tiles, ...workTiles, ...harbor, ...office, ...commerce]) {
     tile.source.autoGenerateMipmaps = true
     tile.source.style.maxAnisotropy = 4
   }
@@ -212,6 +215,8 @@ export function materials() {
     ),
     tiles,
     workTiles,
+    office,
+    commerce,
     harbor,
     symbols,
     digits,

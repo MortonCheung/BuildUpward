@@ -1515,6 +1515,15 @@ export class Building {
       return false
     return (this.spring.held = true)
   }
+  get doorsOpen() {
+    return (
+      this.delivered &&
+      !this.pendingChoice &&
+      this.phase === 'idle' &&
+      this.service.duration > 0 &&
+      this.operationAge < this.service.wait
+    )
+  }
   get serviceY() {
     const s = this.service
     if (!this.delivered || this.pendingChoice || this.phase !== 'idle' || !s.duration) return s.from
@@ -1835,6 +1844,10 @@ export class Building {
         if (s.manual && s.from === 0) return
         const x = Math.imul(this.decorationSeed ^ Math.imul(s.trip + 1, 2654435761), 0x45d9f3b) >>> 0
         s.to = s.manual || s.trip % 4 === 3 ? 0 : 1 + (x % Math.max(1, n - 1))
+        // Commercial shuttles alternate the lobby and a public concourse.
+        const family = siteGeometry[this.spec.id].family
+        if (!s.manual && family === 'commerce') s.to = s.from ? 0 : 1 + 5 * (x % Math.ceil(n / 5))
+        if (!s.manual && family === 'office' && s.to % 8 === 0 && s.to > 0) s.to--
         if (s.to === s.from) s.to = s.from ? 0 : 1
         s.wait = s.manual
           ? 0.15

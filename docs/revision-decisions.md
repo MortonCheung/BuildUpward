@@ -154,3 +154,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R06.01 追加站点与旧档
 
 借鉴 [Type Object](https://gameprogrammingpatterns.com/type-object.html) 把家族、位置、区域、前置区域和主线属性放进站表，沿用同一 Building。参考 [Factorio 迁移](https://lua-api.factorio.com/latest/auxiliary/migrations.html) 限定旧快照形状，保持旧七条随机流，按原始种子恢复新站各自的初始流。根据 [游戏社区的旧档讨论](https://www.reddit.com/r/gamedev/comments/1landx6) 同测真实旧在途档、细分档、二次导入与错误截断。保留通道检查，不触发补发。试验性追加高山中继站、月面采矿场、轨道船坞，ID 为 7 至 9。按区域前置证件开放，选建不加债务、不影响主线结局。默认全局派工只接主线，明确派驻、指定区域或队列可施工选建站。模拟器 optional 参数决定是否包含选建。界面默认显示主线，另保留全部和选建。选建楼体先用现有通用工序图，后续分区专项单独处理。
+
+### R06.02 办公塔与商业中心
+
+参考 [Crawl 开发复盘](https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-) 的轮廓优先原则，办公塔使用细竖框和设备百叶，商业中心加宽公共外挑层和垂直灯牌。[Project Highrise 的租户区分](https://store.steampowered.com/app/423580/Project_Highrise/) 用作功能参照，隔断、工位、柜员和扶梯均由本项目自行绘制。[玩家对停站的讨论](https://steamcommunity.com/app/423580/discussions/0/358417461606712182/) 提醒公共层应当能从实际停靠辨认。商业试用大厅往返每五层的公共层，办公避开每八层的设备层，停稳后门灯变化，沿用到站账本。src/render/cbd.ts 两套各 21 个 202×48 图块、两张 48×36 门态和一个功能层，仍由现有 Pixi 资源生命周期统一释放。中段用浏览器时间推进缩短录像。审查远景看见两种差异外挑边，近景公共层与设备层均可见，缩放时邻楼可能投影在 HUD 后方。

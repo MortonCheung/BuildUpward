@@ -28,6 +28,7 @@ export type Frame = {
     litCount?: number
     delivering?: boolean
     delivered?: boolean
+    doorsOpen?: boolean
     decorationSeed?: number
     auto?: boolean
     autoFlight?: boolean
