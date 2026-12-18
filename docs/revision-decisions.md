@@ -200,3 +200,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R07.05 施工接触与减少闪光
 
 依据 [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/basic/)、[Pixi 精灵批处理建议](https://pixijs.com/7.x/guides/production/performance-tips) 和 [玩家关于遮挡与粒子开关的讨论](https://www.reddit.com/r/memeframe/comments/1xsw12g/please_de_enoght_whit_the_particals_effect/)，不用叠加全屏白闪。沿用本项目 materials 的 Canvas 生成器和 Rewards 池。weld 为原创 11×11 白色十字星，中央锚点，按施工级别染青或金，0.20–0.33 秒，尘土延后 35ms。普通近景 2 星 1 尘，跨五级 4 星 3 尘，远景或减光单星。游戏事件 work 只描述实际增量，零金币施工也可见，饱和楼层不发，压力世界沿用区间表现。24 条之后限流施工表现，账本不丢。金币仍使用原币图标，竣工独占逐层点亮和高优先级双向爆发，稀有奖才有金雨。混音设置中可当场减少闪光，本次页面有效，不写存档。保留系统减少动态与低画质策略及原声音事件。
+
+### R08.01 同种子存档回放
+
+沿用 [Fiedler 的确定性复放](https://gafferongames.com/post/deterministic_lockstep/) 和 [fast-check 的模型对照](https://fast-check.dev/docs/guides/model-based-testing/)，结合[玩家报告的重新打开游戏后进度丢失](https://www.reddit.com/r/incremental_games/comments/1crvvvv)。只核余额会漏掉重复领取、随机流或奖励选项变化，故在交付、锁奖、入账后分别恢复，比较完整终态、逐站轨迹和收据，并在生产入口连续刷新。保留 simulate API 的四级旧回放兼容，命令行默认切换至二十级及天赋、奖励路线。旧版对照使用同内核的 K4 模式，未模拟历史客户端存储实现。

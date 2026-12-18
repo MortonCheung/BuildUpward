@@ -2,6 +2,8 @@ import { siteGeometry } from './core/config'
 import { upgradeIds } from './core/upgrades'
 import { Game } from './core/game'
 export interface Simulation {
+  audit?: boolean
+  refresh?: boolean
   optional?: boolean
   purchases?: string[]
   units?: 4 | 20
@@ -28,6 +30,8 @@ export function simulate(input: Simulation) {
     limit = 12000,
   } = input
   if (
+    (input.audit !== undefined && typeof input.audit !== 'boolean') ||
+    (input.refresh !== undefined && (typeof input.refresh !== 'boolean' || !input.audit)) ||
     (input.optional !== undefined && typeof input.optional !== 'boolean') ||
     !Array.isArray(purchases) ||
     purchases.length > 100 ||
@@ -51,6 +55,14 @@ export function simulate(input: Simulation) {
     throw Error('模拟参数无效')
   let g = new Game(undefined, undefined, seed, 'world', false)
   if (units === 20) g.enableFineWork()
+  g.draft = !!input.audit
+  const receipts: string[] = []
+  function restore() {
+    if (!input.refresh) return
+    const listener = g.onEvent
+    g = Game.restore(g.checkpoint(), false)
+    g.onEvent = listener
+  }
   g.breakthrough = growth
   g.curve = curve
   g.passPercent = passPercent
@@ -104,6 +116,25 @@ export function simulate(input: Simulation) {
           if (strategy === 'qte' && b.qteOpen) b.tap()
           g.tick(1 / hz)
         }
+        if (input.audit) {
+          restore()
+          if (g.current.pendingChoice) {
+            const pick = g.choices(site)[0]
+            if (!g.choose(site, pick) || g.choose(site, pick)) return fail('choice')
+            receipts.push(round + '/' + site + '/' + pick)
+          }
+          for (let n = 0; g.rewardView(); n++) {
+            if (n >= 100 || !g.openPrize()) return fail('reward open')
+            restore()
+            const award = g.rewardView()!
+            const balance = g.coins
+            if (award.state !== 'committed' || !g.respond(award.rewardId, 'claim')) return fail('claim')
+            restore()
+            if (g.respond(award.rewardId, 'claim') || g.coins !== balance + award.coins ||
+                !g.respond(award.rewardId, 'close')) return fail('receipt')
+            receipts.push(award.rewardId)
+          }
+        }
         timeline.push({
           wait,
           due: g.debt.due,
@@ -115,9 +146,10 @@ export function simulate(input: Simulation) {
           flights: b.flightId,
         })
         if (!site && strategy === 'farm') {
+          const b = g.current
           b.requestBase()
           g.tick(8)
-          for (let t = 0; t < 60 * hz; t++) {
+          for (let t = 0; t < (input.audit ? 3600 : 60) * hz; t++) {
             if (b.phase === 'idle' && b.begin()) {
               b.drag(1)
               b.release()
@@ -133,6 +165,7 @@ export function simulate(input: Simulation) {
       if (round === runs)
         return {
           reason: null,
+          ...(input.audit ? { receipts, finalState: g.checkpoint() } : {}),
           replay,
           timeline,
           steps,

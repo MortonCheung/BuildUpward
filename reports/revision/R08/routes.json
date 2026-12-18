@@ -1,0 +1,4418 @@
+[
+  {
+    "config": {
+      "units": 4,
+      "seed": 41,
+      "strategy": "plain",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 11639.466666666667,
+    "coins": 950700,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1486,
+        "run": 1,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1486,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2524,
+        "run": 1,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 4109,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10313,
+        "run": 1,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 14647,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12637,
+        "run": 1,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 27712,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32120,
+        "run": 1,
+        "site": 4,
+        "seconds": 730.7667,
+        "coins": 60468,
+        "flights": 244
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 113736,
+        "run": 1,
+        "site": 5,
+        "seconds": 778.8,
+        "coins": 175065,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 428000,
+        "run": 1,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 604197,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15755,
+        "run": 1,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 620552,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 62740,
+        "run": 1,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 684094,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 262598,
+        "run": 1,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 947741,
+        "flights": 176
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1511,
+        "run": 2,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1511,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2525,
+        "run": 2,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 4135,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10399,
+        "run": 2,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 14871,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12668,
+        "run": 2,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 28112,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32288,
+        "run": 2,
+        "site": 4,
+        "seconds": 730.7667,
+        "coins": 61322,
+        "flights": 244
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113456,
+        "run": 2,
+        "site": 5,
+        "seconds": 778.8,
+        "coins": 175967,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 432304,
+        "run": 2,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 609830,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15571,
+        "run": 2,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 626193,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63164,
+        "run": 2,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 690470,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 258734,
+        "run": 2,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 950700,
+        "flights": 176
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 41,
+      "strategy": "plain",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 12599.466666666667,
+    "coins": 951362,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1505,
+        "run": 1,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1505,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2524,
+        "run": 1,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 4138,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10313,
+        "run": 1,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 14693,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12637,
+        "run": 1,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 27792,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32120,
+        "run": 1,
+        "site": 4,
+        "seconds": 778.7667,
+        "coins": 60588,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 113736,
+        "run": 1,
+        "site": 5,
+        "seconds": 826.8,
+        "coins": 175244,
+        "flights": 276
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 428000,
+        "run": 1,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 604435,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15755,
+        "run": 1,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 620868,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 62740,
+        "run": 1,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 684496,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 262598,
+        "run": 1,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 948236,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1530,
+        "run": 2,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1530,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2525,
+        "run": 2,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 4163,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10399,
+        "run": 2,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 14923,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12668,
+        "run": 2,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 28205,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32288,
+        "run": 2,
+        "site": 4,
+        "seconds": 778.7667,
+        "coins": 61477,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113456,
+        "run": 2,
+        "site": 5,
+        "seconds": 826.8,
+        "coins": 176196,
+        "flights": 276
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 432304,
+        "run": 2,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 610147,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15571,
+        "run": 2,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 626614,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63164,
+        "run": 2,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 691003,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 258734,
+        "run": 2,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 951362,
+        "flights": 192
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 41,
+      "strategy": "qte",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 1144.0666666666666,
+    "coins": 1595627,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1684,
+        "run": 1,
+        "site": 0,
+        "seconds": 47.8,
+        "coins": 1684,
+        "flights": 27
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2118,
+        "run": 1,
+        "site": 1,
+        "seconds": 49.6333,
+        "coins": 3811,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 15338,
+        "run": 1,
+        "site": 2,
+        "seconds": 57.0667,
+        "coins": 19172,
+        "flights": 32
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 17722,
+        "run": 1,
+        "site": 3,
+        "seconds": 64.3667,
+        "coins": 36935,
+        "flights": 36
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 44824,
+        "run": 1,
+        "site": 4,
+        "seconds": 69.9,
+        "coins": 81818,
+        "flights": 39
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 172088,
+        "run": 1,
+        "site": 5,
+        "seconds": 71.8333,
+        "coins": 253984,
+        "flights": 40
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 746464,
+        "run": 1,
+        "site": 6,
+        "seconds": 77.3333,
+        "coins": 1000551,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 22368,
+        "run": 1,
+        "site": 7,
+        "seconds": 39.2333,
+        "coins": 1022979,
+        "flights": 22
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 102475,
+        "run": 1,
+        "site": 8,
+        "seconds": 44.7,
+        "coins": 1125531,
+        "flights": 25
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 469952,
+        "run": 1,
+        "site": 9,
+        "seconds": 50.1667,
+        "coins": 1595581,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1709,
+        "run": 2,
+        "site": 0,
+        "seconds": 47.8,
+        "coins": 1709,
+        "flights": 27
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2119,
+        "run": 2,
+        "site": 1,
+        "seconds": 49.6333,
+        "coins": 3837,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15424,
+        "run": 2,
+        "site": 2,
+        "seconds": 57.0667,
+        "coins": 19294,
+        "flights": 32
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 17753,
+        "run": 2,
+        "site": 3,
+        "seconds": 64.3667,
+        "coins": 37102,
+        "flights": 36
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 44992,
+        "run": 2,
+        "site": 4,
+        "seconds": 69.9,
+        "coins": 82180,
+        "flights": 39
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 171808,
+        "run": 2,
+        "site": 5,
+        "seconds": 71.8333,
+        "coins": 254100,
+        "flights": 40
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 749488,
+        "run": 2,
+        "site": 6,
+        "seconds": 77.3333,
+        "coins": 1003724,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 22136,
+        "run": 2,
+        "site": 7,
+        "seconds": 39.2333,
+        "coins": 1025941,
+        "flights": 22
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 102579,
+        "run": 2,
+        "site": 8,
+        "seconds": 44.7,
+        "coins": 1128630,
+        "flights": 25
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 466856,
+        "run": 2,
+        "site": 9,
+        "seconds": 50.1667,
+        "coins": 1595627,
+        "flights": 28
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 41,
+      "strategy": "qte",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 1649,
+    "coins": 1868355,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2236,
+        "run": 1,
+        "site": 0,
+        "seconds": 76.5,
+        "coins": 2236,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2678,
+        "run": 1,
+        "site": 1,
+        "seconds": 78.4333,
+        "coins": 4929,
+        "flights": 44
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 19352,
+        "run": 1,
+        "site": 2,
+        "seconds": 85.9333,
+        "coins": 24315,
+        "flights": 48
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 21778,
+        "run": 1,
+        "site": 3,
+        "seconds": 93.2667,
+        "coins": 46152,
+        "flights": 52
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 54194,
+        "run": 1,
+        "site": 4,
+        "seconds": 98.8,
+        "coins": 100430,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 196024,
+        "run": 1,
+        "site": 5,
+        "seconds": 93.5333,
+        "coins": 296558,
+        "flights": 52
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 842567,
+        "run": 1,
+        "site": 6,
+        "seconds": 99.0667,
+        "coins": 1139255,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 28749,
+        "run": 1,
+        "site": 7,
+        "seconds": 60.8,
+        "coins": 1168096,
+        "flights": 34
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 128127,
+        "run": 1,
+        "site": 8,
+        "seconds": 66.3333,
+        "coins": 1296337,
+        "flights": 37
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 571738,
+        "run": 1,
+        "site": 9,
+        "seconds": 71.8333,
+        "coins": 1868218,
+        "flights": 40
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2261,
+        "run": 2,
+        "site": 0,
+        "seconds": 76.5,
+        "coins": 2261,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2679,
+        "run": 2,
+        "site": 1,
+        "seconds": 78.4333,
+        "coins": 4955,
+        "flights": 44
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 19438,
+        "run": 2,
+        "site": 2,
+        "seconds": 85.9333,
+        "coins": 24441,
+        "flights": 48
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 21809,
+        "run": 2,
+        "site": 3,
+        "seconds": 93.2667,
+        "coins": 46330,
+        "flights": 52
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 54362,
+        "run": 2,
+        "site": 4,
+        "seconds": 98.8,
+        "coins": 100818,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 195744,
+        "run": 2,
+        "site": 5,
+        "seconds": 93.5333,
+        "coins": 296705,
+        "flights": 52
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 845591,
+        "run": 2,
+        "site": 6,
+        "seconds": 99.0667,
+        "coins": 1142474,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 28517,
+        "run": 2,
+        "site": 7,
+        "seconds": 60.8,
+        "coins": 1171118,
+        "flights": 34
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 128231,
+        "run": 2,
+        "site": 8,
+        "seconds": 66.3333,
+        "coins": 1299507,
+        "flights": 37
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 568642,
+        "run": 2,
+        "site": 9,
+        "seconds": 71.8333,
+        "coins": 1868355,
+        "flights": 40
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 41,
+      "strategy": "auto",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 2343.266666666667,
+    "coins": 726835,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1486,
+        "run": 1,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1486,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 884,
+        "run": 1,
+        "site": 1,
+        "seconds": 122.8,
+        "coins": 2393,
+        "flights": 56
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 4765,
+        "run": 1,
+        "site": 2,
+        "seconds": 96.6667,
+        "coins": 7196,
+        "flights": 49
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 7392,
+        "run": 1,
+        "site": 3,
+        "seconds": 108.7,
+        "coins": 14658,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 18397,
+        "run": 1,
+        "site": 4,
+        "seconds": 92.7333,
+        "coins": 33134,
+        "flights": 49
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 78837,
+        "run": 1,
+        "site": 5,
+        "seconds": 105.1333,
+        "coins": 112088,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 336794,
+        "run": 1,
+        "site": 6,
+        "seconds": 110.3333,
+        "coins": 449025,
+        "flights": 58
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 10785,
+        "run": 1,
+        "site": 7,
+        "seconds": 52.5,
+        "coins": 459890,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 47943,
+        "run": 1,
+        "site": 8,
+        "seconds": 62.7333,
+        "coins": 507944,
+        "flights": 33
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 217762,
+        "run": 1,
+        "site": 9,
+        "seconds": 63.1667,
+        "coins": 725827,
+        "flights": 34
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1511,
+        "run": 2,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1511,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 889,
+        "run": 2,
+        "site": 1,
+        "seconds": 122.8,
+        "coins": 2423,
+        "flights": 56
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 5067,
+        "run": 2,
+        "site": 2,
+        "seconds": 124.2667,
+        "coins": 7559,
+        "flights": 63
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 7423,
+        "run": 2,
+        "site": 3,
+        "seconds": 108.7,
+        "coins": 15081,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 18455,
+        "run": 2,
+        "site": 4,
+        "seconds": 90.5667,
+        "coins": 33645,
+        "flights": 48
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 78328,
+        "run": 2,
+        "site": 5,
+        "seconds": 100.2667,
+        "coins": 112129,
+        "flights": 53
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 340751,
+        "run": 2,
+        "site": 6,
+        "seconds": 112.4667,
+        "coins": 453082,
+        "flights": 59
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10617,
+        "run": 2,
+        "site": 7,
+        "seconds": 52.7333,
+        "coins": 463803,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 48019,
+        "run": 2,
+        "site": 8,
+        "seconds": 55.6667,
+        "coins": 511961,
+        "flights": 30
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 214681,
+        "run": 2,
+        "site": 9,
+        "seconds": 67.5,
+        "coins": 726835,
+        "flights": 36
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 41,
+      "strategy": "auto",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 2819.2,
+    "coins": 727052,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1505,
+        "run": 1,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1505,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 881,
+        "run": 1,
+        "site": 1,
+        "seconds": 158.3,
+        "coins": 2417,
+        "flights": 72
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 4754,
+        "run": 1,
+        "site": 2,
+        "seconds": 128.5333,
+        "coins": 7221,
+        "flights": 65
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 7389,
+        "run": 1,
+        "site": 3,
+        "seconds": 140.6,
+        "coins": 14698,
+        "flights": 71
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 18397,
+        "run": 1,
+        "site": 4,
+        "seconds": 107.7333,
+        "coins": 33190,
+        "flights": 57
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 78837,
+        "run": 1,
+        "site": 5,
+        "seconds": 120.7333,
+        "coins": 112161,
+        "flights": 63
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 336792,
+        "run": 1,
+        "site": 6,
+        "seconds": 125.2,
+        "coins": 449117,
+        "flights": 66
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 10783,
+        "run": 1,
+        "site": 7,
+        "seconds": 67.4667,
+        "coins": 460004,
+        "flights": 36
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 47944,
+        "run": 1,
+        "site": 8,
+        "seconds": 78.1,
+        "coins": 508084,
+        "flights": 41
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 217758,
+        "run": 1,
+        "site": 9,
+        "seconds": 78,
+        "coins": 725993,
+        "flights": 42
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1530,
+        "run": 2,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1530,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 884,
+        "run": 2,
+        "site": 1,
+        "seconds": 158.3,
+        "coins": 2444,
+        "flights": 72
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 5064,
+        "run": 2,
+        "site": 2,
+        "seconds": 156.1333,
+        "coins": 7597,
+        "flights": 79
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 7424,
+        "run": 2,
+        "site": 3,
+        "seconds": 140.6,
+        "coins": 15142,
+        "flights": 71
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 18452,
+        "run": 2,
+        "site": 4,
+        "seconds": 105.9667,
+        "coins": 33730,
+        "flights": 56
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 78327,
+        "run": 2,
+        "site": 5,
+        "seconds": 115.4667,
+        "coins": 112229,
+        "flights": 61
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 340740,
+        "run": 2,
+        "site": 6,
+        "seconds": 127.7,
+        "coins": 453205,
+        "flights": 67
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10615,
+        "run": 2,
+        "site": 7,
+        "seconds": 67.6667,
+        "coins": 463961,
+        "flights": 36
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 48016,
+        "run": 2,
+        "site": 8,
+        "seconds": 71.0333,
+        "coins": 512141,
+        "flights": 38
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 214676,
+        "run": 2,
+        "site": 9,
+        "seconds": 82.1333,
+        "coins": 727052,
+        "flights": 44
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 41,
+      "strategy": "farm",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 18855.466666666667,
+    "coins": 981606,
+    "farm": 30903,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1486,
+        "run": 1,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1486,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2524,
+        "run": 1,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 35015,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10313,
+        "run": 1,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 45553,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12637,
+        "run": 1,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 58618,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32120,
+        "run": 1,
+        "site": 4,
+        "seconds": 730.7667,
+        "coins": 91374,
+        "flights": 244
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 113736,
+        "run": 1,
+        "site": 5,
+        "seconds": 778.8,
+        "coins": 205971,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 428000,
+        "run": 1,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 635103,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15755,
+        "run": 1,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 651458,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 62740,
+        "run": 1,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 715000,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 262598,
+        "run": 1,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 978647,
+        "flights": 176
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1511,
+        "run": 2,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1511,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2525,
+        "run": 2,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 35040,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10399,
+        "run": 2,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 45774,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12668,
+        "run": 2,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 59018,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32288,
+        "run": 2,
+        "site": 4,
+        "seconds": 730.7667,
+        "coins": 92228,
+        "flights": 244
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113456,
+        "run": 2,
+        "site": 5,
+        "seconds": 778.8,
+        "coins": 206872,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 432304,
+        "run": 2,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 640736,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15571,
+        "run": 2,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 657099,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63164,
+        "run": 2,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 721376,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 258734,
+        "run": 2,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 981606,
+        "flights": 176
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 41,
+      "strategy": "farm",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 19815.466666666667,
+    "coins": 982269,
+    "farm": 30904,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1505,
+        "run": 1,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1505,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2524,
+        "run": 1,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 35045,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10313,
+        "run": 1,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 45600,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12637,
+        "run": 1,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 58699,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32120,
+        "run": 1,
+        "site": 4,
+        "seconds": 778.7667,
+        "coins": 91495,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 113736,
+        "run": 1,
+        "site": 5,
+        "seconds": 826.8,
+        "coins": 206150,
+        "flights": 276
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 428000,
+        "run": 1,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 635342,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15755,
+        "run": 1,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 651775,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 62740,
+        "run": 1,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 715403,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 262598,
+        "run": 1,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 979143,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1530,
+        "run": 2,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1530,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2525,
+        "run": 2,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 35070,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10399,
+        "run": 2,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 45830,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12668,
+        "run": 2,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 59112,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32288,
+        "run": 2,
+        "site": 4,
+        "seconds": 778.7667,
+        "coins": 92384,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113456,
+        "run": 2,
+        "site": 5,
+        "seconds": 826.8,
+        "coins": 207103,
+        "flights": 276
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 432304,
+        "run": 2,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 641054,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15571,
+        "run": 2,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 657521,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63164,
+        "run": 2,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 721910,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 258734,
+        "run": 2,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 982269,
+        "flights": 192
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 41,
+      "strategy": "upgrade",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": [
+        "work",
+        "work",
+        "work"
+      ]
+    },
+    "seconds": 5483.466666666666,
+    "coins": 864061,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 6,
+    "timeline": [
+      {
+        "wait": 66,
+        "due": 0,
+        "earned": 1159,
+        "run": 1,
+        "site": 0,
+        "seconds": 193.7667,
+        "coins": 799,
+        "flights": 65
+      },
+      {
+        "wait": 246,
+        "due": 1000,
+        "earned": 1971,
+        "run": 1,
+        "site": 1,
+        "seconds": 253.7667,
+        "coins": 1626,
+        "flights": 85
+      },
+      {
+        "wait": 60,
+        "due": 1000,
+        "earned": 8362,
+        "run": 1,
+        "site": 2,
+        "seconds": 241.7667,
+        "coins": 5029,
+        "flights": 81
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 10650,
+        "run": 1,
+        "site": 3,
+        "seconds": 325.7667,
+        "coins": 15892,
+        "flights": 109
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 27800,
+        "run": 1,
+        "site": 4,
+        "seconds": 397.7667,
+        "coins": 44036,
+        "flights": 133
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 103713,
+        "run": 1,
+        "site": 5,
+        "seconds": 445.8,
+        "coins": 148239,
+        "flights": 149
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 406572,
+        "run": 1,
+        "site": 6,
+        "seconds": 517.8,
+        "coins": 555494,
+        "flights": 173
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 11262,
+        "run": 1,
+        "site": 7,
+        "seconds": 49.7667,
+        "coins": 566833,
+        "flights": 17
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 53064,
+        "run": 1,
+        "site": 8,
+        "seconds": 121.7667,
+        "coins": 620111,
+        "flights": 41
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 241862,
+        "run": 1,
+        "site": 9,
+        "seconds": 193.7667,
+        "coins": 862353,
+        "flights": 65
+      },
+      {
+        "wait": 66,
+        "due": 0,
+        "earned": 1183,
+        "run": 2,
+        "site": 0,
+        "seconds": 193.7667,
+        "coins": 823,
+        "flights": 65
+      },
+      {
+        "wait": 246,
+        "due": 0,
+        "earned": 1975,
+        "run": 2,
+        "site": 1,
+        "seconds": 253.7667,
+        "coins": 1652,
+        "flights": 85
+      },
+      {
+        "wait": 60,
+        "due": 0,
+        "earned": 8448,
+        "run": 2,
+        "site": 2,
+        "seconds": 241.7667,
+        "coins": 5186,
+        "flights": 81
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10681,
+        "run": 2,
+        "site": 3,
+        "seconds": 325.7667,
+        "coins": 16154,
+        "flights": 109
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 27968,
+        "run": 2,
+        "site": 4,
+        "seconds": 397.7667,
+        "coins": 44626,
+        "flights": 133
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 103433,
+        "run": 2,
+        "site": 5,
+        "seconds": 445.8,
+        "coins": 148728,
+        "flights": 149
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 410876,
+        "run": 2,
+        "site": 6,
+        "seconds": 517.8,
+        "coins": 560546,
+        "flights": 173
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 11078,
+        "run": 2,
+        "site": 7,
+        "seconds": 49.7667,
+        "coins": 571723,
+        "flights": 17
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 53488,
+        "run": 2,
+        "site": 8,
+        "seconds": 121.7667,
+        "coins": 625509,
+        "flights": 41
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 237998,
+        "run": 2,
+        "site": 9,
+        "seconds": 193.7667,
+        "coins": 864061,
+        "flights": 65
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 41,
+      "strategy": "upgrade",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": [
+        "work",
+        "work",
+        "work"
+      ]
+    },
+    "seconds": 5723.466666666666,
+    "coins": 864244,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 6,
+    "timeline": [
+      {
+        "wait": 69,
+        "due": 0,
+        "earned": 1147,
+        "run": 1,
+        "site": 0,
+        "seconds": 205.7667,
+        "coins": 827,
+        "flights": 69
+      },
+      {
+        "wait": 258,
+        "due": 1000,
+        "earned": 1970,
+        "run": 1,
+        "site": 1,
+        "seconds": 265.7667,
+        "coins": 1655,
+        "flights": 89
+      },
+      {
+        "wait": 69,
+        "due": 1000,
+        "earned": 8355,
+        "run": 1,
+        "site": 2,
+        "seconds": 253.7667,
+        "coins": 5055,
+        "flights": 85
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 10650,
+        "run": 1,
+        "site": 3,
+        "seconds": 337.7667,
+        "coins": 15927,
+        "flights": 113
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 27800,
+        "run": 1,
+        "site": 4,
+        "seconds": 409.7667,
+        "coins": 44082,
+        "flights": 137
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 103713,
+        "run": 1,
+        "site": 5,
+        "seconds": 457.8,
+        "coins": 148298,
+        "flights": 153
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 406572,
+        "run": 1,
+        "site": 6,
+        "seconds": 529.8,
+        "coins": 555569,
+        "flights": 177
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 11262,
+        "run": 1,
+        "site": 7,
+        "seconds": 61.7667,
+        "coins": 566926,
+        "flights": 21
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 53064,
+        "run": 1,
+        "site": 8,
+        "seconds": 133.7667,
+        "coins": 620224,
+        "flights": 45
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 241862,
+        "run": 1,
+        "site": 9,
+        "seconds": 205.7667,
+        "coins": 862492,
+        "flights": 69
+      },
+      {
+        "wait": 69,
+        "due": 0,
+        "earned": 1172,
+        "run": 2,
+        "site": 0,
+        "seconds": 205.7667,
+        "coins": 852,
+        "flights": 69
+      },
+      {
+        "wait": 258,
+        "due": 0,
+        "earned": 1973,
+        "run": 2,
+        "site": 1,
+        "seconds": 265.7667,
+        "coins": 1682,
+        "flights": 89
+      },
+      {
+        "wait": 69,
+        "due": 0,
+        "earned": 8441,
+        "run": 2,
+        "site": 2,
+        "seconds": 253.7667,
+        "coins": 5217,
+        "flights": 85
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10681,
+        "run": 2,
+        "site": 3,
+        "seconds": 337.7667,
+        "coins": 16193,
+        "flights": 113
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 27968,
+        "run": 2,
+        "site": 4,
+        "seconds": 409.7667,
+        "coins": 44683,
+        "flights": 137
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 103433,
+        "run": 2,
+        "site": 5,
+        "seconds": 457.8,
+        "coins": 148802,
+        "flights": 153
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 410876,
+        "run": 2,
+        "site": 6,
+        "seconds": 529.8,
+        "coins": 560637,
+        "flights": 177
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 11078,
+        "run": 2,
+        "site": 7,
+        "seconds": 61.7667,
+        "coins": 571844,
+        "flights": 21
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 53488,
+        "run": 2,
+        "site": 8,
+        "seconds": 133.7667,
+        "coins": 625666,
+        "flights": 45
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 237998,
+        "run": 2,
+        "site": 9,
+        "seconds": 205.7667,
+        "coins": 864244,
+        "flights": 69
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 217,
+      "strategy": "plain",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 11639.466666666667,
+    "coins": 950880,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1486,
+        "run": 1,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1486,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2528,
+        "run": 1,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 4113,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10348,
+        "run": 1,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 14683,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12609,
+        "run": 1,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 27674,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32360,
+        "run": 1,
+        "site": 4,
+        "seconds": 706.7667,
+        "coins": 60651,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 114032,
+        "run": 1,
+        "site": 5,
+        "seconds": 778.8,
+        "coins": 175544,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 429512,
+        "run": 1,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 606181,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15579,
+        "run": 1,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 622362,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 63468,
+        "run": 1,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 686639,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 261782,
+        "run": 1,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 949461,
+        "flights": 176
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1657,
+        "run": 2,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1657,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2543,
+        "run": 2,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 4300,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10404,
+        "run": 2,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 14928,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12599,
+        "run": 2,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 28111,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32200,
+        "run": 2,
+        "site": 4,
+        "seconds": 730.7667,
+        "coins": 61237,
+        "flights": 244
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113979,
+        "run": 2,
+        "site": 5,
+        "seconds": 802.8,
+        "coins": 176432,
+        "flights": 268
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 428464,
+        "run": 2,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 606445,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15539,
+        "run": 2,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 622772,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63188,
+        "run": 2,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 687082,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 262318,
+        "run": 2,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 950880,
+        "flights": 176
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 217,
+      "strategy": "plain",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 12599.466666666667,
+    "coins": 951558,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1505,
+        "run": 1,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1505,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2528,
+        "run": 1,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 4141,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10348,
+        "run": 1,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 14729,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12609,
+        "run": 1,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 27749,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32360,
+        "run": 1,
+        "site": 4,
+        "seconds": 754.7667,
+        "coins": 60769,
+        "flights": 252
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 114032,
+        "run": 1,
+        "site": 5,
+        "seconds": 826.8,
+        "coins": 175716,
+        "flights": 276
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 429512,
+        "run": 1,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 606417,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15579,
+        "run": 1,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 622675,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 63468,
+        "run": 1,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 687031,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 261782,
+        "run": 1,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 949948,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1676,
+        "run": 2,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1676,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2543,
+        "run": 2,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 4328,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10404,
+        "run": 2,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 14975,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12599,
+        "run": 2,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 28204,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32200,
+        "run": 2,
+        "site": 4,
+        "seconds": 778.7667,
+        "coins": 61388,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113979,
+        "run": 2,
+        "site": 5,
+        "seconds": 850.8,
+        "coins": 176655,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 428464,
+        "run": 2,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 606756,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15539,
+        "run": 2,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 623187,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63188,
+        "run": 2,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 687605,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 262318,
+        "run": 2,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 951558,
+        "flights": 192
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 217,
+      "strategy": "qte",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 1138.7,
+    "coins": 1580880,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1684,
+        "run": 1,
+        "site": 0,
+        "seconds": 47.8,
+        "coins": 1684,
+        "flights": 27
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2122,
+        "run": 1,
+        "site": 1,
+        "seconds": 49.6333,
+        "coins": 3815,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 15373,
+        "run": 1,
+        "site": 2,
+        "seconds": 57.0667,
+        "coins": 19210,
+        "flights": 32
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 17694,
+        "run": 1,
+        "site": 3,
+        "seconds": 64.3667,
+        "coins": 36941,
+        "flights": 36
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 44451,
+        "run": 1,
+        "site": 4,
+        "seconds": 68.1667,
+        "coins": 81451,
+        "flights": 38
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 172384,
+        "run": 1,
+        "site": 5,
+        "seconds": 71.8333,
+        "coins": 253913,
+        "flights": 40
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 748744,
+        "run": 1,
+        "site": 6,
+        "seconds": 77.3333,
+        "coins": 1002758,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 22208,
+        "run": 1,
+        "site": 7,
+        "seconds": 39.2333,
+        "coins": 1025029,
+        "flights": 22
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 103075,
+        "run": 1,
+        "site": 8,
+        "seconds": 44.7,
+        "coins": 1128182,
+        "flights": 25
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 470416,
+        "run": 1,
+        "site": 9,
+        "seconds": 50.1667,
+        "coins": 1598697,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1855,
+        "run": 2,
+        "site": 0,
+        "seconds": 47.8,
+        "coins": 1855,
+        "flights": 27
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2137,
+        "run": 2,
+        "site": 1,
+        "seconds": 49.6333,
+        "coins": 4001,
+        "flights": 28
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 13770,
+        "run": 2,
+        "site": 2,
+        "seconds": 55.2667,
+        "coins": 17792,
+        "flights": 31
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15759,
+        "run": 2,
+        "site": 3,
+        "seconds": 62.5667,
+        "coins": 33605,
+        "flights": 35
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 40507,
+        "run": 2,
+        "site": 4,
+        "seconds": 69.9,
+        "coins": 74196,
+        "flights": 39
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 174468,
+        "run": 2,
+        "site": 5,
+        "seconds": 73.6,
+        "coins": 248782,
+        "flights": 41
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 737456,
+        "run": 2,
+        "site": 6,
+        "seconds": 77.3333,
+        "coins": 986375,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 21137,
+        "run": 2,
+        "site": 7,
+        "seconds": 37.4333,
+        "coins": 1007593,
+        "flights": 21
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 102603,
+        "run": 2,
+        "site": 8,
+        "seconds": 44.7,
+        "coins": 1110306,
+        "flights": 25
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 470440,
+        "run": 2,
+        "site": 9,
+        "seconds": 50.1667,
+        "coins": 1580880,
+        "flights": 28
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 217,
+      "strategy": "qte",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 1621.9666666666667,
+    "coins": 1855361,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2236,
+        "run": 1,
+        "site": 0,
+        "seconds": 76.5,
+        "coins": 2236,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2682,
+        "run": 1,
+        "site": 1,
+        "seconds": 78.4333,
+        "coins": 4933,
+        "flights": 44
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 19387,
+        "run": 1,
+        "site": 2,
+        "seconds": 85.9333,
+        "coins": 24352,
+        "flights": 48
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 21750,
+        "run": 1,
+        "site": 3,
+        "seconds": 93.2667,
+        "coins": 46154,
+        "flights": 52
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 54010,
+        "run": 1,
+        "site": 4,
+        "seconds": 97.0667,
+        "coins": 100250,
+        "flights": 54
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 196320,
+        "run": 1,
+        "site": 5,
+        "seconds": 93.5333,
+        "coins": 296673,
+        "flights": 52
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 844847,
+        "run": 1,
+        "site": 6,
+        "seconds": 99.0667,
+        "coins": 1141652,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 28589,
+        "run": 1,
+        "site": 7,
+        "seconds": 60.8,
+        "coins": 1170336,
+        "flights": 34
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 128727,
+        "run": 1,
+        "site": 8,
+        "seconds": 66.3333,
+        "coins": 1299178,
+        "flights": 37
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 572202,
+        "run": 1,
+        "site": 9,
+        "seconds": 71.8333,
+        "coins": 1871519,
+        "flights": 40
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2407,
+        "run": 2,
+        "site": 0,
+        "seconds": 76.5,
+        "coins": 2407,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2697,
+        "run": 2,
+        "site": 1,
+        "seconds": 78.4333,
+        "coins": 5119,
+        "flights": 44
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 16388,
+        "run": 2,
+        "site": 2,
+        "seconds": 76.9333,
+        "coins": 21536,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 18358,
+        "run": 2,
+        "site": 3,
+        "seconds": 84.2333,
+        "coins": 39967,
+        "flights": 47
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 46687,
+        "run": 2,
+        "site": 4,
+        "seconds": 91.5667,
+        "coins": 86766,
+        "flights": 51
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 198136,
+        "run": 2,
+        "site": 5,
+        "seconds": 95.3,
+        "coins": 285050,
+        "flights": 53
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 841290,
+        "run": 2,
+        "site": 6,
+        "seconds": 99.0667,
+        "coins": 1126525,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 27867,
+        "run": 2,
+        "site": 7,
+        "seconds": 59,
+        "coins": 1154513,
+        "flights": 33
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 128255,
+        "run": 2,
+        "site": 8,
+        "seconds": 66.3333,
+        "coins": 1282928,
+        "flights": 37
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 572226,
+        "run": 2,
+        "site": 9,
+        "seconds": 71.8333,
+        "coins": 1855361,
+        "flights": 40
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 217,
+      "strategy": "auto",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 2355.5333333333333,
+    "coins": 726834,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1486,
+        "run": 1,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1486,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 893,
+        "run": 1,
+        "site": 1,
+        "seconds": 122.8,
+        "coins": 2402,
+        "flights": 56
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 4793,
+        "run": 1,
+        "site": 2,
+        "seconds": 96.6667,
+        "coins": 7232,
+        "flights": 49
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 7369,
+        "run": 1,
+        "site": 3,
+        "seconds": 108.7,
+        "coins": 14663,
+        "flights": 55
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 18686,
+        "run": 1,
+        "site": 4,
+        "seconds": 90.3667,
+        "coins": 33427,
+        "flights": 48
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 78664,
+        "run": 1,
+        "site": 5,
+        "seconds": 98.0667,
+        "coins": 112200,
+        "flights": 52
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 337730,
+        "run": 1,
+        "site": 6,
+        "seconds": 107.9667,
+        "coins": 450074,
+        "flights": 57
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 10557,
+        "run": 1,
+        "site": 7,
+        "seconds": 50.3333,
+        "coins": 460707,
+        "flights": 27
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 48493,
+        "run": 1,
+        "site": 8,
+        "seconds": 58.0667,
+        "coins": 509303,
+        "flights": 31
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 217256,
+        "run": 1,
+        "site": 9,
+        "seconds": 65.1667,
+        "coins": 726686,
+        "flights": 35
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1657,
+        "run": 2,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1657,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 906,
+        "run": 2,
+        "site": 1,
+        "seconds": 122.8,
+        "coins": 2587,
+        "flights": 56
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 5045,
+        "run": 2,
+        "site": 2,
+        "seconds": 124.2667,
+        "coins": 7679,
+        "flights": 63
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 7805,
+        "run": 2,
+        "site": 3,
+        "seconds": 140.3333,
+        "coins": 15604,
+        "flights": 71
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 18395,
+        "run": 2,
+        "site": 4,
+        "seconds": 92.8667,
+        "coins": 34119,
+        "flights": 49
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 78749,
+        "run": 2,
+        "site": 5,
+        "seconds": 102.4667,
+        "coins": 113033,
+        "flights": 54
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 336418,
+        "run": 2,
+        "site": 6,
+        "seconds": 105.4,
+        "coins": 449641,
+        "flights": 56
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10545,
+        "run": 2,
+        "site": 7,
+        "seconds": 50.5667,
+        "coins": 460285,
+        "flights": 27
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 48290,
+        "run": 2,
+        "site": 8,
+        "seconds": 60,
+        "coins": 508722,
+        "flights": 32
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 217924,
+        "run": 2,
+        "site": 9,
+        "seconds": 65.1667,
+        "coins": 726834,
+        "flights": 35
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 217,
+      "strategy": "auto",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 2833.4333333333334,
+    "coins": 727030,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1505,
+        "run": 1,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1505,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 883,
+        "run": 1,
+        "site": 1,
+        "seconds": 158.3,
+        "coins": 2418,
+        "flights": 72
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 4779,
+        "run": 1,
+        "site": 2,
+        "seconds": 128.5333,
+        "coins": 7246,
+        "flights": 65
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 7366,
+        "run": 1,
+        "site": 3,
+        "seconds": 140.6,
+        "coins": 14692,
+        "flights": 71
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 18684,
+        "run": 1,
+        "site": 4,
+        "seconds": 105.5667,
+        "coins": 33471,
+        "flights": 56
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 78657,
+        "run": 1,
+        "site": 5,
+        "seconds": 113.8667,
+        "coins": 112253,
+        "flights": 60
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 337719,
+        "run": 1,
+        "site": 6,
+        "seconds": 123.2,
+        "coins": 450133,
+        "flights": 65
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 10556,
+        "run": 1,
+        "site": 7,
+        "seconds": 65.3,
+        "coins": 460789,
+        "flights": 35
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 48491,
+        "run": 1,
+        "site": 8,
+        "seconds": 73.6,
+        "coins": 509410,
+        "flights": 39
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 217254,
+        "run": 1,
+        "site": 9,
+        "seconds": 79.8,
+        "coins": 726822,
+        "flights": 43
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1676,
+        "run": 2,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1676,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 903,
+        "run": 2,
+        "site": 1,
+        "seconds": 158.3,
+        "coins": 2610,
+        "flights": 72
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 5038,
+        "run": 2,
+        "site": 2,
+        "seconds": 156.1333,
+        "coins": 7706,
+        "flights": 79
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 7787,
+        "run": 2,
+        "site": 3,
+        "seconds": 172.2333,
+        "coins": 15643,
+        "flights": 87
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 18392,
+        "run": 2,
+        "site": 4,
+        "seconds": 108.1,
+        "coins": 34175,
+        "flights": 57
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 78746,
+        "run": 2,
+        "site": 5,
+        "seconds": 117.5,
+        "coins": 113105,
+        "flights": 62
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 336412,
+        "run": 2,
+        "site": 6,
+        "seconds": 121.0333,
+        "coins": 449730,
+        "flights": 64
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10543,
+        "run": 2,
+        "site": 7,
+        "seconds": 65.9,
+        "coins": 460418,
+        "flights": 35
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 48285,
+        "run": 2,
+        "site": 8,
+        "seconds": 75.3667,
+        "coins": 508883,
+        "flights": 40
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 217921,
+        "run": 2,
+        "site": 9,
+        "seconds": 80.5667,
+        "coins": 727030,
+        "flights": 43
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 217,
+      "strategy": "farm",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 18855.466666666667,
+    "coins": 981785,
+    "farm": 30903,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1486,
+        "run": 1,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1486,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2528,
+        "run": 1,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 35018,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10348,
+        "run": 1,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 45588,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12609,
+        "run": 1,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 58580,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32360,
+        "run": 1,
+        "site": 4,
+        "seconds": 706.7667,
+        "coins": 91557,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 114032,
+        "run": 1,
+        "site": 5,
+        "seconds": 778.8,
+        "coins": 206450,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 429512,
+        "run": 1,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 637087,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15579,
+        "run": 1,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 653268,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 63468,
+        "run": 1,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 717545,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 261782,
+        "run": 1,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 980367,
+        "flights": 176
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1657,
+        "run": 2,
+        "site": 0,
+        "seconds": 346.7667,
+        "coins": 1657,
+        "flights": 116
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2543,
+        "run": 2,
+        "site": 1,
+        "seconds": 514.7667,
+        "coins": 35205,
+        "flights": 172
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10404,
+        "run": 2,
+        "site": 2,
+        "seconds": 574.7667,
+        "coins": 45834,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12599,
+        "run": 2,
+        "site": 3,
+        "seconds": 658.7667,
+        "coins": 59017,
+        "flights": 220
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32200,
+        "run": 2,
+        "site": 4,
+        "seconds": 730.7667,
+        "coins": 92143,
+        "flights": 244
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113979,
+        "run": 2,
+        "site": 5,
+        "seconds": 802.8,
+        "coins": 207338,
+        "flights": 268
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 428464,
+        "run": 2,
+        "site": 6,
+        "seconds": 850.8,
+        "coins": 637351,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15539,
+        "run": 2,
+        "site": 7,
+        "seconds": 382.7667,
+        "coins": 653678,
+        "flights": 128
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63188,
+        "run": 2,
+        "site": 8,
+        "seconds": 454.7667,
+        "coins": 717988,
+        "flights": 152
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 262318,
+        "run": 2,
+        "site": 9,
+        "seconds": 526.7667,
+        "coins": 981785,
+        "flights": 176
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 217,
+      "strategy": "farm",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": []
+    },
+    "seconds": 19815.466666666667,
+    "coins": 982465,
+    "farm": 30904,
+    "receipts": 90,
+    "purchases": 0,
+    "timeline": [
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1505,
+        "run": 1,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1505,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 2528,
+        "run": 1,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 35048,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 1000,
+        "earned": 10348,
+        "run": 1,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 45636,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 12609,
+        "run": 1,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 58656,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 32360,
+        "run": 1,
+        "site": 4,
+        "seconds": 754.7667,
+        "coins": 91675,
+        "flights": 252
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 114032,
+        "run": 1,
+        "site": 5,
+        "seconds": 826.8,
+        "coins": 206623,
+        "flights": 276
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 429512,
+        "run": 1,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 637324,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 15579,
+        "run": 1,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 653582,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 63468,
+        "run": 1,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 717937,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 261782,
+        "run": 1,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 980854,
+        "flights": 192
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 1676,
+        "run": 2,
+        "site": 0,
+        "seconds": 394.7667,
+        "coins": 1676,
+        "flights": 132
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 2543,
+        "run": 2,
+        "site": 1,
+        "seconds": 562.7667,
+        "coins": 35235,
+        "flights": 188
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10404,
+        "run": 2,
+        "site": 2,
+        "seconds": 622.7667,
+        "coins": 45882,
+        "flights": 208
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 12599,
+        "run": 2,
+        "site": 3,
+        "seconds": 706.7667,
+        "coins": 59111,
+        "flights": 236
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 32200,
+        "run": 2,
+        "site": 4,
+        "seconds": 778.7667,
+        "coins": 92295,
+        "flights": 260
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 113979,
+        "run": 2,
+        "site": 5,
+        "seconds": 850.8,
+        "coins": 207562,
+        "flights": 284
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 428464,
+        "run": 2,
+        "site": 6,
+        "seconds": 898.8,
+        "coins": 637663,
+        "flights": 300
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 15539,
+        "run": 2,
+        "site": 7,
+        "seconds": 430.7667,
+        "coins": 654094,
+        "flights": 144
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 63188,
+        "run": 2,
+        "site": 8,
+        "seconds": 502.7667,
+        "coins": 718512,
+        "flights": 168
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 262318,
+        "run": 2,
+        "site": 9,
+        "seconds": 574.7667,
+        "coins": 982465,
+        "flights": 192
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 4,
+      "seed": 217,
+      "strategy": "upgrade",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": [
+        "work",
+        "work",
+        "work"
+      ]
+    },
+    "seconds": 5483.466666666666,
+    "coins": 865038,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 6,
+    "timeline": [
+      {
+        "wait": 66,
+        "due": 0,
+        "earned": 1160,
+        "run": 1,
+        "site": 0,
+        "seconds": 193.7667,
+        "coins": 800,
+        "flights": 65
+      },
+      {
+        "wait": 246,
+        "due": 1000,
+        "earned": 1975,
+        "run": 1,
+        "site": 1,
+        "seconds": 253.7667,
+        "coins": 1629,
+        "flights": 85
+      },
+      {
+        "wait": 60,
+        "due": 1000,
+        "earned": 8397,
+        "run": 1,
+        "site": 2,
+        "seconds": 241.7667,
+        "coins": 5067,
+        "flights": 81
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 10622,
+        "run": 1,
+        "site": 3,
+        "seconds": 325.7667,
+        "coins": 15877,
+        "flights": 109
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 27694,
+        "run": 1,
+        "site": 4,
+        "seconds": 373.7667,
+        "coins": 43895,
+        "flights": 125
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 104009,
+        "run": 1,
+        "site": 5,
+        "seconds": 445.8,
+        "coins": 148395,
+        "flights": 149
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 408084,
+        "run": 1,
+        "site": 6,
+        "seconds": 517.8,
+        "coins": 557169,
+        "flights": 173
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 11086,
+        "run": 1,
+        "site": 7,
+        "seconds": 49.7667,
+        "coins": 568334,
+        "flights": 17
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 53792,
+        "run": 1,
+        "site": 8,
+        "seconds": 121.7667,
+        "coins": 622339,
+        "flights": 41
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 241046,
+        "run": 1,
+        "site": 9,
+        "seconds": 193.7667,
+        "coins": 863768,
+        "flights": 65
+      },
+      {
+        "wait": 69,
+        "due": 0,
+        "earned": 1327,
+        "run": 2,
+        "site": 0,
+        "seconds": 193.7667,
+        "coins": 967,
+        "flights": 65
+      },
+      {
+        "wait": 246,
+        "due": 0,
+        "earned": 2002,
+        "run": 2,
+        "site": 1,
+        "seconds": 253.7667,
+        "coins": 1825,
+        "flights": 85
+      },
+      {
+        "wait": 48,
+        "due": 0,
+        "earned": 8463,
+        "run": 2,
+        "site": 2,
+        "seconds": 241.7667,
+        "coins": 5325,
+        "flights": 81
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10612,
+        "run": 2,
+        "site": 3,
+        "seconds": 325.7667,
+        "coins": 16236,
+        "flights": 109
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 27880,
+        "run": 2,
+        "site": 4,
+        "seconds": 397.7667,
+        "coins": 44624,
+        "flights": 133
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 104648,
+        "run": 2,
+        "site": 5,
+        "seconds": 469.8,
+        "coins": 149981,
+        "flights": 157
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 407036,
+        "run": 2,
+        "site": 6,
+        "seconds": 517.8,
+        "coins": 557950,
+        "flights": 173
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 11046,
+        "run": 2,
+        "site": 7,
+        "seconds": 49.7667,
+        "coins": 569096,
+        "flights": 17
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 53512,
+        "run": 2,
+        "site": 8,
+        "seconds": 121.7667,
+        "coins": 622908,
+        "flights": 41
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 241582,
+        "run": 2,
+        "site": 9,
+        "seconds": 193.7667,
+        "coins": 865038,
+        "flights": 65
+      }
+    ]
+  },
+  {
+    "config": {
+      "units": 20,
+      "seed": 217,
+      "strategy": "upgrade",
+      "hz": 30,
+      "limit": 50000,
+      "runs": 2,
+      "optional": true,
+      "audit": true,
+      "purchases": [
+        "work",
+        "work",
+        "work"
+      ]
+    },
+    "seconds": 5723.466666666666,
+    "coins": 865222,
+    "farm": 0,
+    "receipts": 90,
+    "purchases": 6,
+    "timeline": [
+      {
+        "wait": 72,
+        "due": 0,
+        "earned": 1146,
+        "run": 1,
+        "site": 0,
+        "seconds": 205.7667,
+        "coins": 826,
+        "flights": 69
+      },
+      {
+        "wait": 258,
+        "due": 1000,
+        "earned": 1974,
+        "run": 1,
+        "site": 1,
+        "seconds": 265.7667,
+        "coins": 1656,
+        "flights": 89
+      },
+      {
+        "wait": 69,
+        "due": 1000,
+        "earned": 8390,
+        "run": 1,
+        "site": 2,
+        "seconds": 253.7667,
+        "coins": 5092,
+        "flights": 85
+      },
+      {
+        "wait": 0,
+        "due": 2500,
+        "earned": 10622,
+        "run": 1,
+        "site": 3,
+        "seconds": 337.7667,
+        "coins": 15908,
+        "flights": 113
+      },
+      {
+        "wait": 0,
+        "due": 4500,
+        "earned": 27694,
+        "run": 1,
+        "site": 4,
+        "seconds": 385.7667,
+        "coins": 43936,
+        "flights": 129
+      },
+      {
+        "wait": 0,
+        "due": 7000,
+        "earned": 104009,
+        "run": 1,
+        "site": 5,
+        "seconds": 457.8,
+        "coins": 148451,
+        "flights": 153
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 408084,
+        "run": 1,
+        "site": 6,
+        "seconds": 529.8,
+        "coins": 557239,
+        "flights": 177
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 11086,
+        "run": 1,
+        "site": 7,
+        "seconds": 61.7667,
+        "coins": 568424,
+        "flights": 21
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 53792,
+        "run": 1,
+        "site": 8,
+        "seconds": 133.7667,
+        "coins": 622450,
+        "flights": 45
+      },
+      {
+        "wait": 0,
+        "due": 10000,
+        "earned": 241046,
+        "run": 1,
+        "site": 9,
+        "seconds": 205.7667,
+        "coins": 863902,
+        "flights": 69
+      },
+      {
+        "wait": 72,
+        "due": 0,
+        "earned": 1316,
+        "run": 2,
+        "site": 0,
+        "seconds": 205.7667,
+        "coins": 996,
+        "flights": 69
+      },
+      {
+        "wait": 255,
+        "due": 0,
+        "earned": 2001,
+        "run": 2,
+        "site": 1,
+        "seconds": 265.7667,
+        "coins": 276,
+        "flights": 89
+      },
+      {
+        "wait": 57,
+        "due": 0,
+        "earned": 8458,
+        "run": 2,
+        "site": 2,
+        "seconds": 253.7667,
+        "coins": 5356,
+        "flights": 85
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 10612,
+        "run": 2,
+        "site": 3,
+        "seconds": 337.7667,
+        "coins": 16276,
+        "flights": 113
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 27880,
+        "run": 2,
+        "site": 4,
+        "seconds": 409.7667,
+        "coins": 44679,
+        "flights": 137
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 104648,
+        "run": 2,
+        "site": 5,
+        "seconds": 481.8,
+        "coins": 150052,
+        "flights": 161
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 407036,
+        "run": 2,
+        "site": 6,
+        "seconds": 529.8,
+        "coins": 558043,
+        "flights": 177
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 11046,
+        "run": 2,
+        "site": 7,
+        "seconds": 61.7667,
+        "coins": 569218,
+        "flights": 21
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 53512,
+        "run": 2,
+        "site": 8,
+        "seconds": 133.7667,
+        "coins": 623058,
+        "flights": 45
+      },
+      {
+        "wait": 0,
+        "due": 0,
+        "earned": 241582,
+        "run": 2,
+        "site": 9,
+        "seconds": 205.7667,
+        "coins": 865222,
+        "flights": 69
+      }
+    ]
+  }
+]

@@ -263,6 +263,14 @@ try {
     await p.reload()
     await p.waitForSelector('main[data-phase=idle]')
     const save = await p.evaluate(() => JSON.parse(localStorage.getItem('bu-main')))
+    for (let retry = 0; retry < 3; retry++) {
+      await p.reload()
+      await p.waitForSelector('main[data-phase=idle]')
+      const restored = await stored()
+      for (const key of ['run', 'coins', 'debt', 'equipment', 'collection', 'talentClaims', 'relicClaims', 'surprise'])
+        assert.deepEqual(restored[key], save[key], 'reload drift: ' + key)
+      assert.equal(restored.sites[0].topK.length, 20)
+    }
     assert.equal(save.run, 2)
     assert.equal(save.debt.due, 0)
     assert.equal(save.debt.paid, save.debt.principal)
