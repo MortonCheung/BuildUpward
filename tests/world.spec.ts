@@ -110,7 +110,7 @@ test('R02.01 居民区到珠峰、世界与返程', async ({ browser, browserNam
     const pose = (await stats(p)).pose
     expect(pose.originX - 112 * pose.floor).toBeCloseTo(1440 * 0.5275, 1)
     await p.getByTestId('world').click()
-    await expect(p.locator('.map-site')).toHaveCount(7)
+    await expect(p.locator('.map-site')).toHaveCount(10)
     await frame(4, 'map')
     await p.locator('.map-site').nth(4).click()
     await frame(4, 'revisit')
@@ -193,7 +193,7 @@ test('R02.03 高 DPR 地图目标命中与区域复位', async ({ browser, brows
           return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
         }),
       )
-      expect(hits).toEqual(Array(7).fill(true))
+      expect(hits).toEqual(Array(10).fill(true))
     }
     await p.setViewportSize({ width: 390, height: 844 })
     await settle()

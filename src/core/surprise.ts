@@ -1,3 +1,4 @@
+import { siteGeometry } from './config'
 // Experimental cumulative thresholds, independent of construction RNG.
 export const pool = [
   { end: 75, coins: 12, label: '普通' },
@@ -38,7 +39,7 @@ export class Surprise {
     }
     return true
   }
-  restore(data: Surprise, run: number, sites = 7) {
+  restore(data: Surprise, run: number, sites: number = siteGeometry.length) {
     const a = data.award
     const valid = (n: number) => Number.isInteger(n) && n >= -1 && n < sites
     if (

@@ -3,7 +3,7 @@ import { options } from './presentation'
 import { abilities } from './config'
 import { economy, steep, breakthroughs } from './config'
 import { Surprise } from './surprise'
-import { automation, regions, frontier, siteGeometry } from './config'
+import { automation, regions, worldSpecs, beaconId, legacyWorldSize, siteGeometry } from './config'
 import { type Relic, validSet, relicSource } from './relics'
 import { Debt } from './debt'
 import {
@@ -189,8 +189,14 @@ export class Game {
   }
   preparing: Relic[] | null = null
   private confirmed = false
+  get fullWorld() {
+    return this.buildings.length === worldSpecs.length
+  }
   get finished() {
-    return this.buildings.length >= 2 && this.buildings.every((b) => b.delivered && !b.pendingChoice)
+    return (
+      this.buildings.length >= 2 &&
+      this.buildings.every((b) => !siteGeometry[b.spec.id].required || (b.delivered && !b.pendingChoice))
+    )
   }
   get ending() {
     return this.run > 1 && !this.debt.outstanding ? '真结局候选' : '阶段结局'
@@ -230,7 +236,7 @@ export class Game {
       undefined,
       undefined,
       (Math.imul(this.draftSeed, 1664525) + 1013904223 + this.run) >>> 0,
-      this.buildings.length === 7 ? 'world' : this.buildings.length >= 4,
+      this.fullWorld ? 'world' : this.buildings.length >= 4,
       this.labCrew,
     )
     if (this.fineWork) next.enableFineWork()
@@ -301,7 +307,7 @@ export class Game {
     if (
       this.notifying ||
       !b?.unlocked ||
-      id !== 6 ||
+      id !== beaconId ||
       !this.authorized('stop') ||
       b.delivered ||
       b.delivering ||
@@ -330,8 +336,8 @@ export class Game {
         roll: this.relicRoll(spec.id),
       })
     }
-    const stage = regions.findIndex((r) => r.sites.includes(spec.id))
-    if (this.stageDone(stage)) this.debt.mark(this.run, stage)
+    const stage = siteGeometry[spec.id].regionId
+    if (siteGeometry[spec.id].required && this.stageDone(stage)) this.debt.mark(this.run, stage)
     this.notifying = true
     try {
       this.onDelivery?.(spec)
@@ -392,7 +398,7 @@ export class Game {
       )
         return false
     }
-    if (t.target === 6 && index !== 6) this.plannedStop = 0
+    if (t.target === beaconId && index !== beaconId) this.plannedStop = 0
     if (index === null) {
       if (t.target !== null) this.buildings[t.target].manualPriority = true
       t.policy = 0
@@ -445,6 +451,7 @@ export class Game {
     const next = this.buildings
       .filter(
         (b) =>
+          (siteGeometry[b.spec.id].required || !!route?.queue || route?.zone != null) &&
           (route?.zone == null || b.region === route.zone) &&
           (!route?.queue || route.queue.includes(b.spec.id)) &&
           b.unlocked &&
@@ -570,7 +577,7 @@ export class Game {
             },
           ]
         : expansion === 'world'
-          ? [...residences, ...business, ...frontier]
+          ? worldSpecs
           : expansion
             ? [...residences, ...business]
             : residences
@@ -598,6 +605,7 @@ export class Game {
     const { time, sequence, coins, levels, selected, view, crew, landingShare, streams } = this
     return JSON.stringify({
       schemaVersion: this.fine ? 2 : 1,
+      siteCount: this.buildings.length,
       curve: this.curve,
       breakthrough: this.breakthrough,
       income: this.income,
@@ -643,7 +651,8 @@ export class Game {
     if (
       ![1, 2].includes(data?.schemaVersion) ||
       !Array.isArray(data.sites) ||
-      ![1, 2, 4, 7].includes(data.sites.length)
+      (data.siteCount !== undefined && data.siteCount !== data.sites.length) ||
+      ![1, 2, 4, legacyWorldSize, worldSpecs.length].includes(data.sites.length)
     )
       throw Error('无法读取存档版本')
     migrateUpgrades(data)
@@ -653,7 +662,7 @@ export class Game {
       undefined,
       n,
       0,
-      data.sites.length === 7 ? 'world' : data.sites.length === 4,
+      data.sites.length >= legacyWorldSize ? 'world' : data.sites.length === 4,
       allowCrew && (data.crewUnlocked ?? true),
     )
     if (data.curve !== undefined && data.curve !== 'base' && data.curve !== 'steep')
@@ -694,10 +703,10 @@ export class Game {
       levels.length !== upgrades.length ||
       !levels.every((v, i) => natural(v) && v >= 1 && v <= (i < 3 ? 100 : candidateLimit)) ||
       !Array.isArray(streams) ||
-      streams.length !== g.buildings.length ||
+      streams.length !== data.sites.length ||
       !streams.every((v) => natural(v) && v < 2 ** 32) ||
       !natural(selected) ||
-      !g.buildings[selected] ||
+      !data.sites[selected] ||
       !['L1', 'L2', 'L3'].includes(view) ||
       normalize(landingShare) !== landingShare ||
       (crew !== null && (!natural(crew) || !g.buildings[crew] || !Number.isFinite(nextAuto) || nextAuto < 0))
@@ -711,7 +720,11 @@ export class Game {
       selected,
       view,
       landingShare,
-      streams,
+      streams: streams.concat(
+        g.streams
+          .slice(streams.length)
+          .map((_, i) => ((data.draftSeed ^ 0xbe53c7) + streams.length + i + 1) >>> 0),
+      ),
     })
     if (data.teams) g.teams = data.teams
     else Object.assign(g.teams[0], { target: crew, ready: nextAuto ?? 0 })
@@ -747,6 +760,10 @@ export class Game {
     })
     g.fine = data.schemaVersion === 2
     g.buildings.forEach((b, i) => {
+      if (i >= data.sites.length) {
+        if (g.fine) b.migrateWork()
+        return
+      }
       const site = data.sites[i]
       if (g.fine && site?.topK?.length === workRules.units) b.migrateWork()
       else if (g.fine && !['up', 'down', 'land'].includes(site?.phase)) throw Error('施工版本不匹配')
@@ -856,15 +873,15 @@ export class Game {
     g.plannedStop = data.plannedStop ?? 0
     if (!natural(g.plannedStop) || g.plannedStop > 4) throw Error('停工计划无效')
     // Older saves could retain a stop after the final manual delivery.
-    if (g.buildings[6]?.delivered) g.plannedStop = 0
-    if (g.plannedStop && !g.teamAt(6)) throw Error('停工计划无效')
+    if (g.buildings[beaconId]?.delivered) g.plannedStop = 0
+    if (g.plannedStop && !g.teamAt(beaconId)) throw Error('停工计划无效')
     if (data.investment && !g.invest(data.investment.skill, data.investment.keep, data.investment.backup))
       throw Error('投资配置无效')
     if (data.preparing && (!g.prepare() || !g.equip(data.preparing))) throw Error('准备状态无效')
     return g
   }
   stageDone(i: number) {
-    return regions[i]?.sites.every((id) => this.buildings[id]?.delivered) ?? false
+    return regions[i]?.required.every((id) => this.buildings[id]?.delivered) ?? false
   }
   get milestones() {
     return regions.filter((_, i) => this.stageDone(i)).map((r) => r.key)
@@ -879,7 +896,9 @@ export class Game {
     return regions[siteGeometry[this.selected].regionId].sites[0]
   }
   get sites() {
-    return regions[siteGeometry[this.selected].regionId].sites.map((id) => this.buildings[id]).filter(Boolean)
+    return regions[siteGeometry[this.selected].regionId].spatial
+      .map((id) => this.buildings[id])
+      .filter(Boolean)
   }
   // In-flight, crew-owned, pending choice and operating sites each have a free handover.
   canActivelyProgress() {
@@ -998,7 +1017,7 @@ export class Game {
       this.time += step
       if (completed)
         for (const b of completed) {
-          if (b.spec.id === 6 && this.plannedStop && b.progress * 4 >= this.plannedStop)
+          if (b.spec.id === beaconId && this.plannedStop && b.progress * 4 >= this.plannedStop)
             this.assign(null, b.operator)
           this.settleInvestment()
           const t = this.teams[b.operator]
@@ -1007,7 +1026,7 @@ export class Game {
       for (const t of this.teams) {
         if (t.target === null || !this.buildings[t.target].delivered) continue
         // A manual delivery can finish before the assigned team takes control.
-        if (t.target === 6) this.plannedStop = 0
+        if (t.target === beaconId) this.plannedStop = 0
         t.target = null
       }
     }
@@ -1397,8 +1416,8 @@ export class Building {
     Object.assign(this, state, { landingAge: landingAge ?? Infinity, profile })
   }
   get unlocked() {
-    if (this.spec.id >= 4) return this.game.stageDone(this.spec.id - 3)
-    if (this.spec.minTier === 2) return this.game.businessOpen
+    const { prerequisite } = siteGeometry[this.spec.id]
+    if (prerequisite !== null) return this.game.stageDone(prerequisite)
     return this.spec.id === 0 || this.game.buildings[0].height >= rules.secondUnlockHeight
   }
   get auto() {
@@ -1837,10 +1856,11 @@ export class Building {
         !s.manual &&
         this.game.controls.support &&
         this.game.authorized('support') &&
-        !this.game.buildings[6]?.delivered
+        !this.game.buildings[beaconId]?.delivered
       )
         this.game.supply = true
-      const bonus = this.spec.id === 6 && !this.game.cooperationPaid && this.game.authorized('cooperation')
+      const bonus =
+        this.spec.id === beaconId && !this.game.cooperationPaid && this.game.authorized('cooperation')
       if (bonus) this.game.cooperationPaid = true
       const arrival = !s.manual && s.from === 0 ? this.game.rhythm.amount('depot', 'return') : 0
       this.credit('operation', (bonus ? 2 : 1) + effect(this.game, 'service') + arrival, s.from)

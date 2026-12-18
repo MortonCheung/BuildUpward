@@ -139,7 +139,8 @@ try {
     assert.equal(await main.getAttribute('data-auto'), 'false')
     assert.equal(await main.getAttribute('data-delivered'), 'false')
     await by('crew').click()
-    for (let i = 0; i < 100 && !(await stored()).sites.every((b) => b.delivered); i++) await advance(15000)
+    for (let i = 0; i < 100 && !(await stored()).sites.slice(0, 7).every((b) => b.delivered); i++)
+      await advance(15000)
     for (const [i, b] of (await stored()).sites.entries()) {
       if (!b.pendingChoice) continue
       await by('focus-' + i).click()
@@ -230,6 +231,14 @@ try {
       await fresh.close()
       await fresh.video().saveAs(dir + '/visit.webm')
     }
+    assert.equal((await stored()).sites.length, 10)
+    assert.ok((await stored()).sites.slice(7).every((b) => !b.delivered))
+    await p.getByRole('button', { name: '选建', exact: true }).click()
+    assert.equal(await p.locator('.ledger section button').count(), 3)
+    await by('focus-7').click()
+    await p.waitForSelector('main[data-selected="7"]')
+    await p.getByRole('button', { name: '主线', exact: true }).click()
+    await by('focus-6').click()
     console.log('seven buildings complete, paying debt')
     await p.locator('.debt').click()
     await p.reload()

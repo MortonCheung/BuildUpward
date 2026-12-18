@@ -101,24 +101,51 @@ export const frontier: BuildingSpec[] = ['珠峰施工站', '月面基地', '深
   branches: [],
   deliveryReward: 240 + i * 60,
 }))
-export const regions = [
-  { name: '住宅区', sites: [0, 1], key: '住宅验收证' },
-  { name: '商务区', sites: [2, 3], key: '登山许可' },
-  { name: '珠峰', sites: [4], key: '月轨通行证' },
-  { name: '月球', sites: [5], key: '深空坐标' },
-  { name: '深空', sites: [6], key: '信标回执' },
+const regionInfo = [
+  { name: '住宅区', key: '住宅验收证' },
+  { name: '商务区', key: '登山许可' },
+  { name: '珠峰', key: '月轨通行证' },
+  { name: '月球', key: '深空坐标' },
+  { name: '深空', key: '信标回执' },
 ]
 // Experimental world units. Index is the durable building ID, not spatial order.
 export const buildingWidth = 4.2
+// Append-only save slots. Region order, construction order and spatial order are independent.
+export const legacyWorldSize = 7
+export const beaconId = 6
 export const siteGeometry = [
-  { id: 0, regionId: 0, x: 0, y: 0 },
-  { id: 1, regionId: 0, x: 12.8, y: 0 },
-  { id: 2, regionId: 1, x: 25.6, y: 0 },
-  { id: 3, regionId: 1, x: 38.4, y: 0 },
-  { id: 4, regionId: 2, x: -112, y: 0 },
-  { id: 5, regionId: 3, x: -168, y: 76 },
-  { id: 6, regionId: 4, x: 112, y: 126 },
+  { id: 0, regionId: 0, x: 0, y: 0, family: 'home', required: true, prerequisite: null },
+  { id: 1, regionId: 0, x: 12.8, y: 0, family: 'home', required: true, prerequisite: null },
+  { id: 2, regionId: 1, x: 25.6, y: 0, family: 'office', required: true, prerequisite: 0 },
+  { id: 3, regionId: 1, x: 38.4, y: 0, family: 'commerce', required: true, prerequisite: 0 },
+  { id: 4, regionId: 2, x: -112, y: 0, family: 'summit', required: true, prerequisite: 1 },
+  { id: 5, regionId: 3, x: -168, y: 76, family: 'habitat', required: true, prerequisite: 2 },
+  { id: 6, regionId: 4, x: 112, y: 126, family: 'beacon', required: true, prerequisite: 3 },
+  { id: 7, regionId: 2, x: -92, y: 0, family: 'relay', required: false, prerequisite: 1 },
+  { id: 8, regionId: 3, x: -188, y: 76, family: 'mine', required: false, prerequisite: 2 },
+  { id: 9, regionId: 4, x: 132, y: 126, family: 'dock', required: false, prerequisite: 3 },
 ] as const
+export const annexes: BuildingSpec[] = ['高山中继站', '月面采矿场', '轨道船坞'].map((name, i) => ({
+  id: legacyWorldSize + i,
+  name,
+  floors: 44 + i * 8,
+  initialTopK: [0, 0, 0, 0],
+  initialPower: 11 + i * 2,
+  branches: [],
+  deliveryReward: 150 + i * 30,
+}))
+export const worldSpecs = [...residences, ...business, ...frontier, ...annexes]
+export const regions = regionInfo.map(({ name, key }, i) => {
+  const group = siteGeometry.filter((s) => s.regionId === i)
+  const sites = group.map((s) => Number(s.id))
+  return {
+    name,
+    key,
+    sites,
+    spatial: [...sites].sort((a, b) => siteGeometry[a].x - siteGeometry[b].x),
+    required: group.filter((s) => s.required).map((s) => Number(s.id)),
+  }
+})
 export const positions = siteGeometry.map((s) => s.x)
 export const elevations = siteGeometry.map((s) => s.y)
 const station = siteGeometry[4]
@@ -131,9 +158,7 @@ export const mountain = {
 export const bounds = {
   left: Math.min(...positions, mountain.left, positions[5] - 15) - 16,
   right: Math.max(...positions, positions[6] + 9, mountain.right) + 16,
-  top:
-    Math.max(summit.y, ...[...residences, ...business, ...frontier].map((b) => elevations[b.id] + b.floors)) +
-    4,
+  top: Math.max(summit.y, ...worldSpecs.map((b) => elevations[b.id] + b.floors)) + 4,
 }
 // Experimental unlocks by number of completed sites.
 export const automation = {

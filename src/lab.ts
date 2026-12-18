@@ -1,13 +1,13 @@
 import { Game } from './core/game'
 import { upgrades, candidateLimit } from './core/upgrades'
-import { regions } from './core/config'
+import { regions, siteGeometry } from './core/config'
 export function labConfig(q: URLSearchParams) {
   const bounded = (name: string, fallback: number, max: number) => {
     const n = Number(q.get(name) ?? fallback)
     return Number.isSafeInteger(n) && n >= 0 && n <= max ? n : fallback
   }
   const stage = Math.max(1, bounded('stage', 1, regions.length))
-  const site = bounded('site', regions[stage - 1].sites[0], 6)
+  const site = bounded('site', regions[stage - 1].sites[0], siteGeometry.length - 1)
   return {
     seed: bounded('seed', 41, 0xffffffff),
     breakthrough:
@@ -34,7 +34,7 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
   g.breakthrough = c.breakthrough
   g.cooperation = c.cooperation
   g.curve = c.curve
-  if (g.buildings.length !== 7) throw Error('实验跳转仅适用于完整世界')
+  if (!g.fullWorld) throw Error('实验跳转仅适用于完整世界')
   // Establish the run before creating debt milestones or committing a prize.
   if (c.relic) {
     const data = JSON.parse(g.checkpoint())
@@ -43,7 +43,11 @@ export function prepareLab(g: Game, c: ReturnType<typeof labConfig>) {
     data.equipment = [c.relic]
     g = Game.restore(JSON.stringify(data), g.labCrew)
   }
-  for (const b of g.buildings.slice(0, c.site)) {
+  for (const b of g.buildings.filter(
+    (t) =>
+      siteGeometry[t.spec.id].required &&
+      (siteGeometry[c.site].required ? t.spec.id < c.site : t.region < siteGeometry[c.site].regionId),
+  )) {
     if (!g.select(b.spec.id)) throw Error('前置楼未开放')
     for (let i = 0; i < 3000 && !b.delivered; i++) {
       if (g.breakthrough === 'B' && b.maxHeight < b.spec.floors) g.buy(0)

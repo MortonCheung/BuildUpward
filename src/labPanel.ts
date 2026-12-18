@@ -1,9 +1,10 @@
+import { siteGeometry } from './core/config'
 import { download } from './storage'
 import { labConfig, presets } from './lab'
 import { upgrades, candidateLimit } from './core/upgrades'
 const fields: Record<string, readonly [string, number, number, number]> = {
   seed: ['种子', 41, 0, 4294967295],
-  site: ['站点编号', 0, 0, 6],
+  site: ['站点编号', 0, 0, siteGeometry.length - 1],
   coins: ['金币', 0, 0, 1e9],
   ...Object.fromEntries(
     upgrades.map((u, i) => [u.id, [u.name + '等级', 1, 1, i === 2 ? 4 : i < 3 ? 10 : candidateLimit]]),

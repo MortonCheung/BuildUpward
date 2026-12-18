@@ -1,5 +1,5 @@
 import { visual, assetRevision } from './render/catalog'
-import { positions, elevations, mountain } from './core/config'
+import { positions, elevations, mountain, siteGeometry } from './core/config'
 import { environment } from './render/environment'
 import { earth } from './render/site'
 import { Application, Graphics, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
@@ -112,6 +112,7 @@ export async function scene(host: HTMLElement) {
     .circle(moon - 5, surface + 10, 3)
     .fill(0x949ba0)
   land.rect(positions[6] - 9, -elevations[6], 18, 1.8).fill(0x697c9a)
+  for (const s of siteGeometry) if (!s.required && s.y) land.rect(s.x - 6, -s.y, 12, 1.8).fill(0x697c9a)
   app.stage.addChild(env.front)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }

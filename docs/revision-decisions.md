@@ -150,3 +150,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R05.05 运营可读性
 
 参考 [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/provide-an-option-to-adjust-contrast/) 将对比增强限制在文字周围，标尺使用深色字和浅描边。参考 [Chrome Rendering](https://developer.chrome.com/docs/devtools/rendering/performance) 将帧时间和录屏分开观察，防止把录像的采样间隔当作显示器刷新率。按 [独立开发者试玩记录](https://www.reddit.com/r/gamedev/comments/1s6x2m7/what_ive_learned_from_playtesting_22_indie_games/) 的思路保留原始截图与具体位置，独立审查指出运营缩得太小、左右光晕过亮、工地表过密。采用住宅运营构图、局部文字阴影和加大桌面行高，继续保留工地筛选与玩家自由镜头。运营地面纵坐标 89.5% 为候选，召回恢复 76.6%。录像运用项目已有 Playwright 和 Chromium，用 tools/review-frames.mjs 检查实际解码帧。
+
+### R06.01 追加站点与旧档
+
+借鉴 [Type Object](https://gameprogrammingpatterns.com/type-object.html) 把家族、位置、区域、前置区域和主线属性放进站表，沿用同一 Building。参考 [Factorio 迁移](https://lua-api.factorio.com/latest/auxiliary/migrations.html) 限定旧快照形状，保持旧七条随机流，按原始种子恢复新站各自的初始流。根据 [游戏社区的旧档讨论](https://www.reddit.com/r/gamedev/comments/1landx6) 同测真实旧在途档、细分档、二次导入与错误截断。保留通道检查，不触发补发。试验性追加高山中继站、月面采矿场、轨道船坞，ID 为 7 至 9。按区域前置证件开放，选建不加债务、不影响主线结局。默认全局派工只接主线，明确派驻、指定区域或队列可施工选建站。模拟器 optional 参数决定是否包含选建。界面默认显示主线，另保留全部和选建。选建楼体先用现有通用工序图，后续分区专项单独处理。

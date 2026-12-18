@@ -49,7 +49,7 @@ test('A05 双高度回弹', async ({ browser, browserName }) => {
 test('B04 世界视角', async ({ page: p, browserName }) => {
   await p.getByTestId('world').click()
   await p.waitForTimeout(700)
-  await expect(p.locator('.map-site')).toHaveCount(7)
+  await expect(p.locator('.map-site')).toHaveCount(10)
   if (browserName === 'chromium' && process.env.BU_RECORD)
     await p.screenshot({ path: 'reports/integration/world.png' })
   await p.locator('.map-site').nth(1).click()

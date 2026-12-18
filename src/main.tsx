@@ -222,6 +222,7 @@ async function run() {
       b = game.current,
       overview = game.view !== 'L1'
     camera.tick(dt, w, h, game)
+    const area = game.view === 'L2' ? game.sites : null
     frames.length = 0
     for (const t of game.buildings) {
       if (!t.unlocked && game.view !== 'L3') continue
@@ -239,7 +240,8 @@ async function run() {
       if (view.selected) v = view
       if (visible(view) && view.ground + view.pit >= 0 && view.ground - (t.height + 2) * view.floor <= h)
         frames.push({ id: t.spec.id, game: t, view })
-      const name = '--cx' + (t.spec.id - game.district),
+      if (!area || t.region !== game.current.region) continue
+      const name = '--cx' + area.indexOf(t),
         cx = view.x + 'px'
       if (overview && ui.hud.style.getPropertyValue(name) !== cx) ui.hud.style.setProperty(name, cx)
     }

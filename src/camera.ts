@@ -59,9 +59,9 @@ export function fit(
   let left = Math.min(...ids.map((i) => siteX(i))) - L.building / 2
   let right = Math.max(...ids.map((i) => siteX(i))) + L.building / 2
   if (group && ids.includes(4)) left = mountain.left
-  if (group && ids.includes(5)) left = siteX(5) - 15
-  if (group && ids.includes(6)) right = siteX(6) + 9
-  const top = group ? Math.max(height, index === 4 ? mountain.peak.y - base : 0) : height
+  if (group && ids.includes(5)) left = Math.min(left, siteX(5) - 15)
+  if (group && ids.includes(6)) right = Math.max(right, siteX(6) + 9)
+  const top = group ? Math.max(height, ids.includes(4) ? mountain.peak.y - base : 0) : height
   const upper = group ? Math.max(0.18 * h, Math.min(124, h * 0.32)) : h * 0.033
   const floor = Math.min(
     (ground - upper) / (Math.max(top, 6) + 1.12),
@@ -279,7 +279,7 @@ export class DistrictCamera {
     const operating =
       !map &&
       !group &&
-      g.selected < 2 &&
+      siteGeometry[g.selected].family === 'home' &&
       b.delivered &&
       !b.pendingChoice &&
       !b.service.manual &&

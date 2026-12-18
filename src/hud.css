@@ -1480,3 +1480,19 @@
     line-height: 1.35;
   }
 }
+#hud .ledger > div {
+  grid-template-columns: repeat(6, 1fr);
+}
+#hud .ledger > div button {
+  padding-inline: 0;
+  font-size: 12px;
+}
+@media (max-width: 1160px) {
+  #hud .ledger > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+#hud .map-site[data-optional='true'] {
+  transform: translate(-50%, -108%);
+  background: #155558;
+}

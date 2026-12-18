@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R05.05",
+  "currentTask": "R06.01",
   "tasks": [
     {
       "id": "R00.01",
@@ -1279,11 +1279,65 @@
       "stage": "R06",
       "title": "扩展站点数据与迁移",
       "path": "R06_五区内容与差异化美术/01_扩展站点数据与迁移.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R05.05"
-      ]
+      ],
+      "next": "检查 /tmp/e61b",
+      "evidence": [
+        "reports/revision/R06/sites/chromium.webm"
+      ],
+      "checkpoint": {
+        "stage": "R06",
+        "task": "R06.01",
+        "status": "verifying",
+        "step": "空间排序和迁移复测",
+        "done": "十站生产与旧档初验",
+        "remaining": "验证空间排序与截断",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/Hud.tsx",
+          " M src/camera.ts",
+          " M src/core/config.ts",
+          " M src/core/game.ts",
+          " M src/core/surprise.ts",
+          " M src/hud.css",
+          " M src/lab.ts",
+          " M src/labPanel.ts",
+          " M src/main.tsx",
+          " M src/render/tower.ts",
+          " M src/scene.ts",
+          " M src/simulate.ts",
+          " M tests/campaign.mjs",
+          " M tests/integration.spec.ts",
+          " M tests/integration.test.ts",
+          " M tests/migration.test.ts",
+          " M tests/program.test.ts",
+          " M tests/world.spec.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R05/before/card.png",
+          "?? reports/revision/R05/before/home.webm",
+          "?? reports/revision/R06/",
+          "?? tests/annex.spec.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "58a21959ce878f01af660e83730e5c9c41686366",
+        "tests": "151单测",
+        "pendingTests": "双端复测",
+        "issues": "临时图块",
+        "next": "检查 /tmp/e61b",
+        "evidence": [
+          "reports/revision/R06/sites/chromium.webm"
+        ]
+      }
     },
     {
       "id": "R06.02",

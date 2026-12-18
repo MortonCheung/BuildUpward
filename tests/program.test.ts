@@ -379,7 +379,7 @@ it('P07.01 参数边界与固定实验', () => {
     { policy: 9 },
     { curve: 'unknown' },
     { coins: '9' },
-    { site: 7 },
+    { site: 10 },
   ])
     expect(() => configQuery({ version: 1, ...d })).toThrow()
   const c = labConfig(configQuery({ version: 1, relic: 'plan', site: 1, prize: 2 }))

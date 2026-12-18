@@ -1,6 +1,8 @@
+import { siteGeometry } from './core/config'
 import { upgradeIds } from './core/upgrades'
 import { Game } from './core/game'
 export interface Simulation {
+  optional?: boolean
   purchases?: string[]
   units?: 4 | 20
   seed: number
@@ -26,6 +28,7 @@ export function simulate(input: Simulation) {
     limit = 12000,
   } = input
   if (
+    (input.optional !== undefined && typeof input.optional !== 'boolean') ||
     !Array.isArray(purchases) ||
     purchases.length > 100 ||
     !purchases.every((id) => upgradeIds.includes(id)) ||
@@ -69,7 +72,8 @@ export function simulate(input: Simulation) {
     for (let round = 1; round <= runs; round++) {
       let farmTime = 0,
         cursor = 0
-      for (let site = 0; site < 7; site++) {
+      for (const { id: site, required } of siteGeometry) {
+        if (!required && !input.optional) continue
         if (!g.select(site)) return fail('locked')
         const b = g.current
         const auto = strategy === 'auto' && g.crewUnlocked

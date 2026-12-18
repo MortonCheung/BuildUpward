@@ -1,3 +1,4 @@
+import { siteGeometry } from '../core/config'
 import { workState, workRules } from '../core/construction'
 import { Container, Sprite, Text, Texture, TilingSprite } from 'pixi.js'
 import { Impulse } from './impulse'
@@ -93,7 +94,7 @@ export class Tower extends Container {
     events: readonly Cue[],
   ) {
     const { view: v, game: g } = frame
-    const residential = frame.id < 2 && this.mat.harbor.length > 0
+    const residential = siteGeometry[frame.id].family === 'home' && this.mat.harbor.length > 0
     const f = v.floor
     const w = worldPixels(v.width, f),
       c = worldPixels(v.cab, f),

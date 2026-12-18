@@ -6,7 +6,7 @@ import { relics } from './core/relics'
 import type { Talent } from './core/effects'
 import { useEffect, useRef, useState } from 'react'
 import type { Building, Game } from './core/game'
-import { automation, regions } from './core/config'
+import { automation, regions, siteGeometry, beaconId } from './core/config'
 
 import { mix, type Sound } from './audio'
 import './hud.css'
@@ -530,7 +530,7 @@ function LocalStatus({ g, onAssign, onChoose }: Pick<Props, 'g' | 'onAssign' | '
               接班 · {['关', '主线', '最快竣工', '预估产出'][team.policy]}
             </button>
           )}
-          {b.spec.id === 6 && owner && (
+          {b.spec.id === beaconId && owner && (
             <button data-testid="plan" onClick={() => g.plan(6)}>
               {g.plannedStop ? '取消 ' + g.plannedStop * 25 + '% 停工' : '下一刻度停工'}
             </button>
@@ -658,11 +658,15 @@ function Mixer({ sound, transfer }: Pick<Props, 'sound' | 'transfer'>) {
 function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
   const [open, toggle] = useState(false)
   const [filter, set] = useState(0)
+  const matches = (b: Game['current']) => {
+    const required = siteGeometry[b.spec.id].required
+    return [required, !b.delivered, b.auto || b.autoFlight, b.delivered, !required, true][filter]
+  }
   return (
     <nav className="directory" aria-label="楼房表" data-open={open}>
       <div className="ledger">
         <div>
-          {['全部', '在建', '自动', '运营'].map((label, i) => (
+          {['主线', '在建', '自动', '运营', '选建', '全部'].map((label, i) => (
             <button key={i} aria-pressed={filter === i} onClick={() => set(i)}>
               {label}
             </button>
@@ -670,9 +674,7 @@ function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
         </div>
         {regions.map((r, i) => {
           const unlocked = g.buildings[r.sites[0]].unlocked
-          const rows = r.sites
-            .map((id) => g.buildings[id])
-            .filter((b) => [true, !b.delivered, b.auto || b.autoFlight, b.delivered][filter])
+          const rows = r.sites.map((id) => g.buildings[id]).filter((b) => matches(b))
           if (filter && (!unlocked || !rows.length)) return null
           return (
             <section key={r.key}>
@@ -684,9 +686,9 @@ function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
                     : g.stageDone(i)
                       ? '✓ ' + r.key
                       : '必建 ' +
-                        r.sites.filter((id) => g.buildings[id].delivered).length +
+                        r.required.filter((id) => g.buildings[id].delivered).length +
                         '/' +
-                        r.sites.length}
+                        r.required.length}
                 </small>
               </h2>
               {unlocked &&
@@ -725,9 +727,7 @@ function Directory({ g, navigate }: Pick<Props, 'g' | 'navigate'>) {
             </section>
           )
         })}
-        {!g.buildings.some(
-          (b) => b.unlocked && [true, !b.delivered, b.auto || b.autoFlight, b.delivered][filter],
-        ) && <p>暂无符合条件的楼房</p>}
+        {!g.buildings.some((b) => b.unlocked && matches(b)) && <p>暂无符合条件的楼房</p>}
       </div>
       <button className="drawer" data-testid="directory" aria-expanded={open} onClick={() => toggle(!open)}>
         {open ? '收起 ⌄' : '楼房表 ⌃'}
@@ -865,9 +865,9 @@ export function Hud({
       {!g.preparing && g.collection.length > 0 && g.view === 'L1' && (
         <RelicShelf game={g} inspect={inspect} />
       )}
-      <div className={g.buildings.length === 7 ? 'site-rail' : undefined}>
+      <div className={g.fullWorld ? 'site-rail' : undefined}>
         {g.view === 'L1' && <LocalStatus key={g.selected} g={g} onAssign={onAssign} onChoose={onChoose} />}
-        {g.buildings.length === 7 && <Directory g={g} navigate={navigate} />}
+        {g.fullWorld && <Directory g={g} navigate={navigate} />}
       </div>
       {g.view === 'L1' ? null : g.view === 'L3' ? (
         <>
@@ -875,6 +875,7 @@ export function Hud({
             <button
               className="map-site"
               data-site={i}
+              data-optional={!siteGeometry[i].required}
               aria-label={b.spec.name}
               key={i}
               style={{ left: 'var(--mx' + i + ')', top: 'var(--my' + i + ')' }}
@@ -893,7 +894,7 @@ export function Hud({
       )}
       <Mixer transfer={transfer} sound={sound} />
       <div className="map-buttons">
-        {g.buildings.length === 7 && (
+        {g.fullWorld && (
           <button data-testid="world" onClick={() => navigate(g.view === 'L3' ? g.selected : -1)}>
             <span>世界</span>
           </button>

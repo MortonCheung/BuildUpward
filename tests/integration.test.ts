@@ -130,7 +130,7 @@ it('B04 正常零余额五阶段无队伍不升级，返回并结转', () => {
   const c = Game.restore(g.checkpoint())
   expect(c.select(0)).toBe(true)
   expect(c.prepare()).toBe(true)
-  expect(c.nextRun()?.buildings.length).toBe(7)
+  expect(c.nextRun()?.buildings.length).toBe(10)
 })
 it('B07 承诺和领取均可恢复', () => {
   const g = new Game(undefined, undefined, 41)
