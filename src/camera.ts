@@ -45,8 +45,15 @@ export const inverse = (p: Projection, x: number, y: number) => ({
   y: (p.ground - y) / p.floor,
 })
 export const siteX = (index: number) => positions[index]
-export function fit(w: number, h: number, index: number, height: number, group = false): Projection {
-  const ground = h * L.ground
+export function fit(
+  w: number,
+  h: number,
+  index: number,
+  height: number,
+  group = false,
+  operating = false,
+): Projection {
+  const ground = h * (operating ? 0.895 : L.ground)
   const ids = group ? regions[siteGeometry[index].regionId].sites : [index]
   const base = Math.min(...ids.map((i) => elevations[i]))
   let left = Math.min(...ids.map((i) => siteX(i))) - L.building / 2
@@ -104,6 +111,7 @@ export class DistrictCamera {
   private elapsed = 0
   private duration = 0
   private target = ''
+  private operating = false
   private size = ''
   private planned = 0
   private w = 0
@@ -266,14 +274,26 @@ export class DistrictCamera {
       : group
         ? Math.max(...g.sites.filter((b) => b.unlocked).map(reach), 0)
         : reach(g.current)
-    const goal = map ? worldFit(w, h, height) : fit(w, h, g.selected, height, group)
+    // A commissioned home needs no drag reserve until the lift is recalled.
+    const b = g.current
+    const operating =
+      !map &&
+      !group &&
+      g.selected < 2 &&
+      b.delivered &&
+      !b.pendingChoice &&
+      !b.service.manual &&
+      b.phase === 'idle'
+    const changed = this.operating !== operating
+    this.operating = operating
+    const goal = map ? worldFit(w, h, height) : fit(w, h, g.selected, height, group, operating)
     if (size !== this.size || key !== this.target) {
       this.manual = false
       this.to(goal, size !== this.size ? 0 : L.focusTime)
       this.size = size
       this.target = key
       this.planned = height
-    } else if (!this.manual && height > this.planned) {
+    } else if (!this.manual && (changed || height > this.planned)) {
       this.planned = height
       this.to(goal, L.growthTime)
     }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R05.04",
+  "currentTask": "R05.05",
   "tasks": [
     {
       "id": "R00.01",
@@ -1187,57 +1187,97 @@
       "stage": "R05",
       "title": "角色动作与场景氛围",
       "path": "R05_美术生产线与居民区切片/04_角色动作与场景氛围.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R05.03"
       ],
-      "next": "查看实录与帧表",
-      "evidence": [],
+      "next": "读 R05.05",
+      "evidence": [
+        "tests/actors.spec.ts",
+        "reports/revision/R05/actors/chromium.png",
+        "reports/revision/R05/actors/webkit.webm"
+      ],
       "checkpoint": {
         "stage": "R05",
         "task": "R05.04",
-        "status": "verifying",
-        "step": "帧表和近景检查",
-        "done": "角色、居民、云层低频时钟",
-        "remaining": "双端录制与复查",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "角色分帧、事件敲击搬运与近景云层",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M src/render/environment.ts",
-          " M src/render/feedback.ts",
-          " M src/render/materials.ts",
-          " M src/render/slots.ts",
-          " M src/render/tower.ts",
-          " M src/scene.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? src/render/actors.ts",
-          "?? tests/actors.spec.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "40afad71ac0a7333e69084f541bb17c130075bf4",
-        "tests": "初版类型通过",
-        "pendingTests": "运动与静止基线",
-        "issues": "检查动作接触",
-        "next": "查看实录与帧表",
-        "evidence": []
-      }
+        "head": "f116fd5fc207a730548c91984aa7af87e6b7d1cd",
+        "tests": "类型、双端角色与静止回归四项，步幅修正后双端再通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读 R05.05",
+        "evidence": [
+          "tests/actors.spec.ts",
+          "reports/revision/R05/actors/chromium.png",
+          "reports/revision/R05/actors/webkit.webm"
+        ]
+      },
+      "commit": "f116fd5fc207a730548c91984aa7af87e6b7d1cd"
     },
     {
       "id": "R05.05",
       "stage": "R05",
       "title": "居民区美术切片自审",
       "path": "R05_美术生产线与居民区切片/05_居民区美术切片自审.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R05.04"
-      ]
+      ],
+      "next": "检查 /tmp/camp55b",
+      "evidence": [
+        "reports/revision/R05/after/home.webm"
+      ],
+      "checkpoint": {
+        "stage": "R05",
+        "task": "R05.05",
+        "status": "verifying",
+        "step": "修复七楼满列表溢出",
+        "done": "首轮双端128通过4跳过，生产验出1440×900溢出43像素",
+        "remaining": "重跑生产、列表和报告",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/camera.ts",
+          " M src/hud.css",
+          " M src/render/tower.ts",
+          " M tests/camera.test.ts",
+          " M tests/campaign.mjs",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? docs/revision-20261217/R05-report.md",
+          "?? reports/revision/R05/after/",
+          "?? reports/revision/R05/before/",
+          "?? reports/revision/R05/check/"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "f116fd5fc207a730548c91984aa7af87e6b7d1cd",
+        "tests": "149单测、录像39秒",
+        "pendingTests": "生产七楼",
+        "issues": "待复测",
+        "next": "检查 /tmp/camp55b",
+        "evidence": [
+          "reports/revision/R05/after/home.webm"
+        ]
+      }
     },
     {
       "id": "R06.01",

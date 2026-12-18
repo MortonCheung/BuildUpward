@@ -146,3 +146,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 自写 actors.ts 生成 24×24 行走、搬运、敲击、住户四组各四帧，底部中心锚定。身体有上下错位，支撑脚始终落在第 24 行，触地帧后移两像素抵消角色前进。施工队搬运与吊臂由实际 launch 启动，屋顶敲击由 apex 触发，暂停巡逻时钟防止复位跳动。非同楼事件不触发。住户仅交付后近景 2Hz 分窗错相，远景保留静态剪影或隐藏。背景只在近景 4Hz 平移云层，远景地面城市不漂，沿用既有施工扬尘。没有引入额外逻辑 tick 或第三方素材。
 
 [动画师触地示例](https://www.animationmentor.com/blog/tutorial-adapting-four-legged-walk-to-uneven-terrain/) 用于脚底约束，[Godot 分帧动画](https://docs.godotengine.org/en/stable/classes/class_animatedsprite2d.html) 用于区分帧序和速率，[像素社区滑步反馈](https://www.reddit.com/r/PixelArt/comments/1yd6yte/japan_snowy_level_how_does_it_look/) 促成按步幅取样。ACTOR_FILM=reports/revision/R05/actors npm run test:e2e -- tests/actors.spec.ts 生成四行动作表及实机视频。
+
+### R05.05 运营可读性
+
+参考 [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/provide-an-option-to-adjust-contrast/) 将对比增强限制在文字周围，标尺使用深色字和浅描边。参考 [Chrome Rendering](https://developer.chrome.com/docs/devtools/rendering/performance) 将帧时间和录屏分开观察，防止把录像的采样间隔当作显示器刷新率。按 [独立开发者试玩记录](https://www.reddit.com/r/gamedev/comments/1s6x2m7/what_ive_learned_from_playtesting_22_indie_games/) 的思路保留原始截图与具体位置，独立审查指出运营缩得太小、左右光晕过亮、工地表过密。采用住宅运营构图、局部文字阴影和加大桌面行高，继续保留工地筛选与玩家自由镜头。运营地面纵坐标 89.5% 为候选，召回恢复 76.6%。录像运用项目已有 Playwright 和 Chromium，用 tools/review-frames.mjs 检查实际解码帧。

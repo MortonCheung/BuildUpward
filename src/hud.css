@@ -1436,3 +1436,47 @@
     animation: drumShow 0.12s 0.26s reverse both;
   }
 }
+
+/* Keep the sky visible through the margins, with contrast only under actual labels. */
+#hud .global::before,
+#hud .local::before {
+  inset: -22px -20px;
+  background: radial-gradient(ellipse closest-side, #fff2cdab 28%, #fff2cd80 76%, transparent);
+}
+#hud :is(.label, .detail, .balance, .debt, .toggle, .status, .metrics, .local h1, .unlocked, .next-price) {
+  text-shadow:
+    0 1px 2px var(--paper),
+    1px 0 3px var(--paper),
+    -1px 0 3px var(--paper);
+}
+@media (max-width: 600px) {
+  #hud .local::before,
+  #hud .global::before {
+    inset: -10px -6px;
+  }
+  #hud .ability {
+    bottom: calc(var(--bottom) + 49px);
+  }
+}
+@media (min-width: 1000px) and (min-height: 750px) {
+  #hud .directory {
+    font-size: max(14px, var(--caption));
+  }
+  #hud .ledger small {
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  #hud .ledger h2,
+  #hud .ledger section button {
+    padding-block: 6px;
+  }
+}
+/* Keep all seven destinations in view when the directory fills up. */
+@media (min-width: 1000px) and (min-height: 750px) and (max-height: 970px) {
+  #hud .ledger:has(section:nth-of-type(3) button) :is(h2, section button) {
+    padding-block: 3px;
+  }
+  #hud .ledger:has(section:nth-of-type(3) button) small {
+    line-height: 1.35;
+  }
+}

@@ -270,19 +270,26 @@ export class Tower extends Container {
         label = this.addChild(
           new Text({
             text: '',
-            style: { fontFamily: 'monospace', fontSize: 13, fontWeight: 'bold', fill: 0x534f46 },
+            resolution: 2,
+            style: {
+              fontFamily: 'monospace',
+              fontSize: 13,
+              fontWeight: 'bold',
+              fill: 0x233849,
+              stroke: { color: 0xfff6db, width: 2.5, join: 'round' },
+            },
           }),
         )
         label.anchor.set(0, 0.5)
         this.labels.push(label)
       }
       label.visible = true
-      label.alpha = used ? 0.75 : 1
+      label.alpha = used ? 0.92 : 1
       label.scale.set(Math.min(1, Math.max(0.86, vh / 850)))
       const text =
         '– ' + (i >= 1000000 ? (i / 1e6).toFixed(1) + 'M' : i >= 10000 ? Math.round(i / 1000) + 'k' : i) + 'F'
       if (label.text !== text) label.text = text
-      label.position.set(w / 2 + 12, y)
+      label.position.set(Math.round(w / 2 + 9), Math.round(y))
       used++
     }
     for (let i = used; i < this.labels.length; i++) this.labels[i].visible = false

@@ -135,3 +135,23 @@ it('R02.03 各区独立构图，离屏施工不抢镜头', () => {
   c.tick(1, 1280, 720, g)
   expect(c.pose).toEqual(free)
 })
+it('住宅运营放大仍保留楼顶与井底，召回恢复操作留白', () => {
+  for (const [w, h] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    const c = new DistrictCamera(),
+      g = new Game(),
+      b = g.current
+    b.topK.fill(36)
+    b.delivered = true
+    c.tick(1, w, h, g)
+    const normal = fit(w, h, 0, 36)
+    expect(c.pose.floor).toBeGreaterThan(normal.floor)
+    expect(c.pose.ground - 36 * c.pose.floor).toBeGreaterThan(0)
+    expect(c.pose.ground + layout.pit * c.pose.floor).toBeLessThan(h)
+    b.requestBase()
+    c.tick(1, w, h, g)
+    expect(c.pose).toEqual(normal)
+  }
+})

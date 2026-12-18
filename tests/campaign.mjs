@@ -40,12 +40,17 @@ try {
   assert.equal(await p.evaluate(() => !!window.__bu), false)
   const main = p.locator('main')
   if (film) {
+    await p.screenshot({ path: film + '/home.jpg' })
     await p.keyboard.down('Space')
     await p.waitForSelector('main[data-charge="1"]')
     await p.keyboard.up('Space')
     await p.waitForFunction(() => document.querySelector('main').dataset.qte === 'true')
     await p.keyboard.press('Space')
+    await p.waitForSelector('main[data-combo="1"]')
     await p.waitForSelector('main[data-phase=idle]')
+    await by('upgrade-2').click()
+    await by('upgrade-2').getByText('Lv.2', { exact: true }).waitFor()
+    await p.screenshot({ path: film + '/upgrade.jpg' })
   }
   for (let i = 0; i < 150 && (await main.getAttribute('data-delivered')) === 'false'; i++) {
     const box = await by('lift').boundingBox()
@@ -54,7 +59,8 @@ try {
     await p.mouse.down()
     await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 150)
     await p.mouse.up()
-    if (film && Number(await main.getAttribute('data-height')) >= 36) await p.waitForTimeout(3000)
+    if (film && Number(await main.getAttribute('data-height')) >= 36)
+      await p.waitForSelector('main[data-phase=idle]')
     else await advance(3500)
   }
   assert.equal(await main.getAttribute('data-delivered'), 'true')
@@ -64,9 +70,9 @@ try {
   await choice.first().waitFor()
   const offers = await choice.allTextContents()
   assert.equal(offers.length, 3)
-  if (captureRewards) {
+  if (captureRewards || film) {
     await p.waitForTimeout(800)
-    await p.screenshot({ path: captureRewards + '/offer.jpg' })
+    await p.screenshot({ path: (captureRewards || film) + '/offer.jpg' })
   }
   await p.reload()
   await by('tear').click()
@@ -80,8 +86,11 @@ try {
   assert.equal((await stored()).rhythm.active.length, 1)
   assert.equal((await stored()).relicClaims.length, 1)
   await by('collection').click()
+  if (film) await p.waitForTimeout(1050)
   await p.getByText('查看模型').click()
+  if (film) await p.waitForTimeout(560)
   await p.getByLabel('右转').click()
+  if (film) await p.waitForTimeout(600)
   await p.getByLabel('关闭图鉴').click()
   await p.reload()
   await p.getByText('图鉴 1/3').waitFor()
@@ -94,9 +103,11 @@ try {
   await by('prize').click()
   await by('prize').click()
   if (film) {
-    await p.waitForTimeout(4300)
-    await p.close()
-    await p.video().saveAs(film + '/home.webm')
+    await p.waitForSelector('main[data-service=true]')
+    await p.waitForTimeout(740)
+    await p.screenshot({ path: film + '/service.jpg' })
+    assert.deepEqual(errors, [])
+
     console.log('home filmed')
   } else {
     // Use the first delivery's real proceeds before dispatching the crew.
@@ -248,9 +259,9 @@ try {
   console.error(e.message, errors, await p.locator('body').innerText())
   process.exitCode = 1
 } finally {
-  if (captureRewards) {
+  if (captureRewards || film) {
     await p.close()
-    await p.video().saveAs(captureRewards + '/production.webm')
+    await p.video().saveAs(film ? film + '/home.webm' : captureRewards + '/production.webm')
   }
   await browser.close()
 }
