@@ -162,3 +162,9 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R06.03 珠峰站与中继站
 
 参考 [雪山环境案例](https://80.lv/articles/check-out-this-winter-environment-of-an-old-keep-in-the-mountains) 的主次峰分层，[珠峰观测站图示](https://dragon2.esa.int/docs/11A09_DRAGON/dr2-prague11-5341-ma.pdf#page=18) 的独立仪器支架，以及 [像素画社区关于山体明暗的讨论](https://www.reddit.com/r/PixelArt/comments/125ogkm)。自绘明暗两面和积雪沟槽，云带与既有远峰分层。src/render/alpine.ts 使用 368×576 固定小图铺在既有山界内，两套 24 张图块沿用商务尺寸契约。12 帧防护服叠加在原有动作锚点。运输站按营地递进，中继站从山脚到观测平台往返，停站间距为实验参数。初版浏览器提示 Graphics 添加子项已弃用，改用同坐标 Container。
+
+### R06.04 月面两站
+
+参考 [NASA 月面环境](https://www.nasa.gov/reference/moonbase-environment/) 区分防尘、气密和发电设备，[环境美术师地形工作流](https://80.lv/articles/borderlands-and-gears-of-war-artist-on-fast-ue4-scenes) 的尺度分层与 [像素画社区反馈](https://www.reddit.com/r/PixelArt/comments/17iwrah) 对坑缘和斑点的区分。用独立生成的 512×192 月壤弧面连接两站，撞击坑按一致光向画暗壁和亮缘；远地球随已有视差移动。src/render/lunar.ts 在 48 像素网格上生成两套 24 张资产和 12 帧密封服。采矿以矿箱梁架和倾斜输送机为主，基地以气密门、散热器和蓝色太阳翼为主。每四层矿料返底、每五层能源平台停站是候选。复用既有弹簧运动、停稳结算与输入判定。
+
+复查近景和区域往返时发现 80 层基地在返回后只显示两条通用色带。给单站聚焦的分区图块独立 4/5 屏幕像素切换阈值，世界概览继续沿用 7/10。复录 1280×720 已恢复气密舱与太阳翼。小屏与自由拉远仍允许进入简化模式。

@@ -123,7 +123,20 @@ export function environment(stage: Container) {
     } else if (space) {
       if (id === 'deep')
         for (let i = 1; i <= 8; i++) far.ellipse(13, -11, 3 * i, i).fill({ color: 0x9988ef, alpha: 0.08 })
-      if (id === 'moon') far.circle(17, -10, 7).fill(0x4fa3cc).ellipse(15, -12, 4, 2).fill(0x94cea9)
+      if (id === 'moon')
+        far
+          .circle(17, -10, 7.4)
+          .fill(0x8bdeff)
+          .circle(17, -10, 7)
+          .fill(0x2765ab)
+          .ellipse(15, -12, 4, 2)
+          .fill(0x94cea9)
+          .ellipse(18, -8, 1.7, 3)
+          .fill(0x5aab91)
+          .ellipse(18, -13, 5, 0.45)
+          .fill(0xd6fbff)
+          .ellipse(15, -8, 4, 0.55)
+          .fill(0xb6e6f5)
       if (id === 'deep')
         far.circle(-22, -8, 4).fill(0xdca17c).ellipse(-22, -8, 7, 1).stroke({ width: 0.35, color: 0xffddac })
     }

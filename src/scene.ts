@@ -84,16 +84,14 @@ export async function scene(host: HTMLElement) {
   const ice = land.addChild(new Sprite(mat.glacier))
   ice.position.set(mountain.left, -mountain.peak.y)
   ice.setSize(mountain.right - mountain.left, mountain.peak.y)
-  const moon = positions[5],
-    surface = -elevations[5]
-  terrainShapes
-    .circle(moon, surface + 15, 15)
-    .fill(0xb7bcc2)
-    .circle(moon - 5, surface + 10, 3)
-    .fill(0x949ba0)
+  const moon = land.addChild(new Sprite(mat.regolith))
+  const pads = siteGeometry.filter((s) => s.regionId === 3)
+  const west = Math.min(...pads.map((s) => s.x)) - 12
+  moon.position.set(west, -pads[0].y)
+  moon.setSize(Math.max(...pads.map((s) => s.x)) + 12 - west, 18)
   terrainShapes.rect(positions[6] - 9, -elevations[6], 18, 1.8).fill(0x697c9a)
   for (const s of siteGeometry)
-    if (!s.required && s.y) terrainShapes.rect(s.x - 6, -s.y, 12, 1.8).fill(0x697c9a)
+    if (!s.required && s.regionId === 4) terrainShapes.rect(s.x - 6, -s.y, 12, 1.8).fill(0x697c9a)
   app.stage.addChild(env.front)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }

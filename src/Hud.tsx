@@ -758,6 +758,7 @@ export function Hud({
     <div
       className="interface"
       data-view={g.view}
+      data-space={g.current.region >= 3 && g.view !== 'L3'}
       data-skin={skin}
       onClickCapture={(e) => {
         // Return mouse play to the game without taking focus from keyboard activation.

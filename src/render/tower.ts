@@ -96,7 +96,12 @@ export class Tower extends Container {
     const { view: v, game: g } = frame
     const family = siteGeometry[frame.id].family
     const set =
-      family === 'office' || family === 'commerce' || family === 'summit' || family === 'relay'
+      family === 'office' ||
+      family === 'commerce' ||
+      family === 'summit' ||
+      family === 'relay' ||
+      family === 'mine' ||
+      family === 'habitat'
         ? this.mat[family]
         : null
     const courses = set ?? (family === 'home' && this.mat.harbor.length ? this.mat.harbor : null)
@@ -113,7 +118,7 @@ export class Tower extends Container {
     const beam = (w - shaft) / 2
     const facing = w / 450
     const scale = w / 420
-    this.coarse = f < (this.coarse ? 10 : 7)
+    this.coarse = f < (set && v.selected && !v.overview ? (this.coarse ? 5 : 4) : this.coarse ? 10 : 7)
     const signature = [frame.id, w, g.topK.join(), g.delivered, this.coarse].join('/')
     const key = [
       signature,
@@ -231,22 +236,25 @@ export class Tower extends Container {
       this.decorated = decorationKey
       this.residents.length = 0
       let used = 0
-      if (g.delivered && f >= (set ? 7 : 12)) {
+      if (g.delivered && f >= (set ? 5 : 12)) {
         const low = Math.max(1, Math.floor((v.ground - v.h) / f) + 1)
         const high = Math.min(g.height, Math.ceil(v.ground / f))
         for (let floor = low; floor <= high && used < 160; floor++) {
           if (set) {
             const mall = family === 'commerce'
+            const lunar = family === 'mine' || family === 'habitat'
             const alpine = family === 'summit' || family === 'relay'
             if (
-              alpine
-                ? floor % (family === 'relay' ? 11 : 12) === 0
-                : floor % (mall ? 5 : 8) === (mall ? 1 : 0)
+              lunar
+                ? floor % (family === 'mine' ? 4 : 5) === 0
+                : alpine
+                  ? floor % (family === 'relay' ? 11 : 12) === 0
+                  : floor % (mall ? 5 : 8) === (mall ? 1 : 0)
             ) {
               const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
               s.visible = true
               s.texture = set[23]
-              const span = w * (mall || alpine ? 1.18 : 1.04)
+              const span = w * (mall || alpine || lunar ? 1.18 : 1.04)
               place(s, -span / 2, -floor * U, span, U)
               used++
             }

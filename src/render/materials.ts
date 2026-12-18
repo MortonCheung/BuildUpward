@@ -1,3 +1,4 @@
+import { lunarSet, regolith, suits } from './lunar'
 import { alpineSet, winterCrew, glacier } from './alpine'
 import { cbdSet } from './cbd'
 import { actorFrames } from './actors'
@@ -153,13 +154,25 @@ export function materials() {
           const t = paint(202, 48, (c) => harborFloor(c, i + 1))
           return visual(courses[i], t)
         })
+  const habitat = lunarSet(false),
+    mine = lunarSet(true)
   const summit = alpineSet(false),
     relay = alpineSet(true)
   const office = cbdSet(false),
     commerce = cbdSet(true)
   const tiles = floors.map((key, i) => visual(key, storey(i)))
   // Prevent thin crossbars from aliasing when storeys shrink into a distant skyline.
-  for (const tile of [...tiles, ...workTiles, ...harbor, ...office, ...commerce, ...summit, ...relay]) {
+  for (const tile of [
+    ...tiles,
+    ...workTiles,
+    ...harbor,
+    ...office,
+    ...commerce,
+    ...summit,
+    ...relay,
+    ...habitat,
+    ...mine,
+  ]) {
     tile.source.autoGenerateMipmaps = true
     tile.source.style.maxAnisotropy = 4
   }
@@ -218,6 +231,10 @@ export function materials() {
     ),
     tiles,
     workTiles,
+    habitat,
+    mine,
+    regolith: regolith(),
+    suits: suits(),
     summit,
     relay,
     winter: winterCrew(),

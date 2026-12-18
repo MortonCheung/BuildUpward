@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { execSync } from 'node:child_process'
-const families = ['office', 'commerce', 'summit', 'relay']
-const ids = [2, 3, 4, 7]
+const families = ['office', 'commerce', 'summit', 'relay', 'habitat', 'mine']
+const ids = [2, 3, 4, 7, 5, 8]
 for (const [i, family] of families.entries())
   test('R06 ' + family, async ({ browser, browserName, baseURL }) => {
     test.setTimeout(85000)

@@ -1496,3 +1496,6 @@
   transform: translate(-50%, -108%);
   background: #155558;
 }
+#hud [data-space='true'] :is(.global, .local)::before {
+  background: radial-gradient(ellipse farthest-side, #fff4d8ee 30%, #fff4d8c9 66%, transparent);
+}

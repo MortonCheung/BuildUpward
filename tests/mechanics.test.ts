@@ -220,3 +220,20 @@ it('R06.03 运输站逐营补给，中继站独立折返', () => {
   }
   expect([...stops]).toEqual([0, 12, 24, 36, 48, 60, 72])
 })
+
+it('R06.04 能源平台停靠与矿箱返底', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  for (const b of g.buildings) {
+    b.topK.fill(b.spec.floors)
+    b.delivered = true
+  }
+  const base = g.buildings[5],
+    mine = g.buildings[8]
+  for (let i = 0; i < 180; i++) {
+    g.tick(0.2)
+    expect(base.service.to % 5).toBe(0)
+    expect(mine.service.from * mine.service.to).toBe(0)
+    expect(mine.service.to % 4).toBe(0)
+  }
+  expect(mine.service.trip).toBeGreaterThan(3)
+})
