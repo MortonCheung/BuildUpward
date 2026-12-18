@@ -1496,49 +1496,45 @@
       "stage": "R06",
       "title": "全区内容审查与资产清单",
       "path": "R06_五区内容与差异化美术/06_全区内容审查与资产清单.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R06.05"
       ],
-      "next": "读取 /tmp/all66 和 /tmp/p66",
+      "next": "读取 R07 总控",
       "evidence": [
-        "docs/revision-20261217/R06-report.md"
+        "docs/revision-20261217/R06-report.md",
+        "reports/revision/R06/tour/visit.webm",
+        "reports/revision/R06/check/profile.json"
       ],
       "checkpoint": {
         "stage": "R06",
         "task": "R06.06",
-        "status": "verifying",
-        "step": "阶段总回归",
-        "done": "五区清单、露台、生产导航",
-        "remaining": "复查视频与全量",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "五区资产矩阵及十站生产导航",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/render/harbor.ts",
-          " M src/render/materials.ts",
-          " M src/render/tower.ts",
-          " M tests/campaign.mjs",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? docs/revision-20261217/R06-report.md",
-          "?? reports/revision/R06/tour/"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "9f72b44f5ecd58dc9173936f989383c8f9b52181",
-        "tests": "类型构建和155单测",
-        "pendingTests": "全量双端",
-        "issues": "待验证",
-        "next": "读取 /tmp/all66 和 /tmp/p66",
+        "head": "d6574c51224011820330abffb884a3e83199092b",
+        "tests": "类型与构建、155单测、双端146通过4跳过、生产二周目",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读取 R07 总控",
         "evidence": [
-          "docs/revision-20261217/R06-report.md"
+          "docs/revision-20261217/R06-report.md",
+          "reports/revision/R06/tour/visit.webm",
+          "reports/revision/R06/check/profile.json"
         ]
-      }
+      },
+      "commit": "d6574c51224011820330abffb884a3e83199092b"
     },
     {
       "id": "R07.01",

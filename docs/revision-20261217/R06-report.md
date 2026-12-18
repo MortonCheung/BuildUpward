@@ -37,3 +37,5 @@
 PROFILE_DIR=reports/revision/R06/check PROFILE=profile REV_BASELINE=1 npm run test:e2e 16.4 分钟，146 项通过，WebKit 4 项 CDP 性能和触控模拟跳过。Chromium 同配置 36 层、百万层、商务双队 P95 为 16.7、16.8、16.7 ms，P99 均 16.8 ms，无超过 50 ms 的帧。5 到 60 次切楼，151 对象和 4939614 纹理像素保持不变，较 R05 多 2097312 像素，主要是预生成的各区静态图块。堆从 11545432 到 13093704 字节，不能证明长期收敛。真 Safari、真触控和高刷未测。上述候选仍待人工评审。
 
 本地 npm run dev 后按输出地址访问，右侧主线、选建与全部筛选，开发服可用 /?lab=1&site=8 快速定位月面采矿场。
+
+R06.06 本地提交 d6574c5。
