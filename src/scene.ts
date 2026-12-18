@@ -73,6 +73,7 @@ export async function scene(host: HTMLElement) {
   host.appendChild(app.canvas)
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
   const mat = materials()
+  const lightEnabled = !import.meta.env.DEV || new URLSearchParams(location.search).get('light') !== '0'
   const terrain = visual('home.earth', earth())
   const env = environment(app.stage)
   const earthFill = app.stage.addChild(new Sprite(Texture.WHITE))
@@ -166,7 +167,16 @@ export async function scene(host: HTMLElement) {
         tower = app.stage.addChild(new Tower(mat))
         towers.set(frame.id, tower)
       }
-      if (tower.updateFrame(frame, counts, dt, reduce.matches || quality === 'low' ? 'A' : mode, events))
+      if (
+        tower.updateFrame(
+          frame,
+          counts,
+          dt,
+          reduce.matches || quality === 'low' ? 'A' : mode,
+          events,
+          lightEnabled && quality !== 'low',
+        )
+      )
         dirty = true
       particles += tower.particles
       if (tower.lod) lod++

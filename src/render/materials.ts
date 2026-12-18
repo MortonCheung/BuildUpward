@@ -1,3 +1,4 @@
+import { falloff } from './lights'
 import { energy } from './sweep'
 import { orbitalSet, track, platform } from './orbit'
 import { lunarSet, regolith, suits } from './lunar'
@@ -256,6 +257,11 @@ export function materials() {
     commerce,
     harbor,
     terrace: terrace(),
+    falloff: falloff(),
+    key: visual(
+      'cab.key',
+      paint(48, 36, () => {}),
+    ),
     symbols,
     digits,
     ring: visual('qte.ring', ring),

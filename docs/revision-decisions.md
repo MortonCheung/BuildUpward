@@ -186,3 +186,9 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R07.02 双向尾迹
 
 参考 [Motion Twin 动画管线复盘](https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-) 保留可打断的准备、释放、冲程、触底、恢复五拍，使用 [TrailRenderer 宽度曲线](https://docs.unity3d.com/ja/current/ScriptReference/TrailRenderer-widthMultiplier.html) 的宽度与整体倍率分离，以及 [Real Time VFX 的拖尾分享](https://realtimevfx.com/t/shannon-mcsheehan-lol-fx-knowledge-share/1133?page=3) 对亮度和方向的处理。已有离散动作、接触形变与镜头缓动保留。预分配最多 6 条锥形光迹，按飞行时间采样宽度和亮度，方向取世界速度，连击增加到 6 道，低配 2 道，最大 152 屏幕像素。避免根据经过多少帧累积强度或用镜头速度误触发；不暂停物理。
+
+### R07.03 住宅照明对照
+
+对照 [GPU Gems](https://developer.nvidia.com/gpugems/gpugems/part-v-performance-and-practicalities/chapter-35-leveraging-high-quality-software)、[Godot 二维灯与遮挡](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html) 以及 [社区法线对比](https://www.reddit.com/r/godot/comments/1qu71ln/use_normal_maps/) 选择固定方向光烘焙加世界空间移动灯，避免持续重算法线。核对 tools-inventory.csv 与本地 README。FancyLighting 0168269 是 tModLoader，Scallop 7e568b9 针对 URP，Laigter 0174670 是 GPL Qt 工具，均不嵌入。Dynamic Lights 无可核实授权，未取源码。沿用 PixelCore d6ed15e 既有样张的分层方式。node tools/cab-light.mjs 用 Xprite Lighter 9324f3f 和 PixelFX 5294518 编码器处理自绘 home.car.png，输出 normal.png、emissive.png 与实际使用的 cab.key.png。运行时复用图块、双侧衰减与轨道遮挡遮罩、接地影及柔光叠加，非全局光追。替换车体后应重新生成。低配禁用、远景减弱，开发服 ?light=0 可关闭。
+
+1280×720 同种子，录屏中各 175–176 个 rAF 间隔，关/开/低配 P95、P99 毫秒分别为 Chromium 18.5/19、18.4/18.7、18.4/18.8；WebKit 28/33、27/32、28/31。WebKit 关闭时一次超过 50ms。样本短且含截图开销，不据此推断性能提升。逐帧核对 5.20–5.32 秒光源跟随车体，界面未受叠加影响。

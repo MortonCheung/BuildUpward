@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R07.02",
+  "currentTask": "R07.03",
   "tasks": [
     {
       "id": "R00.01",
@@ -1586,59 +1586,96 @@
       "stage": "R07",
       "title": "双向运动拖尾与动作流畅",
       "path": "R07_像素光影与动态特效/02_双向运动拖尾与动作流畅.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R07.01"
       ],
-      "next": "查看 /tmp/e72",
+      "next": "读取 R07.03",
       "evidence": [
+        "reports/revision/R07/trails/chromium.webm",
+        "reports/revision/R07/trails/webkit.webm",
         "tests/trail.test.ts"
       ],
       "checkpoint": {
         "stage": "R07",
         "task": "R07.02",
-        "status": "verifying",
-        "step": "十连击真实方向",
-        "done": "同时间采样和强度上限",
-        "remaining": "慢放复核",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "飞行采样双向光迹与十连击验证",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/render/impulse.ts",
-          " M src/render/materials.ts",
-          " M tests/mechanics.spec.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? src/render/trail.ts",
-          "?? tests/trail.test.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "3aa0afbb9635299c8279732a80fa86884b7f8dfd",
-        "tests": "类型与单测",
-        "pendingTests": "双端",
-        "issues": "待核查",
-        "next": "查看 /tmp/e72",
+        "head": "948489411c8b431c7da6c6b0d608526b68a97a8b",
+        "tests": "158单测、类型检查、双端十连击及方向断言通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读取 R07.03",
         "evidence": [
+          "reports/revision/R07/trails/chromium.webm",
+          "reports/revision/R07/trails/webkit.webm",
           "tests/trail.test.ts"
         ]
-      }
+      },
+      "commit": "948489411c8b431c7da6c6b0d608526b68a97a8b"
     },
     {
       "id": "R07.03",
       "stage": "R07",
       "title": "2D像素照明原型",
       "path": "R07_像素光影与动态特效/03_2D像素照明原型.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R07.02"
-      ]
+      ],
+      "next": "核对 /tmp/e73",
+      "evidence": [
+        "reports/revision/R07/light/normal.png"
+      ],
+      "checkpoint": {
+        "stage": "R07",
+        "task": "R07.03",
+        "status": "verifying",
+        "step": "复核灯光A/B",
+        "done": "已生成法线、发光和烘焙方向光",
+        "remaining": "记录对照",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M src/render/materials.ts",
+          " M src/render/slots.ts",
+          " M src/render/tower.ts",
+          " M src/scene.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R07/light/",
+          "?? src/render/lights.ts",
+          "?? src/render/skins/quarry/cab.key.png",
+          "?? tests/light.spec.ts",
+          "?? tools/cab-light.mjs"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "948489411c8b431c7da6c6b0d608526b68a97a8b",
+        "tests": "158单测",
+        "pendingTests": "检查画面",
+        "issues": "非真机",
+        "next": "核对 /tmp/e73",
+        "evidence": [
+          "reports/revision/R07/light/normal.png"
+        ]
+      }
     },
     {
       "id": "R07.04",

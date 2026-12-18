@@ -1,3 +1,4 @@
+import { WorkLights } from './lights'
 import { siteGeometry, shaftWidth } from '../core/config'
 import { workState, workRules } from '../core/construction'
 import { Container, Sprite, Text, Texture, TilingSprite } from 'pixi.js'
@@ -56,6 +57,7 @@ export class Tower extends Container {
   private spring = this.structure.addChild(new Sprite())
   private cap = this.structure.addChild(new Sprite(Texture.WHITE))
   private lintel = this.structure.addChild(new Sprite(Texture.WHITE))
+  private lamps?: WorkLights
   private car = this.structure.addChild(new Sprite())
   private beams = [-1, 1].map(() => this.structure.addChild(new Sprite(Texture.WHITE)))
   private stripes = [-1, 1].map(() => this.structure.addChild(new Sprite()))
@@ -103,9 +105,11 @@ export class Tower extends Container {
     dt: number,
     mode: 'A' | 'B',
     events: readonly Cue[],
+    lighting = true,
   ) {
     const { view: v, game: g } = frame
     const family = siteGeometry[frame.id].family
+    const litMode = lighting && family === 'home' && v.floor >= 7
     const set = family === 'home' ? null : this.mat[family]
     const orbital = family === 'beacon' || family === 'dock'
     const courses = set ?? (family === 'home' && this.mat.harbor.length ? this.mat.harbor : null)
@@ -126,6 +130,7 @@ export class Tower extends Container {
     const signature = [frame.id, w, g.topK.join(), g.delivered, this.coarse].join('/')
     const key = [
       signature,
+      litMode,
       doors,
       v.spring,
       v.x,
@@ -291,6 +296,12 @@ export class Tower extends Container {
       for (; used < this.homes.length; used++) this.homes[used].visible = false
     }
     place(this.car, -width / 2, y - height, width, height)
+    if (litMode) {
+      this.lamps ??= this.structure.addChild(new WorkLights(this.mat))
+      this.lamps.visible = true
+      this.lamps.project(y, width, height, scale, g.charge, v.overview || !v.selected)
+    } else if (this.lamps) this.lamps.visible = false
+    this.body.tint = litMode ? 0xe3ebff : 0xffffff
     return true
   }
   private markers(w: number, b: number, f: number, height: number, hide: boolean, vh: number) {

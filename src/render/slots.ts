@@ -56,6 +56,7 @@ export const assets = {
   'decor.resident': slot(48, 64),
   'ui.team': slot(24, 24, 0.5, 0.5),
 
+  'cab.key': slot(48, 36, 0.5, 1),
   'qte.path': slot(16, 128, 0.5, 1),
   'qte.ring': { pivot: [0.5, 0.5], width: 224, height: 224 },
   'qte.burst': { pivot: [0.5, 0.5], width: 128, height: 128 },
