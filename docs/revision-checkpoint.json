@@ -1,37 +1,29 @@
 {
   "stage": "R05",
   "task": "R05.05",
-  "status": "verifying",
-  "step": "修复七楼满列表溢出",
-  "done": "首轮双端128通过4跳过，生产验出1440×900溢出43像素",
-  "remaining": "重跑生产、列表和报告",
+  "status": "completed",
+  "step": "专项通过",
+  "done": "居民区完整实机切片及运营构图修正",
+  "remaining": "无",
   "files": [
-    "M docs/revision-20261217/progress.json",
-    " M docs/revision-checkpoint.json",
-    " M docs/revision-decisions.md",
-    " M src/camera.ts",
-    " M src/hud.css",
-    " M src/render/tower.ts",
-    " M tests/camera.test.ts",
-    " M tests/campaign.mjs",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
     "?? docs/BuildUpward_Stage_Workpack/",
-    "?? docs/revision-20261217/R05-report.md",
-    "?? reports/revision/R05/after/",
-    "?? reports/revision/R05/before/",
-    "?? reports/revision/R05/check/"
+    "?? reports/revision/R05/before/card.png",
+    "?? reports/revision/R05/before/home.webm"
   ],
   "branch": "experiment/night-20261216",
-  "head": "f116fd5fc207a730548c91984aa7af87e6b7d1cd",
-  "tests": "149单测、录像39秒",
-  "pendingTests": "生产七楼",
-  "issues": "待复测",
-  "next": "检查 /tmp/camp55b",
+  "head": "8575d658466d707ec6a454a0413029734d930b5f",
+  "tests": "149 单测、双端128通过4跳过、目录双端2通过、生产七楼二周目通过",
+  "pendingTests": "无",
+  "issues": "详见进度记录",
+  "next": "读取 R06 总控",
   "evidence": [
-    "reports/revision/R05/after/home.webm"
+    "docs/revision-20261217/R05-report.md",
+    "reports/revision/R05/after/home.webm",
+    "reports/revision/R05/check/profile.json"
   ]
 }
