@@ -1,14 +1,13 @@
 {
-  "stage": "R07",
-  "task": "R07.05",
+  "stage": "R08",
+  "task": "R08.01",
   "status": "completed",
-  "step": "阶段验收",
-  "done": "施工反馈及双端复核",
+  "step": "长程回归",
+  "done": "双周目与刷新对照",
   "remaining": "无",
   "files": [
     "M docs/revision-20261217/progress.json",
     " M docs/revision-checkpoint.json",
-    " M docs/revision-progress.md",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
@@ -36,14 +35,13 @@
     "?? reports/revision/R07/home/upgrade.jpg"
   ],
   "branch": "experiment/night-20261216",
-  "head": "5509478355548db27ad06ed27a7f45c42037dadd",
-  "tests": "159单测、154通过4跳过、生产二周目、构建通过",
-  "pendingTests": "真机未测",
-  "issues": "主包体积警告",
-  "next": "读取R08总控",
+  "head": "c00166326a6599a9c9b3641f45b56d74b966da9f",
+  "tests": "159单测、50网格、40长程、生产二周目",
+  "pendingTests": "无",
+  "issues": "K4为兼容模式",
+  "next": "读取R08.02",
   "evidence": [
-    "docs/revision-20261217/R07-report.md",
-    "reports/revision/R07/check/profile.json",
-    "reports/revision/R07/check/chromium/journey.webm"
+    "reports/revision/R08/rules.md",
+    "reports/revision/R08/routes.json"
   ]
 }
