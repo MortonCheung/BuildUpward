@@ -95,15 +95,8 @@ export class Tower extends Container {
   ) {
     const { view: v, game: g } = frame
     const family = siteGeometry[frame.id].family
-    const set =
-      family === 'office' ||
-      family === 'commerce' ||
-      family === 'summit' ||
-      family === 'relay' ||
-      family === 'mine' ||
-      family === 'habitat'
-        ? this.mat[family]
-        : null
+    const set = family === 'home' ? null : this.mat[family]
+    const orbital = family === 'beacon' || family === 'dock'
     const courses = set ?? (family === 'home' && this.mat.harbor.length ? this.mat.harbor : null)
     const doors = set && g.doorsOpen
     this.car.texture = set ? set[doors ? 22 : 21] : this.mat.car
@@ -211,7 +204,11 @@ export class Tower extends Container {
         place(s, (i ? shaft / 2 : -w / 2) - 3 * facing, top - 28 * scale, beam + 6 * facing, 29 * scale)
     })
     const roof = top - h - 4 * scale
-    const rail = this.coarse ? this.mat.coarseRail : this.mat.rail
+    const rail = this.coarse
+      ? this.mat.coarseRail
+      : orbital
+        ? this.mat[family === 'beacon' ? 'beaconRail' : 'dockRail']
+        : this.mat.rail
     if (this.rails.y !== roof || this.rails.width !== shaft || this.rails.texture !== rail) {
       this.rails.texture = rail
       repeat(this.rails, -shaft / 2, roof, shaft, -roof, this.coarse ? -roof : 48 * scale)
@@ -241,20 +238,21 @@ export class Tower extends Container {
         const high = Math.min(g.height, Math.ceil(v.ground / f))
         for (let floor = low; floor <= high && used < 160; floor++) {
           if (set) {
-            const mall = family === 'commerce'
-            const lunar = family === 'mine' || family === 'habitat'
-            const alpine = family === 'summit' || family === 'relay'
-            if (
-              lunar
-                ? floor % (family === 'mine' ? 4 : 5) === 0
-                : alpine
-                  ? floor % (family === 'relay' ? 11 : 12) === 0
-                  : floor % (mall ? 5 : 8) === (mall ? 1 : 0)
-            ) {
+            const interval = {
+              office: 8,
+              commerce: 5,
+              relay: 11,
+              summit: 12,
+              habitat: 5,
+              mine: 4,
+              beacon: 8,
+              dock: 6,
+            }
+            if (family !== 'home' && floor % interval[family] === (family === 'commerce' ? 1 : 0)) {
               const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
               s.visible = true
               s.texture = set[23]
-              const span = w * (mall || alpine || lunar ? 1.18 : 1.04)
+              const span = w * (orbital ? 1.44 : family === 'office' ? 1.04 : 1.18)
               place(s, -span / 2, -floor * U, span, U)
               used++
             }

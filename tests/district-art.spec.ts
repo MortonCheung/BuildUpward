@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { execSync } from 'node:child_process'
-const families = ['office', 'commerce', 'summit', 'relay', 'habitat', 'mine']
-const ids = [2, 3, 4, 7, 5, 8]
+const families = ['office', 'commerce', 'summit', 'relay', 'habitat', 'mine', 'beacon', 'dock']
+const ids = [2, 3, 4, 7, 5, 8, 6, 9]
 for (const [i, family] of families.entries())
   test('R06 ' + family, async ({ browser, browserName, baseURL }) => {
     test.setTimeout(85000)
@@ -40,6 +40,13 @@ for (const [i, family] of families.entries())
         const path = '/src/render/materials.ts'
         const mat = (await import(path)).materials()
         const tiles = mat[family]
+        if (family === 'beacon' || family === 'dock') {
+          const alpha = tiles[20].source.resource.getContext('2d').getImageData(0, 0, 68, 48).data
+          if (alpha.filter((v: number, i: number) => i % 4 === 3 && !v).length < 700)
+            throw Error('blocked truss')
+          if (mat.beaconRail.source.resource.toDataURL() === mat.dockRail.source.resource.toDataURL())
+            throw Error('rails')
+        }
         const seen = new Set()
         for (const tile of tiles) {
           const cv = tile.source.resource

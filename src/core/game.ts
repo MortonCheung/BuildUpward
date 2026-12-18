@@ -1848,6 +1848,8 @@ export class Building {
         const family = siteGeometry[this.spec.id].family
         if (!s.manual && family === 'summit') s.to = ((s.trip + 1) % (Math.floor(n / 12) + 1)) * 12
         if (!s.manual && family === 'relay') s.to = s.from ? 0 : 11 * (1 + (x % Math.floor(n / 11)))
+        if (!s.manual && family === 'dock') s.to = s.from ? 0 : 6 * (1 + (x % Math.floor(n / 6)))
+        if (!s.manual && family === 'beacon') s.to = ((s.trip + 1) % (Math.floor(n / 8) + 1)) * 8
         if (!s.manual && family === 'mine') s.to = s.from ? 0 : 4 * (1 + (x % Math.floor(n / 4)))
         if (!s.manual && family === 'habitat') s.to = s.to ? 5 * Math.ceil(s.to / 5) : s.from ? 0 : 5
         if (!s.manual && family === 'commerce') s.to = s.from ? 0 : 1 + 5 * (x % Math.ceil(n / 5))

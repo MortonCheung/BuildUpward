@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R06.04",
+  "currentTask": "R06.05",
   "tasks": [
     {
       "id": "R00.01",
@@ -1410,31 +1410,70 @@
       "stage": "R06",
       "title": "月球工程",
       "path": "R06_五区内容与差异化美术/04_月球工程.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R06.03"
       ],
-      "next": "检查 /tmp/e64b",
+      "next": "读取 R06.05",
       "evidence": [
-        "reports/revision/R06/lunar/chromium-mine.webm"
+        "reports/revision/R06/lunar/chromium-habitat.webm",
+        "reports/revision/R06/lunar/webkit-mine.webm"
       ],
       "checkpoint": {
         "stage": "R06",
         "task": "R06.04",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "月面基地与采矿场、密封舱与月壤",
+        "remaining": "无",
+        "files": [
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "ee9a2b79f1b719694101c575de037a49899e49d6",
+        "tests": "类型检查、154单测、双端4项复测通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读取 R06.05",
+        "evidence": [
+          "reports/revision/R06/lunar/chromium-habitat.webm",
+          "reports/revision/R06/lunar/webkit-mine.webm"
+        ]
+      },
+      "commit": "ee9a2b79f1b719694101c575de037a49899e49d6"
+    },
+    {
+      "id": "R06.05",
+      "stage": "R06",
+      "title": "深空工程",
+      "path": "R06_五区内容与差异化美术/05_深空工程.md",
+      "status": "partial",
+      "state": "verifying",
+      "dependencies": [
+        "R06.04"
+      ],
+      "next": "查看 /tmp/e65",
+      "evidence": [
+        "reports/revision/R06/orbit/chromium-beacon.webm"
+      ],
+      "checkpoint": {
+        "stage": "R06",
+        "task": "R06.05",
         "status": "verifying",
-        "step": "月面远景复查",
-        "done": "统一地表和两站",
-        "remaining": "避免跨区返回变为通用条形楼",
+        "step": "轨道、镂空与跨区",
+        "done": "两组节点、平台、轨道与舱体",
+        "remaining": "双端结果",
         "files": [
           "M docs/revision-20261217/progress.json",
           " M docs/revision-checkpoint.json",
           " M docs/revision-decisions.md",
-          " M src/Hud.tsx",
           " M src/core/game.ts",
-          " M src/hud.css",
-          " M src/render/environment.ts",
-          " M src/render/feedback.ts",
           " M src/render/materials.ts",
           " M src/render/tower.ts",
           " M src/scene.ts",
@@ -1446,30 +1485,19 @@
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
           "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R06/lunar/",
-          "?? src/render/lunar.ts"
+          "?? reports/revision/R06/orbit/",
+          "?? src/render/orbit.ts"
         ],
         "branch": "experiment/night-20261216",
-        "head": "0f948848b96bd6623d49836064685b07a28efe66",
-        "tests": "双端初测4通过",
-        "pendingTests": "重跑实机和单测",
-        "issues": "待核查",
-        "next": "检查 /tmp/e64b",
+        "head": "ee9a2b79f1b719694101c575de037a49899e49d6",
+        "tests": "155单测",
+        "pendingTests": "WebKit",
+        "issues": "候选",
+        "next": "查看 /tmp/e65",
         "evidence": [
-          "reports/revision/R06/lunar/chromium-mine.webm"
+          "reports/revision/R06/orbit/chromium-beacon.webm"
         ]
       }
-    },
-    {
-      "id": "R06.05",
-      "stage": "R06",
-      "title": "深空工程",
-      "path": "R06_五区内容与差异化美术/05_深空工程.md",
-      "status": "todo",
-      "state": "pending",
-      "dependencies": [
-        "R06.04"
-      ]
     },
     {
       "id": "R06.06",

@@ -237,3 +237,27 @@ it('R06.04 能源平台停靠与矿箱返底', () => {
   }
   expect(mine.service.trip).toBeGreaterThan(3)
 })
+
+it('R06.05 空段同样产生施工，信标与船坞只停靠节点', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  for (const b of g.buildings) {
+    if (b.region === 4) continue
+    b.topK.fill(b.spec.floors)
+    b.delivered = true
+  }
+  for (const i of [6, 9]) {
+    expect(g.select(i)).toBe(true)
+    fire(g)
+    g.tick(4)
+    const b = g.current
+    expect(b.height).toBeGreaterThan(8)
+    expect(b.topK.at(-1)).toBe(b.flightTarget)
+    b.topK.fill(b.spec.floors)
+    b.delivered = true
+  }
+  for (let i = 0; i < 160; i++) {
+    g.tick(0.2)
+    expect(g.buildings[6].service.to % 8).toBe(0)
+    expect(g.buildings[9].service.to % 6).toBe(0)
+  }
+})

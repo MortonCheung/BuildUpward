@@ -168,3 +168,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 参考 [NASA 月面环境](https://www.nasa.gov/reference/moonbase-environment/) 区分防尘、气密和发电设备，[环境美术师地形工作流](https://80.lv/articles/borderlands-and-gears-of-war-artist-on-fast-ue4-scenes) 的尺度分层与 [像素画社区反馈](https://www.reddit.com/r/PixelArt/comments/17iwrah) 对坑缘和斑点的区分。用独立生成的 512×192 月壤弧面连接两站，撞击坑按一致光向画暗壁和亮缘；远地球随已有视差移动。src/render/lunar.ts 在 48 像素网格上生成两套 24 张资产和 12 帧密封服。采矿以矿箱梁架和倾斜输送机为主，基地以气密门、散热器和蓝色太阳翼为主。每四层矿料返底、每五层能源平台停站是候选。复用既有弹簧运动、停稳结算与输入判定。
 
 复查近景和区域往返时发现 80 层基地在返回后只显示两条通用色带。给单站聚焦的分区图块独立 4/5 屏幕像素切换阈值，世界概览继续沿用 7/10。复录 1280×720 已恢复气密舱与太阳翼。小屏与自由拉远仍允许进入简化模式。
+
+### R06.05 深空桁架
+
+参考 [NASA 空间站桁架](https://www.nasa.gov/international-space-station/integrated-truss-structure/) 对载荷、散热结构的分工，[Marco Autilio 模块化设计](https://80.lv/articles/see-how-to-set-up-a-space-station-modular-environment-with-maya-unreal-engine-5) 的拼接思路，以及 [Space Engineers 玩家空间站](https://www.reddit.com/r/spaceengineers/comments/1jw3v3u) 的轮廓辨识。采用自绘镂空桁架，每步增添纵杆、斜撑或节点，保留真实逐层施工。信标窄脊、紫色真空导引、能量舱逐节点运行；船坞宽桁架、锁爪、货架往返。保留远天体和稀疏星云，沿用既有真空防护。src/render/orbit.ts 每套 24 张图块另配 66×24 轨道和 256×48 平台，沿用锚点。停靠步距 8 和 6 为候选。双端测试检查各自 24 张资源不同、井内留白、桁架开口面积和轨道差异。

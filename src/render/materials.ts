@@ -1,3 +1,4 @@
+import { orbitalSet, track, platform } from './orbit'
 import { lunarSet, regolith, suits } from './lunar'
 import { alpineSet, winterCrew, glacier } from './alpine'
 import { cbdSet } from './cbd'
@@ -154,6 +155,8 @@ export function materials() {
           const t = paint(202, 48, (c) => harborFloor(c, i + 1))
           return visual(courses[i], t)
         })
+  const beacon = orbitalSet(false),
+    dock = orbitalSet(true)
   const habitat = lunarSet(false),
     mine = lunarSet(true)
   const summit = alpineSet(false),
@@ -172,6 +175,8 @@ export function materials() {
     ...relay,
     ...habitat,
     ...mine,
+    ...beacon,
+    ...dock,
   ]) {
     tile.source.autoGenerateMipmaps = true
     tile.source.style.maxAnisotropy = 4
@@ -231,6 +236,12 @@ export function materials() {
     ),
     tiles,
     workTiles,
+    beacon,
+    dock,
+    beaconRail: track(false),
+    dockRail: track(true),
+    beaconBase: platform(false),
+    dockBase: platform(true),
     habitat,
     mine,
     regolith: regolith(),

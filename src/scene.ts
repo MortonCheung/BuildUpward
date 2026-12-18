@@ -1,8 +1,8 @@
 import { visual, assetRevision } from './render/catalog'
-import { positions, elevations, mountain, siteGeometry } from './core/config'
+import { mountain, siteGeometry } from './core/config'
 import { environment } from './render/environment'
 import { earth } from './render/site'
-import { Application, Graphics, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
+import { Application, Container, Sprite, TilingSprite, Texture } from 'pixi.js'
 import type { View } from './camera'
 
 import { materials } from './render/materials'
@@ -80,7 +80,6 @@ export async function scene(host: HTMLElement) {
   const textures = [...Object.values(owned).flat(), terrain, ...env.textures]
   const texturePixels = textures.reduce((n, t) => n + t.width * t.height, 0)
   const land = app.stage.addChild(new Container())
-  const terrainShapes = land.addChild(new Graphics())
   const ice = land.addChild(new Sprite(mat.glacier))
   ice.position.set(mountain.left, -mountain.peak.y)
   ice.setSize(mountain.right - mountain.left, mountain.peak.y)
@@ -89,9 +88,14 @@ export async function scene(host: HTMLElement) {
   const west = Math.min(...pads.map((s) => s.x)) - 12
   moon.position.set(west, -pads[0].y)
   moon.setSize(Math.max(...pads.map((s) => s.x)) + 12 - west, 18)
-  terrainShapes.rect(positions[6] - 9, -elevations[6], 18, 1.8).fill(0x697c9a)
   for (const s of siteGeometry)
-    if (!s.required && s.regionId === 4) terrainShapes.rect(s.x - 6, -s.y, 12, 1.8).fill(0x697c9a)
+    if (s.regionId === 4) {
+      const dock = s.family === 'dock'
+      const base = land.addChild(new Sprite(dock ? mat.dockBase : mat.beaconBase))
+      const w = dock ? 16 : 12
+      base.position.set(s.x - w / 2, -s.y)
+      base.setSize(w, 3.2)
+    }
   app.stage.addChild(env.front)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }
