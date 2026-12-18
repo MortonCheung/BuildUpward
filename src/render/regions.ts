@@ -77,3 +77,21 @@ export const lighting: Record<string, [number, number]> = {
   moon: [0x8ebdff, -1],
   deep: [0xae88ff, 1],
 }
+
+// Surface response and local emitter are intentionally separate from the sky wash.
+export const daylight: Record<string, number> = {
+  home: 0xe3ebff,
+  city: 0xd5eaff,
+  peak: 0xc6e4ff,
+  moon: 0x9ca6cf,
+  deep: 0xb9b3ec,
+}
+export function ambientTint(weights: { id: string; weight: number }[]) {
+  let color = 0
+  for (const shift of [16, 8, 0]) {
+    let value = 0
+    for (const w of weights) value += ((daylight[w.id] >> shift) & 255) * w.weight
+    color |= Math.round(value) << shift
+  }
+  return color
+}

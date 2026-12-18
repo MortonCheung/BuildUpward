@@ -2,7 +2,7 @@ import { visual } from './catalog'
 import { cloudTexture } from './providers'
 import { AlphaFilter, Rectangle, Container, Graphics, Sprite, Texture, TilingSprite } from 'pixi.js'
 import { skyGradient, skyline } from './site'
-import type { View } from '../camera'
+import { layout, type View } from '../camera'
 import { paint } from './brush'
 import { horizon } from './horizon'
 import { anchors, themes, RegionBlend, layerPose, skyLayers, lighting } from './regions'
@@ -148,11 +148,20 @@ export function environment(stage: Container) {
             return s
           })
         : []
+    const flakes = Array.from({ length: id === 'peak' ? 24 : space ? 8 : 0 }, (_, i) => {
+      const s = group.addChild(new Sprite(Texture.WHITE))
+      s.tint = id === 'peak' ? 0xffffff : 0xb3d9ff
+      s.alpha = id === 'peak' ? 0.58 : 0.32
+      s.setSize((i % 3) + 1, (i % 3) + 1)
+      s.visible = false
+      return s
+    })
     const ambient = group.addChild(new Sprite(wash))
     const [color, direction] = lighting[id]
     ambient.tint = color
     ambient.anchor.set(0.5)
     return {
+      flakes,
       clouds,
       ambient,
       direction,
@@ -177,7 +186,7 @@ export function environment(stage: Container) {
   function moveClouds(clouds: Sprite[], x: number, w: number, h: number) {
     const span = w + h * 0.36
     clouds.forEach((s, i) => {
-      const phase = x + ((i - 1) * span) / 3 + h * 0.18 + wind * (1 + i * 0.28)
+      const phase = x + ((i - 1) * span) / 3 + h * 0.18 + Math.floor(performance.now() / 250) * (1 + i * 0.28)
       s.x = phase - Math.floor(phase / span) * span - h * 0.18
     })
   }
@@ -188,11 +197,25 @@ export function environment(stage: Container) {
     textures: [sky, district, wash, cloud, tree, sunTex, blocks, ...Object.values(bands)],
     stats: () => active,
     breeze(v: View) {
-      const next = Math.floor(performance.now() / 250)
-      if (v.floor < 12 || wind === next || !active.some((a) => a.id === 'home')) return false
+      const snow = active.some((a) => a.id === 'peak')
+      const time = performance.now()
+      const next = Math.floor(time / (snow ? 83 : 250))
+      if (wind === next || !active.some((a) => a.id !== 'city' && (a.id !== 'home' || v.floor >= 12)))
+        return false
       wind = next
-      const layer = layerPose(v.w, v.h, v.originX, v.worldGround, v.floor, skyLayers.depth, anchors.home)
-      moveClouds(cache.get('home')!.clouds, layer.x, v.w, v.h)
+      for (const { id } of active) {
+        const c = cache.get(id)!
+        const layer = layerPose(v.w, v.h, v.originX, v.worldGround, v.floor, skyLayers.depth, anchors[id])
+        if (id === 'home') moveClouds(c.clouds, layer.x, v.w, v.h)
+        c.flakes.forEach((s, i) => {
+          const speed = (id === 'peak' ? 1 : 0.12) * (1 + (i % 3) * 0.25)
+          s.visible = true
+          s.position.set(
+            (((i * 157 + layer.x + time * 0.018 * speed) % v.w) + v.w) % v.w,
+            (((i * 73 + layer.y + time * 0.044 * speed) % v.h) + v.h) % v.h,
+          )
+        })
+      }
       return true
     },
     get moving() {
@@ -207,8 +230,8 @@ export function environment(stage: Container) {
         const { street, city } = cache.get(id)!
         return { id, mid: street.tilePosition.x, far: city.tilePosition.x }
       }),
-    update({ w, h, originX, worldGround: b, floor }: View, lit: boolean, dt: number) {
-      active = blend.sample((w * 0.5 - originX) / floor, w / floor, dt)
+    update({ w, h, originX, worldGround: b, floor, overview }: View, lit: boolean, dt: number) {
+      active = blend.sample((w * (overview ? 0.5 : layout.center) - originX) / floor, w / floor, dt)
       screen.width = w
       screen.height = h
       if (overlay && active[1]?.id !== overlay.label) {

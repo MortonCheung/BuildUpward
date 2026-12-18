@@ -192,3 +192,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 对照 [GPU Gems](https://developer.nvidia.com/gpugems/gpugems/part-v-performance-and-practicalities/chapter-35-leveraging-high-quality-software)、[Godot 二维灯与遮挡](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html) 以及 [社区法线对比](https://www.reddit.com/r/godot/comments/1qu71ln/use_normal_maps/) 选择固定方向光烘焙加世界空间移动灯，避免持续重算法线。核对 tools-inventory.csv 与本地 README。FancyLighting 0168269 是 tModLoader，Scallop 7e568b9 针对 URP，Laigter 0174670 是 GPL Qt 工具，均不嵌入。Dynamic Lights 无可核实授权，未取源码。沿用 PixelCore d6ed15e 既有样张的分层方式。node tools/cab-light.mjs 用 Xprite Lighter 9324f3f 和 PixelFX 5294518 编码器处理自绘 home.car.png，输出 normal.png、emissive.png 与实际使用的 cab.key.png。运行时复用图块、双侧衰减与轨道遮挡遮罩、接地影及柔光叠加，非全局光追。替换车体后应重新生成。低配禁用、远景减弱，开发服 ?light=0 可关闭。
 
 1280×720 同种子，录屏中各 175–176 个 rAF 间隔，关/开/低配 P95、P99 毫秒分别为 Chromium 18.5/19、18.4/18.7、18.4/18.8；WebKit 28/33、27/32、28/31。WebKit 关闭时一次超过 50ms。样本短且含截图开销，不据此推断性能提升。逐帧核对 5.20–5.32 秒光源跟随车体，界面未受叠加影响。
+
+### R07.04 区域光与风雪
+
+参考 [Kingdom 创作者访谈](https://www.gamedeveloper.com/design/-i-kingdom-two-crowns-i-and-the-practical-intersection-of-pixel-art-and-roguelike-design)、本地 [FancyLighting](https://github.com/RandomComputerUser/FancyLighting) 及 [tModLoader 玩家报告](https://github.com/tModLoader/tModLoader/issues/3100)，将物体照明和背景留在不同图层，避免近处的灯压掉远景。沿用 RegionBlend 权重插值表面环境光，机舱照明跟随所在站点。住宅保持暖灯，商务使用玻璃反射与蓝色设备灯，山地冷色与最多 24 个雪点，月球降低环境光并反转加强投影，深空突出局部信号。月面和深空各 8 颗远景光尘，低配或减少动态时不更新天气。无昼夜经济时间。?light=0 仅关闭物体照明以便对照，保留环境层。

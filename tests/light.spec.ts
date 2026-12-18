@@ -77,3 +77,45 @@ test('R07.03 住宅移动光、接触影与低配回退', async ({ browser, brow
     if (dir) await p.video()!.saveAs(dir + '/' + browserName + '.webm')
   }
 })
+
+test('R07.04 五区同尺度光照切换与跨区', async ({ browser, browserName, baseURL }) => {
+  test.setTimeout(48000)
+  const dir = process.env.ZONE_FILM
+  const c = await browser.newContext({
+    baseURL,
+    viewport: { width: 1280, height: 720 },
+    recordVideo: dir ? { dir: 'test-results/zones', size: { width: 960, height: 540 } } : undefined,
+  })
+  const p = await c.newPage()
+  const errors: string[] = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  try {
+    for (const light of [0, 1]) {
+      await p.goto('/?lab=1&stage=5&seed=41&light=' + light)
+      await expect(p.locator('meta[name=bu-head]')).toHaveAttribute(
+        'content',
+        execSync('git rev-parse HEAD').toString().trim(),
+      )
+      await expect(p.locator('meta[name=build-upward]')).toHaveAttribute(
+        'content',
+        'BU-night-02:' + process.cwd(),
+      )
+      for (const [id, name] of [
+        [0, 'home'],
+        [2, 'city'],
+        [4, 'peak'],
+        [5, 'moon'],
+        [6, 'deep'],
+      ] as const) {
+        await p.getByTestId('focus-' + id).click()
+        await p.waitForTimeout(1150)
+        await expect.poll(() => p.evaluate(() => (window as any).__bu.stats().environment[0]?.id)).toBe(name)
+        if (dir) await p.screenshot({ path: dir + '/' + browserName + light + '-' + name + '.jpg' })
+      }
+    }
+    expect(errors).toEqual([])
+  } finally {
+    await c.close()
+    if (dir) await p.video()!.saveAs(dir + '/' + browserName + '.webm')
+  }
+})

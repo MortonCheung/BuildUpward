@@ -34,7 +34,10 @@ export class WorkLights extends Container {
     this.spill.tint = 0xffc570
     this.contact.tint = this.shadow.tint = 0x0a1027
   }
-  project(y: number, w: number, h: number, scale: number, charge: number, far: boolean) {
+  project(y: number, w: number, h: number, scale: number, charge: number, far: boolean, zone = 0) {
+    const direction = zone === 3 ? -1 : 1
+    this.spill.tint = [0xffc570, 0x86edff, 0xc9f4ff, 0xf9fcff, 0x92c6ff][zone]
+    this.key.visible = zone === 0
     const mid = y - h / 2
     const gain = far ? 0.35 : 1
     this.spill.position.set(0, mid)
@@ -49,8 +52,8 @@ export class WorkLights extends Container {
     this.contact.position.set(9 * scale, 2 * scale)
     this.contact.setSize(w * (3.2 - proximity), h * 0.46)
     this.contact.alpha = 0.85 * proximity * gain
-    this.shadow.position.set(w * 0.66, mid + h * 0.24)
+    this.shadow.position.set(direction * w * (zone === 3 ? 0.83 : 0.66), mid + h * 0.24)
     this.shadow.setSize(w * 0.95, h * 2)
-    this.shadow.alpha = 0.66 * gain
+    this.shadow.alpha = (zone === 3 ? 0.95 : 0.66) * gain
   }
 }

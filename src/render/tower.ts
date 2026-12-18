@@ -106,10 +106,11 @@ export class Tower extends Container {
     mode: 'A' | 'B',
     events: readonly Cue[],
     lighting = true,
+    ambient = 0xe3ebff,
   ) {
     const { view: v, game: g } = frame
     const family = siteGeometry[frame.id].family
-    const litMode = lighting && family === 'home' && v.floor >= 7
+    const litMode = lighting && v.floor >= 5
     const set = family === 'home' ? null : this.mat[family]
     const orbital = family === 'beacon' || family === 'dock'
     const courses = set ?? (family === 'home' && this.mat.harbor.length ? this.mat.harbor : null)
@@ -131,6 +132,7 @@ export class Tower extends Container {
     const key = [
       signature,
       litMode,
+      ambient,
       doors,
       v.spring,
       v.x,
@@ -299,9 +301,17 @@ export class Tower extends Container {
     if (litMode) {
       this.lamps ??= this.structure.addChild(new WorkLights(this.mat))
       this.lamps.visible = true
-      this.lamps.project(y, width, height, scale, g.charge, v.overview || !v.selected)
+      this.lamps.project(
+        y,
+        width,
+        height,
+        scale,
+        g.charge,
+        v.overview || !v.selected,
+        siteGeometry[frame.id].regionId,
+      )
     } else if (this.lamps) this.lamps.visible = false
-    this.body.tint = litMode ? 0xe3ebff : 0xffffff
+    this.body.tint = litMode ? ambient : 0xffffff
     return true
   }
   private markers(w: number, b: number, f: number, height: number, hide: boolean, vh: number) {

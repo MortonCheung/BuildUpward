@@ -1,3 +1,4 @@
+import { ambientTint } from './render/regions'
 import { visual, assetRevision } from './render/catalog'
 import { mountain, siteGeometry } from './core/config'
 import { environment } from './render/environment'
@@ -161,6 +162,7 @@ export async function scene(host: HTMLElement) {
     }
     particles = 0
     lod = 0
+    const ambient = ambientTint(env.stats())
     for (const frame of frames) {
       let tower = towers.get(frame.id)
       if (!tower) {
@@ -175,6 +177,7 @@ export async function scene(host: HTMLElement) {
           reduce.matches || quality === 'low' ? 'A' : mode,
           events,
           lightEnabled && quality !== 'low',
+          ambient,
         )
       )
         dirty = true
