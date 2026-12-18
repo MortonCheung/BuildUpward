@@ -262,6 +262,12 @@ export function materials() {
       'cab.key',
       paint(48, 36, () => {}),
     ),
+    weld: paint(11, 11, (c) => {
+      rect(c, 'white', 4, 2, 3, 7)
+      rect(c, 'white', 2, 4, 7, 3)
+      rect(c, 'white', 5, 0, 1, 11)
+      rect(c, 'white', 0, 5, 11, 1)
+    }),
     symbols,
     digits,
     ring: visual('qte.ring', ring),

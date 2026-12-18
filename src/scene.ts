@@ -174,7 +174,7 @@ export async function scene(host: HTMLElement) {
           frame,
           counts,
           dt,
-          reduce.matches || quality === 'low' ? 'A' : mode,
+          reduce.matches || document.documentElement.dataset.dim === '1' || quality === 'low' ? 'A' : mode,
           events,
           lightEnabled && quality !== 'low',
           ambient,

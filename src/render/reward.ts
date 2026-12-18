@@ -144,6 +144,7 @@ export class Rewards extends Container {
     tint: number,
     far: boolean,
     delay = 0,
+    weld = false,
   ) {
     for (let i = 0; i < n; i++) {
       const e = this.slot(priority, far ? payout.caps.distant : payout.caps.motes)
@@ -151,7 +152,7 @@ export class Rewards extends Container {
       const coin = priority > 0,
         dir = origin < 0 ? -1 : 1
       const seed = (++this.serial * 0.6180339887) % 1
-      e.s.texture = coin ? this.mat.coin : Texture.WHITE
+      e.s.texture = coin ? this.mat.coin : weld ? this.mat.weld : Texture.WHITE
       e.s.tint = tint
       e.s.visible = true
       e.age = -delay
@@ -162,7 +163,7 @@ export class Rewards extends Container {
       e.floor = floor
       e.dy = dy
       e.spin = coin ? 9 + seed * 10 : 0
-      e.size = coin ? 13 + seed * 5 : 3 + seed * 4
+      e.size = coin ? 13 + seed * 5 : weld ? 8 + seed * 6 : 3 + seed * 4
       e.priority = priority
     }
   }
@@ -261,6 +262,14 @@ export class Rewards extends Container {
     }
   }
   private cue(e: Cue, cfg: typeof payout.A, far: boolean) {
+    if (e.kind === 'work') {
+      const major = e.amount === 2
+      const side = e.floor % 2 ? 1 : -1
+      const n = far || cfg === payout.A ? 1 : major ? 4 : 2
+      this.spray(n, 0.18 * side, e.floor, 0, 0, major ? gold : 0xa3eeff, far, 0, true)
+      if (n > 1) this.spray(n - 1, -0.18 * side, e.floor, 2, 0, 0xeadac2, far, 0.035)
+      return
+    }
     if (e.kind === 'cross') {
       this.spray(1, 0.17, e.floor, 0, 0, 0xb7dcea, far)
       return
@@ -381,7 +390,7 @@ export class Rewards extends Container {
       this.beam.tint = 0xffdf69
       this.beam.position.set(0, b - (g.height - this.previousLit + 0.45) * v.floor)
       this.beam.setSize(v.width * 1.6, Math.max(32, v.floor * 1.5))
-      this.beam.alpha = (1 - this.litAge / 0.17) * 0.83
+      this.beam.alpha = (1 - this.litAge / 0.17) * (mode === 'A' ? 0.24 : 0.83)
     }
     return true
   }

@@ -54,7 +54,18 @@ export type GameEvent = {
   impact?: number
   balanceAfter?: number
   price?: number
-  kind: 'cross' | 'accepted' | 'miss' | 'launch' | 'coin' | 'apex' | 'land' | 'combo' | 'upgrade' | 'delivery'
+  kind:
+    | 'work'
+    | 'cross'
+    | 'accepted'
+    | 'miss'
+    | 'launch'
+    | 'coin'
+    | 'apex'
+    | 'land'
+    | 'combo'
+    | 'upgrade'
+    | 'delivery'
   index: number
   floor: number
   amount: number
@@ -1750,6 +1761,15 @@ export class Building {
     while (first <= covered) {
       while (this.cursor < k && this.baseline[this.cursor] < first) this.cursor++
       const last = this.spec.floors > 4096 ? Math.min(covered, this.baseline[this.cursor] ?? covered) : first
+      // One contact per real construction crossing, even with fractional income.
+      // Stress worlds keep their interval-only presentation.
+      if (k === workRules.units && this.spec.floors <= 4096) {
+        const unit = k / workRules.stages
+        const before = k - this.cursor
+        const stage =
+          Math.floor((before + Math.min(this.work, this.cursor)) / unit) > Math.floor(before / unit)
+        this.emit('work', last, stage ? 2 : 1)
+      }
       for (let pass = 0; pass < Math.min(this.work, this.cursor); pass++) {
         const base = Math.ceil(
           ((rules.coinsPerFloor + delta('yield', this.bonusRanks[0])) * (this.cursor - pass)) / k,

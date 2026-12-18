@@ -1499,3 +1499,15 @@
 #hud [data-space='true'] :is(.global, .local)::before {
   background: radial-gradient(ellipse farthest-side, #fff4d8ee 30%, #fff4d8c9 66%, transparent);
 }
+
+#hud .settings {max-height: 72vh;overflow-y:auto}
+:root[data-dim='1'] #hud .goldfall {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-dim='1']) #hud .reveal[data-tier='2'] {
+    animation: prize-glint .42s ease-out;
+  }
+}
+@keyframes prize-glint {
+  from {text-shadow:0 0 14px #f7b6ff; color:#7b2887}
+  to {text-shadow:0 0 0 transparent}
+}

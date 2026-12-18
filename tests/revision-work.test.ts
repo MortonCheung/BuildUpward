@@ -181,3 +181,21 @@ it('R01.05 新档施工余数缺失、空值、越界一律拒绝', () => {
     expect(() => Game.restore(JSON.stringify(d))).toThrow()
   }
 })
+it('R07.05 有效经过每层一次火花，结构升级四次，饱和仅通行', () => {
+  const g = new Game(() => 0.99, undefined, 41).enableFineWork()
+  g.levels[2] = 1
+  const hits: number[] = []
+  let paid = 0
+  g.onEvent = (e) => {
+    if (e.floor === 7 && e.kind === 'work') hits.push(e.amount)
+    if (e.kind === 'coin' && e.source?.startsWith('pass')) paid += e.amount
+  }
+  for (let i = 0; i < 25; i++) {
+    g.begin()
+    g.drag(1)
+    g.release()
+    g.tick(10)
+  }
+  expect(hits).toEqual(Array.from({ length: 20 }, (_, i) => ((i + 1) % 5 === 0 ? 2 : 1)))
+  expect(paid).toBeGreaterThan(0)
+})

@@ -196,3 +196,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R07.04 区域光与风雪
 
 参考 [Kingdom 创作者访谈](https://www.gamedeveloper.com/design/-i-kingdom-two-crowns-i-and-the-practical-intersection-of-pixel-art-and-roguelike-design)、本地 [FancyLighting](https://github.com/RandomComputerUser/FancyLighting) 及 [tModLoader 玩家报告](https://github.com/tModLoader/tModLoader/issues/3100)，将物体照明和背景留在不同图层，避免近处的灯压掉远景。沿用 RegionBlend 权重插值表面环境光，机舱照明跟随所在站点。住宅保持暖灯，商务使用玻璃反射与蓝色设备灯，山地冷色与最多 24 个雪点，月球降低环境光并反转加强投影，深空突出局部信号。月面和深空各 8 颗远景光尘，低配或减少动态时不更新天气。无昼夜经济时间。?light=0 仅关闭物体照明以便对照，保留环境层。
+
+### R07.05 施工接触与减少闪光
+
+依据 [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/basic/)、[Pixi 精灵批处理建议](https://pixijs.com/7.x/guides/production/performance-tips) 和 [玩家关于遮挡与粒子开关的讨论](https://www.reddit.com/r/memeframe/comments/1xsw12g/please_de_enoght_whit_the_particals_effect/)，不用叠加全屏白闪。沿用本项目 materials 的 Canvas 生成器和 Rewards 池。weld 为原创 11×11 白色十字星，中央锚点，按施工级别染青或金，0.20–0.33 秒，尘土延后 35ms。普通近景 2 星 1 尘，跨五级 4 星 3 尘，远景或减光单星。游戏事件 work 只描述实际增量，零金币施工也可见，饱和楼层不发，压力世界沿用区间表现。24 条之后限流施工表现，账本不丢。金币仍使用原币图标，竣工独占逐层点亮和高优先级双向爆发，稀有奖才有金雨。混音设置中可当场减少闪光，本次页面有效，不写存档。保留系统减少动态与低画质策略及原声音事件。

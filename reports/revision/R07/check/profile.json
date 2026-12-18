@@ -1,0 +1,288 @@
+{
+  "head": "0251497e8aa1e2502498a41b72c1738aec27ddf6",
+  "host": "Apple M5",
+  "browserName": "chromium",
+  "version": "159.0.8154.6",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "cases": [
+    {
+      "query": "&stress=36",
+      "before": 10204912,
+      "after": 10577888,
+      "dpr": 1,
+      "frames": 361,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "long50": 0,
+      "metrics": {
+        "logic": 12.79999977350235,
+        "tower": 66.20000070333481,
+        "draws": 2590
+      },
+      "first": {
+        "renders": 54,
+        "rangeUpdates": 31,
+        "staticBuilds": 3,
+        "peakParticles": 102,
+        "objects": 249,
+        "ranges": 4,
+        "resolution": 1,
+        "textures": 332,
+        "texturePixels": 4955287,
+        "towers": 1,
+        "trailPx": 24.472168642241378,
+        "particles": 98,
+        "lod": 0,
+        "groundOrigin": 759.5999999999999,
+        "groundPeriod": 227.48275862068965,
+        "cityOffset": 725.9399999999999,
+        "environment": [
+          {
+            "id": "home",
+            "weight": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "home",
+            "mid": -395.3789762931035,
+            "far": -407.2589762931035
+          }
+        ],
+        "hud": 33,
+        "visible": 1,
+        "pose": {
+          "originX": 759.5999999999999,
+          "ground": 689.4,
+          "floor": 17.772090517241377
+        }
+      },
+      "last": {
+        "renders": 416,
+        "rangeUpdates": 109,
+        "staticBuilds": 3,
+        "peakParticles": 102,
+        "objects": 252,
+        "ranges": 3,
+        "resolution": 1,
+        "textures": 332,
+        "texturePixels": 4955287,
+        "towers": 1,
+        "trailPx": 0,
+        "particles": 0,
+        "lod": 0,
+        "groundOrigin": 759.5999999999999,
+        "groundPeriod": 227.48275862068965,
+        "cityOffset": 725.9399999999999,
+        "environment": [
+          {
+            "id": "home",
+            "weight": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "home",
+            "mid": -395.3789762931035,
+            "far": -407.2589762931035
+          }
+        ],
+        "hud": 127,
+        "visible": 1,
+        "pose": {
+          "originX": 759.5999999999999,
+          "ground": 689.4,
+          "floor": 17.772090517241377
+        }
+      }
+    },
+    {
+      "query": "&stress=1000000",
+      "before": 8742768,
+      "after": 8878876,
+      "dpr": 1,
+      "frames": 361,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "long50": 0,
+      "metrics": {
+        "logic": 1.7999999523162842,
+        "tower": 7.600000083446503,
+        "draws": 0
+      },
+      "first": {
+        "renders": 2,
+        "rangeUpdates": 1,
+        "staticBuilds": 3,
+        "peakParticles": 0,
+        "objects": 125,
+        "ranges": 3,
+        "resolution": 1,
+        "textures": 332,
+        "texturePixels": 4955287,
+        "towers": 1,
+        "trailPx": 0,
+        "particles": 0,
+        "lod": 1,
+        "groundOrigin": 759.5999999999999,
+        "groundPeriod": 0.008444150542551392,
+        "cityOffset": 725.9399999999999,
+        "environment": [
+          {
+            "id": "home",
+            "weight": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "home",
+            "mid": -392.18011874586705,
+            "far": -404.06011874586704
+          }
+        ],
+        "hud": 1,
+        "visible": 1,
+        "pose": {
+          "originX": 759.5999999999999,
+          "ground": 689.4,
+          "floor": 0.0006596992611368275
+        }
+      },
+      "last": {
+        "renders": 2,
+        "rangeUpdates": 1,
+        "staticBuilds": 3,
+        "peakParticles": 0,
+        "objects": 125,
+        "ranges": 3,
+        "resolution": 1,
+        "textures": 332,
+        "texturePixels": 4955287,
+        "towers": 1,
+        "trailPx": 0,
+        "particles": 0,
+        "lod": 1,
+        "groundOrigin": 759.5999999999999,
+        "groundPeriod": 0.008444150542551392,
+        "cityOffset": 725.9399999999999,
+        "environment": [
+          {
+            "id": "home",
+            "weight": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "home",
+            "mid": -392.18011874586705,
+            "far": -404.06011874586704
+          }
+        ],
+        "hud": 1,
+        "visible": 1,
+        "pose": {
+          "originX": 759.5999999999999,
+          "ground": 689.4,
+          "floor": 0.0006596992611368275
+        }
+      }
+    },
+    {
+      "query": "&lab=1&stage=2",
+      "before": 17685408,
+      "after": 18208212,
+      "dpr": 1,
+      "frames": 361,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "long50": 0,
+      "metrics": {
+        "logic": 18.70000034570694,
+        "tower": 85.00000041723251,
+        "draws": 1762
+      },
+      "first": {
+        "renders": 93,
+        "rangeUpdates": 12,
+        "staticBuilds": 4,
+        "peakParticles": 75,
+        "objects": 203,
+        "ranges": 1,
+        "resolution": 1,
+        "textures": 332,
+        "texturePixels": 4955287,
+        "towers": 1,
+        "trailPx": 69.96249038605762,
+        "particles": 21,
+        "lod": 0,
+        "groundOrigin": -3341.761901247325,
+        "groundPeriod": 1185.9775280898873,
+        "cityOffset": 110.73571481290128,
+        "environment": [
+          {
+            "id": "city",
+            "weight": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "city",
+            "mid": -910.661497032185,
+            "far": -680.1488357488964
+          }
+        ],
+        "hud": 26,
+        "visible": 1,
+        "pose": {
+          "originX": -3341.761901247325,
+          "ground": 709.4,
+          "floor": 92.65449438202245
+        }
+      },
+      "last": {
+        "renders": 455,
+        "rangeUpdates": 47,
+        "staticBuilds": 4,
+        "peakParticles": 90,
+        "objects": 224,
+        "ranges": 3,
+        "resolution": 1,
+        "textures": 332,
+        "texturePixels": 4955287,
+        "towers": 1,
+        "trailPx": 88.91999999999999,
+        "particles": 35,
+        "lod": 0,
+        "groundOrigin": -3341.761901247325,
+        "groundPeriod": 1185.9775280898873,
+        "cityOffset": 110.73571481290128,
+        "environment": [
+          {
+            "id": "city",
+            "weight": 1
+          }
+        ],
+        "offsets": [
+          {
+            "id": "city",
+            "mid": -910.661497032185,
+            "far": -680.1488357488964
+          }
+        ],
+        "hud": 160,
+        "visible": 1,
+        "pose": {
+          "originX": -3341.761901247325,
+          "ground": 709.4,
+          "floor": 92.65449438202245
+        }
+      }
+    }
+  ]
+}
