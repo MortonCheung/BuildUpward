@@ -109,6 +109,7 @@ const regionInfo = [
   { name: '深空', key: '信标回执' },
 ]
 // Experimental world units. Index is the durable building ID, not spatial order.
+export const shaftWidth = 1.02 * 1.34
 export const buildingWidth = 4.2
 // Append-only save slots. Region order, construction order and spatial order are independent.
 export const legacyWorldSize = 7

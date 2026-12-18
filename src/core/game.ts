@@ -1,6 +1,6 @@
 import { rank, effect, candidateLimit, delta, upgrades, upgradeIds, quote, migrateUpgrades } from './upgrades'
 import { options } from './presentation'
-import { abilities } from './config'
+import { abilities, shaftWidth } from './config'
 import { economy, steep, breakthroughs } from './config'
 import { Surprise } from './surprise'
 import { automation, regions, worldSpecs, beaconId, legacyWorldSize, siteGeometry } from './config'
@@ -1044,6 +1044,17 @@ export class Building {
   flightAge = 0
   releaseCharge = 0
   flightTarget = 0
+  sweepPlan: {
+    at: number
+    flightId: number
+    target: number
+    upTime: number
+    width: number
+    ground: number
+  } | null = null
+  get sweepAge() {
+    return this.sweepPlan ? this.game.time - this.sweepPlan.at : Infinity
+  }
   delivering = false
   delivered = false
   pendingChoice = false
@@ -1216,6 +1227,7 @@ export class Building {
       speedLevel,
     } = this
     return {
+      sweepPlan: this.sweepPlan,
       manualPriority: this.manualPriority,
       operator: this.operator,
       autoHit: this.autoHit,
@@ -1270,6 +1282,25 @@ export class Building {
   restoreState(d: ReturnType<Building['snapshot']>) {
     if (d.siteId === undefined) d.siteId = this.spec.id
     if (d.siteId !== this.spec.id) throw Error('建筑编号无效')
+    d.sweepPlan ??= null
+    if (d.sweepPlan !== null) {
+      const p = d.sweepPlan
+      if (
+        !p ||
+        !natural(p.target) ||
+        !p.target ||
+        p.target > this.spec.floors ||
+        !Number.isFinite(p.at) ||
+        p.at < 0 ||
+        p.at > this.game.time + epsilon ||
+        !Number.isFinite(p.upTime) ||
+        p.upTime <= 0 ||
+        p.width !== shaftWidth ||
+        p.ground !== siteGeometry[this.spec.id].y ||
+        p.flightId !== d.flightId + Number(d.pendingTap || d.phase === 'rebound')
+      )
+        throw Error('回弹计划无效')
+    }
     d.manualPriority ??= false
     d.operator ??= 0
     d.autoHit ??= false
@@ -1433,7 +1464,10 @@ export class Building {
     return Math.max(0, this.flightSeconds - this.flightAge)
   }
   private get stats() {
-    const stats = resolveStats(this.spec, this.game.levels, this.game.tiers, Math.floor(this.growth))
+    return this.statsAt(this.growth)
+  }
+  private statsAt(growth: number) {
+    const stats = resolveStats(this.spec, this.game.levels, this.game.tiers, Math.floor(growth))
     if (this.game.tiers[0] >= (this.spec.minTier ?? 1))
       stats.power +=
         (this.game.levels[0] - 1) * (breakthroughs[this.game.breakthrough].power - rules.powerPerLevel)
@@ -1564,7 +1598,8 @@ export class Building {
     this.autoFlight = source === 'auto'
     this.releaseCharge = ratio
     this.charge = 0
-    this.flightTarget = Math.max(1, Math.round(this.maxHeight * ratio))
+    if (source !== 'qte') this.sweepPlan = null
+    this.flightTarget = this.sweepPlan?.target ?? Math.max(1, Math.round(this.maxHeight * ratio))
     const plan = this.autoFlight ? this.crewPlan : null
     if (plan) {
       if (plan.support) {
@@ -1649,6 +1684,17 @@ export class Building {
       this.fail(reason)
       return reason
     }
+    const next = this.statsAt(this.growth + this.reboundGain(this.combo + 1))
+    const ceiling = this.delivered ? this.spec.floors : Math.min(this.spec.floors, next.power)
+    const target = Math.max(1, Math.round(ceiling * normalize(this.releaseCharge + rules.reboundBoost)))
+    this.sweepPlan = {
+      flightId: this.flightId + 1,
+      at: this.game.time,
+      target,
+      upTime: createProfile(target, next.speed).upTime,
+      width: shaftWidth,
+      ground: siteGeometry[this.spec.id].y,
+    }
     this.attempt = 'accepted'
     this.emit('accepted')
     if (this.phase === 'down') this.pendingTap = true
@@ -1660,19 +1706,18 @@ export class Building {
     if (!this.game.rhythm.protect(this.combo)) this.combo = 0
     this.emit('miss')
   }
+  private reboundGain(combo: number) {
+    if (this.delivered || this.flightTarget <= 1) return 0
+    return (
+      rules.breakthrough + (combo % talentTuning.chain === 0 ? this.game.rhythm.amount('momentum', 'hit') : 0)
+    )
+  }
   private rebound() {
     this.pendingTap = false
     this.phase = 'rebound'
     this.reboundAge = 0
     this.combo++
-    if (
-      !this.delivered &&
-      this.flightTarget > 1 &&
-      this.combo % talentTuning.chain === 0 &&
-      this.game.rhythm.amount('momentum', 'hit')
-    )
-      this.growth += this.game.rhythm.amount('momentum', 'hit')
-    if (!this.delivered && this.flightTarget > 1) this.growth += rules.breakthrough
+    this.growth += this.reboundGain(this.combo)
     // Extra prefixes have neither a coin roll nor recursive triggers. A newly
     // saturated roof receives its sweep on the guaranteed rebound descent.
     const extra = workBudget(this.topK.length, this.game.rhythm.hit(), this.work)
@@ -1815,6 +1860,7 @@ export class Building {
     } else if (this.pendingTap) this.rebound()
 
     if (this.auto && !this.autoFlight) {
+      this.sweepPlan = null
       this.phase = 'idle'
       this.combo = 0
     }

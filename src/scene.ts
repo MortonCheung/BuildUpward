@@ -21,6 +21,8 @@ export type Frame = {
     v?: number
     a?: number
     profile?: { impactSpeed: number; target: number; upTime: number }
+    sweepPlan?: import('./core/game').Building['sweepPlan']
+    sweepAge?: number
     flightId?: number
     flightAge?: number
     releaseCharge?: number

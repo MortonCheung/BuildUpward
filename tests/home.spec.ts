@@ -148,7 +148,7 @@ test('05.02 逐帧读取实际光束和运营位置', async ({ page: p, browserN
             g.launchSource,
             g.flightAge,
             g.y,
-            b.visible ? b.height / v.floor : 0,
+            b.visible ? (v.ground - b.y + b.height) / v.floor : 0,
             b.visible ? b.alpha : 0,
             this.longest,
             g.serviceY,

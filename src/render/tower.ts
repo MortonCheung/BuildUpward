@@ -1,4 +1,4 @@
-import { siteGeometry } from '../core/config'
+import { siteGeometry, shaftWidth } from '../core/config'
 import { workState, workRules } from '../core/construction'
 import { Container, Sprite, Text, Texture, TilingSprite } from 'pixi.js'
 import { Impulse } from './impulse'
@@ -118,7 +118,7 @@ export class Tower extends Container {
       p = worldPixels(v.pit, f)
     const top = -Math.max(g.height, g.y) * U
     const y = ((v.bottom - v.ground) * U) / f
-    const shaft = c * 1.34
+    const shaft = U * shaftWidth
     const beam = (w - shaft) / 2
     const facing = w / 450
     const scale = w / 420

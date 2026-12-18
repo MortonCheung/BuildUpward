@@ -176,3 +176,9 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R06.06 全区复核
 
 参考 [模块化院落制作](https://80.lv/articles/modeling-and-texturing-assets-and-foliage-for-a-detailed-3d-environment)、[图集变体工作流](https://docs.unity3d.com/es/2021.1/Manual/SpriteAtlasWorkflow.html) 和 [大地图分区讨论](https://vi.reddit.com/r/gamedev/comments/3x099k/what_is_a_good_way_to_procedurally_generate_large/?sort=qa)。按家族维护可独立替换的绘制源，按楼层语义复用主工序。核查发现住宅二号楼只靠色调与随机物件区别，新增每三层一座错层露台，保留共享施工和居住动作，预留井宽。独立生产页面从主线七站与三个选建站逐一进入，选建站实际弹射后返回。没有移植外部引擎或图集资源。
+
+### R07.01 命中即传播
+
+结合 [光束制作复盘](https://80.lv/articles/using-unreal-engine-to-make-an-anime-inspired-stylized-fire-beam-vfx)、[Pixi 混合与精灵变换](https://pixijs.com/guides/components/scene-objects/) 和 [Real Time VFX 渐变噪声讨论](https://realtimevfx.com/t/noise-based-lightning-shader-like-in-zelda/3047)。选择单张预生成噪声渐变上的加色混合，井宽由真实轨道与计划共用，避免低配分支需要全屏后处理。旧两侧金光只供竣工。命中快照按游戏时钟推移，脱离镜头与轿厢裁剪，实际回弹使用同一目标。在途升级不改已锁定高度；施工队在提前命中后预约仍保留落地奖励并接管，接管清除计划。旧档缺少计划时补 null，不追播特效。试验传播 150ms 或短飞上升一半，停留 60ms，回收 230ms，溢出不超过 0.48 层。原先逐帧断言读取下端固定的束长，现测量移动底端加长度恢复实际头部，保留领先判据。
+
+首轮验证发现两处兼容性问题。快照严格校验字段数，空计划改为显式 null 并兼容缺失字段。已命中后允许施工队预约，不能一律拦截。浏览器固定采样改为逐帧监听 QTE 条件，防止选择器退避等待跨过短窗口。

@@ -39,8 +39,8 @@ export class Impulse extends Container {
   constructor(mat: Materials) {
     super()
     for (let i = 0; i < 6; i++) this.lines.push(this.addChild(new Sprite(mat.trail)))
-    for (let i = 0; i < 4; i++) {
-      const beam = this.addChild(new Sprite(i < 2 ? mat.path : mat.glow))
+    for (let i = 0; i < 3; i++) {
+      const beam = this.addChild(new Sprite(i === 0 ? mat.path : mat.glow))
       beam.anchor.set(0.5, 1)
       beam.blendMode = 'add'
       this.beams.push(beam)
@@ -92,24 +92,25 @@ export class Impulse extends Container {
         }
       }
     }
-    const sweep =
-      g.launchSource === 'qte' && g.profile && ['up', 'down'].includes(g.phase)
-        ? sweepPose(g.flightAge ?? 0, g.profile)
-        : { height: 0, opacity: 0 }
+    const plan = g.sweepPlan,
+      beam = this.beams[0]
+    const wasLit = beam.visible
+    const sweep = plan && g.sweepAge !== undefined ? sweepPose(g.sweepAge, plan) : null
+    beam.visible = !!sweep?.opacity
+    if (plan && sweep && beam.visible) {
+      beam.position.set(0, v.worldGround - (plan.ground + sweep.tail) * v.floor)
+      beam.setSize(plan.width * v.floor, (sweep.head - sweep.tail) * v.floor)
+      beam.alpha = sweep.opacity * cfg.kick
+    }
     const celebrating = this.celebration < 1.25
-    for (let i = 0; i < 4; i++) {
-      const beam = this.beams[i],
-        side = i % 2 ? 1 : -1
-      const t = i < 2 ? 1 - sweep.opacity : this.celebration / 0.68
-      beam.visible = t < 1
-      if (!beam.visible) continue
-      beam.tint = i < 2 ? 0x69ffdc : 0xffdc64
-      beam.position.set(side * (i < 2 ? v.cab * 0.52 : v.width * 0.5), v.ground)
-      beam.setSize(
-        i < 2 ? Math.min(9, Math.max(2, v.cab * 0.13)) : 5,
-        i < 2 ? v.floor * sweep.height : v.floor * g.height,
-      )
-      beam.alpha = (1 - t) * cfg.kick
+    for (let i = 1; i <= 2; i++) {
+      const side = this.beams[i]
+      side.visible = this.celebration < 0.68
+      if (!side.visible) continue
+      side.tint = 0xffdc64
+      side.position.set((i === 1 ? -1 : 1) * v.width * 0.5, v.ground)
+      side.setSize(5, v.floor * g.height)
+      side.alpha = (1 - this.celebration / 0.68) * cfg.kick
     }
     for (let i = 0; i < this.confetti.length; i++) {
       const s = this.confetti[i],
@@ -127,6 +128,8 @@ export class Impulse extends Container {
       s.alpha = Math.min(1, (1 - t) * 4)
     }
     if (
+      !wasLit &&
+      !beam.visible &&
       !wasActive &&
       !celebrating &&
       this.confirm >= 0.14 &&
