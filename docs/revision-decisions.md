@@ -172,3 +172,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R06.05 深空桁架
 
 参考 [NASA 空间站桁架](https://www.nasa.gov/international-space-station/integrated-truss-structure/) 对载荷、散热结构的分工，[Marco Autilio 模块化设计](https://80.lv/articles/see-how-to-set-up-a-space-station-modular-environment-with-maya-unreal-engine-5) 的拼接思路，以及 [Space Engineers 玩家空间站](https://www.reddit.com/r/spaceengineers/comments/1jw3v3u) 的轮廓辨识。采用自绘镂空桁架，每步增添纵杆、斜撑或节点，保留真实逐层施工。信标窄脊、紫色真空导引、能量舱逐节点运行；船坞宽桁架、锁爪、货架往返。保留远天体和稀疏星云，沿用既有真空防护。src/render/orbit.ts 每套 24 张图块另配 66×24 轨道和 256×48 平台，沿用锚点。停靠步距 8 和 6 为候选。双端测试检查各自 24 张资源不同、井内留白、桁架开口面积和轨道差异。
+
+### R06.06 全区复核
+
+参考 [模块化院落制作](https://80.lv/articles/modeling-and-texturing-assets-and-foliage-for-a-detailed-3d-environment)、[图集变体工作流](https://docs.unity3d.com/es/2021.1/Manual/SpriteAtlasWorkflow.html) 和 [大地图分区讨论](https://vi.reddit.com/r/gamedev/comments/3x099k/what_is_a_good_way_to_procedurally_generate_large/?sort=qa)。按家族维护可独立替换的绘制源，按楼层语义复用主工序。核查发现住宅二号楼只靠色调与随机物件区别，新增每三层一座错层露台，保留共享施工和居住动作，预留井宽。独立生产页面从主线七站与三个选建站逐一进入，选建站实际弹射后返回。没有移植外部引擎或图集资源。

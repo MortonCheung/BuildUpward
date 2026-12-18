@@ -33,6 +33,17 @@ function repeat(s: TilingSprite, x: number, y: number, w: number, h: number, per
 
 // Local y points down. Each unit of world height is 100 design pixels.
 // Only the parent transform changes as the camera moves.
+const interval = {
+  office: 8,
+  commerce: 5,
+  relay: 11,
+  summit: 12,
+  habitat: 5,
+  mine: 4,
+  beacon: 8,
+  dock: 6,
+}
+
 const U = 100
 const worldPixels = (pixels: number, scale: number) => Math.round(((pixels * U) / scale) * 1e6) / 1e6
 export class Tower extends Container {
@@ -238,16 +249,6 @@ export class Tower extends Container {
         const high = Math.min(g.height, Math.ceil(v.ground / f))
         for (let floor = low; floor <= high && used < 160; floor++) {
           if (set) {
-            const interval = {
-              office: 8,
-              commerce: 5,
-              relay: 11,
-              summit: 12,
-              habitat: 5,
-              mine: 4,
-              beacon: 8,
-              dock: 6,
-            }
             if (family !== 'home' && floor % interval[family] === (family === 'commerce' ? 1 : 0)) {
               const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
               s.visible = true
@@ -259,6 +260,15 @@ export class Tower extends Container {
             continue
           }
           if (family !== 'home') continue
+          if (frame.id === 1 && floor % 3 === 0) {
+            const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
+            s.texture = this.mat.terrace
+            s.tint = 0xffffff
+            s.visible = true
+            place(s, (-w * 118) / 202, -floor * U, (w * 236) / 202, U)
+            used++
+            continue
+          }
           for (const side of [-1, 1]) {
             let seed = (g.decorationSeed ?? 0) ^ Math.imul(floor, 0x9e3779b1) ^ side
             seed = Math.imul(seed ^ (seed >>> 16), 0x7feb352d)

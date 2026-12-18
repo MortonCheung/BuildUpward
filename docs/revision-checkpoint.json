@@ -1,36 +1,34 @@
 {
   "stage": "R06",
-  "task": "R06.05",
+  "task": "R06.06",
   "status": "verifying",
-  "step": "轨道、镂空与跨区",
-  "done": "两组节点、平台、轨道与舱体",
-  "remaining": "双端结果",
+  "step": "阶段总回归",
+  "done": "五区清单、露台、生产导航",
+  "remaining": "复查视频与全量",
   "files": [
     "M docs/revision-20261217/progress.json",
     " M docs/revision-checkpoint.json",
     " M docs/revision-decisions.md",
-    " M src/core/game.ts",
+    " M src/render/harbor.ts",
     " M src/render/materials.ts",
     " M src/render/tower.ts",
-    " M src/scene.ts",
-    " M tests/district-art.spec.ts",
-    " M tests/mechanics.test.ts",
+    " M tests/campaign.mjs",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
     "?? docs/BuildUpward_Night_Workpack/",
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
     "?? docs/BuildUpward_Stage_Workpack/",
-    "?? reports/revision/R06/orbit/",
-    "?? src/render/orbit.ts"
+    "?? docs/revision-20261217/R06-report.md",
+    "?? reports/revision/R06/tour/"
   ],
   "branch": "experiment/night-20261216",
-  "head": "ee9a2b79f1b719694101c575de037a49899e49d6",
-  "tests": "155单测",
-  "pendingTests": "WebKit",
-  "issues": "候选",
-  "next": "查看 /tmp/e65",
+  "head": "9f72b44f5ecd58dc9173936f989383c8f9b52181",
+  "tests": "类型构建和155单测",
+  "pendingTests": "全量双端",
+  "issues": "待验证",
+  "next": "读取 /tmp/all66 和 /tmp/p66",
   "evidence": [
-    "reports/revision/R06/orbit/chromium-beacon.webm"
+    "docs/revision-20261217/R06-report.md"
   ]
 }

@@ -4,7 +4,7 @@ import { alpineSet, winterCrew, glacier } from './alpine'
 import { cbdSet } from './cbd'
 import { actorFrames } from './actors'
 import { courses } from './slots'
-import { harborFloor, ironwork } from './harbor'
+import { harborFloor, ironwork, terrace } from './harbor'
 import { study, studyCab, facade } from './home-study'
 import { paintWork } from './work-tile'
 import { workRules } from '../core/construction'
@@ -253,6 +253,7 @@ export function materials() {
     office,
     commerce,
     harbor,
+    terrace: terrace(),
     symbols,
     digits,
     ring: visual('qte.ring', ring),

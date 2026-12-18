@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R06.05",
+  "currentTask": "R06.06",
   "tasks": [
     {
       "id": "R00.01",
@@ -1453,62 +1453,92 @@
       "stage": "R06",
       "title": "深空工程",
       "path": "R06_五区内容与差异化美术/05_深空工程.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R06.04"
       ],
-      "next": "查看 /tmp/e65",
+      "next": "读取 R06.06",
       "evidence": [
-        "reports/revision/R06/orbit/chromium-beacon.webm"
+        "reports/revision/R06/orbit/chromium-beacon.webm",
+        "reports/revision/R06/orbit/webkit-dock.webm"
       ],
       "checkpoint": {
         "stage": "R06",
         "task": "R06.05",
-        "status": "verifying",
-        "step": "轨道、镂空与跨区",
-        "done": "两组节点、平台、轨道与舱体",
-        "remaining": "双端结果",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "深空信标与轨道船坞、镂空施工和独立导轨",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/core/game.ts",
-          " M src/render/materials.ts",
-          " M src/render/tower.ts",
-          " M src/scene.ts",
-          " M tests/district-art.spec.ts",
-          " M tests/mechanics.test.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? reports/revision/R06/orbit/",
-          "?? src/render/orbit.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "ee9a2b79f1b719694101c575de037a49899e49d6",
-        "tests": "155单测",
-        "pendingTests": "WebKit",
-        "issues": "候选",
-        "next": "查看 /tmp/e65",
+        "head": "9f72b44f5ecd58dc9173936f989383c8f9b52181",
+        "tests": "155单测、类型检查及双端4项通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读取 R06.06",
         "evidence": [
-          "reports/revision/R06/orbit/chromium-beacon.webm"
+          "reports/revision/R06/orbit/chromium-beacon.webm",
+          "reports/revision/R06/orbit/webkit-dock.webm"
         ]
-      }
+      },
+      "commit": "9f72b44f5ecd58dc9173936f989383c8f9b52181"
     },
     {
       "id": "R06.06",
       "stage": "R06",
       "title": "全区内容审查与资产清单",
       "path": "R06_五区内容与差异化美术/06_全区内容审查与资产清单.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R06.05"
-      ]
+      ],
+      "next": "读取 /tmp/all66 和 /tmp/p66",
+      "evidence": [
+        "docs/revision-20261217/R06-report.md"
+      ],
+      "checkpoint": {
+        "stage": "R06",
+        "task": "R06.06",
+        "status": "verifying",
+        "step": "阶段总回归",
+        "done": "五区清单、露台、生产导航",
+        "remaining": "复查视频与全量",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/render/harbor.ts",
+          " M src/render/materials.ts",
+          " M src/render/tower.ts",
+          " M tests/campaign.mjs",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? docs/revision-20261217/R06-report.md",
+          "?? reports/revision/R06/tour/"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "9f72b44f5ecd58dc9173936f989383c8f9b52181",
+        "tests": "类型构建和155单测",
+        "pendingTests": "全量双端",
+        "issues": "待验证",
+        "next": "读取 /tmp/all66 和 /tmp/p66",
+        "evidence": [
+          "docs/revision-20261217/R06-report.md"
+        ]
+      }
     },
     {
       "id": "R07.01",

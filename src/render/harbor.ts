@@ -130,3 +130,24 @@ export function ironwork() {
   })
   return { rail, spring, pit, roof, footing }
 }
+
+// Cantilevered shared terraces for the second home. Centre gap aligned to the shaft.
+export function terrace() {
+  return paint(236, 48, (c) => {
+    for (const x of [0, 151]) {
+      rect(c, steel, x, 39, 85, 8)
+      rect(c, shine, x, 39, 85, 2)
+      rect(c, rib, x + 1, 21, 83, 3)
+      for (let i = 0; i < 8; i++) rect(c, steel, x + 2 + 11 * i, 23, 2, 17)
+      rect(c, '#ac5742', x + 14, 31, 30, 8)
+      for (const [a, y] of [
+        [15, 23],
+        [22, 14],
+        [30, 19],
+        [37, 11],
+      ])
+        rect(c, '#30736a', x + a, y, 7, 31 - y)
+      rect(c, gold, x + 51, 36, 27, 2)
+    }
+  })
+}

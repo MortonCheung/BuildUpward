@@ -190,7 +190,7 @@ try {
       await advance(1000)
     }
     if (process.env.VISIT) {
-      const dir = 'reports/staged/05'
+      const dir = process.env.VISIT_DIR || 'reports/staged/05'
       await p.evaluate(() => window.dispatchEvent(new Event('pagehide')))
       const storageState = await p.context().storageState()
       const fresh = await browser.newPage({
@@ -198,6 +198,7 @@ try {
         viewport: { width: 1280, height: 720 },
         recordVideo: { dir: 'test-results/visit', size: { width: 1280, height: 720 } },
       })
+      fresh.on('pageerror', (e) => errors.push(e.message))
       await fresh.goto(process.env.BU_PREVIEW)
       assert.equal(
         await fresh.locator('meta[name=bu-head]').getAttribute('content'),
@@ -223,6 +224,18 @@ try {
           await fresh.waitForTimeout(800)
         }
       }
+      await fresh.getByRole('button', { name: '选建', exact: true }).click()
+      for (const id of [7, 8, 9]) {
+        await fresh.getByTestId('focus-' + id).click()
+        await capture('visit' + id)
+        assert.equal(await fresh.locator('main').getAttribute('data-selected'), String(id))
+        await fresh.keyboard.down('Space')
+        await fresh.waitForSelector('main[data-charge="1"]')
+        await fresh.keyboard.up('Space')
+        await capture('launch' + id)
+        await fresh.waitForSelector('main[data-phase=idle]')
+      }
+      await fresh.getByRole('button', { name: '主线', exact: true }).click()
       await fresh.getByTestId('focus-0').click()
       await fresh.setViewportSize({ width: 1440, height: 900 })
       await capture('wide')
