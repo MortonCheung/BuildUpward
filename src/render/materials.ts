@@ -101,6 +101,7 @@ export function materials() {
   const trail = paint(8, 128, (c) => {
     const gradient = c.createLinearGradient(0, 0, 0, 128)
     gradient.addColorStop(0, '#fff')
+    gradient.addColorStop(0.35, '#ffffff95')
     gradient.addColorStop(1, '#ffffff00')
     c.fillStyle = gradient
     c.beginPath()

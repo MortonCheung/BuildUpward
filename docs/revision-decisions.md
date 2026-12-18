@@ -182,3 +182,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 结合 [光束制作复盘](https://80.lv/articles/using-unreal-engine-to-make-an-anime-inspired-stylized-fire-beam-vfx)、[Pixi 混合与精灵变换](https://pixijs.com/guides/components/scene-objects/) 和 [Real Time VFX 渐变噪声讨论](https://realtimevfx.com/t/noise-based-lightning-shader-like-in-zelda/3047)。选择单张预生成噪声渐变上的加色混合，井宽由真实轨道与计划共用，避免低配分支需要全屏后处理。旧两侧金光只供竣工。命中快照按游戏时钟推移，脱离镜头与轿厢裁剪，实际回弹使用同一目标。在途升级不改已锁定高度；施工队在提前命中后预约仍保留落地奖励并接管，接管清除计划。旧档缺少计划时补 null，不追播特效。试验传播 150ms 或短飞上升一半，停留 60ms，回收 230ms，溢出不超过 0.48 层。原先逐帧断言读取下端固定的束长，现测量移动底端加长度恢复实际头部，保留领先判据。
 
 首轮验证发现两处兼容性问题。快照严格校验字段数，空计划改为显式 null 并兼容缺失字段。已命中后允许施工队预约，不能一律拦截。浏览器固定采样改为逐帧监听 QTE 条件，防止选择器退避等待跨过短窗口。
+
+### R07.02 双向尾迹
+
+参考 [Motion Twin 动画管线复盘](https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-) 保留可打断的准备、释放、冲程、触底、恢复五拍，使用 [TrailRenderer 宽度曲线](https://docs.unity3d.com/ja/current/ScriptReference/TrailRenderer-widthMultiplier.html) 的宽度与整体倍率分离，以及 [Real Time VFX 的拖尾分享](https://realtimevfx.com/t/shannon-mcsheehan-lol-fx-knowledge-share/1133?page=3) 对亮度和方向的处理。已有离散动作、接触形变与镜头缓动保留。预分配最多 6 条锥形光迹，按飞行时间采样宽度和亮度，方向取世界速度，连击增加到 6 道，低配 2 道，最大 152 屏幕像素。避免根据经过多少帧累积强度或用镜头速度误触发；不暂停物理。

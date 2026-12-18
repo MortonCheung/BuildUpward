@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R07.01",
+  "currentTask": "R07.02",
   "tasks": [
     {
       "id": "R00.01",
@@ -1541,64 +1541,93 @@
       "stage": "R07",
       "title": "全井宽能量扫光",
       "path": "R07_像素光影与动态特效/01_全井宽能量扫光.md",
-      "status": "partial",
-      "state": "verifying",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R06.06"
       ],
-      "next": "重跑 sweep.spec.ts",
+      "next": "读取 R07.02",
       "evidence": [
-        "tests/sweep.test.ts"
+        "reports/revision/R07/shaft/chromium9.json",
+        "reports/revision/R07/shaft/webkit48.json",
+        "reports/revision/R07/shaft/chromium.webm"
       ],
       "checkpoint": {
         "stage": "R07",
         "task": "R07.01",
-        "status": "verifying",
-        "step": "逐帧监听实际命中，慢放四倍",
-        "done": "修正快照与接班、单元通过",
-        "remaining": "复跑双端",
+        "status": "completed",
+        "step": "专项通过",
+        "done": "锁定回弹计划、整井传播与向上回收",
+        "remaining": "无",
         "files": [
-          "M docs/revision-20261217/progress.json",
-          " M docs/revision-checkpoint.json",
-          " M docs/revision-decisions.md",
-          " M src/core/config.ts",
-          " M src/core/game.ts",
-          " M src/render/impulse.ts",
-          " M src/render/materials.ts",
-          " M src/render/sweep.ts",
-          " M src/render/tower.ts",
-          " M src/scene.ts",
-          " M tests/home.spec.ts",
           "?? docs/BuildUpward_Fix_Round/",
           "?? docs/BuildUpward_Integration_Round/",
           "?? docs/BuildUpward_Night_Workpack/",
           "?? docs/BuildUpward_Program_Workpack/",
           "?? docs/BuildUpward_Revision_Workpack_20261217/",
-          "?? docs/BuildUpward_Stage_Workpack/",
-          "?? tests/sweep.spec.ts",
-          "?? tests/sweep.test.ts"
+          "?? docs/BuildUpward_Stage_Workpack/"
         ],
         "branch": "experiment/night-20261216",
-        "head": "fe577059a1d661e320c10c9b2fb01b61c1a48d4a",
-        "tests": "157 单测",
-        "pendingTests": "检查 /tmp/e71",
-        "issues": "首轮 Chromium 采样超时",
-        "next": "重跑 sweep.spec.ts",
+        "head": "3aa0afbb9635299c8279732a80fa86884b7f8dfd",
+        "tests": "类型、157单测、旧4项与修正后的新2项通过",
+        "pendingTests": "无",
+        "issues": "详见进度记录",
+        "next": "读取 R07.02",
         "evidence": [
-          "tests/sweep.test.ts"
+          "reports/revision/R07/shaft/chromium9.json",
+          "reports/revision/R07/shaft/webkit48.json",
+          "reports/revision/R07/shaft/chromium.webm"
         ]
-      }
+      },
+      "commit": "3aa0afbb9635299c8279732a80fa86884b7f8dfd"
     },
     {
       "id": "R07.02",
       "stage": "R07",
       "title": "双向运动拖尾与动作流畅",
       "path": "R07_像素光影与动态特效/02_双向运动拖尾与动作流畅.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "partial",
+      "state": "verifying",
       "dependencies": [
         "R07.01"
-      ]
+      ],
+      "next": "查看 /tmp/e72",
+      "evidence": [
+        "tests/trail.test.ts"
+      ],
+      "checkpoint": {
+        "stage": "R07",
+        "task": "R07.02",
+        "status": "verifying",
+        "step": "十连击真实方向",
+        "done": "同时间采样和强度上限",
+        "remaining": "慢放复核",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          " M docs/revision-decisions.md",
+          " M src/render/impulse.ts",
+          " M src/render/materials.ts",
+          " M tests/mechanics.spec.ts",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? src/render/trail.ts",
+          "?? tests/trail.test.ts"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "3aa0afbb9635299c8279732a80fa86884b7f8dfd",
+        "tests": "类型与单测",
+        "pendingTests": "双端",
+        "issues": "待核查",
+        "next": "查看 /tmp/e72",
+        "evidence": [
+          "tests/trail.test.ts"
+        ]
+      }
     },
     {
       "id": "R07.03",

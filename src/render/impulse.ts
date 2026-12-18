@@ -1,3 +1,4 @@
+import { trailSample, strand } from './trail'
 import { sweepPose } from './sweep'
 import { Container, Sprite } from 'pixi.js'
 import type { Cue, Frame } from '../scene'
@@ -8,15 +9,11 @@ export const feel = {
   A: { trails: 2, ring: 0.155, tension: 0.04, stretch: 0.045, kick: 0.55 },
   B: { trails: 6, ring: 0.23, tension: 0.08, stretch: 0.085, kick: 1 },
 }
-const speedLow = 72,
-  speedHigh = 930
 const lanes = [-0.32, 0.33, -0.14, 0.09, -0.44, 0.47]
-const variation = [0.8, 0.52, 1, 0.67, 0.41, 0.95]
 
 // Motion relative to the world, never the camera. The sprite's lower edge stays
 // on the projected car contact even at maximum tension and on the first bounce.
 export class Impulse extends Container {
-  private heat = 0
   private beams: Sprite[] = []
   private confetti: Sprite[] = []
   private confirm = 1
@@ -31,14 +28,19 @@ export class Impulse extends Container {
   private wasFull = false
   private impact = 0.5
   private event = ''
-  private preset = 0
+
   private rebound = 0
   stretch = 0
   shake = 0
   longest = 0
   constructor(mat: Materials) {
     super()
-    for (let i = 0; i < 6; i++) this.lines.push(this.addChild(new Sprite(mat.trail)))
+    for (let i = 0; i < 6; i++) {
+      const line = this.addChild(new Sprite(mat.trail))
+      line.anchor.set(0.5, 0)
+      line.blendMode = 'add'
+      this.lines.push(line)
+    }
     for (let i = 0; i < 3; i++) {
       const beam = this.addChild(new Sprite(i === 0 ? mat.path : mat.glow))
       beam.anchor.set(0.5, 1)
@@ -84,7 +86,6 @@ export class Impulse extends Container {
         this.event = e.kind
         this.rebound = clamp01(e.amount / 5)
       } else if (e.kind === 'launch') {
-        this.preset = (this.preset + 5 + frame.id) % 6
         if (e.launchSource !== 'qte' && g.launchSource !== 'qte') {
           this.age = 0
           this.event = 'launch'
@@ -177,13 +178,10 @@ export class Impulse extends Container {
       this.arc.position.set(0, v.ground - v.ch * 0.5)
       this.arc.setSize(Math.max(40, v.cab) * (1.55 - this.confirm * 4))
     }
-    const targetHeat = intense ? clamp01((g.combo ?? 0) / 10) : 0
-    this.heat += (targetHeat - this.heat) * (1 - Math.exp(-dt * 14))
-    const speed = g.v ?? 0
-    const px = Math.abs(speed) * v.floor
-    const r = clamp01((px - speedLow) / (speedHigh - speedLow))
-    const strength = r * r * (3 - 2 * r)
-    const up = speed > 0
+    const age = g.flightAge ?? 0
+    const sample = trailSample(g.v ?? 0, v.floor, v.cab, g.combo ?? 0, age, intense)
+    const { strength, heat, count } = sample
+    const up = sample.sign === 1
     const compression = clamp01((v.bottom - v.ground) / (v.pit * 0.56))
     const contactPressure = contact
       ? Math.sin(Math.PI * clamp01(this.age / 0.105)) * power * 0.09 * cfg.kick
@@ -194,27 +192,26 @@ export class Impulse extends Container {
     const edge = up ? v.bottom : v.bottom - v.ch * (1 + this.stretch)
     const limit = up ? v.ground - edge : edge - (v.ground - Math.max(g.height, g.y) * v.floor - v.ch)
     this.longest = 0
-    const count =
-      v.cab < 5 ? 0 : Math.min(intense ? cfg.trails : 2, Math.ceil(strength * (6 + this.heat * 3)))
-    for (let i = 0; i < 6; i++) {
-      const line = this.lines[i],
-        j = (i + this.preset) % 6
-      const length = Math.min(
-        limit,
-        Math.min(8 + strength * 68, v.cab * 1.35) * variation[j] * (1 + 0.94 * this.heat) * (up ? 1 : 1.17),
-      )
-      line.visible = i < count && length > 1.25
+    for (let i = 0; i < this.lines.length; i++) {
+      const line = this.lines[i]
+      if (i >= count || limit <= 1.25) {
+        line.visible = false
+        continue
+      }
+      const j = (i + (g.flightId ?? 0) + frame.id) % 6
+      const l = strand(sample, i, age)
+      const length = Math.min(limit, l.length)
+      line.visible = length > 1.25
       if (!line.visible) continue
       this.longest = Math.max(this.longest, length)
-      line.anchor.set(0.5, 0)
       line.position.set(lanes[j] * v.cab, edge)
-      line.setSize(Math.min(3, Math.max(0.9, v.cab * 0.024)) * (1 + this.heat * 0.9), length)
-      line.scale.y = (up ? 1 : -1) * Math.abs(line.scale.y)
-      line.alpha = clamp01((0.99 - 0.085 * i) * strength ** 0.72 * (1 + this.heat * 0.48))
+      line.setSize(Math.min(4, Math.max(1.3, v.cab * 0.035)) * (1 + heat * 0.65), length)
+      line.scale.y = sample.sign * Math.abs(line.scale.y)
+      line.alpha = l.opacity
       line.tint =
-        this.heat > 0.7
+        heat > 0.7
           ? [0x98edff, 0xffa7ef, 0xfff2b6][j % 3]
-          : this.heat > 0.25
+          : heat > 0.25
             ? up
               ? 0x69ffda
               : 0x91bcff

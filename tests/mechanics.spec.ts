@@ -35,6 +35,24 @@ test('03.05 双向拖尾十连击', async ({ browser, browserName }) => {
   })
   const p = await c.newPage()
   await start(p, '&speed=3')
+  await p.evaluate(async () => {
+    const { Impulse } = await import('/src/render/impulse.ts' as string)
+    const old = Impulse.prototype.step,
+      metrics = { up: 0, down: 0, wrong: 0, peak: 0 }
+    ;(window as any).streaks = metrics
+    Impulse.prototype.step = function (...args: any[]) {
+      const result = old.apply(this, args)
+      for (const line of this.lines)
+        if (line.visible) {
+          const v = args[0].game.v
+          if (v * line.scale.y <= 0) metrics.wrong++
+          if (v > 0) metrics.up++
+          else metrics.down++
+          metrics.peak = Math.max(metrics.peak, line.height)
+        }
+      return result
+    }
+  })
   await p.keyboard.down('Space')
   await p.waitForSelector('main[data-charge="1"]')
   await p.keyboard.up('Space')
@@ -45,7 +63,13 @@ test('03.05 双向拖尾十连击', async ({ browser, browserName }) => {
   }
   await p.waitForSelector('main[data-phase=idle]')
   expect(await p.evaluate(() => (window as any).__bu.stats().trailPx)).toBe(0)
+  const m = await p.evaluate(() => (window as any).streaks)
+  expect(m.up).toBeGreaterThan(0)
+  expect(m.down).toBeGreaterThan(0)
+  expect(m.wrong).toBe(0)
+  expect(m.peak).toBeLessThanOrEqual(152.001)
   await c.close()
+  if (process.env.TRAIL_FILM) await p.video()!.saveAs(process.env.TRAIL_FILM + '/' + browserName + '.webm')
   if (browserName === 'chromium' && process.env.EVIDENCE)
     await p.video()!.saveAs('reports/staged/03/trails.webm')
 })
