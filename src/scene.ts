@@ -79,41 +79,21 @@ export async function scene(host: HTMLElement) {
   const { digits, ...owned } = mat
   const textures = [...Object.values(owned).flat(), terrain, ...env.textures]
   const texturePixels = textures.reduce((n, t) => n + t.width * t.height, 0)
-  const land = app.stage.addChild(new Graphics())
-  const {
-    left,
-    right,
-    peak: { x: peak, y: top },
-  } = mountain
-  // From home the station is encountered before the cliff. The snow cap and
-  // both faces end west of the outermost building column.
-  land.poly([left, 0, peak - 10, -top * 0.58, peak, -top, peak + 5, -top * 0.74, right, 0]).fill(0x8395a2)
-  land.poly([peak, -top, peak + 5, -top * 0.74, right, 0, peak - 2, 0]).fill(0x576a82)
-  land
-    .poly([
-      peak - 6,
-      -top * 0.75,
-      peak,
-      -top,
-      peak + 5,
-      -top * 0.74,
-      peak + 2,
-      -top * 0.84,
-      peak + 1,
-      -top * 0.78,
-      peak - 1,
-      -top * 0.83,
-    ])
-    .fill(0xf7fbff)
+  const land = app.stage.addChild(new Container())
+  const terrainShapes = land.addChild(new Graphics())
+  const ice = land.addChild(new Sprite(mat.glacier))
+  ice.position.set(mountain.left, -mountain.peak.y)
+  ice.setSize(mountain.right - mountain.left, mountain.peak.y)
   const moon = positions[5],
     surface = -elevations[5]
-  land
+  terrainShapes
     .circle(moon, surface + 15, 15)
     .fill(0xb7bcc2)
     .circle(moon - 5, surface + 10, 3)
     .fill(0x949ba0)
-  land.rect(positions[6] - 9, -elevations[6], 18, 1.8).fill(0x697c9a)
-  for (const s of siteGeometry) if (!s.required && s.y) land.rect(s.x - 6, -s.y, 12, 1.8).fill(0x697c9a)
+  terrainShapes.rect(positions[6] - 9, -elevations[6], 18, 1.8).fill(0x697c9a)
+  for (const s of siteGeometry)
+    if (!s.required && s.y) terrainShapes.rect(s.x - 6, -s.y, 12, 1.8).fill(0x697c9a)
   app.stage.addChild(env.front)
   const towers = new Map<number, Tower>()
   const counts = { renders: 0, rangeUpdates: 0, staticBuilds: 0, peakParticles: 0 }

@@ -1846,6 +1846,8 @@ export class Building {
         s.to = s.manual || s.trip % 4 === 3 ? 0 : 1 + (x % Math.max(1, n - 1))
         // Commercial shuttles alternate the lobby and a public concourse.
         const family = siteGeometry[this.spec.id].family
+        if (!s.manual && family === 'summit') s.to = ((s.trip + 1) % (Math.floor(n / 12) + 1)) * 12
+        if (!s.manual && family === 'relay') s.to = s.from ? 0 : 11 * (1 + (x % Math.floor(n / 11)))
         if (!s.manual && family === 'commerce') s.to = s.from ? 0 : 1 + 5 * (x % Math.ceil(n / 5))
         if (!s.manual && family === 'office' && s.to % 8 === 0 && s.to > 0) s.to--
         if (s.to === s.from) s.to = s.from ? 0 : 1

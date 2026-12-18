@@ -202,3 +202,21 @@ it('R06.02 商业往返公共层，办公避开设备层，运行时门关闭', 
   }
   expect(g.buildings[3].service.trip).toBeGreaterThan(6)
 })
+
+it('R06.03 运输站逐营补给，中继站独立折返', () => {
+  const g = new Game(undefined, undefined, 41, 'world')
+  for (const b of g.buildings) {
+    b.topK.fill(b.spec.floors)
+    b.delivered = true
+  }
+  const base = g.buildings[4],
+    relay = g.buildings[7]
+  const stops = new Set<number>()
+  for (let i = 0; i < 300; i++) {
+    g.tick(0.2)
+    stops.add(base.service.from)
+    expect(relay.service.from * relay.service.to).toBe(0)
+    expect(relay.service.to % 11).toBe(0)
+  }
+  expect([...stops]).toEqual([0, 12, 24, 36, 48, 60, 72])
+})

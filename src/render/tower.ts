@@ -95,7 +95,10 @@ export class Tower extends Container {
   ) {
     const { view: v, game: g } = frame
     const family = siteGeometry[frame.id].family
-    const set = family === 'office' || family === 'commerce' ? this.mat[family] : null
+    const set =
+      family === 'office' || family === 'commerce' || family === 'summit' || family === 'relay'
+        ? this.mat[family]
+        : null
     const courses = set ?? (family === 'home' && this.mat.harbor.length ? this.mat.harbor : null)
     const doors = set && g.doorsOpen
     this.car.texture = set ? set[doors ? 22 : 21] : this.mat.car
@@ -234,11 +237,16 @@ export class Tower extends Container {
         for (let floor = low; floor <= high && used < 160; floor++) {
           if (set) {
             const mall = family === 'commerce'
-            if (floor % (mall ? 5 : 8) === (mall ? 1 : 0)) {
+            const alpine = family === 'summit' || family === 'relay'
+            if (
+              alpine
+                ? floor % (family === 'relay' ? 11 : 12) === 0
+                : floor % (mall ? 5 : 8) === (mall ? 1 : 0)
+            ) {
               const s = this.homes[used] ?? (this.homes[used] = this.structure.addChild(new Sprite()))
               s.visible = true
               s.texture = set[23]
-              const span = w * (mall ? 1.18 : 1.04)
+              const span = w * (mall || alpine ? 1.18 : 1.04)
               place(s, -span / 2, -floor * U, span, U)
               used++
             }

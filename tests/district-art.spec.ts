@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { execSync } from 'node:child_process'
-const families = ['office', 'commerce']
+const families = ['office', 'commerce', 'summit', 'relay']
+const ids = [2, 3, 4, 7]
 for (const [i, family] of families.entries())
-  test('R06 CBD ' + family, async ({ browser, browserName, baseURL }) => {
+  test('R06 ' + family, async ({ browser, browserName, baseURL }) => {
     test.setTimeout(85000)
     const dir = process.env.DISTRICT_FILM
     const c = await browser.newContext({
@@ -24,7 +25,7 @@ for (const [i, family] of families.entries())
           },
         })
       })
-      await p.goto('/?lab=1&seed=41&work=4&speed=6&site=' + (i + 2))
+      await p.goto('/?lab=1&seed=41&work=4&speed=6&site=' + ids[i])
       await expect(p.locator('meta[name=bu-head]')).toHaveAttribute(
         'content',
         execSync('git rev-parse HEAD').toString().trim(),
@@ -83,6 +84,20 @@ for (const [i, family] of families.entries())
       await p.mouse.wheel(0, -930)
       await p.waitForTimeout(680)
       await shot('service')
+      if (i >= 2) {
+        await p.getByTestId('world').click()
+        await p.waitForTimeout(890)
+        await shot('map')
+        await p.locator('.map-site').nth(0).click()
+        await p.waitForTimeout(950)
+        await expect(main).toHaveAttribute('data-selected', '0')
+        await p.getByTestId('world').click()
+        await p.waitForTimeout(720)
+        await p.locator('.map-site').nth(ids[i]).click()
+        await p.waitForTimeout(1100)
+        await expect(main).toHaveAttribute('data-selected', String(ids[i]))
+        await shot('return')
+      }
       expect(errors).toEqual([])
     } finally {
       await c.close()

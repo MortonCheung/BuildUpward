@@ -158,3 +158,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R06.02 办公塔与商业中心
 
 参考 [Crawl 开发复盘](https://www.gamedeveloper.com/design/game-design-deep-dive-creating-the-striking-pixel-art-of-i-crawl-i-) 的轮廓优先原则，办公塔使用细竖框和设备百叶，商业中心加宽公共外挑层和垂直灯牌。[Project Highrise 的租户区分](https://store.steampowered.com/app/423580/Project_Highrise/) 用作功能参照，隔断、工位、柜员和扶梯均由本项目自行绘制。[玩家对停站的讨论](https://steamcommunity.com/app/423580/discussions/0/358417461606712182/) 提醒公共层应当能从实际停靠辨认。商业试用大厅往返每五层的公共层，办公避开每八层的设备层，停稳后门灯变化，沿用到站账本。src/render/cbd.ts 两套各 21 个 202×48 图块、两张 48×36 门态和一个功能层，仍由现有 Pixi 资源生命周期统一释放。中段用浏览器时间推进缩短录像。审查远景看见两种差异外挑边，近景公共层与设备层均可见，缩放时邻楼可能投影在 HUD 后方。
+
+### R06.03 珠峰站与中继站
+
+参考 [雪山环境案例](https://80.lv/articles/check-out-this-winter-environment-of-an-old-keep-in-the-mountains) 的主次峰分层，[珠峰观测站图示](https://dragon2.esa.int/docs/11A09_DRAGON/dr2-prague11-5341-ma.pdf#page=18) 的独立仪器支架，以及 [像素画社区关于山体明暗的讨论](https://www.reddit.com/r/PixelArt/comments/125ogkm)。自绘明暗两面和积雪沟槽，云带与既有远峰分层。src/render/alpine.ts 使用 368×576 固定小图铺在既有山界内，两套 24 张图块沿用商务尺寸契约。12 帧防护服叠加在原有动作锚点。运输站按营地递进，中继站从山脚到观测平台往返，停站间距为实验参数。初版浏览器提示 Graphics 添加子项已弃用，改用同坐标 Container。

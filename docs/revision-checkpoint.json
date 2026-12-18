@@ -1,18 +1,20 @@
 {
   "stage": "R06",
-  "task": "R06.02",
+  "task": "R06.03",
   "status": "verifying",
-  "step": "停站回归",
-  "done": "两套建筑和开关门",
-  "remaining": "复测与提交",
+  "step": "消除图层挂载警告",
+  "done": "两站跨区、功能层与山体",
+  "remaining": "运行回归",
   "files": [
     "M docs/revision-20261217/progress.json",
     " M docs/revision-checkpoint.json",
     " M docs/revision-decisions.md",
     " M src/core/game.ts",
+    " M src/render/feedback.ts",
     " M src/render/materials.ts",
     " M src/render/tower.ts",
     " M src/scene.ts",
+    " M tests/district-art.spec.ts",
     " M tests/mechanics.test.ts",
     "?? docs/BuildUpward_Fix_Round/",
     "?? docs/BuildUpward_Integration_Round/",
@@ -20,17 +22,16 @@
     "?? docs/BuildUpward_Program_Workpack/",
     "?? docs/BuildUpward_Revision_Workpack_20261217/",
     "?? docs/BuildUpward_Stage_Workpack/",
-    "?? reports/revision/R06/cbd/",
-    "?? src/render/cbd.ts",
-    "?? tests/district-art.spec.ts"
+    "?? reports/revision/R06/alpine/",
+    "?? src/render/alpine.ts"
   ],
   "branch": "experiment/night-20261216",
-  "head": "d04afe07a4d911acedb29cd537710baa9705fea8",
-  "tests": "双端实机",
-  "pendingTests": "运行单测",
-  "issues": "待确认",
-  "next": "检查单测",
+  "head": "6e36e84198ae0492b764542974e3ff938c43555c",
+  "tests": "实机首轮",
+  "pendingTests": "双端确认",
+  "issues": "验证警告",
+  "next": "查看 /tmp/e63b",
   "evidence": [
-    "reports/revision/R06/cbd/chromium-office.webm"
+    "reports/revision/R06/alpine/chromium-summit.webm"
   ]
 }

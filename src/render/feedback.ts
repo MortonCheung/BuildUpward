@@ -1,3 +1,4 @@
+import { siteGeometry } from '../core/config'
 import { Container, Sprite, Texture } from 'pixi.js'
 import type { Cue, Frame } from '../scene'
 import type { Materials } from './materials'
@@ -103,7 +104,7 @@ export class FeedbackLayer extends Container {
       const carry = !roof && now < this.workingUntil
       const stride = (back ? 4 - (step % 4) : step) % 4
       const frameIndex = strikes ? 8 + (Math.floor(age * 8) % 4) : (carry ? 4 : 0) + stride
-      sprite.texture = this.mat.poses[frameIndex]
+      sprite.texture = (siteGeometry[frame.id].regionId === 2 ? this.mat.winter : this.mat.poses)[frameIndex]
       sprite.position.set((start + distance) * u, y - (roof ? 5 : 0) * u)
       sprite.setSize(50 * u, 50 * u)
       sprite.scale.x = Math.abs(sprite.scale.x) * (back ? -1 : 1)
