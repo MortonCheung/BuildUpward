@@ -1,9 +1,9 @@
 {
   "stage": "R08",
-  "task": "R08.04",
+  "task": "R08.05",
   "status": "completed",
-  "step": "验收完成",
-  "done": "生产离线验证、资源回退和第三方声明",
+  "step": "交接验收完成",
+  "done": "R00至R08共45项，按施工包回退方案验收，生产包解压比对一致",
   "remaining": "无",
   "files": [
     "M docs/revision-20261217/progress.json",
@@ -44,15 +44,16 @@
     "?? reports/revision/R08/visual/webkit/work-input.webm"
   ],
   "branch": "experiment/night-20261216",
-  "head": "b7a6c9eb05f226e603443571abfb2fb1088b11da",
-  "tests": "159单测、双端156过8跳过、构建和生产周目通过",
-  "pendingTests": "未实测Safari，主包体积警告",
-  "issues": "未实测Safari，主包体积警告",
-  "next": "读取R08.05",
+  "head": "747f38fcfe8e83ea6fa3196d66c70b8086c8d2a6",
+  "tests": "159单测、156浏览器过8跳过、解压后复跑坏档及七楼二周目通过",
+  "pendingTests": "真实Safari、物理触屏、120/144Hz、真人审美",
+  "issues": "音乐盒参考未核实，普通惊喜为原创扭蛋；高刷未实测，主包体积警告",
+  "next": "只读核验git及python3 tools/revision.py resume，不扩大范围",
   "evidence": [
-    "reports/revision/R08/release/README.md",
-    "reports/revision/R08/release/browser.log",
+    "docs/revision-20261217/R08-report.md",
+    "docs/revision-20261217/handover.md",
+    "docs/revision-20261217/tasks.md",
     "reports/revision/R08/release/offline.json",
-    "reports/revision/R08/release/dependencies.tsv"
+    "reports/revision/R08/release/browser.log"
   ]
 }
