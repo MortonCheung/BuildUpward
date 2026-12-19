@@ -370,7 +370,7 @@
   background: radial-gradient(ellipse closest-side, #302f2bdb 30%, #302f2baf 60%, transparent);
 }
 #hud .map-buttons button:hover,
-#hud .mixer button:hover {
+#hud .mixer > button:hover {
   color: var(--gold-light);
 }
 #hud .mixer .icon,
@@ -1510,4 +1510,9 @@
 @keyframes prize-glint {
   from {text-shadow:0 0 14px #f7b6ff; color:#7b2887}
   to {text-shadow:0 0 0 transparent}
+}
+#hud .settings button:is(:hover, [aria-pressed='true']) {
+  color: var(--text);
+  background: var(--button);
+  border-radius: var(--radius);
 }

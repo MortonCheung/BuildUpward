@@ -208,3 +208,9 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R08.02 同条件画面审查
 
 参考 [Playwright 录像生命周期](https://playwright.dev/docs/videos)、[游戏可访问性设计指南](https://gameaccessibilityguidelines.com/basic/) 和[玩家镜头眩晕反馈](https://www.reddit.com/r/AskReddit/comments/1yn7aoi/people_who_get_motion_sick_playing_games_how_have/)。沿用 threejs-qa-release 动态接触前后和双向输入检查法。静态图集无法检验真实施工进度，故保留 1280×720、seed 41、自动画质的实机录像，按每趟结束后的实际存档核对首层工作量。双端共用原视差和过渡测试，另存目录避免覆盖旧证据。9 层低画质和手机作为附加对照，48 层使用统一自动画质。录屏为 960×540，不能据此断言高刷设备体验。
+
+### R08.03 长程性能采样
+
+参考 [Paul Lewis 的帧预算](https://web.dev/articles/rendering-performance)、[Chrome DevTools 的强制回收前后对照](https://developer.chrome.com/docs/devtools/memory-problems) 和[浏览器玩家长时间游玩后卡顿的反馈](https://www.reddit.com/r/firefox/comments/1sefff2/browser_games_slowing_down_the_longer_i_play_on/)。按本地 performance-optimization 技能分开记录帧间隔、脚本与任务累计时间、绘制调用，不用 CPU 耗时推算 GPU 时间。保留旧三组短测条件，新增五区同次序切换，每约 30 秒回到深空记录一次并强制回收。保留回收往返耗时，不将其解释为自然 GC 暂停时间。生产包复用原 perf.mjs 的 WebGL 计数器，以相同 DPR 和操作对照 auto/low，避免在游戏运行时增加测量逻辑。
+
+生产构建有意关闭 URL 调试参数，原先仅开发参数可选择低配，导致首次实测两档画布都为 2000×1250。保留参数隔离，在“混音设置”加入本页可逆低画质按钮，走原分辨率、天气、局部光源和反馈降级路径，不改存档。第一版截图中悬停浅金字与纸色底对比不足，限制外部工具栏的悬停色，菜单使用深字和按钮底色。

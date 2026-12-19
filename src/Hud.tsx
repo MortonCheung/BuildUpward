@@ -629,6 +629,16 @@ function Mixer({ sound, transfer }: Pick<Props, 'sound' | 'transfer'>) {
           >
             减少闪光 · {document.documentElement.dataset.dim === '1' ? '开' : '关'}
           </button>
+          <button
+            aria-pressed={document.documentElement.dataset.low === '1'}
+            onClick={() => {
+              const settings = document.documentElement.dataset
+              settings.low = settings.low === '1' ? '0' : '1'
+              redraw((i) => i + 1)
+            }}
+          >
+            低画质 · {document.documentElement.dataset.low === '1' ? '开' : '关'}
+          </button>
           <button onClick={() => transfer('export')}>导出存档</button>
           <label>
             导入

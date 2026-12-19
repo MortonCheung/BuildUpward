@@ -160,6 +160,7 @@ async function run() {
     raf = 0
   let mode: 'A' | 'B' = params.get('feel') === 'A' ? 'A' : 'B'
   const quality = params.get('quality')
+  document.documentElement.dataset.low = quality === 'low' ? '1' : '0'
   let v: View,
     frames: Frame[] = []
   const prompt = createPrompt(ui.prompt, ui.outline)
@@ -255,7 +256,8 @@ async function run() {
         e.kind === 'delivery'
       )
         sound.cue(e, overview ? 0.72 : e.index === game.selected ? 1 : 0.62)
-    render.draw(frames, dt, mode, events, v, quality === 'high' || quality === 'low' ? quality : 'auto')
+    const tier = document.documentElement.dataset.low === '1' ? 'low' : quality === 'high' ? 'high' : 'auto'
+    render.draw(frames, dt, mode, events, v, tier)
     feedback.clear()
     const { phase, charge, qteOpen, height, combo, y } = b
     const { coins } = game

@@ -122,3 +122,106 @@ test('P08.01 重复切楼资源趋势', async ({ page: p, browserName }) => {
     JSON.stringify(samples, null, 2),
   )
 })
+
+test('R08.03 十分钟跨区与回收', async ({ page: p, browserName, browser }) => {
+  test.skip(browserName !== 'chromium' || !process.env.SOAK)
+  test.setTimeout(780000)
+  const fs = await import('node:fs')
+  const file = 'reports/revision/R08/perf/soak.json'
+  await start(p, '&lab=1&stage=5')
+  const c = await p.context().newCDPSession(p)
+  await c.send('Performance.enable')
+  const rows = []
+  const errors: string[] = []
+  p.on('pageerror', e => errors.push(e.message))
+  const gpu = await p.evaluate(() => {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    const ext = gl?.getExtension('WEBGL_debug_renderer_info')
+    return ext && gl?.getParameter(ext.UNMASKED_RENDERER_WEBGL)
+  })
+  await p.evaluate(() => {
+    const w = window as any
+    w.framesMs = []
+    let last = 0
+    requestAnimationFrame(function sample(t) {
+      if (last) w.framesMs.push(t - last)
+      last = t
+      requestAnimationFrame(sample)
+    })
+  })
+  let switches = 0
+  const t = performance.now()
+  for (let checkpoint = 1; checkpoint <= 20; checkpoint++) {
+    do {
+      for (const id of [0, 2, 4, 5, 6]) {
+        await p.getByTestId('focus-' + id).click()
+        await p.waitForTimeout(900)
+        switches++
+      }
+    } while (performance.now() - t < checkpoint * 30000)
+    const before = (await c.send('Runtime.getHeapUsage')).usedSize
+    const gc = performance.now()
+    await c.send('HeapProfiler.collectGarbage')
+    const gcRoundTrip = performance.now() - gc
+    const heap = (await c.send('Runtime.getHeapUsage')).usedSize
+    const cpu = Object.fromEntries((await c.send('Performance.getMetrics')).metrics
+      .filter(m => ['TaskDuration', 'ScriptDuration', 'Nodes', 'JSHeapTotalSize'].includes(m.name))
+      .map(m => [m.name, m.value]))
+    const stats = await p.evaluate(() => {
+      const w = window as any
+      const frames = (w.framesMs.splice(0) as number[]).sort((a,b) => a-b)
+      const q = (n: number) => +frames[Math.floor(frames.length*n)].toFixed(2)
+      const { objects, textures, texturePixels, towers, peakParticles, renders } = w.__bu.stats()
+      return { objects, textures, texturePixels, towers, peakParticles, renders,
+        frames: frames.length, p50: q(.5), p95: q(.95), p99: q(.99), over50: frames.filter(f => f > 50).length }
+    })
+    rows.push({ seconds: (performance.now()-t)/1000, switches, before, heap, gcRoundTrip, cpu, ...stats })
+    fs.writeFileSync(file + '.tmp', JSON.stringify({ head: execSync('git rev-parse HEAD').toString().trim(),
+      version: browser.version(), gpu, viewport: p.viewportSize(), rows, errors }, null, 2))
+    fs.renameSync(file + '.tmp', file)
+  }
+  expect(errors).toEqual([])
+  expect(new Set(rows.map(r => r.texturePixels)).size).toBe(1)
+  expect(rows.every(r => r.towers <= 7 && r.frames > 0)).toBe(true)
+  await c.detach()
+})
+
+test('R08.03 低画质可逆，切换不重置游戏', async ({browser, browserName, baseURL}) => {
+  const dir = process.env.QUALITY_FILM
+  const ctx = await browser.newContext({
+    baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
+    recordVideo: dir ? {dir: 'test-results/quality', size:{width:390,height:844}} : undefined,
+  })
+  const p = await ctx.newPage()
+  try {
+    await start(p)
+    const game = p.locator('main')
+    const width = () => p.locator('#world canvas').evaluate(c => (c as HTMLCanvasElement).width)
+    const original = await width()
+    const settings = p.getByRole('button', {name: '混音设置'})
+    const low = p.getByRole('button', {name: /低画质/})
+    await settings.click()
+    await low.click()
+    await expect(low).toHaveAttribute('aria-pressed','true')
+    await expect.poll(width).toBe(390)
+    await settings.click()
+    await game.evaluate(() => (document.activeElement as HTMLElement)?.blur())
+    await p.keyboard.down('Space')
+    await p.waitForSelector('main[data-charge="1"]')
+    await p.keyboard.up('Space')
+    await p.waitForSelector('main[data-phase=up]')
+    await p.waitForSelector('main[data-phase=idle]')
+    const balance = await game.getAttribute('data-coins')
+    expect(Number(balance)).toBeGreaterThan(0)
+    await settings.click()
+    await low.click()
+    await expect(low).toHaveAttribute('aria-pressed','false')
+    await expect.poll(width).toBe(original)
+    expect(original).toBeGreaterThan(390)
+    await expect(game).toHaveAttribute('data-coins', balance!)
+    await expect(game).toHaveAttribute('data-flight','1')
+  } finally {
+    await ctx.close()
+    if (dir) await p.video()!.saveAs(dir + '/' + browserName + '.webm')
+  }
+})

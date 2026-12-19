@@ -1,0 +1,65 @@
+{
+  "head": "22aef67d3aeccffc3f63ea868f7c53275f2f5b85",
+  "browser": "159.0.8154.6",
+  "viewport": [
+    1440,
+    900
+  ],
+  "dpr": 2,
+  "samples": [
+    {
+      "quality": "auto",
+      "launches": 10,
+      "frames": 1870,
+      "avg": 16.67,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.8,
+      "over33": 0,
+      "over50": 0,
+      "longTasks": [],
+      "rendered": 1729,
+      "drawAvg": 9,
+      "drawMax": 10,
+      "bufferSubmissions": 2716,
+      "resources": {
+        "texture": 77,
+        "buffer": 4,
+        "canvas": [
+          2000,
+          1250
+        ],
+        "nodes": 163,
+        "stats": null
+      }
+    },
+    {
+      "quality": "low",
+      "launches": 10,
+      "frames": 1878,
+      "avg": 16.67,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "max": 16.8,
+      "over33": 0,
+      "over50": 0,
+      "longTasks": [],
+      "rendered": 1672,
+      "drawAvg": 4.59,
+      "drawMax": 6,
+      "bufferSubmissions": 2338,
+      "resources": {
+        "texture": 77,
+        "buffer": 4,
+        "canvas": [
+          1440,
+          900
+        ],
+        "nodes": 163,
+        "stats": null
+      }
+    }
+  ]
+}

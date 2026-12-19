@@ -1,0 +1,754 @@
+[
+  {
+    "switches": 100,
+    "heap": 11487844,
+    "builds": 104,
+    "objects": 178,
+    "classes": {
+      "native": {
+        "count": 54209,
+        "bytes": 26714727
+      },
+      "string": {
+        "count": 56948,
+        "bytes": 1554500
+      },
+      "object shape": {
+        "count": 15928,
+        "bytes": 906192
+      },
+      "code": {
+        "count": 61406,
+        "bytes": 5757192
+      },
+      "array": {
+        "count": 5839,
+        "bytes": 822224
+      },
+      "number": {
+        "count": 31344,
+        "bytes": 170364
+      },
+      "symbol": {
+        "count": 92,
+        "bytes": 640
+      },
+      "Object": {
+        "count": 7822,
+        "bytes": 203376
+      },
+      "closure": {
+        "count": 13680,
+        "bytes": 398332
+      },
+      "Array": {
+        "count": 2799,
+        "bytes": 44784
+      },
+      "EE": {
+        "count": 1595,
+        "bytes": 38280
+      },
+      "Texture": {
+        "count": 354,
+        "bytes": 28252
+      },
+      "Events": {
+        "count": 1431,
+        "bytes": 22896
+      },
+      "GraphicsPath": {
+        "count": 104,
+        "bytes": 2912
+      },
+      "Matrix": {
+        "count": 540,
+        "bytes": 21600
+      },
+      "Bounds": {
+        "count": 282,
+        "bytes": 9024
+      },
+      "ShapePath": {
+        "count": 88,
+        "bytes": 2816
+      },
+      "ObservablePoint": {
+        "count": 456,
+        "bytes": 10944
+      },
+      "sliced string": {
+        "count": 106,
+        "bytes": 2120
+      },
+      "Rectangle": {
+        "count": 387,
+        "bytes": 12384
+      },
+      "concatenated string": {
+        "count": 1711,
+        "bytes": 34220
+      },
+      "BatchableGraphics": {
+        "count": 104,
+        "bytes": 7488
+      },
+      "Sprite": {
+        "count": 129,
+        "bytes": 31756
+      },
+      "Generator": {
+        "count": 170,
+        "bytes": 7748
+      },
+      "BatchableSprite": {
+        "count": 81,
+        "bytes": 5712
+      },
+      "CanvasSource": {
+        "count": 333,
+        "bytes": 53280
+      },
+      "ArrayBuffer": {
+        "count": 124,
+        "bytes": 6352
+      },
+      "Float32Array": {
+        "count": 100,
+        "bytes": 6000
+      },
+      "GlTexture": {
+        "count": 69,
+        "bytes": 4140
+      },
+      "Circle": {
+        "count": 57,
+        "bytes": 1628
+      },
+      "regexp": {
+        "count": 64,
+        "bytes": 1536
+      },
+      "Map": {
+        "count": 70,
+        "bytes": 1168
+      },
+      "Set": {
+        "count": 96,
+        "bytes": 1584
+      },
+      "_CanvasTextMetrics": {
+        "count": 114,
+        "bytes": 5472
+      },
+      "_TextureStyle": {
+        "count": 343,
+        "bytes": 24696
+      },
+      "Error": {
+        "count": 56,
+        "bytes": 1452
+      },
+      "HTMLElement": {
+        "count": 60,
+        "bytes": 968
+      },
+      "system / Context / scope @197281": {
+        "count": 332,
+        "bytes": 6640
+      },
+      "FiberNode": {
+        "count": 743,
+        "bytes": 98076
+      },
+      "system / Context / scope @211099": {
+        "count": 146,
+        "bytes": 2920
+      },
+      "PropertyInfoRecord": {
+        "count": 144,
+        "bytes": 6336
+      },
+      "system / Context / scope @107173": {
+        "count": 128,
+        "bytes": 2560
+      },
+      "_TextStyle": {
+        "count": 117,
+        "bytes": 8828
+      },
+      "system / Context / scope @81771": {
+        "count": 50,
+        "bytes": 1000
+      },
+      "HTMLOptionElement": {
+        "count": 59,
+        "bytes": 944
+      }
+    }
+  },
+  {
+    "switches": 500,
+    "heap": 12983028,
+    "builds": 505,
+    "objects": 178,
+    "classes": {
+      "native": {
+        "count": 56784,
+        "bytes": 26880011
+      },
+      "string": {
+        "count": 60632,
+        "bytes": 1615684
+      },
+      "object shape": {
+        "count": 15965,
+        "bytes": 907488
+      },
+      "code": {
+        "count": 64941,
+        "bytes": 6852080
+      },
+      "array": {
+        "count": 6794,
+        "bytes": 884252
+      },
+      "number": {
+        "count": 33593,
+        "bytes": 193488
+      },
+      "symbol": {
+        "count": 92,
+        "bytes": 640
+      },
+      "Object": {
+        "count": 8301,
+        "bytes": 218632
+      },
+      "closure": {
+        "count": 13680,
+        "bytes": 398332
+      },
+      "Array": {
+        "count": 3750,
+        "bytes": 60000
+      },
+      "concatenated string": {
+        "count": 1706,
+        "bytes": 34120
+      },
+      "sliced string": {
+        "count": 106,
+        "bytes": 2120
+      },
+      "Matrix": {
+        "count": 540,
+        "bytes": 21600
+      },
+      "Circle": {
+        "count": 57,
+        "bytes": 1628
+      },
+      "Rectangle": {
+        "count": 387,
+        "bytes": 12384
+      },
+      "Events": {
+        "count": 1905,
+        "bytes": 30480
+      },
+      "ObservablePoint": {
+        "count": 456,
+        "bytes": 10944
+      },
+      "Bounds": {
+        "count": 282,
+        "bytes": 9024
+      },
+      "EE": {
+        "count": 1600,
+        "bytes": 38400
+      },
+      "GlTexture": {
+        "count": 70,
+        "bytes": 4200
+      },
+      "Texture": {
+        "count": 354,
+        "bytes": 28252
+      },
+      "Sprite": {
+        "count": 129,
+        "bytes": 31756
+      },
+      "Error": {
+        "count": 56,
+        "bytes": 1452
+      },
+      "Generator": {
+        "count": 170,
+        "bytes": 7748
+      },
+      "Map": {
+        "count": 70,
+        "bytes": 1168
+      },
+      "regexp": {
+        "count": 64,
+        "bytes": 1536
+      },
+      "Set": {
+        "count": 96,
+        "bytes": 1584
+      },
+      "Float32Array": {
+        "count": 100,
+        "bytes": 6000
+      },
+      "ArrayBuffer": {
+        "count": 124,
+        "bytes": 6352
+      },
+      "_TextureStyle": {
+        "count": 343,
+        "bytes": 24696
+      },
+      "FiberNode": {
+        "count": 743,
+        "bytes": 98076
+      },
+      "PropertyInfoRecord": {
+        "count": 144,
+        "bytes": 6336
+      },
+      "_CanvasTextMetrics": {
+        "count": 588,
+        "bytes": 28224
+      },
+      "GraphicsPath": {
+        "count": 104,
+        "bytes": 2912
+      },
+      "BatchableSprite": {
+        "count": 81,
+        "bytes": 5712
+      },
+      "system / Context / scope @107173": {
+        "count": 128,
+        "bytes": 2560
+      },
+      "_TextStyle": {
+        "count": 591,
+        "bytes": 44852
+      },
+      "CanvasSource": {
+        "count": 333,
+        "bytes": 53280
+      },
+      "HTMLElement": {
+        "count": 60,
+        "bytes": 968
+      },
+      "system / Context / scope @197281": {
+        "count": 332,
+        "bytes": 6640
+      },
+      "ShapePath": {
+        "count": 88,
+        "bytes": 2816
+      },
+      "BatchableGraphics": {
+        "count": 104,
+        "bytes": 7488
+      },
+      "system / Context / scope @81771": {
+        "count": 50,
+        "bytes": 1000
+      },
+      "system / Context / scope @211099": {
+        "count": 146,
+        "bytes": 2920
+      },
+      "HTMLOptionElement": {
+        "count": 59,
+        "bytes": 944
+      }
+    }
+  },
+  {
+    "switches": 1000,
+    "heap": 13315344,
+    "builds": 1006,
+    "objects": 178,
+    "classes": {
+      "native": {
+        "count": 57243,
+        "bytes": 26897283
+      },
+      "string": {
+        "count": 64247,
+        "bytes": 1677956
+      },
+      "object shape": {
+        "count": 15966,
+        "bytes": 907528
+      },
+      "code": {
+        "count": 65404,
+        "bytes": 6954732
+      },
+      "array": {
+        "count": 7607,
+        "bytes": 957156
+      },
+      "number": {
+        "count": 35796,
+        "bytes": 213264
+      },
+      "symbol": {
+        "count": 92,
+        "bytes": 640
+      },
+      "Object": {
+        "count": 8641,
+        "bytes": 229728
+      },
+      "closure": {
+        "count": 13676,
+        "bytes": 398220
+      },
+      "Array": {
+        "count": 4562,
+        "bytes": 72992
+      },
+      "_CanvasTextMetrics": {
+        "count": 1000,
+        "bytes": 48000
+      },
+      "_TextStyle": {
+        "count": 1003,
+        "bytes": 76164
+      },
+      "Events": {
+        "count": 2317,
+        "bytes": 37072
+      },
+      "FiberNode": {
+        "count": 743,
+        "bytes": 98076
+      },
+      "system / Context / scope @211099": {
+        "count": 147,
+        "bytes": 2940
+      },
+      "concatenated string": {
+        "count": 1712,
+        "bytes": 34240
+      },
+      "Matrix": {
+        "count": 540,
+        "bytes": 21600
+      },
+      "Float32Array": {
+        "count": 100,
+        "bytes": 6000
+      },
+      "Bounds": {
+        "count": 282,
+        "bytes": 9024
+      },
+      "Map": {
+        "count": 70,
+        "bytes": 1168
+      },
+      "Texture": {
+        "count": 354,
+        "bytes": 28252
+      },
+      "GlTexture": {
+        "count": 70,
+        "bytes": 4200
+      },
+      "EE": {
+        "count": 1600,
+        "bytes": 38400
+      },
+      "ObservablePoint": {
+        "count": 456,
+        "bytes": 10944
+      },
+      "Sprite": {
+        "count": 129,
+        "bytes": 31756
+      },
+      "system / Context / scope @107173": {
+        "count": 128,
+        "bytes": 2560
+      },
+      "BatchableSprite": {
+        "count": 81,
+        "bytes": 5712
+      },
+      "sliced string": {
+        "count": 106,
+        "bytes": 2120
+      },
+      "GraphicsPath": {
+        "count": 104,
+        "bytes": 2912
+      },
+      "ShapePath": {
+        "count": 88,
+        "bytes": 2816
+      },
+      "ArrayBuffer": {
+        "count": 124,
+        "bytes": 6352
+      },
+      "Rectangle": {
+        "count": 387,
+        "bytes": 12384
+      },
+      "BatchableGraphics": {
+        "count": 104,
+        "bytes": 7488
+      },
+      "regexp": {
+        "count": 64,
+        "bytes": 1536
+      },
+      "CanvasSource": {
+        "count": 333,
+        "bytes": 53280
+      },
+      "Error": {
+        "count": 56,
+        "bytes": 1452
+      },
+      "_TextureStyle": {
+        "count": 343,
+        "bytes": 24696
+      },
+      "Circle": {
+        "count": 57,
+        "bytes": 1628
+      },
+      "Generator": {
+        "count": 170,
+        "bytes": 7748
+      },
+      "Set": {
+        "count": 96,
+        "bytes": 1584
+      },
+      "HTMLElement": {
+        "count": 60,
+        "bytes": 968
+      },
+      "system / Context / scope @197281": {
+        "count": 332,
+        "bytes": 6640
+      },
+      "system / Context / scope @81771": {
+        "count": 50,
+        "bytes": 1000
+      },
+      "PropertyInfoRecord": {
+        "count": 144,
+        "bytes": 6336
+      },
+      "HTMLOptionElement": {
+        "count": 59,
+        "bytes": 944
+      }
+    }
+  },
+  {
+    "switches": 1500,
+    "heap": 13599712,
+    "builds": 1507,
+    "objects": 178,
+    "classes": {
+      "native": {
+        "count": 57288,
+        "bytes": 26904703
+      },
+      "string": {
+        "count": 64946,
+        "bytes": 1703176
+      },
+      "object shape": {
+        "count": 15966,
+        "bytes": 907528
+      },
+      "code": {
+        "count": 65552,
+        "bytes": 7075416
+      },
+      "array": {
+        "count": 7617,
+        "bytes": 1055520
+      },
+      "number": {
+        "count": 35901,
+        "bytes": 213216
+      },
+      "symbol": {
+        "count": 92,
+        "bytes": 640
+      },
+      "Object": {
+        "count": 8712,
+        "bytes": 231792
+      },
+      "closure": {
+        "count": 13680,
+        "bytes": 398332
+      },
+      "Array": {
+        "count": 4573,
+        "bytes": 73168
+      },
+      "HTMLElement": {
+        "count": 60,
+        "bytes": 968
+      },
+      "HTMLOptionElement": {
+        "count": 59,
+        "bytes": 944
+      },
+      "Set": {
+        "count": 96,
+        "bytes": 1584
+      },
+      "FiberNode": {
+        "count": 742,
+        "bytes": 97944
+      },
+      "Matrix": {
+        "count": 540,
+        "bytes": 21600
+      },
+      "Float32Array": {
+        "count": 100,
+        "bytes": 6000
+      },
+      "Bounds": {
+        "count": 282,
+        "bytes": 9024
+      },
+      "Sprite": {
+        "count": 129,
+        "bytes": 31756
+      },
+      "Events": {
+        "count": 2317,
+        "bytes": 37072
+      },
+      "ObservablePoint": {
+        "count": 456,
+        "bytes": 10944
+      },
+      "Texture": {
+        "count": 354,
+        "bytes": 28252
+      },
+      "BatchableSprite": {
+        "count": 81,
+        "bytes": 5712
+      },
+      "CanvasSource": {
+        "count": 333,
+        "bytes": 53280
+      },
+      "Map": {
+        "count": 70,
+        "bytes": 1168
+      },
+      "system / Context / scope @107173": {
+        "count": 128,
+        "bytes": 2560
+      },
+      "_TextStyle": {
+        "count": 1003,
+        "bytes": 76164
+      },
+      "regexp": {
+        "count": 64,
+        "bytes": 1536
+      },
+      "Rectangle": {
+        "count": 387,
+        "bytes": 12384
+      },
+      "ArrayBuffer": {
+        "count": 124,
+        "bytes": 6352
+      },
+      "Error": {
+        "count": 56,
+        "bytes": 1452
+      },
+      "_TextureStyle": {
+        "count": 343,
+        "bytes": 24696
+      },
+      "EE": {
+        "count": 1600,
+        "bytes": 38400
+      },
+      "GlTexture": {
+        "count": 70,
+        "bytes": 4200
+      },
+      "_CanvasTextMetrics": {
+        "count": 1000,
+        "bytes": 48000
+      },
+      "GraphicsPath": {
+        "count": 104,
+        "bytes": 2912
+      },
+      "Generator": {
+        "count": 170,
+        "bytes": 7748
+      },
+      "PropertyInfoRecord": {
+        "count": 144,
+        "bytes": 6336
+      },
+      "concatenated string": {
+        "count": 1709,
+        "bytes": 34180
+      },
+      "sliced string": {
+        "count": 106,
+        "bytes": 2120
+      },
+      "Circle": {
+        "count": 57,
+        "bytes": 1628
+      },
+      "ShapePath": {
+        "count": 88,
+        "bytes": 2816
+      },
+      "BatchableGraphics": {
+        "count": 104,
+        "bytes": 7488
+      },
+      "system / Context / scope @197281": {
+        "count": 332,
+        "bytes": 6640
+      },
+      "system / Context / scope @81771": {
+        "count": 50,
+        "bytes": 1000
+      },
+      "system / Context / scope @211099": {
+        "count": 146,
+        "bytes": 2920
+      }
+    }
+  }
+]
