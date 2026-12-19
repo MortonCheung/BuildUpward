@@ -204,3 +204,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R08.01 同种子存档回放
 
 沿用 [Fiedler 的确定性复放](https://gafferongames.com/post/deterministic_lockstep/) 和 [fast-check 的模型对照](https://fast-check.dev/docs/guides/model-based-testing/)，结合[玩家报告的重新打开游戏后进度丢失](https://www.reddit.com/r/incremental_games/comments/1crvvvv)。只核余额会漏掉重复领取、随机流或奖励选项变化，故在交付、锁奖、入账后分别恢复，比较完整终态、逐站轨迹和收据，并在生产入口连续刷新。保留 simulate API 的四级旧回放兼容，命令行默认切换至二十级及天赋、奖励路线。旧版对照使用同内核的 K4 模式，未模拟历史客户端存储实现。
+
+### R08.02 同条件画面审查
+
+参考 [Playwright 录像生命周期](https://playwright.dev/docs/videos)、[游戏可访问性设计指南](https://gameaccessibilityguidelines.com/basic/) 和[玩家镜头眩晕反馈](https://www.reddit.com/r/AskReddit/comments/1yn7aoi/people_who_get_motion_sick_playing_games_how_have/)。沿用 threejs-qa-release 动态接触前后和双向输入检查法。静态图集无法检验真实施工进度，故保留 1280×720、seed 41、自动画质的实机录像，按每趟结束后的实际存档核对首层工作量。双端共用原视差和过渡测试，另存目录避免覆盖旧证据。9 层低画质和手机作为附加对照，48 层使用统一自动画质。录屏为 960×540，不能据此断言高刷设备体验。

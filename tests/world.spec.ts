@@ -87,7 +87,7 @@ test('02.04 资源替换不改变命中与运动', async ({ page: p }) => {
   expect(runs[0]).toEqual(runs[1])
 })
 test('R02.01 居民区到珠峰、世界与返程', async ({ browser, browserName, baseURL }) => {
-  const dir = 'reports/revision/R02/' + browserName
+  const dir = (process.env.VISUAL_DIR ?? 'reports/revision/R02') + '/' + browserName
   const capture = !!process.env.REV_PEAK
   const context = await browser.newContext({
     baseURL,
@@ -158,7 +158,7 @@ test('R02.02 双指缩放保持质心，结束不误选建筑', async ({ page: p
 })
 
 test('R02.03 高 DPR 地图目标命中与区域复位', async ({ browser, browserName, baseURL }) => {
-  const dir = 'reports/revision/R02/' + browserName
+  const dir = (process.env.VISUAL_DIR ?? 'reports/revision/R02') + '/' + browserName
   const capture = !!process.env.REV_SAFE
   const ctx = await browser.newContext({
     baseURL,
@@ -220,7 +220,7 @@ test('R02.03 高 DPR 地图目标命中与区域复位', async ({ browser, brows
 })
 
 test('R02.04 五区视差上下反向与缩放', async ({ browser, browserName, baseURL }) => {
-  const dir = 'reports/revision/R02/' + browserName
+  const dir = (process.env.VISUAL_DIR ?? 'reports/revision/R02') + '/' + browserName
   const record = !!process.env.REV_LAYERS
   const ctx = await browser.newContext({
     baseURL,
@@ -265,7 +265,7 @@ test('R02.04 五区视差上下反向与缩放', async ({ browser, browserName, 
 })
 
 test('R02.05 慢拖与快速导航双向混合', async ({ browser, browserName, baseURL }) => {
-  const dir = 'reports/revision/R02/' + browserName
+  const dir = (process.env.VISUAL_DIR ?? 'reports/revision/R02') + '/' + browserName
   const capture = !!process.env.REV_BLEND
   const ctx = await browser.newContext({
     baseURL,
@@ -336,5 +336,63 @@ test('R02.05 慢拖与快速导航双向混合', async ({ browser, browserName, 
   } finally {
     await ctx.close()
     if (capture) await p.video()!.saveAs(dir + '/blend.webm')
+  }
+})
+
+test('R08.02 双向输入与二十次真实施工', async ({ browser, browserName, baseURL }) => {
+  const root = process.env.VISUAL_DIR
+  test.skip(!root, '专项录像')
+  test.setTimeout(150000)
+  const dir = root + '/' + browserName
+  const ctx = await browser.newContext({
+    baseURL, hasTouch: true, viewport: { width: 1280, height: 720 },
+    recordVideo: { dir: 'test-results/audit', size: { width: 960, height: 540 } },
+  })
+  const p = await ctx.newPage()
+  const errors: string[] = []
+  p.on('pageerror', e => errors.push(e.message))
+  p.setDefaultTimeout(7000)
+  try {
+    await start(p, '&campaign=1&empty=1')
+    for (let i = 1; i <= 20; i++) {
+      await p.keyboard.down('Space')
+      await p.waitForSelector('main[data-charge="1"]')
+      await p.keyboard.up('Space')
+      await p.waitForSelector('main[data-phase=up]')
+      await p.waitForSelector('main[data-phase=idle]')
+      const count = await p.evaluate(() => {
+        window.dispatchEvent(new Event('pagehide'))
+        const save = JSON.parse(localStorage.getItem('bu-lab:' + location.search)!)
+        return save.sites[0].topK.filter((h: number) => h >= 1).length
+      })
+      expect(count).toBe(i)
+      if (i === 1 || i % 5 === 0) await p.screenshot({ path: dir + '/unit-' + i + '.jpg' })
+    }
+    for (const key of ['ArrowRight', 'ArrowLeft']) {
+      const before = (await stats(p)).pose.originX
+      await p.keyboard.down(key)
+      await p.waitForTimeout(340)
+      await p.keyboard.up(key)
+      await p.waitForTimeout(420)
+      expect(((await stats(p)).pose.originX - before) * (key === 'ArrowRight' ? -1 : 1)).toBeGreaterThan(10)
+    }
+    if (browserName === 'chromium') {
+      const cdp = await ctx.newCDPSession(p)
+      for (const sign of [1, -1]) {
+        const x = (await stats(p)).pose.originX
+        for (let i = 0; i <= 12; i++)
+          await cdp.send('Input.dispatchTouchEvent', {
+            type: i ? 'touchMove' : 'touchStart', touchPoints: [{ x: 420 + sign * i * 8, y: 320, id: 1 }],
+          })
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+        await p.waitForTimeout(200)
+        expect(((await stats(p)).pose.originX - x) * sign).toBeGreaterThan(60)
+      }
+      await cdp.detach()
+    }
+    expect(errors).toEqual([])
+  } finally {
+    await ctx.close()
+    await p.video()!.saveAs(dir + '/work-input.webm')
   }
 })
