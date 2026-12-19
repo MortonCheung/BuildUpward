@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R08.01",
+  "currentTask": "R08.02",
   "tasks": [
     {
       "id": "R00.01",
@@ -1850,11 +1850,71 @@
       "stage": "R08",
       "title": "画面与交互审查",
       "path": "R08_全流程验收与交接/02_画面与交互审查.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R08.01"
-      ]
+      ],
+      "next": "读取R08.03",
+      "evidence": [
+        "reports/revision/R08/visual/README.md",
+        "reports/revision/R08/visual/chromium/work-input.webm"
+      ],
+      "checkpoint": {
+        "stage": "R08",
+        "task": "R08.02",
+        "status": "completed",
+        "step": "动态验收",
+        "done": "主审及独立复核完成",
+        "remaining": "无",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R07/check/chromium/cbd.jpg",
+          "?? reports/revision/R07/check/chromium/deep.jpg",
+          "?? reports/revision/R07/check/chromium/draft.jpg",
+          "?? reports/revision/R07/check/chromium/home.jpg",
+          "?? reports/revision/R07/check/chromium/moon.jpg",
+          "?? reports/revision/R07/check/chromium/peak.jpg",
+          "?? reports/revision/R07/check/chromium/return.jpg",
+          "?? reports/revision/R07/check/webkit/cbd.jpg",
+          "?? reports/revision/R07/check/webkit/deep.jpg",
+          "?? reports/revision/R07/check/webkit/draft.jpg",
+          "?? reports/revision/R07/check/webkit/home.jpg",
+          "?? reports/revision/R07/check/webkit/journey.webm",
+          "?? reports/revision/R07/check/webkit/moon.jpg",
+          "?? reports/revision/R07/check/webkit/peak.jpg",
+          "?? reports/revision/R07/check/webkit/return.jpg",
+          "?? reports/revision/R07/home/card.png",
+          "?? reports/revision/R07/home/home.jpg",
+          "?? reports/revision/R07/home/offer.jpg",
+          "?? reports/revision/R07/home/upgrade.jpg",
+          "?? reports/revision/R08/visual/drum/webkit.webm",
+          "?? reports/revision/R08/visual/pack/webkit.webm",
+          "?? reports/revision/R08/visual/shelf/webkit.webm",
+          "?? reports/revision/R08/visual/sweep/webkit.webm",
+          "?? reports/revision/R08/visual/webkit/blend.webm",
+          "?? reports/revision/R08/visual/webkit/layers.webm",
+          "?? reports/revision/R08/visual/webkit/work-input.webm"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "e6901c31713470e50f7ad9ad8b9b11d64cc7caf6",
+        "tests": "双端14项、159单测、类型通过",
+        "pendingTests": "实机触屏",
+        "issues": "真人审美未验",
+        "next": "读取R08.03",
+        "evidence": [
+          "reports/revision/R08/visual/README.md",
+          "reports/revision/R08/visual/chromium/work-input.webm"
+        ]
+      },
+      "commit": "e6901c31713470e50f7ad9ad8b9b11d64cc7caf6"
     },
     {
       "id": "R08.03",

@@ -261,3 +261,11 @@ REV_PEAK=1 npm run test:e2e -- -g R02.01。Chromium 1.98秒起40ms间隔8帧与W
 ## R08.01 · 存档与规则
 
 修复模拟器读档统计，40 条长程跑通，生产次周目连续刷新三次通过。见 reports/revision/R08/rules.md。下一步读取 R08.02。
+
+## R08.02 · 画面与交互
+
+两端14项通过，独立复核与逐帧结果见 reports/revision/R08/visual/README.md。下一步读取 R08.03。
+
+## R08.02 · 画面与交互
+
+两端14项通过，独立复核与逐帧结果见 reports/revision/R08/visual/README.md。下一步读取 R08.03。
