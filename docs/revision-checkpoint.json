@@ -1,9 +1,9 @@
 {
   "stage": "R08",
-  "task": "R08.02",
+  "task": "R08.03",
   "status": "completed",
-  "step": "动态验收",
-  "done": "主审及独立复核完成",
+  "step": "验收完成",
+  "done": "长程资源测量及正式低画质切换",
   "remaining": "无",
   "files": [
     "M docs/revision-20261217/progress.json",
@@ -42,13 +42,14 @@
     "?? reports/revision/R08/visual/webkit/work-input.webm"
   ],
   "branch": "experiment/night-20261216",
-  "head": "e6901c31713470e50f7ad9ad8b9b11d64cc7caf6",
-  "tests": "双端14项、159单测、类型通过",
-  "pendingTests": "实机触屏",
-  "issues": "真人审美未验",
-  "next": "读取R08.03",
+  "head": "7168cd9624bf6f60a553aa3f687ccff7a1803407",
+  "tests": "645次切换、1500次快切、生产两档、159单测与双端通过",
+  "pendingTests": "未测物理高刷，堆小幅增长",
+  "issues": "未测物理高刷，堆小幅增长",
+  "next": "读取R08.04",
   "evidence": [
-    "reports/revision/R08/visual/README.md",
-    "reports/revision/R08/visual/chromium/work-input.webm"
+    "reports/revision/R08/perf/README.md",
+    "reports/revision/R08/perf/soak.json",
+    "reports/revision/R08/perf/tiers.json"
   ]
 }
