@@ -214,3 +214,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 参考 [Paul Lewis 的帧预算](https://web.dev/articles/rendering-performance)、[Chrome DevTools 的强制回收前后对照](https://developer.chrome.com/docs/devtools/memory-problems) 和[浏览器玩家长时间游玩后卡顿的反馈](https://www.reddit.com/r/firefox/comments/1sefff2/browser_games_slowing_down_the_longer_i_play_on/)。按本地 performance-optimization 技能分开记录帧间隔、脚本与任务累计时间、绘制调用，不用 CPU 耗时推算 GPU 时间。保留旧三组短测条件，新增五区同次序切换，每约 30 秒回到深空记录一次并强制回收。保留回收往返耗时，不将其解释为自然 GC 暂停时间。生产包复用原 perf.mjs 的 WebGL 计数器，以相同 DPR 和操作对照 auto/low，避免在游戏运行时增加测量逻辑。
 
 生产构建有意关闭 URL 调试参数，原先仅开发参数可选择低配，导致首次实测两档画布都为 2000×1250。保留参数隔离，在“混音设置”加入本页可逆低画质按钮，走原分辨率、天气、局部光源和反馈降级路径，不改存档。第一版截图中悬停浅金字与纸色底对比不足，限制外部工具栏的悬停色，菜单使用深字和按钮底色。
+
+### R08.04 离线与许可
+
+按 [Vite 相对路径构建](https://vite.dev/guide/build.html)、[MIT 原许可文本](https://opensource.org/license/MIT) 和[玩家对无网络单人游戏的需求](https://www.reddit.com/r/videogames/comments/1v5blnu/no_wifi_games_recomendations/)，保留相对 base，采用本地静态服务且在双端拦截非本地请求。用临时源副本移除皮肤再构建，避免直接删除正式资源。许可清单覆盖完整生产依赖闭包，包含类型包，便于跟踪间接依赖。测试和美术工具不进入游戏。

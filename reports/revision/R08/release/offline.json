@@ -1,0 +1,83 @@
+{
+  "head": "559fd791c1d90ed043c4364a52a39b1da9be5122",
+  "base": "http://127.0.0.1:5673/offline/build/",
+  "checked": [
+    "index.html",
+    "assets/CanvasRenderer-C8_BMiSG.js",
+    "assets/RenderTargetSystem-BhxQLRag.js",
+    "assets/WebGLRenderer-l5Z0LSam.js",
+    "assets/WebGPURenderer-CK80y6or.js",
+    "assets/browserAll-LsZ2c_wP.js",
+    "assets/getTexelRangeRects-BW7Isshp.js",
+    "assets/index-Dx9cNyfR.css",
+    "assets/index-Q1HyTBZa.js",
+    "assets/init-QoDWhZyd.js",
+    "assets/webworkerAll-CJtmaPw7.js"
+  ],
+  "results": [
+    {
+      "name": "chromium",
+      "label": "release",
+      "coins": 8,
+      "paths": [
+        "index.html",
+        "assets/index-Q1HyTBZa.js",
+        "assets/index-Dx9cNyfR.css",
+        "assets/WebGLRenderer-l5Z0LSam.js",
+        "assets/getTexelRangeRects-BW7Isshp.js",
+        "assets/RenderTargetSystem-BhxQLRag.js",
+        "assets/browserAll-LsZ2c_wP.js",
+        "assets/init-QoDWhZyd.js"
+      ],
+      "errors": []
+    },
+    {
+      "name": "chromium",
+      "label": "no-skins",
+      "coins": 8,
+      "paths": [
+        "index.html",
+        "assets/index-DP1am8oR.js",
+        "assets/index-Dx9cNyfR.css",
+        "assets/WebGLRenderer-DFWS-7Mk.js",
+        "assets/getTexelRangeRects-DFeeuB1Q.js",
+        "assets/RenderTargetSystem-Dhw1tjV3.js",
+        "assets/browserAll-Ci1j1c2J.js",
+        "assets/init-ERq_qi-L.js"
+      ],
+      "errors": []
+    },
+    {
+      "name": "webkit",
+      "label": "release",
+      "coins": 4,
+      "paths": [
+        "index.html",
+        "assets/index-Q1HyTBZa.js",
+        "assets/index-Dx9cNyfR.css",
+        "assets/WebGLRenderer-l5Z0LSam.js",
+        "assets/getTexelRangeRects-BW7Isshp.js",
+        "assets/RenderTargetSystem-BhxQLRag.js",
+        "assets/browserAll-LsZ2c_wP.js",
+        "assets/init-QoDWhZyd.js"
+      ],
+      "errors": []
+    },
+    {
+      "name": "webkit",
+      "label": "no-skins",
+      "coins": 4,
+      "paths": [
+        "index.html",
+        "assets/index-DP1am8oR.js",
+        "assets/index-Dx9cNyfR.css",
+        "assets/WebGLRenderer-DFWS-7Mk.js",
+        "assets/getTexelRangeRects-DFeeuB1Q.js",
+        "assets/RenderTargetSystem-Dhw1tjV3.js",
+        "assets/browserAll-Ci1j1c2J.js",
+        "assets/init-ERq_qi-L.js"
+      ],
+      "errors": []
+    }
+  ]
+}

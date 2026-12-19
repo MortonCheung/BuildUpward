@@ -1,0 +1,315 @@
+> build-upward@0.0.2 test:e2e
+> playwright test
+
+[WebServer] (node:72850) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 164 tests using 1 worker
+
+(node:72852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓    1 [chromium] › tests/actors.spec.ts:4:1 › R05.04 帧表脚底、搬运敲击和竣工住户 (10.6s)
+
+  ✓    2 [chromium] › tests/annex.spec.ts:3:1 › R06.01 选建站手动施工、区域切换与派工 (8.6s)
+
+  ✓    3 [chromium] › tests/district-art.spec.ts:6:3 › R06 office (7.1s)
+
+  ✓    4 [chromium] › tests/district-art.spec.ts:6:3 › R06 commerce (5.0s)
+
+  ✓    5 [chromium] › tests/district-art.spec.ts:6:3 › R06 summit (10.9s)
+
+  ✓    6 [chromium] › tests/district-art.spec.ts:6:3 › R06 relay (8.3s)
+
+  ✓    7 [chromium] › tests/district-art.spec.ts:6:3 › R06 habitat (8.8s)
+
+  ✓    8 [chromium] › tests/district-art.spec.ts:6:3 › R06 mine (8.5s)
+
+  ✓    9 [chromium] › tests/district-art.spec.ts:6:3 › R06 beacon (8.8s)
+
+  ✓   10 [chromium] › tests/district-art.spec.ts:6:3 › R06 dock (8.5s)
+
+  ✓   11 [chromium] › tests/fix.spec.ts:21:1 › 双尺度实录 (9.6s)
+
+  ✓   12 [chromium] › tests/fix.spec.ts:36:1 › 镜头实录 (15.9s)
+
+  ✓   13 [chromium] › tests/fix.spec.ts:61:1 › 空中预约接管 (3.3s)
+
+  ✓   14 [chromium] › tests/fix.spec.ts:70:1 › 双楼按下捕获与键盘锁 (2.0s)
+
+  ✓   15 [chromium] › tests/fix.spec.ts:87:1 › 局部喷发实录 (19.0s)
+
+  ✓   16 [chromium] › tests/fix.spec.ts:110:1 › 离线实际事件混音测量 (459ms)
+
+  ✓   17 [chromium] › tests/harbor.spec.ts:4:1 › R05.03 二十种工况、中央井留空和整楼运营 (11.7s)
+
+  ✓   18 [chromium] › tests/home-study.spec.ts:4:1 › R05.01 两套美术母版、三档网格及实际命中 (950ms)
+
+  ✓   19 [chromium] › tests/home-study.spec.ts:63:1 › R05.02 正式槽位载入、缺图回退和运动对照 (6.9s)
+
+  ✓   20 [chromium] › tests/home.spec.ts:19:1 › 04.01 居民区三个构图 (1.8s)
+
+  ✓   21 [chromium] › tests/home.spec.ts:34:1 › 04.02 空场到封顶 (1.8s)
+
+  ✓   22 [chromium] › tests/home.spec.ts:53:1 › 04.03 命中与错过 (16.7s)
+
+  ✓   23 [chromium] › tests/home.spec.ts:94:1 › 04.04 逐层通电运营召回 (12.5s)
+
+  ✓   24 [chromium] › tests/home.spec.ts:120:1 › 04.05 HUD (1.5s)
+
+  ✓   25 [chromium] › tests/home.spec.ts:133:1 › 05.02 逐帧读取实际光束和运营位置 (17.6s)
+  ✓   26 [chromium] › tests/input.spec.ts:2:1 › 离开轿厢、超限保持、失焦与 resize、缩放后命中、静态复用 (3.3s)
+  ✓   27 [chromium] › tests/input.spec.ts:56:1 › 空格与指针互斥，重复键和失焦安全，滚轮反向与复位 (4.3s)
+  ✓   28 [chromium] › tests/input.spec.ts:105:1 › 静止十秒地面与城市采样稳定，远景接触框独立于点击区 (10.6s)
+  ✓   29 [chromium] › tests/input.spec.ts:137:1 › 真实交付后天赋选择一次，恢复运营 (4.0s)
+  ✓   30 [chromium] › tests/input.spec.ts:156:1 › 两栋住宅实际通电后进入商务区，后台趟跨区完成 (9.7s)
+
+  ✓   31 [chromium] › tests/integration.spec.ts:12:1 › A02 空弹簧 (3.0s)
+
+  ✓   32 [chromium] › tests/integration.spec.ts:26:1 › A05 双高度回弹 (7.4s)
+
+  ✓   33 [chromium] › tests/integration.spec.ts:49:1 › B04 世界视角 (1.2s)
+
+  ✓   34 [chromium] › tests/integration.spec.ts:58:1 › B06 筛选不切换操作对象 (558ms)
+
+  ✓   35 [chromium] › tests/integration.spec.ts:67:1 › B07 翻牌刷新 (17.6s)
+
+  ✓   36 [chromium] › tests/integration.spec.ts:87:1 › B08 双队 (1.5s)
+
+  ✓   37 [chromium] › tests/light.spec.ts:4:1 › R07.03 住宅移动光、接触影与低配回退 (10.9s)
+
+  ✓   38 [chromium] › tests/light.spec.ts:81:1 › R07.04 五区同尺度光照切换与跨区 (12.4s)
+
+  ✓   39 [chromium] › tests/mechanics.spec.ts:15:1 › 03.02 饱和路段双程入账 (3.0s)
+
+  ✓   40 [chromium] › tests/mechanics.spec.ts:30:1 › 03.05 双向拖尾十连击 (20.1s)
+  ✓   41 [chromium] › tests/play.spec.ts:39:1 › 轻拉与满拉，未命中保留普通收益 (3.7s)
+  ✓   42 [chromium] › tests/play.spec.ts:54:1 › 五次命中自动再弹，持续按住不赠送第六次判定 (11.2s)
+  ✓   43 [chromium] › tests/play.spec.ts:70:1 › HUD 折叠、购买、音量、静音和表现切换不改变施工状态 (2.6s)
+  ✓   44 [chromium] › tests/play.spec.ts:93:1 › 离楼后完成在途结算，二楼独立，技能与余额全局共用 (4.4s)
+
+  ✓   45 [chromium] › tests/play.spec.ts:117:1 › 下降早按后键鼠交替不能重试 (2.5s)
+
+  ✓   46 [chromium] › tests/profile.spec.ts:15:1 › P08.01 运行采样 (22.5s)
+
+  ✓   47 [chromium] › tests/profile.spec.ts:100:1 › P08.01 重复切楼资源趋势 (56.8s)
+  -   48 [chromium] › tests/profile.spec.ts:126:1 › R08.03 十分钟跨区与回收
+
+  ✓   49 [chromium] › tests/profile.spec.ts:189:1 › R08.03 低画质可逆，切换不重置游戏 (4.1s)
+
+  ✓   50 [chromium] › tests/program.spec.ts:15:1 › P02.01 隔离跳转与重置 (1.5s)
+
+  ✓   51 [chromium] › tests/program.spec.ts:30:1 › P06.04 导出导入及确认重置 (849ms)
+
+  ✓   52 [chromium] › tests/program.spec.ts:47:1 › P07.01 面板拒绝非法配置并应用新局 (584ms)
+
+  ✓   53 [chromium] › tests/program.spec.ts:58:1 › P07.05 十组预设可恢复及扩展预设 (6.1s)
+
+  ✓   54 [chromium] › tests/program.spec.ts:70:1 › P08.02 打开实验面板取消蓄力，空格松开不穿透 (881ms)
+
+  ✓   55 [chromium] › tests/program.spec.ts:83:1 › R01.02 四格上升旧档续飞并只迁移一次 (2.6s)
+
+  ✓   56 [chromium] › tests/revision-baseline.spec.ts:4:1 › R00.01 固定种子视觉基线 (19.5s)
+
+  ✓   57 [chromium] › tests/revision-drum.spec.ts:3:1 › R04.05 扭蛋期间仍可发射，揭晓恢复与结算不重领 (4.7s)
+
+  ✓   58 [chromium] › tests/revision-pack.spec.ts:4:1 › R04.03 横拉揭晓、键盘翻阅、收起快开与触摸选择 (4.2s)
+
+  ✓   59 [chromium] › tests/revision-shelf.spec.ts:3:1 › R04.04 开盒、卡片与模型、拖动、关闭与收藏恢复 (5.4s)
+
+  ✓   60 [chromium] › tests/revision-tiles.spec.ts:5:1 › R01.03 施工接触图、实际单趟与静止远景 (6.1s)
+  ✓   61 [chromium] › tests/revision-tiles.spec.ts:84:1 › R07.05 减少闪光可逆且照常施工 (3.9s)
+
+  ✓   62 [chromium] › tests/stage.spec.ts:12:1 › 01.01 双楼运营实录 (20.4s)
+
+  ✓   63 [chromium] › tests/stage.spec.ts:37:1 › 01.02 拖过邻楼不切目标，离屏弹射，取消与复位 (3.2s)
+
+  ✓   64 [chromium] › tests/stage.spec.ts:66:1 › 01.02 触控取消停止平移，锁定目标不随镜头漂移 (1.3s)
+
+  ✓   65 [chromium] › tests/stage.spec.ts:82:1 › 01.03 方向键与空格并用，失焦与 HUD 不粘键 (1.6s)
+
+  ✓   66 [chromium] › tests/stage.spec.ts:111:1 › 01.03 拖动接管镜头，隐藏清除移动，输入框保留按键 (864ms)
+
+  ✓   67 [chromium] › tests/stage.spec.ts:133:1 › 01.04 桌面常驻平铺与窄屏独立滚动 (4.0s)
+
+  ✓   68 [chromium] › tests/sweep.spec.ts:4:1 › R07.01 真实整井扫光定位与五帧采样 (9.1s)
+
+  ✓   69 [chromium] › tests/upgrades.spec.ts:3:1 › R03.01 面板价格、缺款、窄屏与实购 (2.8s)
+
+  ✓   70 [chromium] › tests/upgrades.spec.ts:50:1 › R03.02 收益与运营购买、存档恢复和对照开关 (1.0s)
+
+  ✓   71 [chromium] › tests/upgrades.spec.ts:95:1 › R03.03 实验统计区分施工与通行，列出购买力 (3.8s)
+
+  ✓   72 [chromium] › tests/upgrades.spec.ts:132:1 › R03.04 双队接班、支援与投资保护 (4.5s)
+
+  ✓   73 [chromium] › tests/upgrades.spec.ts:183:1 › R03.05 预设对照和正式存档隔离 (1.1s)
+
+  ✓   74 [chromium] › tests/world.spec.ts:19:1 › 02.01 区域随自由观察往返 (1.6s)
+budget 4955287 126 24
+  ✓   75 [chromium] › tests/world.spec.ts:39:1 › 02.02 视差与静止预算 (3.6s)
+
+  ✓   76 [chromium] › tests/world.spec.ts:71:1 › 02.04 资源替换不改变命中与运动 (7.6s)
+
+  ✓   77 [chromium] › tests/world.spec.ts:89:1 › R02.01 居民区到珠峰、世界与返程 (5.5s)
+
+  ✓   78 [chromium] › tests/world.spec.ts:135:1 › R02.02 双指缩放保持质心，结束不误选建筑 (887ms)
+
+  ✓   79 [chromium] › tests/world.spec.ts:160:1 › R02.03 高 DPR 地图目标命中与区域复位 (6.3s)
+
+  ✓   80 [chromium] › tests/world.spec.ts:222:1 › R02.04 五区视差上下反向与缩放 (8.1s)
+
+  ✓   81 [chromium] › tests/world.spec.ts:267:1 › R02.05 慢拖与快速导航双向混合 (6.8s)
+  -   82 [chromium] › tests/world.spec.ts:342:1 › R08.02 双向输入与二十次真实施工
+(node:73780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓   83 [webkit] › tests/actors.spec.ts:4:1 › R05.04 帧表脚底、搬运敲击和竣工住户 (10.5s)
+
+  ✓   84 [webkit] › tests/annex.spec.ts:3:1 › R06.01 选建站手动施工、区域切换与派工 (8.7s)
+
+  ✓   85 [webkit] › tests/district-art.spec.ts:6:3 › R06 office (7.1s)
+
+  ✓   86 [webkit] › tests/district-art.spec.ts:6:3 › R06 commerce (5.0s)
+
+  ✓   87 [webkit] › tests/district-art.spec.ts:6:3 › R06 summit (10.9s)
+
+  ✓   88 [webkit] › tests/district-art.spec.ts:6:3 › R06 relay (8.3s)
+
+  ✓   89 [webkit] › tests/district-art.spec.ts:6:3 › R06 habitat (8.8s)
+
+  ✓   90 [webkit] › tests/district-art.spec.ts:6:3 › R06 mine (8.4s)
+
+  ✓   91 [webkit] › tests/district-art.spec.ts:6:3 › R06 beacon (8.8s)
+
+  ✓   92 [webkit] › tests/district-art.spec.ts:6:3 › R06 dock (8.4s)
+
+  ✓   93 [webkit] › tests/fix.spec.ts:21:1 › 双尺度实录 (9.8s)
+
+  ✓   94 [webkit] › tests/fix.spec.ts:36:1 › 镜头实录 (15.4s)
+
+  ✓   95 [webkit] › tests/fix.spec.ts:61:1 › 空中预约接管 (3.4s)
+
+  ✓   96 [webkit] › tests/fix.spec.ts:70:1 › 双楼按下捕获与键盘锁 (2.0s)
+
+  ✓   97 [webkit] › tests/fix.spec.ts:87:1 › 局部喷发实录 (18.5s)
+
+  ✓   98 [webkit] › tests/fix.spec.ts:110:1 › 离线实际事件混音测量 (491ms)
+
+  ✓   99 [webkit] › tests/harbor.spec.ts:4:1 › R05.03 二十种工况、中央井留空和整楼运营 (11.7s)
+
+  ✓  100 [webkit] › tests/home-study.spec.ts:4:1 › R05.01 两套美术母版、三档网格及实际命中 (1.4s)
+
+  ✓  101 [webkit] › tests/home-study.spec.ts:63:1 › R05.02 正式槽位载入、缺图回退和运动对照 (7.2s)
+
+  ✓  102 [webkit] › tests/home.spec.ts:19:1 › 04.01 居民区三个构图 (1.4s)
+
+  ✓  103 [webkit] › tests/home.spec.ts:34:1 › 04.02 空场到封顶 (2.0s)
+
+  ✓  104 [webkit] › tests/home.spec.ts:53:1 › 04.03 命中与错过 (17.0s)
+
+  ✓  105 [webkit] › tests/home.spec.ts:94:1 › 04.04 逐层通电运营召回 (12.8s)
+
+  ✓  106 [webkit] › tests/home.spec.ts:120:1 › 04.05 HUD (1.5s)
+
+  ✓  107 [webkit] › tests/home.spec.ts:133:1 › 05.02 逐帧读取实际光束和运营位置 (17.7s)
+  ✓  108 [webkit] › tests/input.spec.ts:2:1 › 离开轿厢、超限保持、失焦与 resize、缩放后命中、静态复用 (3.1s)
+  ✓  109 [webkit] › tests/input.spec.ts:56:1 › 空格与指针互斥，重复键和失焦安全，滚轮反向与复位 (4.5s)
+  ✓  110 [webkit] › tests/input.spec.ts:105:1 › 静止十秒地面与城市采样稳定，远景接触框独立于点击区 (10.8s)
+  ✓  111 [webkit] › tests/input.spec.ts:137:1 › 真实交付后天赋选择一次，恢复运营 (4.0s)
+  ✓  112 [webkit] › tests/input.spec.ts:156:1 › 两栋住宅实际通电后进入商务区，后台趟跨区完成 (9.7s)
+
+  ✓  113 [webkit] › tests/integration.spec.ts:12:1 › A02 空弹簧 (3.0s)
+
+  ✓  114 [webkit] › tests/integration.spec.ts:26:1 › A05 双高度回弹 (7.8s)
+
+  ✓  115 [webkit] › tests/integration.spec.ts:49:1 › B04 世界视角 (1.2s)
+
+  ✓  116 [webkit] › tests/integration.spec.ts:58:1 › B06 筛选不切换操作对象 (570ms)
+
+  ✓  117 [webkit] › tests/integration.spec.ts:67:1 › B07 翻牌刷新 (17.7s)
+
+  ✓  118 [webkit] › tests/integration.spec.ts:87:1 › B08 双队 (1.5s)
+
+  ✓  119 [webkit] › tests/light.spec.ts:4:1 › R07.03 住宅移动光、接触影与低配回退 (11.0s)
+
+  ✓  120 [webkit] › tests/light.spec.ts:81:1 › R07.04 五区同尺度光照切换与跨区 (12.6s)
+
+  ✓  121 [webkit] › tests/mechanics.spec.ts:15:1 › 03.02 饱和路段双程入账 (3.0s)
+
+  ✓  122 [webkit] › tests/mechanics.spec.ts:30:1 › 03.05 双向拖尾十连击 (20.2s)
+  ✓  123 [webkit] › tests/play.spec.ts:39:1 › 轻拉与满拉，未命中保留普通收益 (3.5s)
+  ✓  124 [webkit] › tests/play.spec.ts:54:1 › 五次命中自动再弹，持续按住不赠送第六次判定 (11.1s)
+  ✓  125 [webkit] › tests/play.spec.ts:70:1 › HUD 折叠、购买、音量、静音和表现切换不改变施工状态 (2.5s)
+  ✓  126 [webkit] › tests/play.spec.ts:93:1 › 离楼后完成在途结算，二楼独立，技能与余额全局共用 (4.3s)
+
+  ✓  127 [webkit] › tests/play.spec.ts:117:1 › 下降早按后键鼠交替不能重试 (2.5s)
+  -  128 [webkit] › tests/profile.spec.ts:15:1 › P08.01 运行采样
+  -  129 [webkit] › tests/profile.spec.ts:100:1 › P08.01 重复切楼资源趋势
+  -  130 [webkit] › tests/profile.spec.ts:126:1 › R08.03 十分钟跨区与回收
+
+  ✓  131 [webkit] › tests/profile.spec.ts:189:1 › R08.03 低画质可逆，切换不重置游戏 (4.3s)
+
+  ✓  132 [webkit] › tests/program.spec.ts:15:1 › P02.01 隔离跳转与重置 (1.6s)
+
+  ✓  133 [webkit] › tests/program.spec.ts:30:1 › P06.04 导出导入及确认重置 (1.4s)
+
+  ✓  134 [webkit] › tests/program.spec.ts:47:1 › P07.01 面板拒绝非法配置并应用新局 (678ms)
+
+  ✓  135 [webkit] › tests/program.spec.ts:58:1 › P07.05 十组预设可恢复及扩展预设 (6.5s)
+
+  ✓  136 [webkit] › tests/program.spec.ts:70:1 › P08.02 打开实验面板取消蓄力，空格松开不穿透 (863ms)
+
+  ✓  137 [webkit] › tests/program.spec.ts:83:1 › R01.02 四格上升旧档续飞并只迁移一次 (2.3s)
+
+  ✓  138 [webkit] › tests/revision-baseline.spec.ts:4:1 › R00.01 固定种子视觉基线 (19.5s)
+
+  ✓  139 [webkit] › tests/revision-drum.spec.ts:3:1 › R04.05 扭蛋期间仍可发射，揭晓恢复与结算不重领 (4.8s)
+
+  ✓  140 [webkit] › tests/revision-pack.spec.ts:4:1 › R04.03 横拉揭晓、键盘翻阅、收起快开与触摸选择 (3.8s)
+
+  ✓  141 [webkit] › tests/revision-shelf.spec.ts:3:1 › R04.04 开盒、卡片与模型、拖动、关闭与收藏恢复 (4.9s)
+
+  ✓  142 [webkit] › tests/revision-tiles.spec.ts:5:1 › R01.03 施工接触图、实际单趟与静止远景 (6.0s)
+  ✓  143 [webkit] › tests/revision-tiles.spec.ts:84:1 › R07.05 减少闪光可逆且照常施工 (4.2s)
+
+  ✓  144 [webkit] › tests/stage.spec.ts:12:1 › 01.01 双楼运营实录 (20.5s)
+
+  ✓  145 [webkit] › tests/stage.spec.ts:37:1 › 01.02 拖过邻楼不切目标，离屏弹射，取消与复位 (3.7s)
+  -  146 [webkit] › tests/stage.spec.ts:66:1 › 01.02 触控取消停止平移，锁定目标不随镜头漂移
+
+  ✓  147 [webkit] › tests/stage.spec.ts:82:1 › 01.03 方向键与空格并用，失焦与 HUD 不粘键 (1.6s)
+
+  ✓  148 [webkit] › tests/stage.spec.ts:111:1 › 01.03 拖动接管镜头，隐藏清除移动，输入框保留按键 (901ms)
+
+  ✓  149 [webkit] › tests/stage.spec.ts:133:1 › 01.04 桌面常驻平铺与窄屏独立滚动 (3.8s)
+
+  ✓  150 [webkit] › tests/sweep.spec.ts:4:1 › R07.01 真实整井扫光定位与五帧采样 (9.2s)
+
+  ✓  151 [webkit] › tests/upgrades.spec.ts:3:1 › R03.01 面板价格、缺款、窄屏与实购 (2.9s)
+
+  ✓  152 [webkit] › tests/upgrades.spec.ts:50:1 › R03.02 收益与运营购买、存档恢复和对照开关 (1.1s)
+
+  ✓  153 [webkit] › tests/upgrades.spec.ts:95:1 › R03.03 实验统计区分施工与通行，列出购买力 (3.9s)
+
+  ✓  154 [webkit] › tests/upgrades.spec.ts:132:1 › R03.04 双队接班、支援与投资保护 (4.5s)
+
+  ✓  155 [webkit] › tests/upgrades.spec.ts:183:1 › R03.05 预设对照和正式存档隔离 (1.2s)
+
+  ✓  156 [webkit] › tests/world.spec.ts:19:1 › 02.01 区域随自由观察往返 (1.2s)
+budget 4955287 126 24
+  ✓  157 [webkit] › tests/world.spec.ts:39:1 › 02.02 视差与静止预算 (3.3s)
+
+  ✓  158 [webkit] › tests/world.spec.ts:71:1 › 02.04 资源替换不改变命中与运动 (7.7s)
+
+  ✓  159 [webkit] › tests/world.spec.ts:89:1 › R02.01 居民区到珠峰、世界与返程 (6.3s)
+  -  160 [webkit] › tests/world.spec.ts:135:1 › R02.02 双指缩放保持质心，结束不误选建筑
+
+  ✓  161 [webkit] › tests/world.spec.ts:160:1 › R02.03 高 DPR 地图目标命中与区域复位 (6.3s)
+
+  ✓  162 [webkit] › tests/world.spec.ts:222:1 › R02.04 五区视差上下反向与缩放 (6.9s)
+
+  ✓  163 [webkit] › tests/world.spec.ts:267:1 › R02.05 慢拖与快速导航双向混合 (5.0s)
+  -  164 [webkit] › tests/world.spec.ts:342:1 › R08.02 双向输入与二十次真实施工
+
+  8 skipped
+  156 passed (17.8m)

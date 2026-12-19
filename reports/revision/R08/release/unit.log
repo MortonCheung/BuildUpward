@@ -1,0 +1,11 @@
+> build-upward@0.0.2 test
+> vitest run
+
+
+ RUN  v5.1.2 .
+
+
+ Test Files  21 passed (21)
+      Tests  159 passed (159)
+   Start at  08:20:20
+   Duration  1.71s (tests 91%, import 5%, transform 3%, worker 1%)

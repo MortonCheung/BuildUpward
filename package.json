@@ -8,6 +8,7 @@
     "art:home": "node tools/home-art.mjs",
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "postbuild": "node tools/release-notices.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
