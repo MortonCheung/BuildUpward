@@ -218,3 +218,7 @@ Node 26 运行 npm run art:home，使用项目已安装的 Playwright Chromium �
 ### R08.04 离线与许可
 
 按 [Vite 相对路径构建](https://vite.dev/guide/build.html)、[MIT 原许可文本](https://opensource.org/license/MIT) 和[玩家对无网络单人游戏的需求](https://www.reddit.com/r/videogames/comments/1v5blnu/no_wifi_games_recomendations/)，保留相对 base，采用本地静态服务且在双端拦截非本地请求。用临时源副本移除皮肤再构建，避免直接删除正式资源。许可清单覆盖完整生产依赖闭包，包含类型包，便于跟踪间接依赖。测试和美术工具不进入游戏。
+
+### R08.05 交接
+
+使用现有阶段报告、R08 实测、工具清单和 Git 提交校验，不重复下载。再次核对本地资源与公开检索，未识别可靠的音乐盒抽奖源，按 R04.05 原定回退记录。保留独立报告和第一证据索引，完整证据数组以 progress.json 为准。发布候选与开发工作区分开，试玩归档只含生产文件、原许可和本地启动说明。
