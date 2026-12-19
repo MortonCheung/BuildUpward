@@ -1,6 +1,8 @@
 # 向上施工 · Build Upward
 
-[程序交接与验收](docs/program-P08-report.md)
+macOS 双击根目录的 [一键启动.command](一键启动.command) 即可构建并打开生产版。保留终端窗口，按 Control+C 停止。默认使用 5592，端口冲突时备用地址使用独立存档。
+
+[本轮交接报告](docs/revision-20261217/handover.md) · [程序交接与验收](docs/program-P08-report.md)
 
 五阶段七栋楼交互白模。生产构建保存在当前浏览器，开发版默认刷新重置，隐藏标签页暂停。建议使用近期 Node 22.12+ 或 24+。首次安装运行 `npm ci`，已有依赖直接运行以下命令。
 
