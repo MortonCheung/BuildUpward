@@ -1,9 +1,9 @@
 {
   "stage": "R08",
-  "task": "R08.03",
+  "task": "R08.04",
   "status": "completed",
   "step": "验收完成",
-  "done": "长程资源测量及正式低画质切换",
+  "done": "生产离线验证、资源回退和第三方声明",
   "remaining": "无",
   "files": [
     "M docs/revision-20261217/progress.json",
@@ -33,6 +33,8 @@
     "?? reports/revision/R07/home/home.jpg",
     "?? reports/revision/R07/home/offer.jpg",
     "?? reports/revision/R07/home/upgrade.jpg",
+    "?? reports/revision/R08/release/chromium/",
+    "?? reports/revision/R08/release/webkit/",
     "?? reports/revision/R08/visual/drum/webkit.webm",
     "?? reports/revision/R08/visual/pack/webkit.webm",
     "?? reports/revision/R08/visual/shelf/webkit.webm",
@@ -42,14 +44,15 @@
     "?? reports/revision/R08/visual/webkit/work-input.webm"
   ],
   "branch": "experiment/night-20261216",
-  "head": "7168cd9624bf6f60a553aa3f687ccff7a1803407",
-  "tests": "645次切换、1500次快切、生产两档、159单测与双端通过",
-  "pendingTests": "未测物理高刷，堆小幅增长",
-  "issues": "未测物理高刷，堆小幅增长",
-  "next": "读取R08.04",
+  "head": "b7a6c9eb05f226e603443571abfb2fb1088b11da",
+  "tests": "159单测、双端156过8跳过、构建和生产周目通过",
+  "pendingTests": "未实测Safari，主包体积警告",
+  "issues": "未实测Safari，主包体积警告",
+  "next": "读取R08.05",
   "evidence": [
-    "reports/revision/R08/perf/README.md",
-    "reports/revision/R08/perf/soak.json",
-    "reports/revision/R08/perf/tiers.json"
+    "reports/revision/R08/release/README.md",
+    "reports/revision/R08/release/browser.log",
+    "reports/revision/R08/release/offline.json",
+    "reports/revision/R08/release/dependencies.tsv"
   ]
 }

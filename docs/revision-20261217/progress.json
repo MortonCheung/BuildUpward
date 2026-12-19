@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseHead": "855c380693bb0cb5d0ff6f6b12b472293ae77147",
-  "currentTask": "R08.03",
+  "currentTask": "R08.04",
   "tasks": [
     {
       "id": "R00.01",
@@ -1994,11 +1994,77 @@
       "stage": "R08",
       "title": "构建、发布预备与依赖许可",
       "path": "R08_全流程验收与交接/04_构建、发布预备与依赖许可.md",
-      "status": "todo",
-      "state": "pending",
+      "status": "passed",
+      "state": "completed",
       "dependencies": [
         "R08.03"
-      ]
+      ],
+      "next": "读取R08.05",
+      "evidence": [
+        "reports/revision/R08/release/README.md",
+        "reports/revision/R08/release/browser.log",
+        "reports/revision/R08/release/offline.json",
+        "reports/revision/R08/release/dependencies.tsv"
+      ],
+      "checkpoint": {
+        "stage": "R08",
+        "task": "R08.04",
+        "status": "completed",
+        "step": "验收完成",
+        "done": "生产离线验证、资源回退和第三方声明",
+        "remaining": "无",
+        "files": [
+          "M docs/revision-20261217/progress.json",
+          " M docs/revision-checkpoint.json",
+          "?? docs/BuildUpward_Fix_Round/",
+          "?? docs/BuildUpward_Integration_Round/",
+          "?? docs/BuildUpward_Night_Workpack/",
+          "?? docs/BuildUpward_Program_Workpack/",
+          "?? docs/BuildUpward_Revision_Workpack_20261217/",
+          "?? docs/BuildUpward_Stage_Workpack/",
+          "?? reports/revision/R07/check/chromium/cbd.jpg",
+          "?? reports/revision/R07/check/chromium/deep.jpg",
+          "?? reports/revision/R07/check/chromium/draft.jpg",
+          "?? reports/revision/R07/check/chromium/home.jpg",
+          "?? reports/revision/R07/check/chromium/moon.jpg",
+          "?? reports/revision/R07/check/chromium/peak.jpg",
+          "?? reports/revision/R07/check/chromium/return.jpg",
+          "?? reports/revision/R07/check/webkit/cbd.jpg",
+          "?? reports/revision/R07/check/webkit/deep.jpg",
+          "?? reports/revision/R07/check/webkit/draft.jpg",
+          "?? reports/revision/R07/check/webkit/home.jpg",
+          "?? reports/revision/R07/check/webkit/journey.webm",
+          "?? reports/revision/R07/check/webkit/moon.jpg",
+          "?? reports/revision/R07/check/webkit/peak.jpg",
+          "?? reports/revision/R07/check/webkit/return.jpg",
+          "?? reports/revision/R07/home/card.png",
+          "?? reports/revision/R07/home/home.jpg",
+          "?? reports/revision/R07/home/offer.jpg",
+          "?? reports/revision/R07/home/upgrade.jpg",
+          "?? reports/revision/R08/release/chromium/",
+          "?? reports/revision/R08/release/webkit/",
+          "?? reports/revision/R08/visual/drum/webkit.webm",
+          "?? reports/revision/R08/visual/pack/webkit.webm",
+          "?? reports/revision/R08/visual/shelf/webkit.webm",
+          "?? reports/revision/R08/visual/sweep/webkit.webm",
+          "?? reports/revision/R08/visual/webkit/blend.webm",
+          "?? reports/revision/R08/visual/webkit/layers.webm",
+          "?? reports/revision/R08/visual/webkit/work-input.webm"
+        ],
+        "branch": "experiment/night-20261216",
+        "head": "b7a6c9eb05f226e603443571abfb2fb1088b11da",
+        "tests": "159单测、双端156过8跳过、构建和生产周目通过",
+        "pendingTests": "未实测Safari，主包体积警告",
+        "issues": "未实测Safari，主包体积警告",
+        "next": "读取R08.05",
+        "evidence": [
+          "reports/revision/R08/release/README.md",
+          "reports/revision/R08/release/browser.log",
+          "reports/revision/R08/release/offline.json",
+          "reports/revision/R08/release/dependencies.tsv"
+        ]
+      },
+      "commit": "b7a6c9eb05f226e603443571abfb2fb1088b11da"
     },
     {
       "id": "R08.05",
